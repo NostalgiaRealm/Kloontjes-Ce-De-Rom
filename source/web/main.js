@@ -707,7 +707,7 @@ async function startGame() {
   worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
   worker.onmessage = onWorkerMessage;
   worker.onerror = (e) => { statusEl.textContent = 'Worker error: ' + (e.message || e); $('play').disabled = false; };
-  worker.postMessage({ t: 'start', ctrl: ctrl.buffer, ring: ring.buffer, pixels: pixels.buffer, baseUrl, gameUrl, manifest, command: command.buffer, settings: loadJson(LS.store, []), debug: params.has('debug') });
+  worker.postMessage({ t: 'start', ctrl: ctrl.buffer, ring: ring.buffer, pixels: pixels.buffer, baseUrl, gameUrl, manifest, command: command.buffer, settings: loadJson(LS.store, []), debug: params.has('debug'), seed: Number(params.get('seed')) || 0 });
 }
 
 /** Ends the running game and starts it again (another session, erased or restored saves). */

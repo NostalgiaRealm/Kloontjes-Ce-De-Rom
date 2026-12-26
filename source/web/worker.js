@@ -372,6 +372,7 @@ async function start(init) {
   };
   const game = await createGame({ wasm, meta, codeMap: new Uint8Array(codeMap), platform, files });
   gameRef = game;
+  game.host.fixes.seed = init.seed || 1 + Math.floor(Math.random() * 0x3FFFFFFF);
   game.host.onFileMissing = (path) => { const name = path.split('\\').pop().toUpperCase(); if (/\.(WAV|AVI|BMP)$/.test(name)) post({ t: 'missing', name }); };
   if (game.host.unbound.length) log('unbound imports: ' + game.host.unbound.join(' '));
   if (init.debug) { self.game = game; }

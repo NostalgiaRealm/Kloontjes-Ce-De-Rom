@@ -1520,6 +1520,8 @@ export function installUser32(m, host) {
   m.api(U + 'SetClipboardData', 2, (f, h) => h);
   m.api(U + 'GetClipboardData', 1, () => 0);
   m.api(U + 'EnumClipboardFormats', 1, () => 0);
+  m.api(U + 'GetClipboardFormatNameA', 3, () => 0);
+  m.api(U + 'EnumWindows', 2, () => 1);
   m.api(U + 'CreateAcceleratorTableA', 2, (p, n) => {
     const list = [];
     for (let k = 0; k < n; k++) list.push({ flags: u8[p + k * 6], key: g16(p + k * 6 + 2), cmd: g16(p + k * 6 + 4) });

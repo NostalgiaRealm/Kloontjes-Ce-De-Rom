@@ -310,7 +310,7 @@ if (opt('play', '')) {
   const fail = (why) => { console.log('[play] FAIL ' + why); saveShot('fail'); throw new Stop(); };
   const lines = [];
   const g = {
-    now: () => vt, lines, fail,
+    now: () => vt, lines, fail, score: host.score, film: () => host.filmPlaying(),
     value: (e) => d.value(e), num: (e) => Number(d.value(e)),
     list: (e) => JSON.parse(d.value(e).replace(/,\s*$/, '') || '[]'),
     check: (ok, what) => { if (!ok) fail(what); console.log('[play] ok ' + what); },
