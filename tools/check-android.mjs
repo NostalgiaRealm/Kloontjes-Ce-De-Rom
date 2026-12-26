@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Android Chrome check on an emulator or device (adb): the local export through `adb reverse`, a real screen tap
-// (adb input tap) on Play and touch events for the rest. Game 1 is won in portrait, the phone is turned during play,
-// the mouse is found and the game saved with the on-screen keyboard in landscape, then the page is reloaded.
-//   node tools/check-android.mjs [--serial emulator-5590] [--port 8094] [--out work/android]
+// (adb input tap) on Play and touch events for the rest. The room is reached in portrait, the phone is turned in the
+// middle of maze 1 and the maze is walked to its end in landscape, then the six-piece jigsaw is dragged together and the page is reloaded.
+//   node tools/check-android.mjs [--serial emulator-5590] [--port 8095] [--out work/android]
 // Needs: a running emulator/device with Chrome, the export served on the port (tools/serve.mjs).
 // Chrome's first-run screen is skipped with the command-line flag file (debug app), not accepted.
 import { execFileSync } from 'node:child_process';
@@ -16,7 +16,7 @@ const require = createRequire(path.join(process.env.PLAYWRIGHT_DIR || path.resol
 const { chromium } = require('playwright');
 const opt = (n, d) => { const k = process.argv.indexOf('--' + n); return k < 0 ? d : process.argv[k + 1]; };
 const serial = opt('serial', '');
-const port = opt('port', '8094');
+const port = opt('port', '8095');
 const OUT = path.resolve(opt('out', path.join(ROOT, 'work/android')));
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
@@ -97,7 +97,13 @@ const value = (e) => page.evaluate((x) => window.__game.value(x), e);
 const untilValue = async (e, test, ms, what) => { const end = Date.now() + ms; let v; while (Date.now() < end) { v = await value(e); if (test(v)) return v; await sleep(250); } throw new Error(`timeout: ${what} (${v})`); };
 const frame = (test, ms, what) => untilValue('the frame', (v) => test(Number(v)), ms, what);
 const movie = (name, ms) => untilValue('the movieName', (v) => v.toUpperCase().startsWith(name), ms, name);
-const TILE = (n) => [104 + 108 * ((n - 1) % 5), 397 - 78 * Math.floor((n - 1) / 5)];   // the floor tiles of game 1
+const mid = async (n) => { const [l, t, r, b] = (await value(`the left of sprite ${n} && the top of sprite ${n} && the right of sprite ${n} && the bottom of sprite ${n}`)).split(' ').map(Number); return [(l + r) / 2, (t + b) / 2]; };
+const tapSprite = async (n) => { await sleep(300); await tap(...await mid(n), 0); };
+const at = async (name, from, to, ms, skip) => { const end = Date.now() + ms; let w = ''; while (Date.now() < end) { w = await value('the frame && the movieName'); const f = parseInt(w); if (w.toUpperCase().includes(name) && f >= from && f <= to) return; const s = await st(); if (skip && s.talk === 1 && !s.skip) { await tap(320, 240, 0); await sleep(900); } await sleep(200); } throw new Error(`timeout: ${name} ${from}-${to} (${w})`); };
+const drag = async (from, to) => {
+  const a = await scenePoint(...from), b = await scenePoint(...to), go = (type, p) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: p ? [{ x: p[0], y: p[1] }] : [] });
+  await go('touchStart', a); await sleep(250); for (let k = 1; k <= 6; k++) { await go('touchMove', [a[0] + (b[0] - a[0]) * k / 6, a[1] + (b[1] - a[1]) * k / 6]); await sleep(60); } await sleep(250); await go('touchEnd');
+};
 
 await page.waitForFunction(() => !document.getElementById('play').disabled, null, { timeout: 90000 });
 const g0 = await geometry();
@@ -113,65 +119,53 @@ check(c && c.type === 'touch', 'a real screen tap reaches the page as touch');
 realTap(...playBox);
 await sleep(3000);
 if (!(await page.evaluate(() => window.__game.state().running))) { say('  real tap missed Play; tapping through CDP'); await tapPage(...playBox); }
-for (const film of ['LOGOS.SMK', 'OS4N.SMK']) {
-  const end = Date.now() + 90000;
-  while (Date.now() < end && !((await st()).film === 1 && await page.evaluate(() => window.__game.film()) === film)) await sleep(250);
-  await sleep(1500); await tap(320, 240, 0);
-}
-await frame((f) => f >= 36 && f < 40, 60000, 'level choice');
-check(true, 'a tap skips each film; the level choice follows');
-screencap('portrait-level');
-await tap(328, 185, 0);
-await frame((f) => f === 42, 30000, 'kitchen');
-const l1 = await layout();
-say('portrait kitchen:', JSON.stringify({ iw: l1.iw, ih: l1.ih, bar: l1.bar, scene: l1.canvas.scene }));
-check(l1.bar.length > 0 && l1.bar.every(([, w, h]) => w >= 44 && h >= 44), 'portrait: toolbar buttons are at least 44×44 CSS px');
-screencap('portrait-kitchen');
-await tap(18, 206, 0);
-await movie('MOV01', 40000);
-await until((s) => s.talk === 1, 20000, 'speech of game 1');
-await sleep(800);
+await at('KLNTJE00', 3, 3, 90000, true);
+check(true, 'a tap skips the logo; the first page follows');
+screencap('portrait-first-page');
+await tapSprite(50); await at('KLNTJE00', 1124, 1273, 30000); await sleep(1500);
 const l3 = await layout();
-check(l3.skip && l3.overlap.length === 0, `portrait: Overslaan shown during speech, clear of the toolbar (${JSON.stringify(l3.skip)})`);
+check(l3.skip && l3.overlap.length === 0, `portrait: Overslaan shown during the opening, clear of the toolbar (${JSON.stringify(l3.skip)})`);
 const a0 = await st();
-check(a0.audio.submits > 0 && a0.audio.context === 'running', `portrait: game 1 speaks (page sound ${JSON.stringify(a0.audio)})`);
-await tap(320, 200, 0); await sleep(1500); await quiet(1500);
-await tap(...TILE(1), 0); await sleep(2500); await quiet(800);
-screencap('portrait-game1');
-for (const t of JSON.parse(await value('route'))) await tap(...TILE(t), 700);
-await movie('FIND1', 60000);
-check(true, 'portrait: eight taps on the right tiles win game 1 and open its room');
+check(a0.audio.submits > 0 && a0.audio.context === 'running', `portrait: the opening sounds (page sound ${JSON.stringify(a0.audio)})`);
+await at('KLNTJE02', 1355, 1360, 120000, true);
+check(true, 'portrait: one tap skips the opening and the presentation; the room');
+const l1 = await layout();
+say('portrait room:', JSON.stringify({ iw: l1.iw, ih: l1.ih, bar: l1.bar, scene: l1.canvas.scene }));
+check(l1.bar.length > 0 && l1.bar.every(([, w, h]) => w >= 44 && h >= 44), 'portrait: toolbar buttons are at least 44×44 CSS px');
+screencap('portrait-room');
+await tapSprite(41); await at('KLNTJE02', 1475, 1490, 30000); await tapSprite(2); await at('DOOLHOF1', 78, 120, 60000); await tapSprite(4); await at('DOOLHOF1', 197, 240, 60000);
+screencap('portrait-maze');
 adb('shell', 'settings', 'put', 'system', 'user_rotation', '1');
 await sleep(4000);
 const g1 = await geometry();
 say('landscape geometry:', JSON.stringify(g1));
 check(g1.iw > g1.ih && g1.iw !== g0.iw, 'rotation during play resizes the page to landscape');
-screencap('landscape-room');
-await tap(103, 51, 0);
-await frame((f) => f > 111, 30000, 'the mouse');
-check(true, 'landscape: a tap on the ball after the resize finds the mouse');
-await movie('MENU1', 90000); await frame((f) => f === 42, 30000, 'kitchen');
+screencap('landscape-maze');
+await tapSprite(5); await at('DOOLHOF1', 287, 330, 60000);
+check(true, 'landscape: a tap on the arrow after the resize takes the turn');
+for (const [f, t] of [[467, 510], [547, 590]]) { await tapSprite(5); await at('DOOLHOF1', f, t, 60000); }
+await tapSprite(5); await at('DOOLHOF1', 640, 1390, 60000); screencap('landscape-maze-end'); await at('KLNTJE02', 1475, 1490, 90000);
+check(true, 'maze 1 is walked to its end');
+await tapSprite(7); await at('KLNTJE02', 1355, 1360, 60000);
 const l2 = await layout();
 say('landscape:', JSON.stringify({ iw: l2.iw, ih: l2.ih, bar: l2.bar, scene: l2.canvas.scene }));
 check(l2.bar.length > 0 && l2.bar.every(([, w, h]) => w >= 44 && h >= 44), 'landscape: toolbar buttons are at least 44×44 CSS px');
-screencap('landscape-kitchen');
-await tap(20, 463, 0); await movie('EXIT', 30000); await sleep(3000);
-await tap(362, 286, 1500);
-screencap('landscape-keyboard');
-const key = async (t) => { const [x, y, w, h] = await page.evaluate((l) => { const b = [...document.querySelectorAll('#keyboard button')].find((q) => q.textContent.toLowerCase() === l.toLowerCase()).getBoundingClientRect(); return [b.x, b.y, b.width, b.height]; }, t); await tapPage(x + w / 2, y + h / 2); await sleep(300); return h; };
-const kh = await key('⇧'); for (const t of 'tel7') await key(t);
-check(await value('field "username"') === 'Tel7' && kh >= 40, `the name is typed on the port's keyboard (${await value('field "username"')}, keys ${Math.round(kh)} px high)`);
-screencap('landscape-name');
-await key('OK'); await movie('CRED', 40000);
+screencap('landscape-room');
+await tapSprite(71); await at('PUZZEL', 1, 99, 60000); await sleep(1500); await tapSprite(40); await sleep(6000);
+screencap('landscape-jigsaw');
+for (let k = 0; k < 9 && await value('lijst') !== '[]'; k++) { const n = Number(await value('stukje')); await drag(await mid(20), await mid(10 + n)); await sleep(1000); }
+check(await value('lijst') === '[]', 'the six-piece jigsaw is dragged together by touch');
+screencap('landscape-jigsaw-won');
+await tapSprite(120); await at('KLNTJE02', 1355, 1360, 60000);
 adb('shell', 'settings', 'put', 'system', 'user_rotation', '0');
 await sleep(4000);
-screencap('portrait-credits');
+screencap('portrait-again');
 check((await st()).running, 'back to portrait: still running');
 await page.evaluate(() => { const v = document.getElementById('s-vol'); v.value = '70'; v.dispatchEvent(new Event('input', { bubbles: true })); });
 await page.reload();
 await page.waitForFunction(() => !document.getElementById('play').disabled, null, { timeout: 90000 });
-const kept = await page.evaluate(() => [JSON.parse(localStorage.getItem('ggmkk.ui') || '{}').volume, atob(localStorage.getItem('ggmkk.saves') || '').includes('Tel7')]);
-check(kept[0] === 70 && kept[1], `reload: volume 70 % and the saved game kept (${kept})`);
+const kept = await page.evaluate(() => JSON.parse(localStorage.getItem('kloontje.ui') || '{}').volume);
+check(kept === 70, `reload: volume 70 % kept (${kept})`);
 await browser.close();
 adb('shell', 'settings', 'put', 'system', 'accelerometer_rotation', '1');
 adb('reverse', '--remove', `tcp:${port}`);
