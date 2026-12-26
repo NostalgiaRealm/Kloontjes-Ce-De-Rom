@@ -11,7 +11,7 @@ Dates are 26 December 2026, build 1.0.0. Pictures, logs and recordings are in th
 | Opening, room, maze 1, six-piece jigsaw, reload | `tools/check-visit.mjs` | 8 of 8 in Chromium, Firefox and WebKit |
 | Opening and presentation without skipping | `tools/check-visit.mjs --whole`, started by a click on the text | 4 of 4, 174 seconds, Chromium |
 | All 19 movies the player can reach | `tools/explore-cases.mjs` in the fast runner clicks everything that reacts | no crash, script error or dead end. **Not checked by eye in full** |
-| Screens | `tools/screens.mjs check` against the original in Wine | 98 compared, 95 identical, 3 deliberately different, 0 problems. The opening logo was not compared |
+| Screens | `tools/screens.mjs check` against the original in Wine | 98 compared pixel by pixel, 95 identical, 3 deliberately different, 0 problems. The opening logo was not compared |
 | Behavior | sound channels of 19 parts, 13 ways back, memory pairs, jigsaw with a wrong drop, colouring: done in both programs | the same in 5 of 5 |
 | Sound | one minute of the opening, room, a song and a film recorded in both programs | level the same (×1.00). 183, 186 and 183 of 198 quarter seconds found again in Chromium, Firefox and WebKit. In the song every checked piece is there; the recorder drops blocks of 256 samples. The other missing pieces were not looked into one by one |
 | Controller only | `tools/check-controls.mjs pad` (simulated controller) | 12 of 12, Chromium |
@@ -33,6 +33,12 @@ The disc files stay as they are. The host replaces lines of a script while it is
 | `MEMORY1` 6 | click a card whose pair was found: it turns again and counts again | only cards in play turn |
 | `KLNTJE01` 54, `STRIPB` 3 | each visit to the presentation or the comic leaves itself on the list of movies to return to | the list does not grow |
 | every random choice | the port starts Windows' clock at the same value each visit, which would give the same order every time | a new order each visit |
+
+## Defects of the port, corrected before the release
+
+- One row of leftover memory above the leave animal in the song `KLNKO`: `GetDIBits` replaced the picture height of the caller (113) by that of the bitmap (114). The screen check let it pass, because its limits allow small differences. Now any differing pixel fails.
+- Films stopped being drawn after the page began to draw only what changed. `tools/measure.mjs` counts the film pictures.
+- A download that ended early under a request limit stopped the game ([validation.md](validation.md#request-limits)).
 
 ## Suspicions that turned out to be no defect
 

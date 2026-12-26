@@ -118,8 +118,10 @@ export function encode({ width, height, rgb }) {
 const CELL = 16, LIMIT = CELL * CELL / 8;
 
 // A small misplaced button barely changes the total, so each 16-pixel cell is
-// judged by itself. Dithering and font smoothing stay below the limits.
-export function compare(reference, port, { ignore = [], gamma = 1, channel = 48 } = {}) {
+// judged by itself.
+// Changed for Kloontje: this port runs the original drawing code, so any differing pixel is a problem. With the
+// usual limits a row of 67 wrong pixels passed (GetDIBits, docs/functional-parity.md).
+export function compare(reference, port, { ignore = [], gamma = 1, channel = 0 } = {}) {
   const { width, height } = reference;
   if (port.width !== width || port.height !== height)
     return { problem: `sizes differ: original ${width}×${height}, port ${port.width}×${port.height}` };
@@ -145,7 +147,7 @@ export function compare(reference, port, { ignore = [], gamma = 1, channel = 48 
     cells.set(cell, (cells.get(cell) || 0) + 1);
   }
   const share = total / Math.max(1, seen), most = Math.max(0, ...cells.values());
-  const ok = most <= LIMIT && share <= 0.005;
+  const ok = total === 0;
   const bad = (ok ? [] : [...cells]).filter(([, n]) => n > Math.min(LIMIT, most / 2)).map(([cell]) => [cell % 1000, cell / 1000 | 0]);
   const result = { total, share, ok, mask };
   if (bad.length) {
