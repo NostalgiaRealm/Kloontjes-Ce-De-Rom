@@ -1,54 +1,41 @@
-// Game thread. Runs the recompiled Director 5 projector (MMATHS95.EXE) and the Smacker Xtra exactly as
-// the original ran its thread: WinMain's own message loop, with PeekMessage/Sleep style waits blocking
-// this worker (Atomics.wait). The page stays responsive because nothing of the game runs on it; it
-// presents the shared frame buffer, plays the wave device and feeds input into a shared ring.
+// Game thread. Runs the recompiled Director 6 projector (KLOONW95.EXE) with its Xtras exactly as the original
+// ran its thread: WinMain's own message loop, with PeekMessage/Sleep style waits blocking this worker
+// (Atomics.wait). The page stays responsive because nothing of the game runs on it; it presents the shared
+// frame buffer, plays the wave devices and feeds input into a shared ring.
 //
-// Skipping (CTRL.SKIP, set by the page): while a spoken line (a file in SOUNDS or FMOVIES\\ROOMSNDS)
-// plays, the game clock runs without waiting (every wait the game makes passes at once), the page plays
-// no sound and input is dropped; when the line has ended the clock runs normally again and the game is
-// where the line's natural end would have taken it. The films (LOGOS, OS4N, WIN) keep the original's own
-// skip, a mouse click. See docs/recompiler.md, "Skipping".
-import { digitFont, isNumber, digitRaster } from '../host/digits.js';
+// Skipping (CTRL.SKIP, set by the page): a film stands at its end at once; the opening, the presentation and
+// the songs go straight to the frame that ends them; in every other part that plays by itself (walks in the
+// mazes, spoken lines, story pages) the game clock runs without waiting, without sound and without input until
+// the game waits for the player again. source/host/score-map.js says which frames those are, and
+// docs/recompiler.md, "Skipping", how it works.
 import { createGame } from '../host/runtime.js';
 import { RangeReader } from '../host/vfs.js';
-import { INSTALL_DIR, INSTALLED, SAVES_PATH, lingoIni } from '../host/install.js';
 import { syncGet, fetchOk, onServerBusy, gateCounts, HttpError } from './fetch-gate.js';
 
-const CTRL = { WAKE: 0, IN_WRITE: 1, IN_READ: 2, PAUSED: 3, FRAME: 4, STOP: 5, ANSWER: 6, PALETTE: 7, DIRTY: 8, SKIP: 9, TALK: 10, FILM: 11, TAP: 12, RETRY: 13, DEBUG: 14, LINGO: 15, NAME: 16 };
+const CTRL = { WAKE: 0, IN_WRITE: 1, IN_READ: 2, PAUSED: 3, FRAME: 4, STOP: 5, ANSWER: 6, SKIP: 9, TALK: 10, FILM: 11, TAP: 12, RETRY: 13, DEBUG: 14, LINGO: 15 };
 const RING = 256, REC = 6;
-let ctrl, ring, pixels, palette, command;
+let ctrl, ring, pixels, command;
 let t0 = 0, pausedTotal = 0, skipped = 0, skipping = false, gameRef = null;
 let baseUrl = '', gameUrl = '';
 const post = (msg, transfer) => self.postMessage(msg, transfer || []);
 const log = (s) => post({ t: 'log', s });
 
 const now = () => performance.now() - t0 - pausedTotal + skipped;
-// The spoken lines playing now. Director streams `sound playFile` from the open file and closes it when
-// the last samples are queued, so a line plays while its file is open and until the queue has drained.
-const SPEECH = /\\(SOUNDS|ROOMSNDS)\\[^\\]+\.AIF$/i;
-const lines = new Map();     // file handle -> { file, end }
-const voiceLines = () => {
-  const t = now();
-  for (const [h, l] of lines) if (l.end <= t) lines.delete(h);
-  return [...lines.values()];
+// What the page is told about the game: the movie, and whether something plays that can be skipped.
+let movie = '', part = null, partAt = 0;
+const look = () => {
+  const { score } = gameRef.host;
+  part = score.part();
+  const m = score.where().movie;
+  if (m && m !== movie) { movie = m; post({ t: 'movie', name: m }); }
+  const film = gameRef.host.filmPlaying();
+  Atomics.store(ctrl, CTRL.FILM, film ? 1 : 0);
+  // a story page and the next one are two parts; a button that just appears must not flash for a moment
+  if (!part && !film) partAt = 0; else if (!partAt) partAt = now();
+  Atomics.store(ctrl, CTRL.TALK, partAt && now() - partAt > 300 ? 1 : 0);
 };
-// the film the Smacker Xtra has open, and the movie the player has open (MENU1, MOV01XX, FIND1, EXIT...)
-let film = '', movie = '';
-const fileOpened = (p, h) => {
-  const name = p.split('\\').pop().toUpperCase();
-  // short effects (under about 1.5 s) are not lines: nothing to skip
-  if (SPEECH.test(p)) { if (gameRef.host.vfs.stat(p).size > 66000) lines.set(h, { file: name, end: Infinity }); post({ t: 'line', file: name }); }
-  else if (name.endsWith('.SMK')) { film = name; post({ t: 'film', name }); }
-  else if (name.endsWith('.DIR') && name !== movie + '.DIR') { movie = name.slice(0, -4); post({ t: 'movie', name: movie }); }
-};
-const fileClosed = (p, h) => {
-  const l = lines.get(h);
-  if (l) l.end = gameRef.host.waveEnd();
-  if (/\.SMK$/i.test(p)) film = '';
-};
-// A tap or click on the game during a spoken line (CTRL.TAP, main.js): the game gets it as always; when
-// it did nothing with it (the same line still plays 250 ms of game time after the release, no new line
-// started) the line is skipped. Help stops on a press by itself. 1 = pressed, 2 = released.
+// A tap or click during such a part (CTRL.TAP, main.js): the game gets it as always; when it did nothing with
+// it (the playhead just went on, 250 ms of game time after the release) the part is skipped. 1 = pressed, 2 = released.
 const TAP_MS = 250;
 let tapArm = null;
 const checkTap = () => {
@@ -57,28 +44,49 @@ const checkTap = () => {
   if (tap === 0) { tapArm = null; return; }
   if (tap === 2 && tapArm.at === Infinity) { tapArm.at = now() + TAP_MS; tapArm.upTo = Atomics.load(ctrl, CTRL.IN_WRITE); }
   if (now() < tapArm.at || ((Atomics.load(ctrl, CTRL.IN_READ) - tapArm.upTo) | 0) < 0) return;
-  const playing = voiceLines();
-  if (playing.length && playing.every((b) => tapArm.lines.includes(b))) Atomics.store(ctrl, CTRL.SKIP, 1);
+  const { host } = gameRef, f = host.score.where(true), film = host.filmPlaying();
+  // the playhead moves on by at most the frames of the time that passed, or stays in the loop of a spoken line
+  const steps = Math.ceil((now() - tapArm.t) / 1000 * 15) + 3;
+  const same = tapArm.film ? film === tapArm.film : part && f.movie === tapArm.movie && f.frame >= tapArm.frame - 8 && f.frame <= tapArm.frame + steps;
+  if (same) Atomics.store(ctrl, CTRL.SKIP, 1);
   tapArm = null;
   Atomics.store(ctrl, CTRL.TAP, 0);
 };
-/** Starts or ends a skip; true while one runs (the game's waits then pass at once). */
-const skipState = () => {
-  if (!gameRef) return false;
-  Atomics.store(ctrl, CTRL.FILM, film ? 1 : 0);
-  if (!skipping) checkTap();
-  const want = Atomics.load(ctrl, CTRL.SKIP) !== 0;
-  const talk = voiceLines().length > 0;
-  Atomics.store(ctrl, CTRL.TALK, talk ? 1 : 0);
-  if (!skipping && want && talk) { skipping = true; post({ t: 'audio', op: 'mute', on: true }); }
-  else if (skipping && !talk) {
-    skipping = false;
-    Atomics.store(ctrl, CTRL.SKIP, 0);
+let skipFrom = null;
+const STORY = /^(SAP|SJIEK|RIDDERGR)$/;
+const endSkip = () => {
+  if (skipping) {
     // input given during the skip is not the game's: drop it
     Atomics.store(ctrl, CTRL.IN_READ, Atomics.load(ctrl, CTRL.IN_WRITE));
     post({ t: 'audio', op: 'mute', on: false });
-  } else if (!want && !talk) Atomics.store(ctrl, CTRL.SKIP, 0);
-  return skipping;
+  }
+  skipping = false; skipFrom = null; partAt = 0;
+  Atomics.store(ctrl, CTRL.SKIP, 0);
+  Atomics.store(ctrl, CTRL.TALK, 0);
+};
+/** Starts or ends a skip; true while one runs (the game's waits then pass at once). */
+const skipState = () => {
+  if (!gameRef || busyLingo) return skipping;
+  busyLingo = true;
+  try {
+    const { host } = gameRef;
+    if (!skipping) { look(); checkTap(); if (!Atomics.load(ctrl, CTRL.SKIP)) return false; }
+    if (skipping) {
+      const f = host.score.where(true), p = host.score.part();
+      if (f.movie !== skipFrom.movie || host.score.atRest() || host.filmPlaying() || (STORY.test(f.movie) && p && p.from !== skipFrom.from) || performance.now() - skipFrom.t > 30000) endSkip();
+      return skipping;
+    }
+    if (host.filmPlaying()) { host.skipFilm(); endSkip(); return false; }
+    if (!part) { endSkip(); return false; }
+    if (part.jump) {
+      if (host.director.idle()) { const text = part.jump; post({ t: 'audio', op: 'mute', on: true }); host.director.run(text); skipping = true; endSkip(); }
+      return false;
+    }
+    skipFrom = { ...part, t: performance.now() };
+    skipping = true;
+    post({ t: 'audio', op: 'mute', on: true });
+    return true;
+  } finally { busyLingo = false; }
 };
 // Lingo for the running player (page: developer section and checks). CTRL.LINGO: 1 = statements, run when
 // no handler runs; 2 = an expression, evaluated at the next wait. The answer goes back as a message.
@@ -93,36 +101,10 @@ const runCommand = () => {
     for (let k = 1; k <= command[0]; k++) text += String.fromCharCode(command[k]);
     busyLingo = true;
     let r = '';
-    try { r = kind === 1 ? (d.run(text), '') : kind === 2 ? d.value(text) : spots(d); } finally { busyLingo = false; }
+    try { r = kind === 1 ? (d.run(text), '') : kind === 2 ? d.value(text) : text === 'back' ? gameRef.host.score.back() : gameRef.host.score.spots(); } finally { busyLingo = false; }
     Atomics.store(ctrl, CTRL.LINGO, 0);
     post({ t: 'lingo', r });
   }
-  // the name field of the save screen (EXIT.DIR `saveit`: sprite 11 becomes visible and editable) is 1,
-  // the list of saved games (MENU1.DIR frames 18 to 25), which has no way back of its own, is 2
-  if (movie !== 'EXIT' && movie !== 'MENU1') { if (nameShown) Atomics.store(ctrl, CTRL.NAME, nameShown = 0); return; }
-  const t = performance.now();
-  if (t - nameAt < 200 || !d.ready()) return;
-  nameAt = t;
-  busyLingo = true;
-  try {
-    nameShown = movie === 'MENU1' ? (/^(1[89]|2[0-5])$/.test(d.value('the frame')) ? 2 : 0) : d.value('the visible of sprite 11 and the editableText of sprite 11') === '1' ? 1 : 0;
-    if (nameShown === 1) { const v = d.value('field "username"'); if (v !== nameText) post({ t: 'name', text: nameText = v }); }
-  } finally { busyLingo = false; }
-  Atomics.store(ctrl, CTRL.NAME, nameShown);
-};
-let nameShown = 0, nameAt = 0, nameText = '';
-/** [left, top, right, bottom] of every visible sprite that has a script or a cast member with one. */
-const spots = (d) => {
-  const out = [];
-  for (let n = 1; n <= 48; n++) {
-    const v = d.value(`the visible of sprite ${n} && the left of sprite ${n} && the top of sprite ${n} && the right of sprite ${n} && the bottom of sprite ${n} && the memberNum of sprite ${n} && the castLibNum of sprite ${n} && the scriptNum of sprite ${n}`).split(' ').map(Number);
-    if (v[0] !== 1 || !(v[5] > 0) || !(v[6] > 0)) continue;
-    if (!(v[7] > 0) && !/on\s+mouse/i.test(d.value(`the scriptText of member ${v[5]} of castLib ${v[6]}`))) continue;
-    const l = Math.max(0, v[1]), t = Math.max(0, v[2]), r = Math.min(640, v[3]), b = Math.min(480, v[4]);
-    if (r - l < 4 || b - t < 4 || (r - l) * (b - t) > 640 * 480 * 0.6) continue;
-    out.push([l, t, r, b]);
-  }
-  return out;
 };
 let busyLingo = false;
 /** While the page is hidden or paused the game thread stops here and its clock does not run. */
@@ -226,11 +208,9 @@ const cssFont = (f) => {
   return c;
 };
 const text = {
-  metrics: (f) => { const d = digitFont(f); if (d) return { height: d.ascent + d.descent, ascent: d.ascent, descent: d.descent, internalLeading: 3, aveWidth: d.advance, maxWidth: d.advance }; const c = cssFont(f); return { height: c.ascent + c.descent, externalLeading: c.leading, ascent: c.ascent, descent: c.descent, internalLeading: Math.max(0, c.ascent + c.descent - c.em), aveWidth: c.ave, maxWidth: c.max }; },
-  width: (f, s) => { const d = digitFont(f); if (d && isNumber(s)) return s.length * d.advance; const c = cssFont(f); textCtx.font = c.css; return Math.round(textCtx.measureText(s).width); },
+  metrics: (f) => { const c = cssFont(f); return { height: c.ascent + c.descent, externalLeading: c.leading, ascent: c.ascent, descent: c.descent, internalLeading: Math.max(0, c.ascent + c.descent - c.em), aveWidth: c.ave, maxWidth: c.max }; },
+  width: (f, s) => { const c = cssFont(f); textCtx.font = c.css; return Math.round(textCtx.measureText(s).width); },
   raster: (f, s) => {
-    const d0 = digitFont(f);
-    if (d0 && isNumber(s)) return digitRaster(d0, s);
     const c = cssFont(f);
     textCtx.font = c.css;
     const w = Math.max(1, Math.ceil(textCtx.measureText(s).width) + 2);
@@ -252,7 +232,6 @@ async function start(init) {
   ctrl = new Int32Array(init.ctrl);
   ring = new Int32Array(init.ring);
   pixels = new Uint8Array(init.pixels);
-  palette = new Uint32Array(init.palette);
   command = new Uint16Array(init.command);
   baseUrl = init.baseUrl;
   gameUrl = init.gameUrl || baseUrl + 'game/';
@@ -264,8 +243,8 @@ async function start(init) {
   const meta = await (await fetchStart(gameUrl + 'kloontje.meta.json')).json();
   const codeMap = await (await fetchStart(gameUrl + 'kloontje.codemap.bin')).arrayBuffer();
   const wasm = await WebAssembly.compile(wasmBytes);
-  // The installed folder (C:) and the CD (D:), as on disc, unmodified. A file is fetched when the
-  // game first reads it, in 256 KB pieces (a block cache per file), and kept while it is open.
+  // The CD (E:), as on disc, unmodified. A file is fetched when the game first reads it, in pieces of 256 KB
+  // (a block cache per file), and kept while there is room.
   // One budget for all files' cached pieces (CACHE_BYTES): the oldest pieces go first. The game
   // copies what it uses into its own memory (casts, sounds), so a piece is only needed again when
   // a file is read a second time.
@@ -294,15 +273,6 @@ async function start(init) {
     }, 1 << 18, 8);
     files.push({ path: f.path, size: f.size, reader });
   }
-  // what the original setup puts on the hard disk; the saved games are the player's (or this session's) own
-  for (const [name, disc] of Object.entries(INSTALLED)) {
-    if (name === 'saves.cst') continue;
-    const f = files.find((x) => x.path.toUpperCase() === 'D:\\' + disc);
-    files.push({ path: INSTALL_DIR + '\\' + name, size: f.size, reader: f.reader });
-  }
-  const blank = manifest.files.find((f) => f.path.toUpperCase() === 'D:\\SAVES.CST');
-  files.push({ path: SAVES_PATH, persist: true, data: init.saves ? new Uint8Array(init.saves) : fetchSync(baseUrl + blank.url, 0, blank.size, blank.size).slice() });
-  files.push({ path: INSTALL_DIR + '\\lingo.ini', data: lingoIni(init.lang || 'nl') });
   self.cacheStats = () => ({ cached, files: lru.size });
   // checks (?debug, CTRL.DEBUG): copies of the cached pieces of every file, to compare with the
   // release files (tools/check-rate-limit.mjs); answered from the game's waits (waitWake)
@@ -317,8 +287,8 @@ async function start(init) {
   let presented = 0;
   const platform = {
     log,
-    // a script that waits for a line in a tight loop (repeat while soundBusy) never sleeps: the clock runs on here too
-    nowMs: () => { if (skipping && skipState()) skipped += 4; return now(); },
+    // a script that waits in a tight loop (repeat while the timer < 200) never sleeps: a pause and a skip work here too
+    nowMs: () => { if (Atomics.load(ctrl, CTRL.PAUSED)) checkPause(); if (skipping && skipState()) skipped += 4; return now(); },
     wallClockMs: () => Date.now(),
     sleep: (ms) => {
       checkPause();
@@ -334,10 +304,10 @@ async function start(init) {
     idle: () => waitWake(1),
     wake: () => {},
     screen: {
-      width: 640, height: 480, pixels, palette,
+      width: 640, height: 480, pixels, palette: new Uint32Array(256),
       markDirty: () => {},
       present: () => { Atomics.add(ctrl, CTRL.FRAME, 1); presented++; },
-      paletteChanged: () => { Atomics.add(ctrl, CTRL.FRAME, 1); Atomics.add(ctrl, CTRL.PALETTE, 1); },
+      paletteChanged: () => { Atomics.add(ctrl, CTRL.FRAME, 1); },
     },
     input: {
       poll: () => {
@@ -345,8 +315,8 @@ async function start(init) {
         let r = Atomics.load(ctrl, CTRL.IN_READ);
         const w = Atomics.load(ctrl, CTRL.IN_WRITE);
         if (r === w) return null;
-        // a tap during a spoken line: note the lines playing before the game sees the press
-        if (!tapArm && Atomics.load(ctrl, CTRL.TAP) === 1) tapArm = { lines: voiceLines(), at: Infinity, upTo: 0 };
+        // a tap during a part that can be skipped: note where the game is before the game sees the press
+        if (!tapArm && Atomics.load(ctrl, CTRL.TAP) === 1) { const f = gameRef.host.score.where(true); tapArm = { movie: f.movie, frame: f.frame, film: gameRef.host.filmPlaying(), t: now(), at: Infinity, upTo: 0 }; }
         const out = [];
         while (r !== w) {
           const o = (r % RING) * REC;
@@ -375,9 +345,8 @@ async function start(init) {
     text,
     settings,
     saveSettings: () => post({ t: 'settings', entries: [...settings] }),
-    // Only the saved games are kept (SAVES.CST on the hard disk). The projector also writes its xobglu
-    // libraries and Director its preferences to C:\\WINDOWS; those live for the session.
-    persistFile: (p, data) => { if (p.toUpperCase() === SAVES_PATH.toUpperCase() && data) post({ t: 'persist', data }, [data.buffer]); },
+    // The game stores nothing. The projector writes its xobglu libraries to C:\\WINDOWS; those live for the session.
+    persistFile: () => {},
     messageBox: (textStr, caption, type) => {
       // modal: the game thread waits for the answer, its clock stopped, as a real MessageBox would block it
       Atomics.store(ctrl, CTRL.ANSWER, 0);
@@ -403,9 +372,7 @@ async function start(init) {
   };
   const game = await createGame({ wasm, meta, codeMap: new Uint8Array(codeMap), platform, files });
   gameRef = game;
-  game.host.onFileOpen = fileOpened;
-  game.host.onFileClose = fileClosed;
-  game.host.onFileMissing = (path) => { const name = path.split('\\').pop().toUpperCase(); if (/\.(AIF|WAV|SMK)$/.test(name)) post({ t: 'missing', name }); };
+  game.host.onFileMissing = (path) => { const name = path.split('\\').pop().toUpperCase(); if (/\.(WAV|AVI|BMP)$/.test(name)) post({ t: 'missing', name }); };
   if (game.host.unbound.length) log('unbound imports: ' + game.host.unbound.join(' '));
   if (init.debug) { self.game = game; }
   post({ t: 'running' });

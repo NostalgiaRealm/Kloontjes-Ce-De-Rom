@@ -1,11 +1,11 @@
-// Page side of the port: presents the game thread's 640x480 indexed frame buffer, plays the wave
+// Page side of the port: presents the game thread's 640x480 frame buffer, plays the wave
 // device and feeds pointer, keyboard, touch and controller input into the shared input ring.
 // No game logic runs here. See docs/recompiler.md.
 import { fetchOk, onServerBusy, HttpError } from './fetch-gate.js';
 import { TEXTS } from './texts.js';
 import { createDevTools } from './dev.js';
 
-const CTRL = { WAKE: 0, IN_WRITE: 1, IN_READ: 2, PAUSED: 3, FRAME: 4, STOP: 5, ANSWER: 6, PALETTE: 7, DIRTY: 8, SKIP: 9, TALK: 10, FILM: 11, TAP: 12, RETRY: 13, DEBUG: 14, LINGO: 15, NAME: 16 };
+const CTRL = { WAKE: 0, IN_WRITE: 1, IN_READ: 2, PAUSED: 3, FRAME: 4, STOP: 5, ANSWER: 6, SKIP: 9, TALK: 10, FILM: 11, TAP: 12, RETRY: 13, DEBUG: 14, LINGO: 15 };
 const RING = 256, REC = 6;
 const SW = 640, SH = 480;
 const $ = (id) => document.getElementById(id);
@@ -23,7 +23,7 @@ const gameUrl = new URL('../../game/', import.meta.url).href;
 
 // --- settings -------------------------------------------------------------------------
 const DEFAULTS = { smooth: 'smooth', volume: 100, mute: false, hover: false, pad: 100, skipButton: true, fps: false, lang: /^nl\b/i.test(navigator.language || 'nl') ? 'nl' : 'en' };
-const LS = { ui: 'kloontje.ui', store: 'kloontje.store', saves: 'kloontje.saves', reload: 'kloontje.coi-reload' };
+const LS = { ui: 'kloontje.ui', store: 'kloontje.store', reload: 'kloontje.coi-reload' };
 const loadJson = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
 const saveJson = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
 const ui = { ...DEFAULTS, ...loadJson(LS.ui, {}) };
@@ -37,7 +37,7 @@ function applyTexts() {
 }
 
 // --- shared state with the game thread ------------------------------------------------
-let ctrl = null, ring = null, pixels = null, palette = null, command = null, worker = null;
+let ctrl = null, ring = null, pixels = null, command = null, worker = null;
 let running = false, paused = false, userPaused = false;
 const isolated = typeof SharedArrayBuffer !== 'undefined' && self.crossOriginIsolated;
 
@@ -59,7 +59,6 @@ src.width = SW; src.height = SH;
 const srcCtx = src.getContext('2d');
 const frame = srcCtx.createImageData(SW, SH);
 const frame32 = new Uint32Array(frame.data.buffer);
-const pal32 = new Uint32Array(256);
 const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
 let scene = { x: 0, y: 0, w: SW, h: SH };       // scene rectangle in canvas backing pixels
 let sceneCss = { x: 0, y: 0, w: SW, h: SH };    // same in CSS pixels relative to the stage
@@ -94,9 +93,8 @@ function draw() {
   if (f === lastFrame && !needRedraw) return false;
   lastFrame = f;
   needRedraw = false;
-  for (let k = 0; k < 256; k++) { const c = palette[k]; pal32[k] = 0xFF000000 | ((c & 0xFF) << 16) | (c & 0xFF00) | ((c >> 16) & 0xFF); }
   const n = SW * SH;
-  for (let k = 0; k < n; k++) frame32[k] = pal32[pixels[k]];
+  for (let k = 0; k < n; k++) { const c = pixels[k]; frame32[k] = 0xFF000000 | (c & 0xFF) << 16 | c & 0xFF00 | c >> 16 & 0xFF; }
   const t0 = performance.now();
   srcCtx.putImageData(frame, 0, 0);
   ctx.imageSmoothingEnabled = ui.smooth === 'smooth';
@@ -159,7 +157,6 @@ canvas.addEventListener('pointerdown', (e) => {
     if (tap) Atomics.store(ctrl, CTRL.TAP, 1);
     pushInput(1, p.x, p.y);                            // position first: rollover and cursor logic see the pointer arrive
     pushInput(2, p.x, p.y, btn(e));
-    helpText(p.x, p.y);
     activePointer = { id: e.pointerId, button: btn(e), tap };
   }
   if (e.pointerType === 'touch') { touches.add(e.pointerId); if (touches.size >= 3) threeFingers(); }
@@ -220,7 +217,7 @@ window.addEventListener('keydown', (e) => {
   ensureAudio();
   lastInput = 'keys';
   if (consumed.has(e.code)) return;                    // held: one press skips once
-  if (!e.repeat && e.code === 'KeyE' && !nameEntry() && skipPress()) { consumed.add(e.code); return; }
+  if (!e.repeat && e.code === 'KeyE' && skipPress()) { consumed.add(e.code); return; }
   pushInput(4, vkOf(e), charOf(e));
 });
 window.addEventListener('keyup', (e) => {
@@ -228,15 +225,11 @@ window.addEventListener('keyup', (e) => {
   if (!running || typing(e)) return;
   pushInput(5, vkOf(e));
 });
-/** A key typed on the port's own keys. */
-function typeKey(vk, ch) { pushInput(4, vk, ch); pushInput(5, vk); }
-
 // --- controller ------------------------------------------------------------------------
 // Sticks move the game's cursor, A presses the mouse button, the D-pad jumps between clickable
-// objects, B clicks the door, Y the cat basket, X skips. While a panel or the on-screen keys are open
-// the D-pad and A work there. README.md lists the layout.
+// objects, B clicks the way back of the present screen, X skips. While a panel is open the D-pad and A
+// work there. README.md lists the layout.
 const vcursor = $('vcursor');
-const DOOR = [15, 465], BASKET = [616, 465];           // the bottom bar of every room (CastScript "mouseH < 40", "mouseH > 585")
 const pad = { active: false, buttons: [], lastT: 0, fx: SW / 2, fy: SH / 2, held: false, selectAt: 0, selectUsed: false, id: null, repeatAt: 0 };
 const hideVirtualCursor = () => { if (pad.active) { pad.active = false; vcursor.hidden = true; } };
 function placeVirtualCursor() {
@@ -252,15 +245,8 @@ function padPointer(x, y) {
   if (nx !== pointerPos.x || ny !== pointerPos.y) { pointerPos = { x: nx, y: ny, inside: true }; pushInput(1, nx, ny); }
   placeVirtualCursor();
 }
-/** The cat basket asks for spoken help that is not on the disc in the kitchen, the level choice and the rooms. */
-async function helpText(x, y) {
-  if (x <= 585 || y < 446 || !/^(MENU1|FIND)/.test(currentMovie)) return;
-  const f = Number(await askWorker('value', 'the frame'));
-  if (currentMovie === 'MENU1' ? f >= 36 && f <= 42 : f > 1) note(currentMovie === 'MENU1' ? T.helpKitchen : T.helpRoom, 7000);
-}
 function padClick([x, y]) {
   if (pad.held) return;
-  helpText(x, y);
   padPointer(x, y);
   pushInput(2, x, y, 0);
   setTimeout(() => pushInput(3, x, y, 0), 120);
@@ -301,33 +287,29 @@ function pollGamepad(t) {
     const on = b(k);
     if (on !== !!pad.buttons[k]) { pad.buttons[k] = on; if (on) { ensureAudio(); lastInput = 'pad'; down(); } else if (up) up(); }
   };
-  const root = focusRoot(), keys = root ? null : openKeys();
+  const root = focusRoot();
   const free = running && !paused && !root;
   if (free && (ax || ay)) {
     const speed = 420 * (ui.pad / 100);
     if (!pad.active) { pad.fx = pointerPos.x; pad.fy = pointerPos.y; }
     padPointer(pad.fx + ax * Math.abs(ax) * speed * dt, pad.fy + ay * Math.abs(ay) * speed * dt);
   }
-  const step = (dx, dy) => { if (root) moveFocus(root, dx, dy); else if (keys) moveKey(keys, dx, dy); else if (free) jump(dx, dy); };
+  const step = (dx, dy) => { if (root) moveFocus(root, dx, dy); else if (free) jump(dx, dy); };
   [[12, 0, -1], [13, 0, 1], [14, -1, 0], [15, 1, 0]].forEach(([k, dx, dy]) => {
     edge(k, () => { step(dx, dy); pad.repeatAt = t + 400; });
-    if (pad.buttons[k] && (root || keys) && t > pad.repeatAt) { step(dx, dy); pad.repeatAt = t + 110; }
+    if (pad.buttons[k] && root && t > pad.repeatAt) { step(dx, dy); pad.repeatAt = t + 110; }
   });
   edge(0, () => {
     if (root) { const el = document.activeElement; if (el && root.contains(el)) el.click(); else moveFocus(root, 0, 1); return; }
-    if (keys && keySel(keys)) { keySel(keys).dispatchEvent(new CustomEvent('press')); return; }
     if (!free) return;
     if (!pad.active) { padPointer(pointerPos.x, pointerPos.y); }
     pad.held = true;
     pushInput(1, pointerPos.x, pointerPos.y);
     pushInput(2, pointerPos.x, pointerPos.y, 0);
-    helpText(pointerPos.x, pointerPos.y);
   }, () => { if (pad.held) { pad.held = false; pushInput(3, pointerPos.x, pointerPos.y, 0); } });
-  edge(1, () => { if (panelOpen()) closePanels(); else if (userPaused) togglePause(); else if (keys && keys.id === 'keyboard') typeKey(8, 8); else if (free && saveList()) listBack(); else if (free) padClick(DOOR); });
+  edge(1, () => { if (panelOpen()) closePanels(); else if (userPaused) togglePause(); else if (free) goBack(); });
   edge(2, () => { if (free) skipPress(); });
-  edge(3, () => { if (free) padClick(BASKET); });
   edge(9, () => {                                      // Start: pause with the settings; again: go on
-    if (keys && keys.id === 'keyboard') { typeKey(13, 13); return; }
     if (panelOpen()) { closePanels(); if (userPaused) togglePause(); return; }
     if (!running) { if (!$('play').disabled) startGame(); return; }
     if (!userPaused) togglePause();
@@ -339,14 +321,15 @@ function pollGamepad(t) {
   edge(8, () => { pad.selectAt = t; pad.selectUsed = false; }, () => { if (!pad.selectUsed && !clean) toggleSettings(); });
   if (pad.buttons[8] && !pad.selectUsed && t - pad.selectAt > 900) { pad.selectUsed = true; toggleClean(); }
 }
-// The clickable sprites of the picture, from the running player: `the rect` of every visible sprite
-// with a script. Asked for on a D-pad press; the cursor goes to the nearest one in that direction.
+// The sprites of the picture that react to the mouse, from the running player (source/host/score.js). Asked for on a
+// D-pad press; the cursor goes to the nearest one in that direction.
+const goBack = async () => { const p = await askWorker('spots', 'back'); if (p) padClick(p); };
 let spots = [], spotsAt = 0;
 async function jump(dx, dy) {
   const t = performance.now();
   if (t - spotsAt > 700) { const r = await askWorker('spots'); spots = r || []; spotsAt = performance.now(); }
   let best = null, score = Infinity;
-  for (const [l, tp, r, b] of [...spots, [0, 450, 40, 480], [586, 450, 640, 480]]) {
+  for (const [l, tp, r, b] of spots) {
     const x = Math.max(2, Math.min(SW - 3, (l + r) / 2)), y = Math.max(2, Math.min(SH - 3, (tp + b) / 2));
     const along = (x - pointerPos.x) * dx + (y - pointerPos.y) * dy, across = Math.abs((x - pointerPos.x) * dy) + Math.abs((y - pointerPos.y) * dx);
     if (along < 6) continue;
@@ -354,61 +337,6 @@ async function jump(dx, dy) {
     if (s < score) { score = s; best = [x, y]; }
   }
   if (best) padPointer(best[0], best[1]);
-}
-
-// --- on-screen keys: the digits of game 4 and the name of a saved game ---------------------
-const saveList = () => running && Atomics.load(ctrl, CTRL.NAME) === 2;
-/** Back from the list of saved games to its question: the original's list has no way out. */
-const listBack = () => { if (saveList()) askWorker('run', 'go to frame "loadnl"'); };
-const nameEntry = () => running && Atomics.load(ctrl, CTRL.NAME) === 1;
-const nameLine = document.createElement('output');
-function buildKeys() {
-  const add = (box, label, press, cls) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = label;
-    if (cls) b.className = cls;
-    b.tabIndex = -1;
-    b.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); press(); });
-    b.addEventListener('press', press);
-    box.appendChild(b);
-    return b;
-  };
-  for (let d = 1; d <= 9; d++) add($('digits'), String(d), () => typeKey(0x30 + d, 0x30 + d)).setAttribute('aria-label', String(d));
-  const kb = $('keyboard');
-  kb.appendChild(nameLine);
-  // capitals: the shift key counts for one letter
-  const letters = [];
-  let upper = false;
-  const shift = (on) => { upper = on; shiftKey.setAttribute('aria-pressed', String(on)); for (const b of letters) b.textContent = on ? b.textContent.toUpperCase() : b.textContent.toLowerCase(); };
-  let shiftKey;
-  for (const c of '1234567890qwertyuiopasdfghjkl-⇧zxcvbnm') {
-    if (c === '⇧') { shiftKey = add(kb, c, () => shift(!upper)); shiftKey.setAttribute('aria-label', 'Shift'); continue; }
-    const letter = /[a-z]/.test(c);
-    const b = add(kb, c, () => { typeKey(letter ? c.toUpperCase().charCodeAt(0) : c === '-' ? 0xBD : c.charCodeAt(0), (letter && upper ? c.toUpperCase() : c).charCodeAt(0)); if (upper && letter) shift(false); });
-    if (letter) letters.push(b);
-  }
-  add(kb, '⌫', () => typeKey(8, 8), 'wide').setAttribute('aria-label', 'Backspace');
-  add(kb, ' ', () => typeKey(0x20, 0x20), 'space').dataset.t = 'kbSpace';
-  // the game's own "Echt niet" and OK are behind the keys on a small screen
-  add(kb, ' ', () => { pushInput(1, 270, 285); pushInput(2, 270, 285, 0); setTimeout(() => pushInput(3, 270, 285, 0), 120); }, 'wide').dataset.t = 'kbCancel';
-  add(kb, 'OK', () => typeKey(13, 13), 'wide');
-}
-const openKeys = () => (!$('digits').hidden ? $('digits') : !$('keyboard').hidden ? $('keyboard') : null);
-const keySel = (box) => box.querySelector('.sel');
-function moveKey(box, dx, dy) {
-  const list = [...box.querySelectorAll('button')], cur = keySel(box);
-  if (!cur) { list[0].classList.add('sel'); return; }
-  const r = cur.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-  let best = null, score = Infinity;
-  for (const el of list) {
-    if (el === cur) continue;
-    const q = el.getBoundingClientRect(), ex = q.left + q.width / 2 - x, ey = q.top + q.height / 2 - y;
-    if (ex * dx + ey * dy < 4 || (dx && Math.abs(ey) > 12)) continue;   // left and right stay in the row
-    const s = Math.abs(ex * dx + ey * dy) + 3 * (Math.abs(ex * dy) + Math.abs(ey * dx));
-    if (s < score) { score = s; best = el; }
-  }
-  if (best) { cur.classList.remove('sel'); best.classList.add('sel'); }
 }
 
 // --- overlays of the port -------------------------------------------------------------------
@@ -428,16 +356,9 @@ function closePanels() { $('settings').hidden = true; $('help').hidden = true; i
 const fps = { pictures: 0, frames: 0, at: 0 };
 const show = (el, on) => { if (el.hidden === on) { el.hidden = !on; return true; } return false; };
 function updateOverlays(t) {
-  const talk = !paused && Atomics.load(ctrl, CTRL.SKIP) === 0 && (Atomics.load(ctrl, CTRL.TALK) === 1 || Atomics.load(ctrl, CTRL.FILM) === 1);
-  talkShown = !paused && Atomics.load(ctrl, CTRL.TALK) === 1;
-  const keysWanted = lastInput === 'touch' || lastInput === 'pad';
-  show($('b-back'), saveList());
-  let moved = show(skipBtn, talk && ui.skipButton);
-  moved = show($('digits'), keysWanted && currentMovie === 'MOV04XX') || moved;
-  if (show($('keyboard'), keysWanted && nameEntry())) moved = true;
-  for (const box of [$('digits'), $('keyboard')]) if (!box.hidden && lastInput === 'pad' && box.id === 'keyboard' && !keySel(box)) box.querySelectorAll('button')[10].classList.add('sel');
-  if (lastInput === 'touch') for (const el of document.querySelectorAll('.keys .sel')) el.classList.remove('sel');
-  if (moved) placeOverlays();
+  const talk = !paused && Atomics.load(ctrl, CTRL.SKIP) === 0 && Atomics.load(ctrl, CTRL.TALK) === 1;
+  talkShown = talk;
+  if (show(skipBtn, talk && ui.skipButton)) placeOverlays();
   fps.frames++;
   if (t - fps.at >= 1000) {
     show($('fps'), ui.fps);
@@ -445,32 +366,16 @@ function updateOverlays(t) {
     fps.frames = fps.pictures = 0; fps.at = t;
   }
 }
-/** Puts the skip button and the on-screen keys beside or below the picture when there is room. */
+/** Puts the skip button beside or below the picture when there is room. */
 function placeOverlays() {
   const st = stage.getBoundingClientRect(), sideRoom = sceneCss.x, belowRoom = st.height - sceneCss.y - sceneCss.h;
   const barH = bar.dataset.mode === 'bottom' ? 56 : 0;
-  const dg = $('digits');
-  if (!dg.hidden) {
-    const tall = sideRoom >= 170;
-    dg.style.gridTemplateColumns = tall ? 'repeat(3, 48px)' : 'repeat(9, minmax(0, 48px))';
-    dg.style.left = tall ? Math.max(4, sideRoom / 2 - 84) + 'px' : '50%';
-    dg.style.transform = tall ? 'translateY(-50%)' : 'translateX(-50%)';
-    dg.style.top = tall ? '50%' : belowRoom >= 60 + barH ? sceneCss.y + sceneCss.h + 6 + 'px' : '';
-    dg.style.bottom = tall || belowRoom >= 60 + barH ? '' : '0px';
-    dg.style.maxWidth = tall ? '' : 'calc(100% - 8px)';
-  }
-  const kb = $('keyboard');
-  if (!kb.hidden) {
-    const h = kb.offsetHeight;
-    kb.style.top = belowRoom >= h + barH + 8 ? sceneCss.y + sceneCss.h + 6 + 'px' : '';
-    kb.style.bottom = belowRoom >= h + barH + 8 ? '' : '4px';
-  }
   if (skipBtn.hidden) return;
-  // the skip button stays clear of the game's own door and basket: beside, below or in the middle of the bottom bar
+  // the skip button stays clear of the picture where there is room: beside, below, else in the middle of the lower edge
   const w = skipBtn.offsetWidth, h = skipBtn.offsetHeight;
   const beside = sideRoom >= w + 16, below = belowRoom >= h + barH + 16;
   skipBtn.style.left = beside ? '' : Math.round((st.width - w) / 2) + 'px';
-  skipBtn.style.bottom = beside ? '' : below ? Math.round(belowRoom - h - 8 - (dg.hidden || beside ? 0 : 66)) + 'px' : (bar.dataset.mode === 'float' ? bar.offsetHeight + 4 : 4) + 'px';
+  skipBtn.style.bottom = beside ? '' : below ? Math.round(belowRoom - h - 8) + 'px' : (bar.dataset.mode === 'float' ? bar.offsetHeight + 4 : 4) + 'px';
 }
 
 // --- cursor ---------------------------------------------------------------------------
@@ -603,35 +508,13 @@ function onAudio(msg) {
 }
 
 // --- skipping a line or a film ----------------------------------------------------------
-// The films keep the original's own skip, a mouse click (SmackSetInterfaceKeys "\\m\\s"); E, X and the
-// button click for the player. A spoken line has no skip in the original; while one plays the game
-// thread runs its clock on until the line has ended (worker.js). A tap or click that the game itself
-// does nothing with does the same (CTRL.TAP).
-let filmPress = 0;
+// A film, a song, the opening, the presentation, a walk in a maze or a spoken line: E, X, the button or a tap that the
+// game itself does nothing with (CTRL.TAP) skips it once. The game thread does the work (worker.js).
 /** True when there was something to skip. */
-function skipPress() {
-  if (!running || paused) return false;
-  if (Atomics.load(ctrl, CTRL.FILM) === 1) {
-    if (!filmPress) {
-      // the film looks at the button only now and then: press again while the same film is still playing
-      const { x, y } = pointerPos, film = films.length;
-      let left = 5;
-      const press = () => {
-        if (!left-- || films.length !== film || !running || paused || Atomics.load(ctrl, CTRL.FILM) !== 1) { filmPress = 0; return; }
-        pushInput(1, x, y);
-        pushInput(2, x, y, 0);
-        filmPress = setTimeout(() => { pushInput(3, x, y, 0); filmPress = setTimeout(press, 350); }, 90);
-      };
-      press();
-    }
-    return true;
-  }
-  return requestSkip();
-}
+function skipPress() { return requestSkip(); }
 const skipBtn = $('b-skip');
 let talkShown = false;
 let currentMovie = '';
-const spokenLines = [];
 function requestSkip() {
   if (!running || paused || Atomics.load(ctrl, CTRL.TALK) !== 1) return false;
   Atomics.store(ctrl, CTRL.SKIP, 1);
@@ -664,7 +547,6 @@ function togglePause() {
   if (paused) $('paused').hidden = false; else setPaused(true);
   $('resume').focus({ preventScroll: true });
 }
-$('b-back').addEventListener('click', () => { listBack(); canvas.focus({ preventScroll: true }); });
 $('b-pause').addEventListener('click', () => togglePause());
 
 const MB_BUTTONS = [[['OK', 1]], [['OK', 1], ['Cancel', 2]], [['Abort', 3], ['Retry', 4], ['Ignore', 5]], [['Yes', 6], ['No', 7], ['Cancel', 2]], [['Yes', 6], ['No', 7]], [['Retry', 4], ['Cancel', 2]]];
@@ -702,18 +584,10 @@ function showGameDialog(msg) {
   }
   $('dialog').hidden = false;
 }
-const b64 = (bytes) => { let s = ''; for (let k = 0; k < bytes.length; k += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(k, k + 0x8000)); return btoa(s); };
-const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 let noteTimer = 0;
 function note(text, ms = 5000) { $('note').textContent = text; $('note').hidden = false; clearTimeout(noteTimer); noteTimer = setTimeout(() => { $('note').hidden = true; }, ms); }
-// The saved games: the original's own SAVES.CST, whole. A separate (developer) session never writes it.
-const loadSaves = () => { try { const v = localStorage.getItem(LS.saves); return v ? unb64(v) : null; } catch (e) { return null; } };
-function storeSaves(bytes) {
-  if (dev.active) return;
-  try { localStorage.setItem(LS.saves, b64(bytes)); } catch (e) { console.warn('could not save', e); note(T.saveFailed, 10000); }
-}
 // Lingo in the running player: 'run' (statements, when no handler runs), 'value' (an expression) or
-// 'spots'. One question at a time; the answer comes back as a message.
+// 'spots' (the sprites that react to the mouse, or with text 'back' the way back). One question at a time; the answer comes back as a message.
 let asking = Promise.resolve();
 let lingoAnswer = null;
 function askWorker(kind, text = '') {
@@ -745,14 +619,10 @@ function onWorkerMessage(e) {
     case 'net': showNet(msg); break;
     case 'blocks': if (blocksWanted) { blocksWanted(msg.r); blocksWanted = null; } break;
     case 'movie': currentMovie = msg.name; break;
-    case 'name': nameLine.textContent = msg.text || '\u00a0'; break;
-    case 'missing': break;
-    case 'film': currentFilm = msg.name; films.push(msg.name); break;
-    case 'line': spokenLines.push(msg.file); if (spokenLines.length > 200) spokenLines.shift(); break;
+    case 'missing': missing.push(msg.name); console.warn('[game] file not on the disc:', msg.name); break;
     case 'log': if (params.has('log')) console.log('[game]', msg.s); gameLog.push(msg.s); if (gameLog.length > 400) gameLog.shift(); break;
     case 'running': running = true; if (dev.active) note(T.devActive, 4000); $('start').hidden = true; canvas.focus({ preventScroll: true }); layout(); break;
     case 'settings': saveJson(LS.store, msg.entries); break;
-    case 'persist': storeSaves(msg.data); break;
     case 'messagebox': messageBox(msg); break;
     case 'dialog': showGameDialog(msg); break;
     case 'help': showHelp(); break;
@@ -766,7 +636,7 @@ function onWorkerMessage(e) {
       for (const h of devices.keys()) stopDevice(h);
       devices.clear();
       running = false; closePanels(); userPaused = false; paused = false; $('paused').hidden = true;
-      for (const el of [skipBtn, $('digits'), $('keyboard'), vcursor]) el.hidden = true;
+      for (const el of [skipBtn, vcursor]) el.hidden = true;
       worker.terminate(); worker = null;
       break;
     case 'crash':
@@ -779,15 +649,14 @@ function onWorkerMessage(e) {
       for (const h of devices.keys()) stopDevice(h);
       devices.clear();
       running = false; closePanels(); userPaused = false; paused = false; $('paused').hidden = true;
-      for (const el of [skipBtn, $('digits'), $('keyboard'), vcursor]) el.hidden = true;
+      for (const el of [skipBtn, vcursor]) el.hidden = true;
       window.__crash = msg;
       if (worker) { worker.terminate(); worker = null; }
       break;
     default: break;
   }
 }
-const gameLog = [], films = [];
-let currentFilm = '';
+const gameLog = [], missing = [];
 
 // --- a web host that refuses requests (fetch-gate.js; the game thread's downloads in worker.js) ---
 const netEl = $('net'), netText = $('net-text'), netRetry = $('net-retry');
@@ -830,8 +699,7 @@ async function startGame() {
   statusEl.textContent = T.starting;
   ctrl = new Int32Array(new SharedArrayBuffer(64 * 4));
   ring = new Int32Array(new SharedArrayBuffer(RING * REC * 4));
-  pixels = new Uint8Array(new SharedArrayBuffer(SW * SH));
-  palette = new Uint32Array(new SharedArrayBuffer(256 * 4));
+  pixels = new Uint32Array(new SharedArrayBuffer(SW * SH * 4));   // B G R 0
   command = new Uint16Array(new SharedArrayBuffer(16384));
   lastFrame = -1;
   const manifest = await (await pageFetch(gameUrl + 'files.json')).json();
@@ -839,7 +707,7 @@ async function startGame() {
   worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
   worker.onmessage = onWorkerMessage;
   worker.onerror = (e) => { statusEl.textContent = 'Worker error: ' + (e.message || e); $('play').disabled = false; };
-  worker.postMessage({ t: 'start', ctrl: ctrl.buffer, ring: ring.buffer, pixels: pixels.buffer, palette: palette.buffer, baseUrl, gameUrl, manifest, command: command.buffer, saves: loadSaves(), lang: dev.active && dev.english ? 'eng' : 'nl', settings: loadJson(LS.store, []), debug: params.has('debug') });
+  worker.postMessage({ t: 'start', ctrl: ctrl.buffer, ring: ring.buffer, pixels: pixels.buffer, baseUrl, gameUrl, manifest, command: command.buffer, settings: loadJson(LS.store, []), debug: params.has('debug') });
 }
 
 /** Ends the running game and starts it again (another session, erased or restored saves). */
@@ -849,7 +717,7 @@ function restart() {
   for (const h of devices.keys()) stopDevice(h);
   devices.clear();
   lingoAnswer = null; asking = Promise.resolve();
-  for (const el of [skipBtn, $('digits'), $('keyboard'), vcursor, $('paused'), $('dialog')]) el.hidden = true;
+  for (const el of [skipBtn, vcursor, $('paused'), $('dialog')]) el.hidden = true;
   $('start').hidden = false;
   if (actx) actx.resume();
   return startGame();
@@ -886,34 +754,27 @@ $('s-close').addEventListener('click', closePanels);
 $('s-hide').addEventListener('click', toggleClean);
 $('s-help').addEventListener('click', showHelp);
 $('help-close').addEventListener('click', closePanels);
-let eraseArmed = false;
-$('s-erase').addEventListener('click', () => {
-  if (!eraseArmed) { eraseArmed = true; $('s-erase').textContent = T.eraseSure; setTimeout(() => { eraseArmed = false; $('s-erase').textContent = T.erase; }, 5000); return; }
-  eraseArmed = false;
-  $('s-erase').textContent = T.erase;
-  try { localStorage.removeItem(LS.saves); } catch (e) { /* no storage */ }
-  $('s-saves').textContent = T.erased;
-  if (running) { closePanels(); restart(); }
-});
-$('s-export').addEventListener('click', async () => {
-  const bytes = loadSaves() || new Uint8Array(await (await fetchOk(baseUrl + 'disc/SAVES.CST')).arrayBuffer());
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([bytes]));
-  a.download = 'saves.cst';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
-});
-$('s-import').addEventListener('click', () => $('s-file').click());
-$('s-file').addEventListener('change', async (e) => {
-  const f = e.target.files[0];
-  e.target.value = '';
-  if (!f) return;
-  const bytes = new Uint8Array(await f.arrayBuffer());
-  const tag = String.fromCharCode(...bytes.subarray(0, 4)), kind = String.fromCharCode(...bytes.subarray(8, 12));
-  if (bytes.length > 3e6 || !/^(RIFX|XFIR)$/.test(tag) || !/^(MV93|39VM|MC95|59CM)$/.test(kind)) { $('s-saves').textContent = T.badImport; return; }
-  try { localStorage.setItem(LS.saves, b64(bytes)); } catch (err) { $('s-saves').textContent = T.saveFailed; return; }
-  $('s-saves').textContent = T.imported;
-  if (running) { closePanels(); restart(); }
+// The craft sheets (disc folder TEKENING): shown from the settings; a press opens the print dialog with that sheet only.
+const SHEETS = ['KLOONTJE', 'KLOON~60', 'HELM1', 'HELM2', 'DIADEEM', 'DIADEEM1', 'DIADEEM2'];
+$('sheets').closest('details').addEventListener('toggle', (e) => {
+  if (!e.target.open || $('sheets').children.length) return;
+  for (const name of SHEETS) {
+    const b = document.createElement('button'), i = document.createElement('img');
+    b.type = 'button';
+    i.src = `${baseUrl}disc/TEKENING/${encodeURIComponent(name)}.BMP`;
+    i.alt = `${T.print}: ${name}`;
+    b.append(i);
+    b.addEventListener('click', async () => {
+      const p = $('print');
+      p.src = i.src;
+      try { await p.decode(); } catch (err) { note(T.failed(name, '')); return; }
+      const held = running && !paused;
+      if (held) setPaused(true);
+      window.addEventListener('afterprint', () => { if (held && !userPaused && !document.hidden) setPaused(false); }, { once: true });
+      window.print();
+    });
+    $('sheets').append(b);
+  }
 });
 const dev = createDevTools({ $, texts: () => T, ask: askWorker, restart: () => { closePanels(); return restart(); }, note, close: closePanels });
 $('b-settings').addEventListener('click', () => toggleSettings());
@@ -936,13 +797,12 @@ window.addEventListener('beforeunload', () => { if (worker) worker.terminate(); 
 
 // measurement hook for tools/measure.mjs: presentation-loop frame times over a window
 window.__perf = { start() { perf.samples = []; perf.draws = []; perf.frame0 = ctrl ? Atomics.load(ctrl, CTRL.FRAME) : 0; perf.idle0 = ctrl ? Atomics.load(ctrl, 30) : 0; perf.wall0 = ctrl ? Atomics.load(ctrl, 31) : 0; perf.t0 = performance.now(); perf.recording = true; }, stop() { perf.recording = false; return { frameTimes: perf.samples.slice(), drawMs: perf.draws.slice(), gamePresents: (ctrl ? Atomics.load(ctrl, CTRL.FRAME) : 0) - perf.frame0, gameThreadBusy: ctrl ? 1 - (Atomics.load(ctrl, 30) - perf.idle0) / Math.max(1, Atomics.load(ctrl, 31) - perf.wall0) : null, seconds: (performance.now() - perf.t0) / 1000 }; }, info: () => ({ canvas: [canvas.width, canvas.height], scene, dpr: window.devicePixelRatio, ui: { ...ui } }) };
-window.__game = { lines: spokenLines, pointer: () => [pointerPos.x, pointerPos.y], blocks: async () => {
+window.__game = { missing, pointer: () => [pointerPos.x, pointerPos.y], blocks: async () => {
   const r = await new Promise((res) => { blocksWanted = res; Atomics.store(ctrl, CTRL.DEBUG, 1); Atomics.add(ctrl, CTRL.WAKE, 1); Atomics.notify(ctrl, CTRL.WAKE); });
   const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
   return { net: r.net, blocks: await Promise.all(r.blocks.map(async (b) => ({ url: b.url, start: b.start, length: b.bytes.length, sha256: hex(await crypto.subtle.digest('SHA-256', b.bytes)) }))) };
-}, pushInput, requestSkip, memory: () => { if (!ctrl) return null; const r = (k) => Atomics.load(ctrl, 20 + k); return { heapInUseKB: r(0), heapTopKB: r(1), pagesKB: r(2), headroomKB: r(3), fileCacheKB: r(4), dsoundSamplesKB: r(5), dsoundBuffers: r(6), heapHighWaterKB: r(7), wasmMemoryKB: r(8) }; }, log: gameLog, lingo: (text) => askWorker('run', text), value: (text) => askWorker('value', text), spots: () => askWorker('spots'), saves: loadSaves, film: () => currentFilm, state: () => ({ running, paused, clean, name: ctrl ? Atomics.load(ctrl, CTRL.NAME) : 0, dev: dev.active, talk: ctrl ? Atomics.load(ctrl, CTRL.TALK) : 0, film: ctrl ? Atomics.load(ctrl, CTRL.FILM) : 0, movie: currentMovie, tap: ctrl ? Atomics.load(ctrl, CTRL.TAP) : 0, skip: ctrl ? Atomics.load(ctrl, CTRL.SKIP) : 0, frame: ctrl ? Atomics.load(ctrl, CTRL.FRAME) : 0, audio: { ...audioStats, context: actx ? actx.state : 'none', time: actx ? actx.currentTime : 0 } }) };
+}, pushInput, requestSkip, memory: () => { if (!ctrl) return null; const r = (k) => Atomics.load(ctrl, 20 + k); return { heapInUseKB: r(0), heapTopKB: r(1), pagesKB: r(2), headroomKB: r(3), fileCacheKB: r(4), dsoundSamplesKB: r(5), dsoundBuffers: r(6), heapHighWaterKB: r(7), wasmMemoryKB: r(8) }; }, log: gameLog, lingo: (text) => askWorker('run', text), value: (text) => askWorker('value', text), spots: () => askWorker('spots'), back: () => askWorker('spots', 'back'), state: () => ({ running, paused, clean, dev: dev.active, talk: ctrl ? Atomics.load(ctrl, CTRL.TALK) : 0, film: ctrl ? Atomics.load(ctrl, CTRL.FILM) : 0, movie: currentMovie, tap: ctrl ? Atomics.load(ctrl, CTRL.TAP) : 0, skip: ctrl ? Atomics.load(ctrl, CTRL.SKIP) : 0, frame: ctrl ? Atomics.load(ctrl, CTRL.FRAME) : 0, audio: { ...audioStats, context: actx ? actx.state : 'none', time: actx ? actx.currentTime : 0 } }) };
 
-buildKeys();
 applyTexts();
 dev.render();
 syncControls();

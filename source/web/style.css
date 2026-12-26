@@ -1,4 +1,4 @@
-:root { color-scheme: dark; --bg: #0d2a1c; --panel: #17402b; --ink: #f4f8ec; --dim: #b3cdb4; --accent: #ffd23c; --bar: 44px; }
+:root { color-scheme: dark; --bg: #2b1038; --panel: #4a1f5e; --ink: #fff6fb; --dim: #d9bfe3; --accent: #ffd23c; --bar: 44px; }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overscroll-behavior: none; }
 body { overflow: hidden; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
@@ -15,7 +15,7 @@ body { overflow: hidden; -webkit-user-select: none; user-select: none; -webkit-t
 /* on the pillarbox bar (landscape), on the letterbox bar (portrait), or small in a corner when the scene fills the window */
 #bar[data-mode="side"] { right: env(safe-area-inset-right); top: env(safe-area-inset-top); bottom: env(safe-area-inset-bottom); width: 46px; flex-direction: column; }
 #bar[data-mode="bottom"] { left: env(safe-area-inset-left); right: env(safe-area-inset-right); bottom: env(safe-area-inset-bottom); height: 48px; flex-direction: row; justify-content: center; }
-/* middle of the game's own bottom bar, which is empty between the door (left) and the cat basket (right) */
+/* at the middle of the lower edge */
 #bar[data-mode="float"] { left: 50%; bottom: env(safe-area-inset-bottom); flex-direction: row; opacity: .45; transform: translateX(-50%) scale(.8); transform-origin: bottom center; padding: 2px; transition: opacity .15s; }
 #bar[data-mode="float"]:hover, #bar[data-mode="float"]:focus-within { opacity: 1; }
 #bar button { flex-shrink: 0; }
@@ -37,14 +37,14 @@ body { overflow: hidden; -webkit-user-select: none; user-select: none; -webkit-t
 button.primary { background: var(--accent); color: #000; border: 0; border-radius: 10px; padding: 10px 22px; font-size: 16px; font-weight: 600; cursor: pointer; }
 button.primary:disabled { opacity: .5; cursor: default; }
 .row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
-.row button { border: 0; border-radius: 8px; padding: 8px 14px; background: #22593c; color: var(--ink); cursor: pointer; font-size: 14px; }
+.row button { border: 0; border-radius: 8px; padding: 8px 14px; background: #6d3489; color: var(--ink); cursor: pointer; font-size: 14px; }
 .panel { position: fixed; z-index: 8; right: max(8px, env(safe-area-inset-right)); top: max(8px, env(safe-area-inset-top)); width: min(340px, calc(100vw - 16px));
   max-height: calc(100dvh - 16px); overflow: auto; background: var(--panel); border-radius: 14px; padding: 14px 16px; box-shadow: 0 8px 30px #000a; -webkit-user-select: text; user-select: text; }
 .panel h2 { margin: 0 0 10px; font-size: 17px; }
 .panel label { display: block; margin: 0 0 10px; font-size: 13px; color: var(--dim); }
 .panel label.check { color: var(--ink); }
 .panel select, .panel input[type=range] { display: block; width: 100%; margin-top: 4px; }
-.panel select { padding: 6px; border-radius: 6px; border: 0; background: #22593c; color: var(--ink); font-size: 14px; }
+.panel select { padding: 6px; border-radius: 6px; border: 0; background: #6d3489; color: var(--ink); font-size: 14px; }
 .panel output { color: var(--ink); float: right; }
 .hint { font-size: 12px; color: var(--dim); margin: 6px 0 0; }
 #help { width: min(560px, calc(100vw - 16px)); }
@@ -58,30 +58,30 @@ button.primary:disabled { opacity: .5; cursor: default; }
 #screen:focus-visible { outline: none; }
 
 /* shown while a spoken line or film can be skipped */
-#b-back { position: absolute; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); }
 #b-skip { position: absolute; left: max(12px, env(safe-area-inset-left)); bottom: max(12px, env(safe-area-inset-bottom)); }
-#b-skip, #b-back { white-space: nowrap; z-index: 5; min-height: 44px; padding: 8px 16px; font: 600 16px system-ui, sans-serif; color: #fff; background: rgba(13, 42, 28, .85); border: 2px solid rgba(255, 255, 255, .6); border-radius: 22px; cursor: pointer; touch-action: none; }
-#b-skip:hover, #b-back:hover { background: rgba(45, 110, 60, .95); }
+#b-skip, #b-skip:hover { background: rgba(125, 60, 155, .95); }
 
-/* the digit pad of game 4 and the name keyboard (touch and controller) */
-.keys { position: absolute; z-index: 6; display: grid; gap: 5px; padding: 6px; background: rgba(13, 42, 28, .85); border-radius: 12px; touch-action: none; }
-.keys button { min-width: 0; min-height: 40px; border: 0; border-radius: 8px; background: #22593c; color: var(--ink); font: 600 18px system-ui, sans-serif; padding: 0; cursor: pointer; }
-.keys button.sel { background: var(--accent); color: #000; }
-#digits button { min-width: 44px; min-height: 44px; font-size: 22px; }
-#keyboard { left: 50%; transform: translateX(-50%); width: min(620px, 100% - 12px); grid-template-columns: repeat(10, 1fr); }
-#keyboard output { grid-column: 1 / -1; height: 30px; background: #fff; color: #000; border-radius: 6px; font: 18px/30px Arial, sans-serif; padding: 0 10px; white-space: nowrap; overflow: hidden; text-align: left; }
-@media (max-height: 420px) { #keyboard { gap: 4px; } #keyboard button { min-height: 44px; } }
-#keyboard .wide { grid-column: span 2; }
-#keyboard .space { grid-column: span 4; }
 #fps { position: absolute; left: max(8px, env(safe-area-inset-left)); top: max(8px, env(safe-area-inset-top)); z-index: 4; font: 12px ui-monospace, monospace; background: rgba(0, 0, 0, .6); color: #cfe; padding: 2px 6px; border-radius: 5px; pointer-events: none; }
 
 /* messages of the port */
 #net, #note { position: absolute; left: 50%; top: max(10px, env(safe-area-inset-top)); transform: translateX(-50%); z-index: 30; max-width: calc(100% - 24px);
-  background: rgba(13, 42, 28, .95); color: #fff; border-radius: 10px; padding: 8px 14px; font: 15px/1.35 system-ui, sans-serif; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
+  background: rgba(43, 16, 56, .95); color: #fff; border-radius: 10px; padding: 8px 14px; font: 15px/1.35 system-ui, sans-serif; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,.4); }
 #net button { margin-left: 8px; font: inherit; padding: 4px 10px; border-radius: 8px; border: 0; background: var(--accent); color: #111; cursor: pointer; }
 #note { pointer-events: none; }
 [hidden] { display: none !important; }
 #d-tools { display: grid; gap: 8px; margin-top: 8px; }
 #d-tools .line { display: flex; gap: 8px; align-items: end; }
 #d-tools .line label { flex: 1; margin: 0; }
-#d-tools button { border: 0; border-radius: 8px; padding: 8px 12px; background: #22593c; color: var(--ink); cursor: pointer; font-size: 14px; }
+#d-tools button { border: 0; border-radius: 8px; padding: 8px 12px; background: #6d3489; color: var(--ink); cursor: pointer; font-size: 14px; }
+#d-tools input { display: block; width: 90px; margin-top: 4px; padding: 6px; border: 0; border-radius: 6px; background: #6d3489; color: var(--ink); font-size: 14px; }
+/* the craft sheets of the disc; only the chosen one is printed */
+#sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+#sheets button { border: 0; padding: 4px; border-radius: 8px; background: #fff; cursor: pointer; }
+#sheets img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: contain; }
+#print { display: none; }
+@media print {
+  @page { margin: 10mm; }
+  html, body { height: auto; overflow: visible; background: #fff; }
+  #app { display: none !important; }
+  #print { display: block; margin: 0 auto; max-width: 100%; max-height: 270mm; }
+}

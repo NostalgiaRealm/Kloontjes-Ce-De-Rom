@@ -27,9 +27,9 @@ export async function firstVisit(p, check, name) {
   await sleep(2500); await p.click(362, 286); await sleep(900); await p.page.keyboard.type(name, { delay: 90 }); await p.page.keyboard.press('Enter');
   await movie(p, 'CRED'); await sleep(1500); check('the game is saved with a name', await saved(p, name));
 }
-const saved = (p, name) => p.page.evaluate((n) => atob(localStorage.getItem('kloontje.saves') || '').includes(n), name);
+const saved = (p, name) => p.page.evaluate((n) => atob(localStorage.getItem('ggmkk.saves') || '').includes(n), name);
 export async function secondVisit(p, check, name) {
-  check('the volume and the saved game are kept', await p.page.evaluate(() => JSON.parse(localStorage.getItem('kloontje.ui') || '{}').volume) === 70 && await saved(p, name));
+  check('the volume and the saved game are kept', await p.page.evaluate(() => JSON.parse(localStorage.getItem('ggmkk.ui') || '{}').volume) === 70 && await saved(p, name));
   await p.press('#play'); await p.films(); await frame(p, (f) => f >= 12 && f < 18); await sleep(500);
   await p.click(374, 287); await frame(p, (f) => f === 24 || f === 25); await sleep(700); await p.shot('list');
   await p.click(305, 233); await frame(p, (f) => f === 42); await sleep(500); await p.shot('loaded');

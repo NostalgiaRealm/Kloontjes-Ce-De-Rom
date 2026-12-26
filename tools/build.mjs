@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Assembles dist/: the page, the host code, the recompiled projector and the original disc files.
 //   node tools/build.mjs [--link] [--plain] [--out DIR]   (default dist/)
-// --link symlinks the disc's FILES folder instead of copying it (local work only).
+// --link symlinks the disc files instead of copying it (local work only).
 // --plain copies the page and game-thread modules one by one instead of one bundle each (debugging).
 // Run the recompiler first (npm run recompile) if public/game/kloontje.wasm is missing or changed.
 import fs from 'node:fs';
@@ -51,33 +51,34 @@ if (plain) {
   cp(path.join(ROOT, 'source/web/icon.png'), path.join(OUT, 'src/web/icon.png'));
 }
 
-// The disc files the game reads, unmodified, under dist/disc with their own names: the FILES folder
-// and, from the root, the projector, the Smacker Xtra and the empty saved-game file. The 16-bit
-// player, the setup program and Autorun stay out of the site (docs/hidden-content.md lists them).
+// The disc files the game reads, unmodified, under dist/disc with their own names: the projector, the start movie, the
+// folder KLOONTJE, the eight Xtras that are translated, and the craft sheets. Left out: the 16-bit player, the other
+// Xtras of the authoring installation, and two films, pictures and icons that nothing opens (docs/hidden-content.md).
 const discOut = path.join(DIST, 'disc');
-fs.mkdirSync(discOut, { recursive: true });
-const ROOT_FILES = ['MMATHS95.EXE', 'SMACKX32.X32', 'SAVES.CST'];
-for (const e of fs.readdirSync(discOut)) if (e !== 'FILES' && !ROOT_FILES.includes(e)) fs.rmSync(path.join(discOut, e), { recursive: true, force: true });
-const putFile = (a, b) => { cp(a, b); const st = fs.statSync(a); fs.utimesSync(b, st.atime, st.mtime); };
-for (const f of ROOT_FILES) putFile(path.join(DISC, f), path.join(discOut, f));
-const gameOut = path.join(discOut, 'FILES'), gameIn = path.join(DISC, 'FILES');
-const isLink = fs.existsSync(gameOut) && fs.lstatSync(gameOut).isSymbolicLink();
-if (link) { if (!isLink) { fs.rmSync(gameOut, { recursive: true, force: true }); fs.symlinkSync(gameIn, gameOut); } }
-else { if (isLink) fs.rmSync(gameOut); if (!fs.existsSync(gameOut)) cpDir(gameIn, gameOut); }
+const SKIP = /^KLOONTJE\/(XTRAS(\/|$)|KLOONW..\.|KlntjeST\.dir|KlntjeS1\.dir|KLOONTJ[1E]\.AVI|kl[1.]|kl$)|^KLOONTJE\/((DOOLH|KNUTS|MEMOR|VOORKANT|ZZZZZZZZ)\.BMP|[^/]*\.(ico|gif|motif))$/i;
+const meta = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/game/kloontje.meta.json'), 'utf8'));
+const xtras = meta.modules.filter((x) => x.isDll).map((x) => 'XTRAS/' + x.file);
+const files = ['KLOONW95.EXE', 'KLNTJEST.DIR', ...xtras].map((rel) => ({ rel }));
+const walk = (dir) => { for (const e of fs.readdirSync(path.join(DISC, dir), { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) { const r = dir + '/' + e.name; if (e.isDirectory()) { if (!SKIP.test(r + '/')) walk(r); } else if (!SKIP.test(r)) files.push({ rel: r }); } };
+walk('KLOONTJE');
+const sheets = fs.readdirSync(path.join(DISC, 'TEKENING')).map((n) => ({ rel: 'TEKENING/' + n }));
+const keep = new Set();
+for (const f of [...files, ...sheets]) {
+  const from = path.join(DISC, f.rel), to = path.join(discOut, f.rel), st = fs.statSync(from);
+  f.size = st.size;
+  keep.add(to);
+  const have = fs.existsSync(to) ? fs.lstatSync(to) : null;
+  if (have && have.isSymbolicLink() === link && (link || (have.size === st.size && Math.floor(have.mtimeMs / 1000) === Math.floor(st.mtimeMs / 1000)))) continue;
+  fs.rmSync(to, { force: true });
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  if (link) fs.symlinkSync(from, to); else { fs.copyFileSync(from, to); fs.utimesSync(to, st.atime, st.mtime); }
+}
+const prune = (dir) => { for (const e of fs.readdirSync(dir, { withFileTypes: true })) { const p = path.join(dir, e.name); if (e.isDirectory()) { prune(p); if (!fs.readdirSync(p).length) fs.rmdirSync(p); } else if (!keep.has(p)) fs.rmSync(p); } };
+prune(discOut);
 
-// The manifest: the CD as drive D:. What the original setup puts in C:\GGMKK is mapped to the same
-// files by source/host/install.js, so nothing is stored twice.
-const files = ROOT_FILES.map((rel) => ({ rel, size: fs.statSync(path.join(DISC, rel)).size }));
-const walk = (dir, rel) => {
-  for (const e of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) {
-    const p = path.join(dir, e.name), r = rel + '/' + e.name;
-    if (e.isDirectory()) walk(p, r);
-    else files.push({ rel: r, size: fs.statSync(p).size });
-  }
-};
-walk(gameIn, 'FILES');
+// The manifest: the CD as drive E:, the drive letter the authors used.
 const url = (rel) => 'disc/' + rel.split('/').map(encodeURIComponent).join('/');
-const manifest = files.map((f) => ({ path: 'D:\\' + f.rel.replaceAll('/', '\\'), url: url(f.rel), size: f.size }));
+const manifest = files.map((f) => ({ path: 'E:\\' + f.rel.replaceAll('/', '\\'), url: url(f.rel), size: f.size }));
 const sha = (p) => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
 fs.writeFileSync(path.join(OUT, 'game/files.json'), JSON.stringify({ files: manifest, version: VERSION, wasmSha256: sha(path.join(ROOT, 'public/game/kloontje.wasm')) }));
 for (const l of ['nl', 'en']) cp(path.join(ROOT, `docs/about-${l}.txt`), path.join(OUT, `game/about-${l}.txt`));

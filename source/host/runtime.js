@@ -12,6 +12,7 @@ import { installMci } from './mci.js';
 import { installDsound } from './dsound.js';
 import { installDirector } from './director.js';
 import { installFixes } from './fixes.js';
+import { installScore } from './score.js';
 import { Vfs } from './vfs.js';
 
 export { GameExit, GAME_DIR };
@@ -58,7 +59,6 @@ export async function createGame({ wasm, meta, codeMap, platform, files, options
     input: platform.input,
     audio: platform.audio,
     dsoundSink: platform.dsound || null,
-    videoSink: platform.video || null,
     text: platform.text,
     settingsStore: platform.settings,
     saveSettings: () => platform.saveSettings(),
@@ -88,6 +88,7 @@ export async function createGame({ wasm, meta, codeMap, platform, files, options
   installDsound(m, host);
   installDirector(m, host);
   installFixes(host);
+  installScore(host);
 
   const unbound = Object.values(meta.thunks).filter((n) => !m.bound.has(n));
   host.unbound = unbound;

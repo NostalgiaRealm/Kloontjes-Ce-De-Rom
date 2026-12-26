@@ -1,13 +1,14 @@
-// MCI digital video for the projector's one AVI: MAIN's `Video` member (Dxs3.avi, Intel Indeo 4.1
-// 240x180, 15 fps, PCM sound), played by Director's digital-video code through mciSendCommandA
-// (MCI_OPEN 'avivideo' with the stage as parent window, then PUT/WINDOW/PLAY/STATUS).
+// MCI digital video: the five music films (MS Video 1, 240x180, 15 fps, PCM sound) of Director's linked
+// digital-video members, played through mciSendCommandA (MCI_OPEN with the stage as parent window, then
+// PUT/WINDOW/PLAY/STATUS).
 //
-// The device keeps MCI's state and clock here, on the game thread: mode, position, the time format
-// and the MM_MCINOTIFY that ends a PLAY ... NOTIFY. What MCIAVI drew into its own child window is
-// drawn by the page (platform.video): it gets the file once at OPEN and is told where the window
-// is, whether it shows, and from where and when the film plays. See docs/recompiler.md, "MCI video".
+// The device keeps MCI's state and clock here, on the game thread: mode, position, the time format and the
+// MM_MCINOTIFY that ends a PLAY ... NOTIFY. avi.js decodes; the picture goes straight onto the screen, over
+// whatever Director paints there (MCIAVI has a child window of its own), and the sound to its own wave device.
 //
 // MCI constants: mmsystem.h / digitalv.h.
+
+import { openAvi } from './avi.js';
 
 const MCI_OPEN = 0x803, MCI_CLOSE = 0x804, MCI_PLAY = 0x806, MCI_SEEK = 0x807, MCI_STOP = 0x808,
   MCI_PAUSE = 0x809, MCI_INFO = 0x80A, MCI_GETDEVCAPS = 0x80B, MCI_SET = 0x80D, MCI_STATUS = 0x814,
@@ -27,36 +28,20 @@ const MODE_STOP = 525, MODE_PLAY = 526, MODE_PAUSE = 529;
 const FORMAT_MS = 0, FORMAT_FRAMES = 3;
 const ERR_FILE_NOT_FOUND = 275, ERR_INVALID_DEVICE = 257, ERR_UNSUPPORTED = 274, ERR_NO_DEVICE = 306;
 
-/** RIFF AVI header fields the device needs (avih, the video strh/strf); the page parses the rest. */
-export function aviInfo(b) {
-  const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
-  const tag = (o) => String.fromCharCode(b[o], b[o + 1], b[o + 2], b[o + 3]);
-  if (b.length < 64 || tag(0) !== 'RIFF' || tag(8) !== 'AVI ') return null;
-  const info = { usPerFrame: 0, frames: 0, width: 0, height: 0, fourcc: '' };
-  const walk = (o, end) => {
-    while (o + 8 <= end) {
-      const id = tag(o), size = dv.getUint32(o + 4, true);
-      if (id === 'LIST') { const kind = tag(o + 8); if (kind === 'hdrl' || kind === 'strl') walk(o + 12, o + 8 + size); }
-      else if (id === 'avih') { info.usPerFrame = dv.getUint32(o + 8, true); info.frames = dv.getUint32(o + 24, true); info.width = dv.getUint32(o + 40, true); info.height = dv.getUint32(o + 44, true); }
-      else if (id === 'strh' && tag(o + 8) === 'vids') info.fourcc = tag(o + 12);
-      o += 8 + size + (size & 1);
-    }
-  };
-  walk(12, b.length);
-  return info.frames && info.usPerFrame ? info : null;
-}
-
 export function installMci(m, host) {
   const { u8, u32, g32, gi32, g16, gi16, p32, p16 } = m;
   const W = 'WINMM.DLL!';
   const { vfs } = host;
-  const video = host.videoSink || null;           // platform.video: the page's player, or none (headless)
+  const screen = host.screen, SW = screen.width, SH = screen.height;
+  const AHEAD_MS = 1500, PIECE_MS = 250;           // sound handed over before it is due
   const trace = (s) => { if (host.traceMci) host.log(`mci ${s}`); };
   const devices = new Map();
   let nextId = 1;
 
-  /** A film is playing (the logo film): the page's skip keys then press the mouse, the original's skip. */
-  host.filmPlaying = () => { for (const d of devices.values()) if (d.mode === MODE_PLAY) return true; return false; };
+  /** The name of the film that plays now, or ''. */
+  host.filmPlaying = () => { for (const d of devices.values()) if (d.mode === MODE_PLAY) return d.file.split('\\').pop(); return ''; };
+  /** Skips the film: it stands at its end at once and Director goes on, as after its last picture. */
+  host.skipFilm = () => { for (const d of devices.values()) if (d.mode === MODE_PLAY) { stopSound(d); stopAt(d, d.toMs, MODE_STOP, true); notify(d, NOTIFY_SUCCESSFUL); } };
 
   const lengthMs = (d) => Math.round(d.frames * d.usPerFrame / 1000);
   /** The position now, in milliseconds from the start of the film. */
@@ -74,22 +59,66 @@ export function installMci(m, host) {
     trace(`notify ${code} -> hwnd ${hwnd.toString(16)}`);
     host.postMessage(hwnd, MM_MCINOTIFY, code, d.id);
   };
-  const tell = (d, op, extra = {}) => { if (video) video({ op, id: d.id, ...extra }); };
+  const shows = (d) => d.visible && d.painted;
+  /** Draws the film's present picture on the screen, stretched to its rectangle when the two differ. */
+  const paint = (d) => {
+    const { film: f, x, y, w, h } = d, out = screen.pixels;
+    for (let r = Math.max(0, -y); r < h && y + r < SH; r++) {
+      const from = Math.floor(r * f.height / h) * f.width;
+      for (let c = Math.max(0, -x), o = ((y + r) * SW + x + c) * 4; c < w && x + c < SW; c++, o += 4) {
+        const v = f.pixels[from + (w === f.width ? c : Math.floor(c * f.width / w))], R = v >> 10 & 31, G = v >> 5 & 31, B = v & 31;
+        out[o] = B << 3 | B >> 2; out[o + 1] = G << 3 | G >> 2; out[o + 2] = R << 3 | R >> 2;
+      }
+    }
+  };
+  // Director draws the stage under the film as well: the film stays on top, as a child window does
+  const present = screen.present.bind(screen);
+  screen.present = () => { for (const d of devices.values()) if (shows(d)) paint(d); present(); };
+  const showAt = (d, ms) => { if (d.film.show(Math.floor(ms * 1000 / d.usPerFrame)) && shows(d)) screen.present(); };
+  const uncover = (d) => { if (d.painted) { d.painted = false; const w = host.user.W(d.parent); if (w) host.user.invalidateTree(w); } };
+
+  // the sound: PCM pieces for a wave device of its own, a little ahead of the clock
+  const startSound = (d) => {
+    const a = d.film.audio;
+    if (!a) return;
+    d.soundAt = Math.floor(d.pos * a.rate / 1000) * a.align;
+    host.audio.open(d.wave = 0x70000 + d.id, a);
+  };
+  const feedSound = (d) => {
+    const a = d.film.audio;
+    if (!a || !d.wave) return;
+    const perMs = a.rate * a.align / 1000, end = Math.floor(d.toMs * a.rate / 1000) * a.align;
+    const n = Math.floor(a.rate * PIECE_MS / 1000) * a.align;
+    while (d.soundAt < end && d.soundAt / perMs < posMs(d) + AHEAD_MS) {
+      const pcm = d.film.pcm(d.soundAt, Math.min(n, end - d.soundAt));
+      if (!pcm.length) { d.soundAt = end; break; }
+      const wait = d.soundAt / perMs - posMs(d);
+      d.soundAt += pcm.length;
+      host.audio.submit(d.wave, pcm, wait);
+    }
+  };
+  const stopSound = (d) => { if (d.wave) { host.audio.reset(d.wave); host.audio.close(d.wave); d.wave = 0; } };
   /** Where the film shows on the 640x480 screen: the parent window's client origin plus the PUT rectangle. */
   const place = (d) => {
     const [ox, oy] = host.clientOrigin ? host.clientOrigin(d.parent) : [0, 0];
     const r = d.dest || { l: 0, t: 0, r: d.width, b: d.height };
-    tell(d, 'place', { x: ox + r.l, y: oy + r.t, w: r.r - r.l, h: r.b - r.t, visible: d.visible });
+    const moved = d.x !== ox + r.l || d.y !== oy + r.t || d.w !== r.r - r.l || d.h !== r.b - r.t;
+    if (moved && d.painted) uncover(d);
+    d.x = ox + r.l; d.y = oy + r.t; d.w = r.r - r.l; d.h = r.b - r.t;
   };
-  const stopAt = (d, ms, mode) => { d.pos = ms; d.mode = mode; tell(d, 'stop', { posMs: ms }); };
+  const stopAt = (d, ms, mode, end) => { d.pos = ms; d.mode = mode; if (!end) stopSound(d); showAt(d, ms); };
+  const play = (d) => { stopSound(d); d.since = host.nowMs(); d.mode = MODE_PLAY; d.painted = true; showAt(d, d.pos); screen.present(); startSound(d); feedSound(d); };
 
   // PLAY ... NOTIFY ends when the clock passes the end: checked at the game's waits and clock reads
   const prevPoll = host.pollAsync;
   host.pollAsync = () => {
     prevPoll();
     for (const d of devices.values()) {
-      if (d.mode === MODE_PLAY && host.nowMs() - d.since + d.pos >= d.toMs) {
-        stopAt(d, d.toMs, MODE_STOP);
+      if (d.mode !== MODE_PLAY) continue;
+      showAt(d, posMs(d));
+      feedSound(d);
+      if (host.nowMs() - d.since + d.pos >= d.toMs) {
+        stopAt(d, d.toMs, MODE_STOP, true);
         trace(`#${d.id} reached ${d.toMs} ms`);
         notify(d, NOTIFY_SUCCESSFUL);
       }
@@ -98,13 +127,17 @@ export function installMci(m, host) {
   const prevDue = host.nextAsyncDue;
   host.nextAsyncDue = () => {
     let due = prevDue();
-    for (const d of devices.values()) if (d.mode === MODE_PLAY) due = Math.min(due, d.since + d.toMs - d.pos);
+    for (const d of devices.values()) if (d.mode === MODE_PLAY) {
+      const next = (Math.floor(posMs(d) * 1000 / d.usPerFrame) + 1) * d.usPerFrame / 1000;
+      due = Math.min(due, d.since - d.pos + Math.min(d.toMs, next));
+    }
     return due;
   };
 
   const close = (d) => {
     if (d.mode === MODE_PLAY) notify(d, NOTIFY_ABORTED);
-    tell(d, 'close');
+    stopSound(d);
+    uncover(d);
     devices.delete(d.id);
   };
 
@@ -117,18 +150,16 @@ export function installMci(m, host) {
       if (!element) return ERR_NO_DEVICE;
       const st = vfs.stat(host.fullPath ? host.fullPath(element) : element);
       if (!st) return ERR_FILE_NOT_FOUND;
-      const n = vfs.size(st);
-      const bytes = new Uint8Array(n);
-      vfs.read(st, 0, n, bytes, 0);
-      const info = aviInfo(bytes);
-      if (!info) return 296;                                   // MCIERR_INVALID_FILE
-      const d = { id: nextId++, file: element, ...info, mode: MODE_STOP, pos: 0, since: 0, toMs: 0, format: FORMAT_FRAMES,
+      const film = openAvi(vfs.size(st), (at, n) => { const b = new Uint8Array(n); vfs.read(st, at, n, b, 0); return b; });
+      if (!film) return 296;                                   // MCIERR_INVALID_FILE
+      const d = { id: nextId++, file: element, film, usPerFrame: film.usPerFrame, frames: film.frames, width: film.width, height: film.height,
+        mode: MODE_STOP, pos: 0, since: 0, toMs: 0, format: FORMAT_FRAMES, wave: 0, soundAt: 0, painted: false,
         parent: flags & MCI_DGV_OPEN_PARENT ? g32(p + 24) : 0, dest: null, visible: true, notifyHwnd: 0 };
       d.toMs = lengthMs(d);
       devices.set(d.id, d);
       p32(p + 4, d.id);
-      if (video) video({ op: 'open', id: d.id, name: element, bytes: bytes.slice() });
       place(d);
+      film.show(0);
       return 0;
     },
     [MCI_CLOSE]: (d) => { close(d); return 0; },
@@ -136,8 +167,8 @@ export function installMci(m, host) {
       if (d.mode === MODE_PLAY) notify(d, NOTIFY_SUPERSEDED);
       const from = flags & MCI_FROM ? fromUnits(d, g32(p + 4)) : (d.pos >= lengthMs(d) ? lengthMs(d) : d.pos);
       d.toMs = flags & MCI_TO ? Math.min(lengthMs(d), fromUnits(d, g32(p + 8))) : lengthMs(d);
-      d.pos = from; d.since = host.nowMs(); d.mode = MODE_PLAY;
-      tell(d, 'play', { posMs: from, toMs: d.toMs });
+      d.pos = from;
+      play(d);
       return 0;
     },
     [MCI_SEEK]: (d, flags, p) => {
@@ -148,10 +179,10 @@ export function installMci(m, host) {
     },
     [MCI_STOP]: (d) => { if (d.mode === MODE_PLAY) notify(d, NOTIFY_ABORTED); stopAt(d, posMs(d), MODE_STOP); return 0; },
     [MCI_PAUSE]: (d) => { if (d.mode === MODE_PLAY) notify(d, NOTIFY_ABORTED); stopAt(d, posMs(d), MODE_PAUSE); return 0; },
-    [MCI_RESUME]: (d) => { if (d.mode === MODE_PAUSE) { d.since = host.nowMs(); d.mode = MODE_PLAY; tell(d, 'play', { posMs: d.pos, toMs: d.toMs }); } return 0; },
+    [MCI_RESUME]: (d) => { if (d.mode === MODE_PAUSE) play(d); return 0; },
     [MCI_CUE]: () => 0,
     [MCI_REALIZE]: () => 0,
-    [MCI_UPDATE]: () => 0,
+    [MCI_UPDATE]: (d) => { d.painted = true; if (d.visible) screen.present(); return 0; },
     [MCI_SIGNAL]: () => 0,
     [MCI_CONFIGURE]: () => 0,
     [MCI_SETAUDIO]: () => 0,
@@ -197,7 +228,7 @@ export function installMci(m, host) {
     },
     [MCI_WINDOW]: (d, flags, p) => {
       if (flags & MCI_WINDOW_HWND) { const h = g32(p + 4); d.parent = h || d.parent; }
-      if (flags & MCI_WINDOW_STATE) d.visible = g32(p + 8) !== 0;   // SW_HIDE = 0
+      if (flags & MCI_WINDOW_STATE) { const on = g32(p + 8) !== 0; if (!on) uncover(d); d.visible = on; }   // SW_HIDE = 0
       place(d);
       return 0;
     },

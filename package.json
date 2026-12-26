@@ -1,14 +1,14 @@
 {
-  "name": "kolder-keuken-recomp",
+  "name": "kloontjes-ce-de-rom-recomp",
   "version": "1.0.0",
   "private": true,
-  "description": "Grote Groene Muizen - Kolder Keuken (1997): the original Director 5 projector recompiled to WebAssembly",
+  "description": "Kloontje's Cé Dé-Rom (1998): the original Director 6 projector recompiled to WebAssembly",
   "type": "module",
   "scripts": {
     "recompile": "${PORT_PYTHON:-python3} tools/recomp/build.py --out public/game",
     "build": "node tools/build.mjs",
     "build:link": "node tools/build.mjs --link",
-    "serve": "node tools/serve.mjs --port 8094",
+    "serve": "node tools/serve.mjs --port 8095",
     "headless": "node tools/run-headless.mjs",
     "desktop": "node tools/build.mjs && electron .",
     "desktop:prepare": "node tools/build.mjs && node tools/prepare-desktop-icons.mjs --check",
@@ -19,7 +19,7 @@
   },
   "main": "electron/main.mjs",
   "author": "NostalgiaRealm",
-  "homepage": "https://games.nostalgiarealm.com/kolderkeuken/",
+  "homepage": "https://games.nostalgiarealm.com/kloontje/",
   "devDependencies": {
     "electron": "44.9.2",
     "electron-builder": "26.15.3",
