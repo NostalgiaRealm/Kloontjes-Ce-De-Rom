@@ -1,23 +1,22 @@
 #!/usr/bin/env bash
 # Visible Windows startup under Wine (shared rule wine-startup.md): the installer and the portable
 # zip, each in its own fresh prefix, on an isolated virtual display. Desktop screenshots are taken at
-# fixed times after launch, before any input. Then Play, both films skipped with E, the kitchen,
-# a round of game 1 with sound, a named save, a settings change, a normal window close and a relaunch in
-# which the saved game opens.
+# fixed times after launch, before any input. Then Play, the opening skipped with E, the room,
+# a jigsaw with sound, a settings change, a normal window close and a relaunch in which the setting is kept.
 #   quiet-audio tools/check-wine.sh RELEASE_DIR OUT_DIR [VERSION] [setup|zip]
 # Needs: wine, Xvfb, ImageMagick import (on the host when run inside a distrobox).
 set -euo pipefail
 rel=$(realpath "$1"); out=$(realpath -m "$2"); ver=${3:-$(node -p "require('./package.json').version")}
 mkdir -p "$out"
-setup="$rel/kolder-keuken-$ver-win-x64.exe"
-zip="$rel/kolder-keuken-$ver-win-x64.zip"
+setup="$rel/kloontje-$ver-win-x64.exe"
+zip="$rel/kloontje-$ver-win-x64.zip"
 part=${4:-all}; disp=:91; port=9250; [ "$part" != zip ] || { disp=:92; port=9251; }
 # Inside a distrobox, `wine` on PATH is a wrapper that drops the caller's environment, so a
 # WINEPREFIX set here would be ignored and Rick's own ~/.wine and desktop used. Every Wine call,
 # Xvfb and the screenshots therefore run on the host with an explicit, minimal environment.
 # Sound drivers are off (no sound on the real desktop); sound is checked in the browser checks.
 if command -v distrobox-host-exec >/dev/null && [ -e /run/.containerenv ]; then H() { distrobox-host-exec "$@"; }; else H() { "$@"; }; fi
-W() { local pfx=$1; shift; H env -i PATH=/usr/local/bin:/usr/bin:/bin HOME="$HOME" DISPLAY=$disp WINEPREFIX="$pfx" WINEDEBUG=-all \
+W() { local pfx=$1; shift; H env -i PATH=/usr/local/bin:/usr/bin:/bin HOME="$HOME" DISPLAY=$disp WAYLAND_DISPLAY=/nonexistent WINEPREFIX="$pfx" WINEDEBUG=-all \
   WINEDLLOVERRIDES='winepulse.drv,winealsa.drv,wineoss.drv=d;mscoree,mshtml=' "$@"; }
 H sh -c "Xvfb $disp -screen 0 1280x900x24 -nolisten tcp >/dev/null 2>&1 & echo \$! > '$out/xvfb.pid'"
 trap 'H sh -c "kill \$(cat \"$out/xvfb.pid\") 2>/dev/null" || true' EXIT
@@ -66,7 +65,7 @@ fresh "$p1"
 t=$(date +%s); W "$p1" wine "$setup" /S >"$out/setup.stdout" 2>&1 || true
 W "$p1" wineserver -w 2>/dev/null || true
 log "installer finished in $(( $(date +%s) - t )) s"
-inst=$(find "$p1/drive_c" -iname 'KolderKeuken.exe' -path '*Programs*' | head -1)
+inst=$(find "$p1/drive_c" -iname 'Kloontje.exe' -path '*Programs*' | head -1)
 log "installed: ${inst:-NOT FOUND}"
 if [ -n "$inst" ]; then
   run_case setup-cold "$p1" "$inst"; stop_prefix "$p1"
@@ -82,13 +81,13 @@ if [ "$part" != setup ]; then
 p2="$out/prefix-zip"; rm -rf "$p2" "$out/portable"; mkdir -p "$out/portable"
 (cd "$out/portable" && unzip -q "$zip")
 fresh "$p2"
-run_case zip-cold "$p2" "$out/portable/KolderKeuken.exe"; stop_prefix "$p2"
-play_case zip-play "$p2" "$out/portable/KolderKeuken.exe" play; stop_prefix "$p2"
-run_case zip-restart "$p2" "$out/portable/KolderKeuken.exe"; stop_prefix "$p2"
-play_case zip-verify "$p2" "$out/portable/KolderKeuken.exe" verify; stop_prefix "$p2"
-run_case zip-third "$p2" "$out/portable/KolderKeuken.exe"; stop_prefix "$p2"
+run_case zip-cold "$p2" "$out/portable/Kloontje.exe"; stop_prefix "$p2"
+play_case zip-play "$p2" "$out/portable/Kloontje.exe" play; stop_prefix "$p2"
+run_case zip-restart "$p2" "$out/portable/Kloontje.exe"; stop_prefix "$p2"
+play_case zip-verify "$p2" "$out/portable/Kloontje.exe" verify; stop_prefix "$p2"
+run_case zip-third "$p2" "$out/portable/Kloontje.exe"; stop_prefix "$p2"
 fi
-log "profiles: $(find "$out"/prefix-*/drive_c/users -maxdepth 4 -type d -name "Grote Groene Muizen - Kolder Keuken" 2>/dev/null | tr '\n' ' ')"
+log "profiles: $(find "$out"/prefix-*/drive_c/users -maxdepth 4 -type d -name "Kloontjes Ce De-Rom" 2>/dev/null | tr '\n' ' ')"
 guard
 log "~/.wine untouched (system.reg mtime $home_reg)"
 log "done: screenshots in $out"

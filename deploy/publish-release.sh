@@ -21,21 +21,21 @@ done
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 dir="$root/release/$version"
 notes="$root/docs/releases/$version.md"
-gh_repo=NostalgiaRealm/Grote-Groene-Muizen-Kolder-Keuken
-gl_path=Nostalgia_Realm/Grote-Groene-Muizen-Kolder-Keuken
-package=kolder-keuken
+gh_repo=NostalgiaRealm/Kloontjes-Ce-De-Rom
+gl_path=Nostalgia_Realm/Kloontjes-Ce-De-Rom
+package=kloontje
 [ -d "$dir" ] && [ -f "$notes" ] || { echo "Missing $dir or $notes" >&2; exit 1; }
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
 cd "$dir"
 # the release's own files: not electron-builder's .blockmap and .yml files or the unpacked apps beside them
-mapfile -t files < <(find . -maxdepth 1 -type f \( -name 'kolder-keuken-*' -o -name 'CHANGELOG-*.md' -o -name 'BUILD-INFO-*.json' \
+mapfile -t files < <(find . -maxdepth 1 -type f \( -name 'kloontje-*' -o -name 'CHANGELOG-*.md' -o -name 'BUILD-INFO-*.json' \
   -o -name 'integrity-*.json' \) ! -name '*.blockmap' -printf '%f\n' | LC_ALL=C sort)
 wants=(web.zip linux-x86_64.AppImage linux-x64.tar.gz win-x64.exe win-x64.zip)
 if $mac; then wants+=(mac-x64.zip mac-arm64.zip); fi
 for want in "${wants[@]}"; do
-  [ -f "kolder-keuken-$version-$want" ] || { echo "Missing kolder-keuken-$version-$want" >&2; exit 1; }
+  [ -f "kloontje-$version-$want" ] || { echo "Missing kloontje-$version-$want" >&2; exit 1; }
 done
 sha256sum "${files[@]}" > SHA256SUMS.txt
 files+=(SHA256SUMS.txt)
@@ -74,10 +74,10 @@ PY
 if gh release view "v$version" --repo "$gh_repo" >/dev/null 2>&1; then
   gh release upload "v$version" "${files[@]}" --repo "$gh_repo" --clobber
   gh release edit "v$version" --repo "$gh_repo" --draft=false --latest="$latest" \
-    --title "Grote Groene Muizen – Kolder Keuken v$version" --notes-file "$work/notes-gh.md" >/dev/null
+    --title "Kloontje's Cé Dé-Rom v$version" --notes-file "$work/notes-gh.md" >/dev/null
 else
   gh release create "v$version" "${files[@]}" --repo "$gh_repo" --verify-tag --latest="$latest" \
-    --title "Grote Groene Muizen – Kolder Keuken v$version" --notes-file "$work/notes-gh.md" >/dev/null
+    --title "Kloontje's Cé Dé-Rom v$version" --notes-file "$work/notes-gh.md" >/dev/null
 fi
 echo "GitHub release v$version published"
 
@@ -93,7 +93,7 @@ import json, sys
 notes, v, project, package = sys.argv[1:5]
 base = 'https://gitlab.com/api/v4/projects/%s/packages/generic/%s/v%s/' % (project, package, v)
 files = [l.split(None, 1)[1].strip() for l in open('SHA256SUMS.txt')] + ['SHA256SUMS.txt']
-print(json.dumps({'name': 'Grote Groene Muizen – Kolder Keuken v' + v, 'tag_name': 'v' + v, 'description': open(notes).read(),
+print(json.dumps({'name': "Kloontje's Cé Dé-Rom v" + v, 'tag_name': 'v' + v, 'description': open(notes).read(),
                   'assets': {'links': [{'name': f, 'url': base + f, 'direct_asset_path': '/' + f, 'link_type': 'other'} for f in files]}}))
 PY
 if [ -n "$add" ]; then

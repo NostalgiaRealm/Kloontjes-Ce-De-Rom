@@ -1,6 +1,5 @@
 // Desktop wrapper: the same browser export, served from disk at kloontje://game/ in Electron's
-// Chromium. The saved games (localStorage kloontje.saves) and the page's settings (kloontje.ui) live in the
-// profile directory. Adapted from the Maisy's Playhouse port.
+// Chromium. The page's settings (localStorage kloontje.ui) live in the profile directory; the game saves nothing. Adapted from the Maisy's Playhouse port.
 import { app, BrowserWindow, Menu, dialog, protocol, session } from 'electron';
 import { createWriteStream, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -11,7 +10,7 @@ import { APP_NAME, GAME_SCHEME, RENDERER_PREFERENCES, gamePaths, isGameNavigatio
 protocol.registerSchemesAsPrivileged([{ scheme: GAME_SCHEME, privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true, corsEnabled: true } }]);
 app.setName(APP_NAME);
 try {
-  const profile = userDataPath(app.getPath('appData'), process.env.KOLDER_USER_DATA);
+  const profile = userDataPath(app.getPath('appData'), process.env.KLOONTJE_USER_DATA);
   mkdirSync(profile, { recursive: true });
   app.setPath('userData', profile);
   app.setPath('sessionData', profile);

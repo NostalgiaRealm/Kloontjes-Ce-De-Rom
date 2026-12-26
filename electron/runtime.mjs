@@ -1,7 +1,7 @@
 // Paths, origin and renderer settings of the desktop wrapper (no Electron import: testable in Node).
 import path from 'node:path';
 
-export const APP_NAME = 'Grote Groene Muizen - Kolder Keuken';
+export const APP_NAME = 'Kloontjes Ce De-Rom';
 export const GAME_SCHEME = 'kloontje';
 export const GAME_ORIGIN = 'kloontje://game';
 
@@ -13,10 +13,10 @@ export function gamePaths({ packaged, appPath, resourcesPath }) {
   };
 }
 
-/** KOLDER_USER_DATA: an absolute directory for an isolated profile (tests, portable use). */
+/** KLOONTJE_USER_DATA: an absolute directory for an isolated profile (tests, portable use). */
 export function userDataPath(appData, override) {
   if (override !== undefined && override !== '') {
-    if (!path.isAbsolute(override)) throw Error('KOLDER_USER_DATA must be an absolute directory path.');
+    if (!path.isAbsolute(override)) throw Error('KLOONTJE_USER_DATA must be an absolute directory path.');
     return path.normalize(override);
   }
   return path.join(appData, APP_NAME);

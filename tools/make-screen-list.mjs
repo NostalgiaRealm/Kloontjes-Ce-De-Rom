@@ -55,7 +55,7 @@ const list = {
     act('ways-back', 'the leave button (donkey, goat or cow) of 13 movies', 'open the movie, click its leave button and read where the player ends'),
     act('pairs', 'MEMORY1.DIR behavior 6 and its movie scripts', 'turn a wrong pair and then every right pair; the results, the counters and the new round were read'),
     act('jigsaw', 'PUZZEL.DIR, the drag behavior and the list "lijst"', 'choose 6 pieces, drop one wrongly and then each in its place; the remaining pieces and the end were read'),
-    act('colouring', 'KLEURPL.DIR, globals what_pencil, move_pencil and what_part', 'choose a colour, click a part of the drawing and wait for the brush'),
+    act('colouring-steps', 'KLEURPL.DIR, globals what_pencil, move_pencil and what_part', 'choose a colour, click a part of the drawing and wait for the brush'),
   ],
   cases: {
     'first-start': ['opening-text', 'opening-300'],

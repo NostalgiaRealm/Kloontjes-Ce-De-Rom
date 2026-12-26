@@ -1,16 +1,16 @@
 #!/bin/bash
 # Release files for version $(package.json) into release/<version>/, all from one clean, tagged
 # revision:
-#   kolder-keuken-<v>-web.zip            the site (dist/, disc folder copied)
-#   kolder-keuken-<v>-win-x64.exe / .zip  Windows installer and portable zip
-#   kolder-keuken-<v>-linux-x86_64.AppImage, -linux-x64.tar.gz
-#   kolder-keuken-<v>-mac-x64.zip / -mac-arm64.zip   unsigned
+#   kloontje-<v>-web.zip            the site (dist/, disc folder copied)
+#   kloontje-<v>-win-x64.exe / .zip  Windows installer and portable zip
+#   kloontje-<v>-linux-x86_64.AppImage, -linux-x64.tar.gz
+#   kloontje-<v>-mac-x64.zip / -mac-arm64.zip   unsigned
 #   CHANGELOG-<v>.md, BUILD-INFO-<v>.json, SHA256SUMS.txt
 # Run after committing and tagging v<version>.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 v=$(node -p "require('./package.json').version")
-tag="v$v"; name="kolder-keuken-$v"
+tag="v$v"; name="kloontje-$v"
 git rev-parse -q --verify "refs/tags/$tag" >/dev/null || { echo "tag $tag missing" >&2; exit 1; }
 [ "$(git rev-parse HEAD)" = "$(git rev-parse "$tag^{commit}")" ] || { echo "HEAD is not $tag" >&2; exit 1; }
 [ -z "$(git status --porcelain)" ] || { echo "working tree not clean" >&2; exit 1; }
@@ -37,6 +37,6 @@ cp release/"$name"-win-x64.exe release/"$name"-win-x64.zip release/"$name"-linux
 cp "$mac"/"$name"-mac-*.zip "$out/"
 cp CHANGELOG.md "$out/CHANGELOG-$v.md"
 w="dist/v/$v/game/kloontje.wasm"
-node -e "const fs=require('fs'),c=require('crypto');const h=(p)=>c.createHash('sha256').update(fs.readFileSync(p)).digest('hex');console.log(JSON.stringify({version:'$v',tag:'$tag',commit:'$(git rev-parse HEAD)',built:new Date().toISOString(),node:process.version,electron:require('electron/package.json').version,wasm:{file:'v/$v/game/kloontje.wasm',sha256:h('$w'),bytes:fs.statSync('$w').size},projector:h('original-game-decompiled/original/disc/MMATHS95.EXE'),signed:false},null,1))" > "$out/BUILD-INFO-$v.json"
+node -e "const fs=require('fs'),c=require('crypto');const h=(p)=>c.createHash('sha256').update(fs.readFileSync(p)).digest('hex');console.log(JSON.stringify({version:'$v',tag:'$tag',commit:'$(git rev-parse HEAD)',built:new Date().toISOString(),node:process.version,electron:require('electron/package.json').version,wasm:{file:'v/$v/game/kloontje.wasm',sha256:h('$w'),bytes:fs.statSync('$w').size},projector:h('original-game-decompiled/original/disc/KLOONW95.EXE'),signed:false},null,1))" > "$out/BUILD-INFO-$v.json"
 (cd "$out" && sha256sum -- *.zip *.exe *.AppImage *.tar.gz *.md *.json > SHA256SUMS.txt)
 ls -la "$out"; cat "$out/SHA256SUMS.txt"

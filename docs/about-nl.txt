@@ -1,1 +1,12 @@
-Kloontje
+Kloontje's Cé Dé-Rom (1998)
+
+Dit is de originele Nederlandse cd-rom uit 1998 over Kloontje het Reuzenkind uit het Land van Ooit, gemaakt door Polyvisie Multimedia en uitgegeven door Robby's Entertainment for Kids. Het Windows-programma is omgezet naar WebAssembly. De tekeningen, stemmen, films en muziek komen ongewijzigd van de cd.
+
+Zo speel je
+Klik op de eerste pagina en daarna op voorwerpen in de kamer. Achter het doolhof, de memorie, de knutselplaten en de pop aan de muur zitten spelletjes en puzzels. In de videokast zitten films en karaoke, op de radio liedjes en verhalen. Het zwarte dier onderin brengt je terug. Op STOP klikken sluit het spel af.
+
+Anders dan op de cd
+Een paar fouten die het spel lieten haperen zijn verbeterd. De knutselplaten kun je bij Instellingen meteen afdrukken. Pauze, overslaan, controller en deze instellingen zijn toegevoegd. Het spel zelf bewaart niets, net als vroeger.
+
+Broncode en downloads: github.com/NostalgiaRealm/Kloontjes-Ce-De-Rom
+Het spel blijft eigendom van de oorspronkelijke makers. Deze versie is een project van fans zonder winstoogmerk.

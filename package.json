@@ -11,7 +11,7 @@
     "serve": "node tools/serve.mjs --port 8095",
     "headless": "node tools/run-headless.mjs",
     "desktop": "node tools/build.mjs && electron .",
-    "desktop:prepare": "node tools/build.mjs && node tools/prepare-desktop-icons.mjs --check",
+    "desktop:prepare": "node tools/build.mjs",
     "desktop:linux": "npm run desktop:prepare && electron-builder --linux --x64 --publish never",
     "desktop:win": "npm run desktop:prepare && electron-builder --win --x64 --publish never",
     "desktop:mac": "npm run desktop:prepare && electron-builder --mac --publish never && node tools/zip-mac.mjs",

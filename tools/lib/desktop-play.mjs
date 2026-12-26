@@ -1,37 +1,45 @@
-// What the desktop checks do in the packaged app, in a page they are already connected to (tools/check-desktop.mjs,
-// tools/check-wine-play.mjs): a first visit with game 1 won at level 1, its mouse found, a named save and a changed
-// volume; and a second start in which that save is opened.
+// What the desktop, installed-browser and Wine checks do in a page they are connected to: a first visit with the
+// opening, the room, the six-piece jigsaw to its end, maze 1 walked to its end and a changed volume; and a second
+// start in which that volume is kept.
 import { openPlayer, sleep } from './player.mjs';
 
-const TILE = (n) => [104 + 108 * ((n - 1) % 5), 397 - 78 * Math.floor((n - 1) / 5)];
-const movie = (p, name, ms = 60000) => p.untilValue('the movieName', (v) => v.toUpperCase().startsWith(name), ms);
-const frame = (p, test, ms = 60000) => p.untilValue('the frame', (v) => test(Number(v)), ms);
+const JIGSAW = 71;                                    // the hanging puppet right in the room opens it
 
 export async function start(connect, out) {
   const p = await openPlayer({ connect, out });
   await p.page.waitForFunction(() => window.crossOriginIsolated && !document.getElementById('play').disabled, null, { timeout: 120000 });
   return p;
 }
-export async function firstVisit(p, check, name) {
-  await p.press('#play'); await p.films(); await frame(p, (f) => f >= 36 && f < 40); check('Play, both films skipped with E, the level choice', true);
-  await p.click(328, 185); await frame(p, (f) => f === 42); await sleep(400); await p.shot('kitchen');
-  await p.click(18, 206); await p.until((s) => s.movie === 'MOV01XX' && s.talk === 1, 60000, 'speech of game 1');
-  await sleep(700); const a = (await p.st()).audio; check('game 1 opens and speaks', a.submits > 0 && a.context === 'running', JSON.stringify(a));
-  await p.page.keyboard.press('KeyE'); await p.quiet(800);
-  await p.click(...TILE(1)); await sleep(2500); await p.quiet(800); await p.shot('game1');
-  for (const t of JSON.parse(await p.value('route'))) { await p.click(...TILE(t)); await sleep(700); }
-  await movie(p, 'FIND1'); await frame(p, (f) => f > 1); await sleep(1500); await p.shot('room'); check('game 1 is won, its room opens', true);
-  await p.click(103, 51); await frame(p, (f) => f > 111); await movie(p, 'MENU1', 90000); await frame(p, (f) => f === 42); check('the mouse is found, back in the kitchen', true);
-  await p.page.evaluate(() => { const v = document.getElementById('s-vol'); v.value = '70'; v.dispatchEvent(new Event('input', { bubbles: true })); });
-  await sleep(1000); for (let k = 0; k < 8 && !(await p.value('the movieName')).toUpperCase().startsWith('EXIT'); k++) { await p.click(20, 463); await sleep(1500); }
-  await sleep(2500); await p.click(362, 286); await sleep(900); await p.page.keyboard.type(name, { delay: 90 }); await p.page.keyboard.press('Enter');
-  await movie(p, 'CRED'); await sleep(1500); check('the game is saved with a name', await saved(p, name));
+/** Play, the logo and the opening skipped with E, the first page clicked, the presentation skipped: the room. */
+export async function toRoom(p) {
+  await p.press('#play'); await p.skipTo('KLNTJE00', 3); await sleep(300); await p.shot('opening');
+  await p.sprite(50); await p.skipTo('KLNTJE02', 1355, 1360); await sleep(500); await p.shot('room');
 }
-const saved = (p, name) => p.page.evaluate((n) => atob(localStorage.getItem('ggmkk.saves') || '').includes(n), name);
-export async function secondVisit(p, check, name) {
-  check('the volume and the saved game are kept', await p.page.evaluate(() => JSON.parse(localStorage.getItem('ggmkk.ui') || '{}').volume) === 70 && await saved(p, name));
-  await p.press('#play'); await p.films(); await frame(p, (f) => f >= 12 && f < 18); await sleep(500);
-  await p.click(374, 287); await frame(p, (f) => f === 24 || f === 25); await sleep(700); await p.shot('list');
-  await p.click(305, 233); await frame(p, (f) => f === 42); await sleep(500); await p.shot('loaded');
-  check('the saved game opens with its mouse and level', await p.value('gLevel') === '1' && /"Mov01xx\.dir": 2/i.test(await p.value('gPlayedList')), (await p.value('gPlayedList')).slice(0, 60));
+/** The six-piece jigsaw, every piece dragged to its place; back to the room with the leave button. */
+export async function jigsaw(p, check, drag) {
+  const move = drag || (async ([a, b], [x, y]) => { await p.down(a, b); await sleep(250); await p.move((a + x) / 2, (b + y) / 2); await sleep(150); await p.move(x, y); await sleep(250); await p.up(); });
+  await p.at_('PUZZEL', 1, 99); await sleep(1200); await p.sprite(40);
+  for (let k = 0; k < 60 && !/\d/.test(await p.value('lijst').catch(() => '')); k++) await sleep(200);
+  await sleep(4500); await p.shot('jigsaw');
+  for (let k = 0; k < 9 && await p.value('lijst') !== '[]'; k++) { const s = Number(await p.value('stukje')); await move(await p.middle(20), await p.middle(10 + s)); await sleep(900); }
+  await sleep(1200); await p.shot('jigsaw-won'); check('the six-piece jigsaw is finished', await p.value('lijst') === '[]', JSON.stringify(await p.where()));
+}
+/** Maze 1 from its menu to the giant, then back in the maze menu. */
+export async function maze(p, check, press = (n) => p.sprite(n)) {
+  await press(41); await p.at_('KLNTJE02', 1475, 1490); await sleep(300); await press(2);
+  for (const [from, to, arrow] of [[78, 120, 4], [197, 240, 5], [287, 330, 5], [467, 510, 5], [547, 590, 5]]) { await p.at_('DOOLHOF1', from, to, 60000); await sleep(250); await press(arrow); }
+  await p.at_('DOOLHOF1', 640, 1390, 60000); await p.shot('maze-end'); await p.at_('KLNTJE02', 1475, 1490, 60000); check('maze 1 is walked to its end', true);
+}
+export async function firstVisit(p, check) {
+  await toRoom(p); check('Play, the opening and the presentation skipped with E, the room', true);
+  const a = (await p.st()).audio; check('the sound runs', a.submits > 0 && a.context === 'running', JSON.stringify(a));
+  await maze(p, check);
+  await p.sprite(7); await p.at_('KLNTJE02', 1355, 1360); await sleep(400);
+  await p.sprite(JIGSAW); await jigsaw(p, check);
+  await p.sprite(120); await p.at_('KLNTJE02', 1355, 1360); check('back in the room', true);
+  await p.page.evaluate(() => { const v = document.getElementById('s-vol'); v.value = '70'; v.dispatchEvent(new Event('input', { bubbles: true })); }); await sleep(600);
+}
+export async function secondVisit(p, check) {
+  check('the volume is kept', await p.page.evaluate(() => JSON.parse(localStorage.getItem('kloontje.ui') || '{}').volume) === 70);
+  await toRoom(p); check('the room opens again', true);
 }

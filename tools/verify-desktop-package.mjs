@@ -29,7 +29,8 @@ export async function verifyDesktopPackage(resources) {
   const want = (await files(source).catch(() => null)) ?? names;
   assert.deepEqual(names, want, 'packaged game must contain exactly the built files');
   const data = names.filter((n) => n.startsWith('disc/'));
-  assert.ok(data.some((n) => /^disc\/FILES\/MENU1\.DIR$/i.test(n)), 'the packaged game has no disc/FILES/MENU1.DIR');
+  assert.ok(data.some((n) => /^disc\/KLOONTJE\/KLNTJE02\.DIR$/i.test(n)), 'the packaged game has no disc/KLOONTJE/KLNTJE02.DIR');
+  assert.ok(names.some((n) => /\/fonts\/ComicRelief-OFL\.txt$/.test(n)), 'the license of the bundled font is missing');
   for (const n of data) assert.ok(lstatSync(path.join(dest, n)).isFile(), `${n} must be a regular file`);
   const tree = createHash('sha256');
   for (const n of names) {

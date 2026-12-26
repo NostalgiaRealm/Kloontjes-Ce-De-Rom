@@ -1,12 +1,12 @@
 {
   "$schema": "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
-  "appId": "com.nostalgiarealm.kolderkeuken.port",
-  "productName": "Grote Groene Muizen - Kolder Keuken",
+  "appId": "com.nostalgiarealm.kloontje.port",
+  "productName": "Kloontjes Ce De-Rom",
   "directories": {
     "output": "release",
     "buildResources": "desktop"
   },
-  "artifactName": "kolder-keuken-${version}-${os}-${arch}.${ext}",
+  "artifactName": "kloontje-${version}-${os}-${arch}.${ext}",
   "asar": true,
   "npmRebuild": false,
   "afterPack": "tools/verify-desktop-package.mjs",
@@ -26,7 +26,7 @@
     }
   ],
   "linux": {
-    "executableName": "kolderkeuken",
+    "executableName": "kloontje",
     "target": [
       "AppImage",
       "tar.gz"
@@ -45,7 +45,7 @@
       "zip"
     ],
     "icon": "desktop/icons/icon.png",
-    "executableName": "KolderKeuken"
+    "executableName": "Kloontje"
   },
   "nsis": {
     "oneClick": false,

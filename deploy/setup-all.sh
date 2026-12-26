@@ -7,7 +7,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 bash ./server-setup.sh
 if [ -d site ]; then
-  dest=/var/www/games.nostalgiarealm.com/kolderkeuken
+  dest=/var/www/games.nostalgiarealm.com/kloontje
   sudo -u rick rsync -a --exclude /index.html site/ "$dest/"
   sudo -u rick rsync -a site/index.html "$dest/"
   echo "OK: site copied to $dest"

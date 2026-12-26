@@ -743,11 +743,11 @@
    "port": "behavior/port/jigsaw.json"
   },
   {
-   "id": "colouring",
+   "id": "colouring-steps",
    "source": "KLEURPL.DIR, globals what_pencil, move_pencil and what_part",
    "how": "choose a colour, click a part of the drawing and wait for the brush",
-   "reference": "behavior/original/colouring.json",
-   "port": "behavior/port/colouring.json"
+   "reference": "behavior/original/colouring-steps.json",
+   "port": "behavior/port/colouring-steps.json"
   }
  ],
  "cases": {

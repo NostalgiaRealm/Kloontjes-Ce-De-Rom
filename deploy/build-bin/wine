@@ -5,13 +5,13 @@
 # `wine` on PATH is a wrapper that runs the host's wine and drops the caller's environment, so the
 # prefix is passed through distrobox-host-exec explicitly. deploy/package-release.sh puts this
 # folder first in PATH.
-prefix="${KOLDER_BUILD_WINEPREFIX:-${XDG_CACHE_HOME:-$HOME/.cache}/kolder-keuken/build-wineprefix}"
+prefix="${KLOONTJE_BUILD_WINEPREFIX:-${XDG_CACHE_HOME:-$HOME/.cache}/kloontje/build-wineprefix}"
 mkdir -p "$prefix"
 here=$(cd "$(dirname "$0")" && pwd)
 PATH=$(printf '%s' "$PATH" | tr ':' '\n' | grep -vxF "$here" | paste -sd: -)
 real=$(command -v wine) || { echo "deploy/build-bin/wine: no wine on PATH" >&2; exit 127; }
 if command -v distrobox-host-exec >/dev/null 2>&1 && grep -qs distrobox-host-exec "$real"; then
-  exec distrobox-host-exec env WINEPREFIX="$prefix" WINEDEBUG=-all WINEDLLOVERRIDES='winemenubuilder.exe=d' \
+  exec distrobox-host-exec env WAYLAND_DISPLAY=/nonexistent DISPLAY="${KLOONTJE_BUILD_DISPLAY:-:161}" WINEPREFIX="$prefix" WINEDEBUG=-all WINEDLLOVERRIDES='winemenubuilder.exe=d' \
     __COMPAT_LAYER="${__COMPAT_LAYER:-}" PATH=/usr/local/bin:/usr/bin:/bin HOME="$HOME" wine "$@"
 fi
 WINEPREFIX="$prefix" WINEDEBUG=-all exec "$real" "$@"

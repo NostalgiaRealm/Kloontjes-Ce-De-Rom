@@ -1,1 +1,12 @@
-Kloontje
+Kloontje's Cé Dé-Rom (1998)
+
+This is the original Dutch CD-ROM from 1998 about Kloontje, the giant child of the theme park Land van Ooit, made by Polyvisie Multimedia and published by Robby's Entertainment for Kids. The Windows program has been translated to WebAssembly. The pictures, voices, films and music come unchanged from the disc. The game speaks Dutch only.
+
+How to play
+Click the first page and then the objects in the room. The maze, the memory cards, the craft sheets and the puppet on the wall open games and puzzles. The video cabinet has films and karaoke, the radio has songs and stories. The black animal at the bottom takes you back. Clicking STOP ends the game.
+
+Different from the disc
+A few defects that made the game stumble have been corrected. The craft sheets can be printed from the settings. Pause, skipping, controller support and these settings were added. The game itself saves nothing, as before.
+
+Source code and downloads: github.com/NostalgiaRealm/Kloontjes-Ce-De-Rom
+The game remains the property of its original makers. This version is a non-commercial fan project.

@@ -64,7 +64,7 @@ await run('jigsaw', async () => {
   return o;
 });
 // a coloured part keeps its colour; the brush goes back
-await run('colouring', async () => {
+await run('colouring-steps', async () => {
   await go('Kleurpl', 1, 1500);
   const o = { colours: String((await val('color_list')).match(/\[-?\d[^\]]*\]/g).length), brush: await val('what_pencil') };
   await d.click(130, 128); await sleep(400); o.chosen = await val('what_pencil');

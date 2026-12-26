@@ -5,7 +5,7 @@
 //   node tools/check-upgrade.mjs [--old DIR] [--browser chromium|firefox|webkit] [--port 8480] [--out work/upgrade]
 // --old DIR: the previous release as the server has it. Without it this build is copied and presented as 0.9.9
 // (a simulated update, for the first release).
-// The switch is deploy/deploy-site.sh with KOLDER_DEPLOY_LOCAL, the same rsync steps as the live deploy.
+// The switch is deploy/deploy-site.sh with KLOONTJE_DEPLOY_LOCAL, the same rsync steps as the live deploy.
 //   --live URL --phase before|after: the same profiles around the real switch.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,7 +16,7 @@ const engine = opt('browser', 'chromium'), port = Number(opt('port', 8480)), OUT
 const { check, log, finish } = results('upgrade ' + engine);
 const VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
 fs.rmSync(OUT, { recursive: true, force: true });
-const STAGE = path.join(OUT, 'staging'), SITE = path.join(STAGE, 'kolderkeuken'), LOG = path.join(OUT, 'requests.jsonl'), url = `http://localhost:${port}/kolderkeuken/`;
+const STAGE = path.join(OUT, 'staging'), SITE = path.join(STAGE, 'kloontje'), LOG = path.join(OUT, 'requests.jsonl'), url = `http://localhost:${port}/kloontje/`;
 fs.mkdirSync(SITE, { recursive: true });
 let OLD = opt('old'), oldVersion;
 if (OLD) execFileSync('cp', ['-a', '--reflink=auto', path.resolve(OLD) + '/.', SITE]);
@@ -32,7 +32,7 @@ const server = spawn(process.execPath, [path.join(ROOT, 'tools/serve.mjs'), '--p
 await sleep(700);
 const requests = () => (fs.existsSync(LOG) ? fs.readFileSync(LOG, 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []);
 let from = 0; const phase = () => { const r = requests(), o = r.slice(from); from = r.length; return o; };
-const rel = (r) => decodeURIComponent(r.path.replace(/\?.*/, '').replace(/^\/kolderkeuken\//, ''));
+const rel = (r) => decodeURIComponent(r.path.replace(/\?.*/, '').replace(/^\/kloontje\//, ''));
 const judge = (name, rs, { version, old }) => {
   const by = {}; for (const r of rs) { const k = r.status + (rel(r).startsWith('disc/') ? ' disc' : ' other'); by[k] ??= [0, 0]; by[k][0]++; by[k][1] += r.bytes; }
   log(name, 'requests:', Object.entries(by).map(([k, [n, b]]) => `${k} x${n} ${(b / 1048576).toFixed(2)} MB`).join(', '));
@@ -60,7 +60,7 @@ try {
   const b = await open('tab'); await b.boot(); await frame(b, (f) => f === 36); await b.click(328, 185); await frame(b, (f) => f === 42);
   judge('before', phase(), {});
   const one = path.join(SITE, 'disc/FILES/MENU1.DIR'), t0 = fs.statSync(one).mtimeMs;
-  execFileSync('bash', [path.join(ROOT, 'deploy/deploy-site.sh')], { encoding: 'utf8', env: { ...process.env, KOLDER_DEPLOY_LOCAL: SITE } });
+  execFileSync('bash', [path.join(ROOT, 'deploy/deploy-site.sh')], { encoding: 'utf8', env: { ...process.env, KLOONTJE_DEPLOY_LOCAL: SITE } });
   check('switch: both releases are on the site, disc files keep their validators', fs.existsSync(path.join(SITE, 'v', oldVersion)) && fs.existsSync(path.join(SITE, 'v', VERSION)) && fs.statSync(one).mtimeMs === t0);
   await enter(b, 'MOV14XX', [422, 257], 'open tab: a game not opened before plays on the old code');
   await save(b, 'Tabblad'); check('open tab: saves after the switch', (await saved(b)).includes('Tabblad'));
