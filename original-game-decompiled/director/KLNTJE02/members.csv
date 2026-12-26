@@ -1,0 +1,558 @@
+castLib,number,type,name,scriptType,scriptId,width,height,regX,regY,depth,palette,section,castOffset,children
+1,2,script,,score,2,,,,,,,483,0xa0f2,
+1,3,bitmap,totaal,,0,640,480,320,240,8,-102,353,0xa1b6,BITD:2182@0xf7aa5c THUM:798@0x599ea
+1,4,script,,score,3,,,,,,,1740,0xa21c,
+1,5,bitmap,Kloonn01,,0,640,481,379,330,8,-102,207,0xa2f0,BITD:110@0x30def0 THUM:2097@0x59e88
+1,6,bitmap,Kloon006,,0,136,255,320,240,8,-102,1082,0xa358,BITD:1375@0x355a16 THUM:2217@0x5a744
+1,7,bitmap,Kloon006,,0,54,46,320,240,8,-102,1428,0xa3c0,BITD:1452@0x35c71c
+1,8,bitmap,Kloon006,,0,230,96,320,240,8,-102,1327,0xa428,BITD:314@0x35d02c THUM:2834@0x5aae0
+1,9,bitmap,Kloon006,,0,97,316,320,240,8,-102,901,0xa490,BITD:1212@0x361b7e THUM:2396@0x5afc6
+1,10,bitmap,Kloon006,,0,21,116,320,240,8,-102,1010,0xa4f8,BITD:486@0x364cfc
+1,11,bitmap,Kloon007,,0,169,159,320,240,8,-102,1478,0xa560,BITD:1479@0x36554e THUM:2169@0x5b1c8
+1,12,bitmap,Kloon007,,0,106,124,320,240,8,-102,1488,0xa5c8,BITD:1489@0x36a446 THUM:629@0x5b8ea
+1,13,bitmap,Kloon006,,0,120,280,320,240,8,-102,149,0xa630,BITD:1297@0x36d778 THUM:797@0x5bec4
+1,14,bitmap,Kloon000,,0,53,34,320,240,8,-102,1685,0xa698,BITD:1068@0x37343e
+1,15,bitmap,Kloon006,,0,101,297,320,240,8,-102,1339,0xa700,BITD:1373@0x3dc3c THUM:1702@0x5c1bc
+1,16,bitmap,Kloon006,,0,157,187,320,240,8,-102,990,0xa768,BITD:1386@0xfc263a THUM:92@0x5c410
+1,17,bitmap,Kloonn0C,,0,117,137,320,240,8,-102,1536,0xa7d0,BITD:1167@0x37f95e THUM:2607@0x5c840
+1,18,bitmap,Kloon007,,0,112,197,320,240,8,-102,12,0xa838,BITD:1518@0xfc83c2 THUM:1045@0x5cc70
+1,19,bitmap,Kloon007,,0,79,134,320,240,8,-102,890,0xa8a0,BITD:1522@0x3877de THUM:2373@0x5d05e
+1,20,bitmap,TREKP0000,,0,41,243,320,240,8,-102,1329,0xa908,BITD:1360@0x38a052 THUM:1241@0x5d44c
+1,22,shape,,,0,,,,,,,860,0xa972,
+1,23,script,,score,5,,,,,,,484,0xa998,
+1,24,script,,score,6,,,,,,,1678,0xaac6,
+1,25,shape,,,0,,,,,,,536,0xacfc,
+1,26,script,,score,7,,,,,,,1072,0xad22,
+1,27,shape,,,0,,,,,,,2048,0xae9a,
+1,28,script,,score,8,,,,,,,2049,0xaec0,
+1,29,shape,,,0,,,,,,,1664,0xafca,
+1,30,script,,score,9,,,,,,,1661,0xaff0,
+1,31,shape,,,0,,,,,,,1720,0xb0b6,
+1,32,script,,score,10,,,,,,,631,0xb0dc,
+1,33,shape,,,0,,,,,,,1435,0xb1a0,
+1,34,script,,score,11,,,,,,,1267,0xb1c6,
+1,35,bitmap,KLOONx2,,0,91,41,320,240,8,-102,1874,0xb28c,BITD:2764@0x38b682
+1,36,script,,score,12,,,,,,,203,0xb2f4,
+1,37,bitmap,Kloonn02,,0,67,85,320,240,8,-102,1644,0xb3f6,BITD:1643@0x38c4f8
+1,38,shape,,,0,,,,,,,2801,0xb45e,
+1,39,script,,score,13,,,,,,,2814,0xb484,
+1,40,bitmap,KLOONx2,,0,68,79,320,240,8,-102,879,0xb546,BITD:2744@0x38d0e8
+1,41,script,,score,14,,,,,,,3321,0xb5ae,
+1,42,bitmap,KLOONx3,,0,57,100,320,240,8,-102,670,0xb67e,BITD:3271@0x38e5a0
+1,43,shape,,,0,,,,,,,2998,0xb6e6,
+1,44,script,,score,15,,,,,,,1307,0xb70c,
+1,45,shape,,,0,,,,,,,3051,0xb7ce,
+1,46,script,,score,16,,,,,,,2698,0xb7f4,
+1,47,script,,score,17,,,,,,,1091,0xb8c4,
+1,48,script,,score,18,,,,,,,1851,0xbe38,
+1,49,shape,,,0,,,,,,,2137,0xbf12,
+1,50,script,,score,19,,,,,,,3707,0xbf38,
+1,51,shape,,,0,,,,,,,1530,0xc006,
+1,52,script,,score,20,,,,,,,2729,0xc02c,
+1,53,script,,score,21,,,,,,,217,0xc0fe,
+1,54,bitmap,KLOONx1,,0,96,83,320,240,8,-102,2671,0xc6e0,BITD:3660@0x3ae2c8
+1,55,shape,,,0,,,,,,,985,0xc748,
+1,56,script,,score,22,,,,,,,869,0xc76e,
+1,57,bitmap,Kloon007,,0,48,196,320,240,8,-102,922,0xc858,BITD:994@0x3b008a
+1,58,script,,score,23,,,,,,,24,0xc8c0,
+1,59,bitmap,xxxxxxxxx,,0,640,480,320,240,8,-102,3583,0xc984,THUM:2403@0x5d558
+1,60,bitmap,masker1,,0,251,187,320,240,8,-102,1100,0xca56,BITD:2504@0x3c48e4 THUM:3224@0x65076
+1,61,bitmap,,,0,39,40,5,38,8,-102,3621,0xcabe,BITD:3539@0x3c5d22
+1,62,shape,,,0,,,,,,,2937,0xcaee,
+1,63,script,,score,24,,,,,,,2918,0xcb14,
+1,64,shape,,,0,,,,,,,1717,0xcbd6,
+1,65,script,,score,25,,,,,,,171,0xcbfc,
+1,66,bitmap,,,0,137,33,113,16,8,-102,2659,0xccbe,BITD:606@0x3c644a
+1,67,bitmap,,,0,94,32,113,16,8,-102,1863,0xcd14,BITD:3166@0x3c6ad2
+1,68,bitmap,,,0,39,45,5,38,8,-102,2110,0xcd6a,BITD:3340@0x3c6f8e
+1,69,script,,score,26,,,,,,,3715,0xcd9a,
+1,70,bitmap,,,0,640,480,0,0,8,-102,1749,0xce5e,BITD:1833@0x3c70de THUM:1924@0x65984
+1,71,bitmap,,,0,190,64,113,16,8,-102,108,0xceb4,BITD:433@0x415824 THUM:1609@0x66240
+1,72,bitmap,Maskera,,0,640,480,320,240,8,-102,2411,0xcf0a,BITD:2412@0x416070 THUM:1656@0x66646
+1,73,text,,,0,,,,,,,103,0xcf72,STXT:104@0x5976c
+1,74,bitmap,maskerC,,0,640,480,320,240,8,-102,1811,0xcffc,BITD:1425@0x45cb0e THUM:1645@0x66f02
+1,75,text,,,0,,,,,,,1280,0xd064,STXT:1578@0x4a7760
+1,76,bitmap,,,0,36,55,201,246,8,-102,1946,0xd0ee,BITD:112@0x4a7a3e
+1,77,bitmap,Maskerb,,0,640,480,320,240,8,-102,1602,0xd144,BITD:748@0x4a7c28 THUM:1355@0x677be
+1,78,richText,Sjiek Rap,,0,,,,,,,1573,0xd1ac,RTE0:1043@0x8214a RTE1:1635@0x82ab2 RTE2:832@0x3759ac
+1,79,bitmap,maskerD,,0,640,480,320,240,8,-102,1706,0xd24c,BITD:18@0x4fc348 THUM:3157@0x6807a
+1,80,richText,Ridder Graniet,,0,,,,,,,1839,0xd2b4,RTE0:1341@0x82ed2 RTE1:1483@0x835e0 RTE2:1894@0x87628
+1,81,richText,Wozzelelied,,0,,,,,,,1456,0xd358,RTE0:1273@0x7c8de RTE1:1746@0x7cfdc RTE2:1493@0x7d1cc
+1,82,bitmap,KLPL1,,0,175,187,320,240,8,-102,511,0xd3fa,BITD:2022@0x3827a6 THUM:1843@0x68936
+1,83,movie,Gezicht,,0,,,,,,,2580,0xd460,
+1,84,script,,score,27,,,,,,,79,0xd4dc,
+1,85,script,,score,28,,,,,,,721,0xd5b6,
+1,86,bitmap,wwwwww,,0,640,480,320,240,8,-102,3368,0xd6b4,THUM:1520@0x68dac
+1,87,bitmap,,,0,640,480,320,240,8,-102,1543,0xd782,BITD:1771@0x56a61e THUM:3035@0x6faac
+1,88,richText,,,0,,,,,,,3076,0xd7d8,RTE0:3394@0x5af966 RTE1:3385@0x5afefa RTE2:3417@0x5aff38
+1,89,richText,,,0,,,,,,,3393,0xd86c,RTE0:2934@0x5b3496 RTE1:3427@0x5b3a32 RTE2:3415@0x5b3a70
+1,90,script,,score,29,,,,,,,839,0xd900,
+1,91,bitmap,,,0,48,21,488,118,8,-102,1716,0xd9c8,BITD:3736@0x5bb928
+1,92,bitmap,doolhof,,0,640,480,320,240,8,-102,2913,0xd9f8,BITD:3879@0x5bbbce THUM:2495@0x69efa
+1,93,shape,,,0,,,,,,,1673,0xda60,
+1,94,script,,score,30,,,,,,,2655,0xda86,
+1,95,shape,,,0,,,,,,,2851,0xdb58,
+1,96,script,,score,31,,,,,,,2844,0xdb7e,
+1,97,shape,,,0,,,,,,,891,0xdc50,
+1,98,script,,score,32,,,,,,,140,0xdc76,
+1,99,shape,,,0,,,,,,,2868,0xdd48,
+1,100,script,,score,33,,,,,,,1324,0xdd6e,
+1,101,bitmap,leeg,,0,245,434,320,240,8,-102,2257,0xde40,BITD:2478@0x602774 THUM:974@0x6a7b6
+1,102,bitmap,perkament2,,0,82,91,320,240,8,-102,1754,0xdea4,BITD:1594@0x61f9a4
+1,103,script,,score,34,,,,,,,1407,0xdf0e,
+1,104,bitmap,perkament1,,0,85,92,320,240,8,-102,1462,0xe00a,BITD:1089@0x620f90
+1,105,script,,score,35,,,,,,,851,0xe074,
+1,106,script,,score,36,,,,,,,1311,0xe16a,
+1,107,bitmap,memorie,,0,640,480,320,240,8,-102,3236,0xe22e,BITD:3046@0x623be2 THUM:3132@0x6aba4
+1,108,shape,,,0,,,,,,,1247,0xe296,
+1,109,script,,score,37,,,,,,,1686,0xe2bc,
+1,110,shape,,,0,,,,,,,2962,0xe38c,
+1,111,script,,score,38,,,,,,,2961,0xe3b2,
+1,112,shape,,,0,,,,,,,2963,0xe482,
+1,113,script,,score,39,,,,,,,3192,0xe4a8,
+1,114,script,,score,40,,,,,,,1916,0xe57a,
+1,115,script,,score,41,,,,,,,665,0xe670,
+1,116,bitmap,knutsel,,0,640,480,320,240,8,-102,835,0xe734,BITD:2277@0x6692fc THUM:1234@0x6b460
+1,117,script,,score,42,,,,,,,1459,0xe79c,
+1,118,bitmap,Kloon000,,0,163,112,320,240,8,-102,2638,0xe892,BITD:1537@0x741f46 THUM:2148@0x6bd1c
+1,119,script,,score,43,,,,,,,200,0xe8fa,
+1,120,bitmap,,,0,640,480,320,240,8,-102,1985,0xe9d4,BITD:674@0x74d532 THUM:502@0x6c54a
+1,121,richText,Gedichtje aan de muur,,0,,,,,,,2058,0xea2a,RTE0:841@0x792f2e RTE1:1460@0x79360e RTE2:2067@0x793878
+1,122,script,,score,44,,,,,,,1519,0xead6,
+1,123,bitmap,KLPL1,,0,175,477,320,240,8,-102,113,0xeb9a,BITD:906@0x79fa4c THUM:2686@0x6ce06
+1,124,bitmap,Kloonn01,,0,640,480,320,240,8,-102,1893,0xec00,BITD:1898@0x7bb516 THUM:885@0x6cfc0
+1,125,script,,score,45,,,,,,,1455,0xec68,
+1,126,richText,,,0,,,,,,,1054,0xed36,RTE0:447@0x84b4e4 RTE1:2789@0x84bae4 RTE2:2203@0x84bc30
+1,127,richText,,,0,,,,,,,688,0xedca,RTE0:1640@0x853036 RTE1:2398@0x853692 RTE2:2476@0x8537de
+1,128,bitmap,,,0,21,21,-847,-189,8,-102,3361,0xee5e,BITD:260@0x85abec
+1,129,richText,,,0,,,,,,,1259,0xeeb4,RTE0:1495@0x85ad7c RTE1:166@0x85b230 RTE2:1818@0x85b23a
+1,130,richText,,,0,,,,,,,3908,0xef48,RTE0:2874@0x85b278 RTE1:2858@0x85b73e RTE2:1631@0x85b748
+1,131,bitmap,Mwmlogo,,0,387,284,197,143,8,-102,165,0xefdc,BITD:1421@0x85b786 THUM:2713@0x6d87c
+1,132,script,,score,46,,,,,,,2902,0xf044,
+1,133,bitmap,Kloon006,,0,54,46,320,240,8,-102,545,0xf0fe,BITD:2000@0x8c6d06
+1,134,bitmap,Kloon006,,0,54,46,320,240,8,-102,2479,0xf166,BITD:1814@0x8c7616
+1,135,bitmap,Kloon006,,0,54,46,320,240,8,-102,374,0xf1ce,BITD:1219@0x8c7f26
+1,136,bitmap,Kloon006,,0,54,46,320,240,8,-102,1225,0xf236,BITD:877@0x8c882e
+1,137,bitmap,Kloon006,,0,54,46,320,240,8,-102,1087,0xf29e,BITD:2420@0x8c912c
+1,138,bitmap,Kloon006,,0,54,46,320,240,8,-102,2436,0xf306,BITD:2317@0x8c9a22
+1,139,bitmap,Kloon006,,0,54,46,320,240,8,-102,1793,0xf36e,BITD:1062@0x8ca320
+1,140,bitmap,Kloon006,,0,54,46,320,240,8,-102,2261,0xf3d6,BITD:583@0x8cac2a
+1,141,bitmap,Kloon006,,0,54,46,320,240,8,-102,441,0xf43e,BITD:2108@0x8cb53a
+1,142,bitmap,Kloon006,,0,54,46,320,240,8,-102,580,0xf4a6,BITD:2036@0x8cbe4a
+1,143,bitmap,Kloon006,,0,54,46,320,240,8,-102,499,0xf50e,BITD:954@0x8cc756
+1,144,bitmap,Kloon006,,0,54,46,320,240,8,-102,1161,0xf576,BITD:1382@0x8cd058
+1,145,bitmap,Kloon006,,0,54,46,320,240,8,-102,1230,0xf5de,BITD:1044@0x8cd94e
+1,146,bitmap,Kloon006,,0,54,46,320,240,8,-102,1393,0xf646,BITD:2455@0x8ce24e
+1,147,bitmap,Kloon006,,0,54,46,320,240,8,-102,2466,0xf6ae,BITD:654@0x8ceb56
+1,148,bitmap,KLOONx2,,0,640,480,320,240,8,-102,774,0xf716,BITD:2821@0x8cf466 THUM:185@0x6dcf2
+1,149,bitmap,totaal,,0,640,371,320,240,8,-102,3030,0xf77e,BITD:2544@0x918a14 THUM:1890@0x70d9c
+1,150,bitmap,,,0,28,38,295,295,8,-102,1584,0xf7e4,BITD:2462@0x936210
+1,151,bitmap,,,0,31,40,295,295,8,-102,1041,0xf83a,BITD:1914@0x936648
+1,152,bitmap,,,0,57,76,273,340,8,-102,2386,0xf890,BITD:2683@0x936b58
+1,153,shape,,,0,,,,,,,893,0xf8e6,
+1,154,script,,score,47,,,,,,,3201,0xf90c,
+1,155,shape,,,0,,,,,,,3345,0xf9d8,
+1,156,script,,score,48,,,,,,,2839,0xf9fe,
+1,157,shape,,,0,,,,,,,1865,0xfad0,
+1,158,script,,score,49,,,,,,,2717,0xfaf6,
+1,159,bitmap,Zzzzzzzz,,0,640,480,320,240,8,-102,2471,0xfbc4,BITD:2474@0x937ca0 THUM:3521@0x4f3c30
+1,160,shape,,,0,,,,,,,2555,0xfc2c,
+1,161,script,,score,50,,,,,,,1730,0xfc52,
+1,162,shape,,,0,,,,,,,2869,0xfd20,
+1,163,script,,score,51,,,,,,,3235,0xfd46,
+1,164,shape,,,0,,,,,,,2445,0xfe14,
+1,165,script,,score,52,,,,,,,2457,0xfe3a,
+1,166,script,,score,53,,,,,,,2332,0xff08,
+1,167,script,,score,54,,,,,,,1184,0xffe2,
+1,168,script,,score,55,,,,,,,193,0x100aa,
+1,169,script,,score,56,,,,,,,1325,0x10162,
+1,170,script,,score,57,,,,,,,1975,0x10232,
+1,171,script,,score,58,,,,,,,1616,0x10816,
+1,172,script,,score,59,,,,,,,1615,0x108dc,
+1,173,shape,,,0,,,,,,,2269,0x109b8,
+1,174,script,,score,60,,,,,,,197,0x109de,
+1,175,script,,score,61,,,,,,,3294,0x10aa0,
+1,176,script,,score,62,,,,,,,1323,0x10b66,
+1,177,script,,score,63,,,,,,,1980,0x10c2c,
+1,178,script,,score,64,,,,,,,1214,0x10cf6,
+1,179,script,,score,65,,,,,,,1351,0x10dbc,
+1,180,bitmap,Advert,,0,640,480,320,240,8,-102,3064,0x10e82,BITD:1787@0xfcd3b8 THUM:716@0x4f44ec
+1,181,script,,score,66,,,,,,,2330,0x10ee8,
+1,182,script,,score,67,,,,,,,1424,0x10fb6,
+1,183,script,,score,68,,,,,,,1988,0x11084,
+1,184,script,,score,69,,,,,,,2382,0x11148,
+1,185,script,,score,70,,,,,,,1357,0x1120c,
+1,186,script,,score,71,,,,,,,626,0x112d0,
+1,187,shape,,,0,,,,,,,2443,0x113fc,
+1,188,richText,,,0,,,,,,,2441,0x11422,RTE0:1591@0x24d00 RTE1:1990@0x251d4 RTE2:2227@0x2755c
+1,189,bitmap,,,0,557,415,320,240,8,-102,1368,0x114b6,BITD:800@0xf44e76 THUM:752@0x551af6
+1,190,script,,score,72,,,,,,,132,0x1150c,
+1,191,script,,score,73,,,,,,,1261,0x115ce,
+1,192,bitmap,KLPL1,,0,29,25,320,240,8,-102,1878,0x11696,BITD:2400@0x25308
+1,193,script,,score,74,,,,,,,2096,0x116fc,
+1,194,script,,score,75,,,,,,,1315,0x11834,
+2,2,bitmap,Kloonn0L,,0,640,453,320,226,8,-102,94,0x163ce,BITD:95@0xbe18ee THUM:919@0xf06c4e
+2,3,bitmap,Kloonn0L,,0,321,9,320,226,8,-102,90,0x16436,BITD:91@0xbe40cc
+2,4,bitmap,Kloonn0L,,0,8,340,320,226,8,-102,158,0x1649e,BITD:163@0xbe412c
+2,5,bitmap,Kloonn0L,,0,23,345,320,226,8,-102,98,0x16506,BITD:150@0xbe4870
+2,6,bitmap,Kloonn0L,,0,159,109,320,226,8,-102,301,0x1656e,BITD:147@0xbe506e THUM:309@0xf074b4
+2,7,bitmap,Kloonn0L,,0,164,109,320,226,8,-102,159,0x165d6,BITD:199@0xbe5390 THUM:413@0xf07ce2
+2,752,bitmap,Kloonn0L,,0,323,9,320,226,8,-102,1870,0x1663e,BITD:1869@0xbe56c0
+3,2,movie,KLNkl01,,0,,,,,,,949,0x167a6,
+3,3,movie,KLNkl02,,0,,,,,,,935,0x16822,
+3,4,movie,KLNkl03,,0,,,,,,,937,0x1689e,
+3,5,movie,KLNkl04,,0,,,,,,,939,0x1691a,
+3,6,movie,KLNkl06,,0,,,,,,,1147,0x16996,
+3,7,movie,KLNkl07,,0,,,,,,,225,0x16a12,
+3,8,movie,KLNkl08,,0,,,,,,,1159,0x16a8e,
+3,9,movie,KLNkl09,,0,,,,,,,1909,0x16b0a,
+3,10,movie,KLNkl10,,0,,,,,,,122,0x16b86,
+3,11,movie,Klnkl11,,0,,,,,,,269,0x16c02,
+3,12,movie,Klnkl11,,0,,,,,,,573,0x16c7e,
+3,13,movie,Klnkl12,,0,,,,,,,254,0x16cfa,
+3,14,movie,Klnkl13,,0,,,,,,,127,0x16d76,
+3,15,script,,score,1,,,,,,,3011,0x16df2,
+3,16,movie,ZWAAIEN,,0,,,,,,,916,0x16eb4,
+3,17,movie,MUIS,,0,,,,,,,1281,0x16f30,
+3,18,movie,MUIS2,,0,,,,,,,1233,0x16fa6,
+3,19,movie,MUIS3,,0,,,,,,,13,0x1701e,
+3,20,movie,MUIS4,,0,,,,,,,173,0x17096,
+3,21,movie,5JAAR,,0,,,,,,,1196,0x1710e,
+3,22,movie,GEZICHT2,,0,,,,,,,212,0x17186,
+3,23,movie,Trekpop,,0,,,,,,,2003,0x17204,
+3,24,script,,score,2,,,,,,,2172,0x17280,
+3,25,script,,score,3,,,,,,,1138,0x17342,
+3,26,movie,Klkos,,0,,,,,,,515,0x17400,
+3,27,movie,Klkos1,,0,,,,,,,1986,0x17478,
+3,28,movie,Klkos2,,0,,,,,,,1583,0x174f2,
+3,29,movie,Klkos3,,0,,,,,,,1258,0x1756c,
+3,30,movie,Klkos4,,0,,,,,,,1667,0x175e6,
+3,31,movie,Klkos5,,0,,,,,,,2038,0x17660,
+3,32,movie,Klkos6,,0,,,,,,,2320,0x176da,
+3,33,movie,Klkos7,,0,,,,,,,1820,0x17754,
+3,34,bitmap,KLKOS0005,,0,168,113,160,120,8,-102,894,0x177ce,BITD:1279@0x9f0a0 THUM:1903@0x71122
+3,35,bitmap,KLKOS0005,,0,168,113,160,120,8,-102,2447,0x17838,BITD:2300@0xbe57f8 THUM:1170@0x92de6
+3,36,bitmap,snap1,,0,640,480,320,240,8,-102,2511,0x178a2,THUM:983@0x935dc
+3,37,richText,,,0,,,,,,,2458,0x1796e,RTE0:2319@0x38fc16 RTE1:1380@0x39010e RTE2:1364@0x39011a
+3,38,richText,,,0,,,,,,,1419,0x17a02,RTE0:1885@0xbe778e RTE1:1006@0xbe7cd2 RTE2:2505@0xbe7ce0
+3,39,transition,,,0,,,,,,,1359,0x17a96,
+3,40,script,,score,4,,,,,,,1983,0x17ab0,
+3,41,script,,score,5,,,,,,,291,0x17b78,
+3,42,script,,score,6,,,,,,,2543,0x17c3a,
+3,43,script,,score,7,,,,,,,2265,0x17cfc,
+3,44,script,,score,8,,,,,,,2816,0x17dbe,
+3,45,script,,score,9,,,,,,,3365,0x17e80,
+3,46,bitmap,,,0,55,40,-172,-53,16,-102,2449,0x17f44,BITD:3472@0x935ee4
+3,47,script,,score,10,,,,,,,3557,0x17f9a,
+3,48,script,,score,11,,,,,,,1822,0x1805e,
+3,49,script,,score,12,,,,,,,2914,0x18122,
+3,50,script,,score,13,,,,,,,1354,0x181e6,
+3,51,script,,score,14,,,,,,,2030,0x182aa,
+3,52,script,,score,15,,,,,,,2031,0x18384,
+3,53,script,,score,16,,,,,,,1747,0x1845e,
+3,54,script,,score,17,,,,,,,1816,0x18520,
+4,2,digitalVideo,Granmas,,0,,,,,,,799,0x23d22,THUM:2040@0x2cf48
+4,3,digitalVideo,Kloonm2,,0,,,,,,,1070,0x23d9c,THUM:1691@0x2d804
+4,4,digitalVideo,rapmas2,,0,,,,,,,1238,0x23e56,THUM:1239@0x2e0c0
+4,5,digitalVideo,Sapmas2,,0,,,,,,,21,0x23f10,THUM:1835@0x2e97c
+4,6,digitalVideo,Wozmas2,,0,,,,,,,1860,0x23f8a,THUM:737@0x2f238
+4,7,script,,score,1,,,,,,,1155,0x24004,
+4,8,script,,score,2,,,,,,,38,0x240e8,
+4,9,script,,score,3,,,,,,,1600,0x241cc,
+4,10,script,,score,4,,,,,,,1540,0x242b8,
+4,11,script,,score,5,,,,,,,807,0x2439c,
+4,12,script,,score,6,,,,,,,696,0x24488,
+4,13,script,,score,7,,,,,,,1693,0x2456c,
+4,14,script,,score,8,,,,,,,1507,0x24658,
+4,15,script,,score,9,,,,,,,964,0x2473c,
+4,16,script,,score,10,,,,,,,1162,0x247f4,
+5,2,sound,Kloon00,,0,,,,,,,88,0x1ccc2,snd :2989@0xcc7f1e sndH:184@0xcc7f2e sndS:803@0xcc809a
+5,3,sound,Kloon1,,0,,,,,,,1019,0x1cd5c,snd :1088@0xcd151a
+5,4,script,,score,1,,,,,,,1274,0x1cdc8,
+5,5,sound,Kloon5,,0,,,,,,,3053,0x1ce8c,snd :72@0xcd1542
+5,6,script,,score,2,,,,,,,1203,0x1cef8,
+5,7,script,,score,3,,,,,,,70,0x1d008,
+5,8,sound,Kloon5,,0,,,,,,,1140,0x1d106,snd :1218@0x9781f2 sndH:1191@0x978202 sndS:1103@0x97836e
+5,9,script,,score,4,,,,,,,1343,0x1d1a0,
+5,10,script,,score,5,,,,,,,1189,0x1d296,
+5,11,shape,,,0,,,,,,,794,0x1d38c,
+5,12,sound,INTRO1,,0,,,,,,,1129,0x1d3b2,snd :882@0xcd156a sndH:1390@0xcd157a sndS:464@0xcd16e6
+5,13,sound,INTRO2,,0,,,,,,,796,0x1d44c,snd :1030@0xcf5d90
+5,14,sound,INTRO3,,0,,,,,,,219,0x1d4b8,snd :120@0xcf5db8
+5,15,sound,INTRO4,,0,,,,,,,1396,0x1d524,snd :602@0xcf5de0
+5,16,sound,INTRO5,,0,,,,,,,342,0x1d590,snd :485@0xcf5e08
+5,17,sound,INTRO6,,0,,,,,,,1228,0x1d5fc,snd :1395@0xcf5e30
+5,18,sound,INTRO7,,0,,,,,,,1291,0x1d668,snd :248@0xcf5e58
+5,19,sound,INTRO8,,0,,,,,,,351,0x1d6d4,snd :1011@0xcf5e80
+5,20,sound,INTRO9,,0,,,,,,,1119,0x1d740,snd :509@0xcf5ea8
+5,21,sound,INTRO10,,0,,,,,,,887,0x1d7ac,snd :280@0xcf5ed0
+5,22,sound,INTRO11,,0,,,,,,,333,0x1d81a,snd :867@0xcf5ef8
+5,23,sound,INTRO12,,0,,,,,,,1420,0x1d888,snd :1053@0xcf5f20
+5,24,sound,INTRO13,,0,,,,,,,1388,0x1d8f6,snd :1356@0xcf5f48
+5,25,sound,INTRO14,,0,,,,,,,292,0x1d964,snd :1268@0xcf5f70
+5,26,sound,INTRO15,,0,,,,,,,563,0x1d9d2,snd :1056@0xcf5f98
+5,27,sound,INTRO16,,0,,,,,,,1052,0x1da40,snd :1215@0xcf5fc0
+5,28,sound,INTRO17,,0,,,,,,,30,0x1daae,snd :2969@0xcf5fe8
+5,29,sound,INTRO18,,0,,,,,,,787,0x1db1c,snd :3005@0xcf6010
+5,30,sound,INTRO19,,0,,,,,,,304,0x1db8a,snd :760@0xcf6038
+5,31,sound,INTRO20,,0,,,,,,,856,0x1dbf8,snd :728@0xcf6060
+5,32,sound,INTRO21,,0,,,,,,,1061,0x1dc66,snd :846@0xcf6088
+5,33,sound,INTRO22,,0,,,,,,,325,0x1dcd4,snd :394@0xcf60b0
+5,34,sound,5jaarwav,,0,,,,,,,895,0x1dd42,snd :1178@0xcf60d8 sndH:249@0xcf60e8 sndS:1171@0xcf6254
+5,35,sound,KLOON6A,,0,,,,,,,1003,0x1ddde,snd :1242@0xd03082
+5,36,sound,sssst,,0,,,,,,,783,0x1de4c,snd :1408@0xd030aa
+5,37,sound,yoepie,,0,,,,,,,453,0x1deb6,snd :826@0xd030d2
+5,38,sound,oeps,,0,,,,,,,850,0x1df22,snd :1176@0xd030fa
+5,39,sound,lachi,,0,,,,,,,2053,0x1df8a,snd :2095@0xd03122 sndH:2034@0xd03132 sndS:1978@0xd0329e
+5,40,sound,oo,,0,,,,,,,621,0x1e022,snd :1092@0xd0c4dc
+5,41,sound,wakkerw,,0,,,,,,,1934,0x1e086,snd :1427@0xd0c504
+5,42,sound,lacha,,0,,,,,,,2070,0x1e0f4,snd :1141@0x60db0c sndH:1624@0x60db1c sndS:2068@0x60dc88
+5,43,sound,knutselpl,,0,,,,,,,1136,0x1e18c,snd :528@0x6aea4a sndH:2127@0x6aea5a sndS:1683@0x6aebc6
+5,44,sound,laatjes,,0,,,,,,,2131,0x1e228,snd :1071@0xd0c52c sndH:1634@0xd0c53c sndS:1712@0xd0c6a8
+5,45,sound,verven,,0,,,,,,,2060,0x1e2c2,snd :19@0xd5577c sndH:1254@0xd5578c sndS:1974@0xd558f8
+5,46,sound,verschil2,,0,,,,,,,1180,0x1e35c,snd :2119@0xd7762c sndH:855@0xd7763c sndS:537@0xd777a8
+5,47,sound,puzzel,,0,,,,,,,2052,0x1e3f8,snd :1331@0xdb0b4e sndH:1430@0xdb0b5e sndS:2208@0xdb0cca
+5,48,script,,score,6,,,,,,,1721,0x1e492,
+5,50,shape,,,0,,,,,,,2244,0x1e5c6,
+5,51,script,,score,8,,,,,,,175,0x1e5ec,
+5,52,sound,klokje,,0,,,,,,,2586,0x1e6ae,snd :925@0x864a1c sndH:2428@0x864a2c sndS:1821@0x864b98
+5,53,sound,aap,,0,,,,,,,1272,0x1e748,snd :59@0xdec330 sndH:1920@0xdec340 sndS:1711@0xdec4ac
+5,54,sound,eend,,0,,,,,,,2123,0x1e7de,snd :569@0xe31d92 sndH:1819@0xe31da2 sndS:1630@0xe31f0e
+5,55,sound,Glas,,0,,,,,,,2086,0x1e876,snd :1957@0xe6fd0c
+5,56,sound,kalkoen,,0,,,,,,,2584,0x1e8de,snd :2643@0xe6fd34 sndH:2299@0xe6fd44
+5,57,sound,tj,,0,,,,,,,2530,0x1e978,snd :1436@0x749d4c
+5,58,shape,,,0,,,,,,,951,0x1e9dc,
+5,59,shape,,,0,,,,,,,2381,0x1ea02,
+5,60,script,,score,9,,,,,,,2164,0x1ea28,
+5,61,script,,score,10,,,,,,,641,0x1eaea,
+5,62,sound,roffel,,0,,,,,,,3252,0x1ebae,snd :1945@0xe6fec0
+5,63,sound,KRUK1,,0,,,,,,,965,0x1ec1a,snd :2397@0xe6fee8
+5,64,sound,Kruk2,,0,,,,,,,1514,0x1ec84,snd :1262@0xe6ff10
+5,65,sound,stil,,0,,,,,,,2880,0x1ecee,snd :1984@0x560aa sndH:2956@0x560ba sndS:3070@0x56226
+5,66,shape,,,0,,,,,,,2197,0x1ed86,
+5,67,sound,Kloon1,,0,,,,,,,2699,0x1edac,snd :3509@0x936178
+5,68,sound,Kloon2,,0,,,,,,,3413,0x1ee18,snd :1735@0x9361a0
+5,69,sound,Kloon3,,0,,,,,,,308,0x1ee84,snd :3551@0x9361c8
+5,70,sound,Kloon4,,0,,,,,,,1836,0x1eef0,snd :1005@0xe6ff38
+5,71,sound,Kloon8,,0,,,,,,,617,0x1ef5c,snd :87@0x9361f0
+5,72,script,,score,11,,,,,,,2758,0x1efc8,
+5,73,script,,score,12,,,,,,,1114,0x1f08c,
+5,74,shape,,,0,,,,,,,2641,0x1f14e,
+5,75,shape,,,0,,,,,,,3277,0x1f174,
+5,76,shape,,,0,,,,,,,2775,0x1f19a,
+5,77,shape,,,0,,,,,,,2094,0x1f1c0,
+5,78,shape,,,0,,,,,,,3400,0x1f1e6,
+5,79,script,,score,13,,,,,,,1563,0x1f20c,
+5,80,script,,score,14,,,,,,,1971,0x1f2ce,
+5,81,script,,score,15,,,,,,,3040,0x1f390,
+5,82,script,,score,16,,,,,,,1073,0x1f452,
+5,83,script,,score,17,,,,,,,3300,0x1f514,
+5,84,sound,KLEINK1,,0,,,,,,,2768,0x1f5d6,snd :3138@0x79fa04
+5,85,sound,kleink2,,0,,,,,,,1416,0x1f644,snd :958@0x79fa2c
+5,86,sound,totooit,,0,,,,,,,2639,0x1f6b2,snd :2948@0x7a96f0 sndH:2782@0x7a9700 sndS:673@0x7a986c
+5,87,sound,gamee,,0,,,,,,,2556,0x1f74c,snd :1486@0x55600a sndH:1401@0x55601a sndS:2703@0x556186
+5,88,sound,knuffel,,0,,,,,,,1440,0x1f7e4,snd :428@0xe6ff60 sndH:1834@0xe6ff70 sndS:2952@0xe700dc
+5,89,sound,kloon5z,,0,,,,,,,972,0x1f87e,snd :1954@0xa47f4 sndH:3290@0xa4804 sndS:2321@0xa4970
+6,2,bitmap,xxkop,,0,13,17,320,240,8,-102,266,0x19902,BITD:223@0xbe7fe6
+6,3,bitmap,xxkop,,0,131,33,320,240,8,-102,211,0x19968,BITD:525@0xbe80c0
+6,4,bitmap,xxkop,,0,21,33,320,240,8,-102,222,0x199ce,BITD:445@0xbe82b0
+6,5,bitmap,xxkop,,0,30,49,320,240,8,-102,215,0x19a34,BITD:170@0xbe8496
+6,6,bitmap,xxkop,,0,35,56,320,240,8,-102,182,0x19a9a,BITD:541@0xbe880e
+6,7,bitmap,xxkop,,0,165,56,320,240,8,-102,258,0x19b00,BITD:155@0xbe8c7a
+6,8,bitmap,xxkop,,0,338,88,320,240,8,-102,239,0x19b66,BITD:255@0xbe9188 THUM:247@0xf09d80
+6,9,bitmap,xxkop,,0,53,56,320,240,8,-102,214,0x19bcc,BITD:243@0xbe985e
+6,10,bitmap,xxkop,,0,53,57,320,240,8,-102,589,0x19c32,BITD:2066@0xbe9dae
+6,11,bitmap,xxkop,,0,53,56,320,240,8,-102,597,0x19c98,BITD:397@0xbea36e
+6,12,bitmap,xxkop,,0,251,59,320,240,8,-102,178,0x19cfe,BITD:227@0xbea978 THUM:1049@0xf0a0a6
+6,13,bitmap,xxkop,,0,53,65,320,240,8,-102,246,0x19d64,BITD:477@0xbeb06e
+6,14,bitmap,xxkop,,0,171,65,320,240,8,-102,242,0x19dca,BITD:275@0xbeb722 THUM:114@0xf0a35c
+6,15,bitmap,xxkop,,0,350,65,320,240,8,-102,130,0x19e30,BITD:295@0xbebe74 THUM:267@0xf0a7d2
+6,16,bitmap,xxkop,,0,243,65,320,240,8,-102,299,0x19e96,BITD:2975@0xbec70e THUM:194@0xf0aa18
+6,17,bitmap,xxkop,,0,64,65,320,240,8,-102,2977,0x19efc,BITD:302@0xbecf9a
+6,18,bitmap,xxkop,,0,211,84,320,240,8,-102,306,0x19f62,BITD:311@0xbed7d4 THUM:381@0xf0ad3e
+6,19,bitmap,xxkop,,0,67,65,320,240,8,-102,315,0x19fc8,BITD:2983@0xbee100
+6,20,bitmap,xxkop,,0,86,65,320,240,8,-102,2985,0x1a02e,BITD:318@0xbee97e
+6,21,bitmap,xxkop,,0,224,101,320,240,8,-102,322,0x1a094,BITD:327@0xbef232 THUM:613@0xf0b1ec
+6,22,bitmap,xxkop,,0,73,65,320,240,8,-102,331,0x1a0fa,BITD:2991@0xbefc3a
+6,23,bitmap,xxkop,,0,75,65,320,240,8,-102,2993,0x1a160,BITD:334@0xbf056e
+6,24,bitmap,xxkop,,0,76,65,320,240,8,-102,338,0x1a1c6,BITD:343@0xbf0efa
+6,25,bitmap,xxkop,,0,82,65,320,240,8,-102,347,0x1a22c,BITD:2999@0xbf18ce
+6,26,bitmap,xxkop,,0,126,91,320,240,8,-102,3001,0x1a292,BITD:350@0xbf2328 THUM:1803@0xf0b742
+6,27,bitmap,xxkop,,0,85,65,320,240,8,-102,354,0x1a2f8,BITD:359@0xbf2e0e
+6,28,bitmap,xxkop,,0,87,65,320,240,8,-102,363,0x1a35e,BITD:3007@0xbf3900
+6,29,bitmap,xxkop,,0,95,65,320,240,8,-102,3009,0x1a3c4,BITD:366@0xbf442c
+6,30,bitmap,xxkop,,0,98,65,320,240,8,-102,370,0x1a42a,BITD:375@0xbf4fe0
+6,31,bitmap,xxkop,,0,98,65,320,240,8,-102,379,0x1a490,BITD:3015@0xbf5c1a
+6,32,bitmap,xxkop,,0,105,67,320,240,8,-102,3017,0x1a4f6,BITD:382@0xbf68aa
+6,33,bitmap,xxkop,,0,106,67,320,240,8,-102,386,0x1a55c,BITD:391@0xbf75e0
+6,34,bitmap,xxkop,,0,108,67,320,240,8,-102,395,0x1a5c2,BITD:3023@0xbf8352
+6,35,bitmap,xxkop,,0,110,67,320,240,8,-102,3025,0x1a628,BITD:398@0xbf90fa
+6,36,bitmap,xxkop,,0,110,67,320,240,8,-102,402,0x1a68e,BITD:407@0xbf9eda
+6,37,bitmap,xxkop,,0,115,69,320,240,8,-102,411,0x1a6f4,BITD:3031@0xbfacf2
+6,38,bitmap,xxkop,,0,120,71,320,240,8,-102,3033,0x1a75a,BITD:414@0xbfbb66
+6,39,bitmap,xxkop,,0,121,78,320,240,8,-102,418,0x1a7c0,BITD:423@0xbfca2c
+6,40,bitmap,xxkop,,0,127,80,320,240,8,-102,427,0x1a826,BITD:3039@0xbfd98a THUM:125@0xf0bfe0
+6,41,bitmap,xxkop,,0,132,83,320,240,8,-102,3041,0x1a88c,BITD:430@0xbfe980 THUM:404@0xf0c766
+6,42,bitmap,xxkop,,0,136,88,320,240,8,-102,434,0x1a8f2,BITD:439@0xbff9fa THUM:440@0xf0ceec
+6,43,bitmap,xxkop,,0,138,88,320,240,8,-102,443,0x1a958,BITD:3047@0xc00b42 THUM:456@0xf0d6aa
+6,44,bitmap,xxkop,,0,141,88,320,240,8,-102,3049,0x1a9be,BITD:446@0xc01cde THUM:472@0xf0de68
+6,45,bitmap,xxkop,,0,141,88,320,240,8,-102,450,0x1aa24,BITD:455@0xc02ef2 THUM:488@0xf0e5ee
+6,46,bitmap,xxkop,,0,234,88,320,240,8,-102,459,0x1aa8a,BITD:3055@0xc04186 THUM:512@0xf0ed74
+6,47,bitmap,xxkop,,0,141,88,320,240,8,-102,3057,0x1aaf0,BITD:462@0xc054aa THUM:544@0xf0f1ea
+6,48,bitmap,xxkop,,0,141,88,320,240,8,-102,466,0x1ab56,BITD:471@0xc06820 THUM:576@0xf0f970
+6,49,bitmap,xxkop,,0,141,88,320,240,8,-102,475,0x1abbc,BITD:3063@0xc07be6 THUM:608@0xf100f6
+6,50,bitmap,xxkop,,0,141,91,320,240,8,-102,3065,0x1ac22,BITD:478@0xc09000 THUM:640@0xf1087c
+6,51,bitmap,xxkop,,0,146,91,320,240,8,-102,482,0x1ac88,BITD:487@0xc0a484 THUM:672@0xf1103a
+6,52,bitmap,xxkop,,0,151,91,320,240,8,-102,491,0x1acee,BITD:3071@0xc0b986 THUM:704@0xf117c0
+6,53,bitmap,xxkop,,0,157,91,320,240,8,-102,3073,0x1ad54,BITD:494@0xc0cf64 THUM:736@0xf11f0e
+6,54,bitmap,xxkop,,0,163,91,320,240,8,-102,498,0x1adba,BITD:503@0xc0e5dc THUM:768@0xf125ec
+6,55,bitmap,xxkop,,0,165,91,320,240,8,-102,507,0x1ae20,BITD:3077@0xc0fcf4 THUM:44@0xf12c92
+6,56,bitmap,xxkop,,0,171,91,320,240,8,-102,3079,0x1ae86,BITD:510@0xc1147a THUM:805@0xf13338
+6,57,bitmap,xxkop,,0,177,91,320,240,8,-102,514,0x1aeec,BITD:519@0xc12c48 THUM:813@0xf139a6
+6,58,bitmap,xxkop,,0,184,91,320,240,8,-102,523,0x1af52,BITD:60@0xc144c2 THUM:821@0xf13fdc
+6,59,bitmap,xxkop,,0,185,91,320,240,8,-102,500,0x1afb8,BITD:337@0xc15dd0 THUM:829@0xf145da
+6,60,bitmap,xxkop,,0,228,101,320,240,8,-102,508,0x1b01e,BITD:530@0xc177da THUM:837@0xf14bd8
+6,61,bitmap,xxkop,,0,228,101,320,240,8,-102,534,0x1b084,BITD:539@0xc1928e THUM:843@0xf1512e
+6,62,bitmap,xxkop,,0,228,101,320,240,8,-102,543,0x1b0ea,BITD:532@0xc1adbc THUM:847@0xf15684
+6,63,bitmap,xxkop,,0,228,101,320,240,8,-102,540,0x1b150,BITD:546@0xc1c976 THUM:1236@0xf15bda
+6,64,bitmap,xxkop,,0,228,101,320,240,8,-102,550,0x1b1b6,BITD:555@0xc1e5b0 THUM:1240@0xf16130
+6,65,bitmap,xxkop,,0,228,101,320,240,8,-102,559,0x1b21c,BITD:564@0xc20274 THUM:1244@0xf16686
+6,66,bitmap,xxkop,,0,229,101,320,240,8,-102,572,0x1b282,BITD:562@0xc21fb6 THUM:1248@0xf16bdc
+6,67,bitmap,xxkop,,0,237,101,320,240,8,-102,566,0x1b2e8,BITD:571@0xc23d6c THUM:1252@0xf17132
+6,68,bitmap,xxkop,,0,244,101,320,240,8,-102,575,0x1b34e,BITD:596@0xc25b9a THUM:1256@0xf17650
+6,69,bitmap,xxkop,,0,254,101,320,240,8,-102,604,0x1b3b4,BITD:578@0xc27a0c THUM:1260@0xf17b36
+6,70,bitmap,xxkop,,0,260,101,320,240,8,-102,582,0x1b41a,BITD:587@0xc2991a THUM:1264@0xf17fe4
+6,71,bitmap,xxkop,,0,261,101,320,240,8,-102,591,0x1b480,BITD:628@0xc2b8ca THUM:1012@0xf18492
+6,72,bitmap,xxkop,,0,261,101,320,240,8,-102,636,0x1b4e6,BITD:594@0xc2d922 THUM:1016@0xf18940
+6,73,bitmap,xxkop,,0,266,101,320,240,8,-102,598,0x1b54c,BITD:603@0xc2f9ea THUM:1023@0xf18dee
+6,74,bitmap,xxkop,,0,266,101,320,240,8,-102,607,0x1b5b2,BITD:660@0xc31b2e THUM:286@0xf19264
+6,75,bitmap,xxkop,,0,266,101,320,240,8,-102,668,0x1b618,BITD:610@0xc33ce2 THUM:326@0xf196da
+6,76,bitmap,xxkop,,0,281,101,320,240,8,-102,1799,0x1b67e,BITD:614@0xc35ef6 THUM:231@0xf19b50
+6,77,bitmap,xxkop,,0,283,101,320,240,8,-102,618,0x1b6e4,BITD:623@0xc38240 THUM:849@0xf19f8e
+6,78,bitmap,xxkop,,0,288,101,320,240,8,-102,627,0x1b74a,BITD:700@0xc3a622 THUM:202@0xf1a3cc
+6,79,bitmap,xxkop,,0,288,101,320,240,8,-102,708,0x1b7b0,BITD:630@0xc3ca7a THUM:319@0xf1a80a
+6,80,bitmap,xxkop,,0,297,101,320,240,8,-102,634,0x1b816,BITD:639@0xc3ef62 THUM:749@0xf1ac48
+6,81,bitmap,xxkop,,0,307,101,320,240,8,-102,643,0x1b87c,BITD:732@0xc4149e THUM:290@0xf1b04e
+6,82,bitmap,xxkop,,0,309,101,320,240,8,-102,740,0x1b8e2,BITD:646@0xc43a52 THUM:738@0xf1b454
+6,83,bitmap,xxkop,,0,426,101,320,240,8,-102,650,0x1b948,BITD:655@0xc4602a THUM:651@0xf1b822
+6,84,bitmap,xxkop,,0,310,101,320,240,8,-102,659,0x1b9ae,BITD:764@0xc486ee THUM:557@0xf1bb10
+6,85,bitmap,xxkop,,0,310,101,320,240,8,-102,771,0x1ba14,BITD:662@0xc4ad6e THUM:1042@0xf1bede
+6,86,bitmap,xxkop,,0,310,101,320,240,8,-102,666,0x1ba7a,BITD:671@0xc4d470 THUM:189@0xf1c2ac
+6,87,bitmap,xxkop,,0,313,101,320,240,8,-102,675,0x1bae0,BITD:46@0xc4fbf2 THUM:765@0xf1c67a
+6,88,bitmap,xxkop,,0,317,101,320,240,8,-102,42,0x1bb46,BITD:678@0xc5241a THUM:131@0xf1ca48
+6,89,bitmap,xxkop,,0,321,101,320,240,8,-102,682,0x1bbac,BITD:687@0xc54d0a THUM:287@0xf1ce16
+6,90,bitmap,xxkop,,0,330,101,320,240,8,-102,691,0x1bc12,BITD:804@0xc5764a THUM:2973@0xf1d1e4
+6,91,bitmap,xxkop,,0,330,101,320,240,8,-102,806,0x1bc78,BITD:694@0xc5a01e THUM:235@0xf1d57a
+6,92,bitmap,xxkop,,0,334,101,320,240,8,-102,698,0x1bcde,BITD:703@0xc5ca5e THUM:251@0xf1d910
+6,93,bitmap,xxkop,,0,335,101,320,240,8,-102,707,0x1bd44,BITD:812@0xc5f4d8 THUM:989@0xf1dca6
+6,94,bitmap,xxkop,,0,334,101,320,240,8,-102,814,0x1bdaa,BITD:710@0xc61fce THUM:373@0xf1e03c
+6,95,bitmap,xxkop,,0,341,101,320,240,8,-102,714,0x1be10,BITD:719@0xc64acc THUM:469@0xf1e3d2
+6,96,bitmap,xxkop,,0,341,101,320,240,8,-102,723,0x1be76,BITD:820@0xc67628 THUM:282@0xf1e768
+6,97,bitmap,xxkop,,0,341,101,320,240,8,-102,822,0x1bedc,BITD:726@0xc6a1ae THUM:581@0xf1eafe
+6,98,bitmap,xxkop,,0,345,101,320,240,8,-102,730,0x1bf42,BITD:735@0xc6cd52 THUM:2981@0xf1ee94
+6,99,bitmap,xxkop,,0,350,101,320,240,8,-102,739,0x1bfa8,BITD:828@0xc6f91e THUM:330@0xf1f22a
+6,100,bitmap,xxkop,,0,351,101,320,240,8,-102,830,0x1c00e,BITD:742@0xc7250e THUM:346@0xf1f588
+6,101,bitmap,xxkop,,0,357,101,320,240,8,-102,746,0x1c074,BITD:751@0xc75182 THUM:3013@0xf1f8e6
+6,102,bitmap,xxkop,,0,360,101,320,240,8,-102,755,0x1c0da,BITD:836@0xc77e68 THUM:426@0xf1fc44
+6,103,bitmap,xxkop,,0,366,101,320,240,8,-102,838,0x1c140,BITD:758@0xc7abb2 THUM:3045@0xf1ffa2
+6,104,bitmap,xxkop,,0,368,101,320,240,8,-102,762,0x1c1a6,BITD:767@0xc7d98a THUM:3037@0xf20300
+6,105,bitmap,xxkop,,0,373,101,320,240,8,-102,770,0x1c20c,BITD:669@0xc807e8 THUM:458@0xf2065e
+6,106,bitmap,xxkop,,0,378,101,320,240,8,-102,677,0x1c272,BITD:772@0xc836fa THUM:3061@0xf20984
+6,107,bitmap,xxkop,,0,386,101,320,240,8,-102,775,0x1c2d8,BITD:779@0xc866b2 THUM:490@0xf20caa
+6,108,bitmap,xxkop,,0,386,101,320,240,8,-102,782,0x1c33e,BITD:693@0xc8970e THUM:206@0xf20fd0
+6,109,bitmap,xxkop,,0,386,101,320,240,8,-102,188,0x1c3a4,BITD:784@0xc8c7fc THUM:506@0xf212f6
+6,110,bitmap,xxkop,,0,400,101,320,240,8,-102,209,0x1c40a,BITD:984@0xc8f94c THUM:535@0xf2161c
+6,111,bitmap,xxkop,,0,402,101,320,240,8,-102,988,0x1c470,BITD:993@0xc92b20 THUM:522@0xf2190a
+6,112,bitmap,xxkop,,0,402,101,320,240,8,-102,526,0x1c4d6,BITD:524@0xc95d9e THUM:558@0xf21bf8
+6,113,bitmap,xxkop,,0,406,101,320,240,8,-102,567,0x1c53c,BITD:529@0xc9903a THUM:987@0xf21ee6
+6,114,bitmap,xxkop,,0,403,101,320,240,8,-102,620,0x1c5a2,BITD:143@0xc9c3a6 THUM:551@0xf221d4
+6,115,bitmap,xxkop,,0,406,101,320,240,8,-102,652,0x1c608,BITD:818@0xc9f76c THUM:692@0xf224c2
+6,116,bitmap,xxkop,,0,414,101,320,240,8,-102,724,0x1c66e,BITD:599@0xca2b8e THUM:756@0xf227b0
+6,117,bitmap,xxkop,,0,422,101,320,240,8,-102,658,0x1c6d4,BITD:615@0xca6028 THUM:574@0xf22a9e
+6,118,bitmap,xxkop,,0,424,101,320,240,8,-102,802,0x1c73a,BITD:690@0xca9524 THUM:635@0xf22d8c
+6,119,bitmap,xxkop,,0,423,101,320,240,8,-102,590,0x1c7a0,BITD:3003@0xcaca6e THUM:358@0xf2307a
+6,120,bitmap,xxkop,,0,422,101,320,240,8,-102,367,0x1c806,BITD:1106@0xcaffea THUM:781@0xf23368
+6,121,bitmap,xxkop,,0,422,101,320,240,8,-102,715,0x1c86c,BITD:997@0xcb3584 THUM:106@0xf23656
+6,122,bitmap,xxkop,,0,430,101,320,240,8,-102,355,0x1c8d2,BITD:699@0xcb6b94 THUM:667@0xf23944
+6,123,bitmap,xxkop,,0,433,101,320,240,8,-102,323,0x1c938,BITD:138@0xcba232 THUM:117@0xf23bfa
+6,124,bitmap,xxkop,,0,433,101,320,240,8,-102,685,0x1c99e,BITD:1200@0xcbd8f8 THUM:283@0xf23eb0
+6,125,bitmap,xxkop,,0,433,101,320,240,8,-102,230,0x1ca04,BITD:389@0xcc1008 THUM:996@0xf24166
+6,126,bitmap,xxkop,,0,433,104,320,240,8,-102,1034,0x1ca6a,BITD:339@0xcc4750 THUM:1001@0xf2441c
+6,127,bitmap,xxkop,,0,433,104,320,240,8,-102,183,0x1cad0,BITD:944@0xa1026 THUM:731@0x2cc5a
+7,2,bitmap,Kloon000,,0,48,26,320,240,8,-102,1340,0x2075e,BITD:1358@0x3a6e88
+7,3,bitmap,Kloon000,,0,49,26,320,240,8,-102,65,0x207c6,BITD:1021@0x3b38f6
+7,4,bitmap,Kloon000,,0,47,30,320,240,8,-102,1381,0x2082e,BITD:1201@0x3b5c9e
+7,5,sound,BELLEN1,,0,,,,,,,842,0x20896,snd :930@0xe94ecc sndH:915@0xe94edc sndS:1480@0xe95048
+7,6,script,,score,1,,,,,,,1032,0x20930,
+7,7,script,,score,2,,,,,,,1342,0x209f8,
+7,8,script,,score,3,,,,,,,1756,0x20ae2,
+7,9,script,,score,4,,,,,,,1875,0x20ba4,
+7,10,script,,score,5,,,,,,,1888,0x20d08,
+7,11,script,,score,6,,,,,,,1362,0x20df4,
+7,12,bitmap,Tvh1,,0,457,317,272,198,8,-102,415,0x20ed6,BITD:1076@0x39032a THUM:1705@0x93e98
+7,13,bitmap,Tvh2,,0,457,317,272,198,8,-102,1611,0x20f3a,BITD:1111@0xeae05a THUM:1669@0x946fe
+7,14,bitmap,Tvh3,,0,125,89,272,198,8,-102,1371,0x20f9e,BITD:1185@0x40b54c THUM:1469@0x94f64
+7,15,bitmap,Tvh4,,0,124,89,272,198,8,-102,216,0x21002,BITD:1335@0x40e0d2 THUM:1502@0x95802
+7,16,bitmap,Tvh5,,0,119,90,272,198,8,-102,372,0x21066,BITD:1075@0x410b86 THUM:1058@0x960a0
+7,17,bitmap,Tvh6,,0,118,89,272,198,8,-102,1112,0x210ca,BITD:1512@0x41302a THUM:970@0x9695c
+7,18,shape,,,0,,,,,,,1090,0x2112e,
+7,19,sound,visetel,,0,,,,,,,236,0x21154,snd :978@0xec7924 sndH:1246@0xec7934 sndS:316@0xec7aa0
+7,20,shape,,,0,,,,,,,933,0x211ee,
+7,21,bitmap,Tvh1,,0,77,25,272,198,8,-102,1363,0x21214,BITD:1534@0x3c5e62
+7,22,bitmap,Kloon007,,0,79,102,320,240,8,-102,1642,0x21278,BITD:595@0x3a07d0
+7,23,bitmap,Kloon007,,0,79,134,320,240,8,-102,1933,0x212e0,BITD:174@0xed41b8 THUM:1039@0x97218
+7,24,bitmap,Kloon007,,0,68,109,320,240,8,-102,357,0x21348,BITD:1263@0x39ff1c
+7,25,bitmap,Kloon007,,0,68,110,320,240,8,-102,1387,0x213b0,BITD:1306@0x3b3d5a
+7,26,bitmap,Kloon007,,0,68,110,320,240,8,-102,504,0x21418,BITD:145@0x3b6110
+7,27,bitmap,Kloon007,,0,68,109,320,240,8,-102,1322,0x21480,BITD:1301@0x3bc820
+7,28,bitmap,Kloon007,,0,68,110,320,240,8,-102,960,0x214e8,BITD:1288@0x3be756
+7,29,bitmap,Kloon007,,0,68,110,320,240,8,-102,1775,0x21550,BITD:1770@0x3c069a
+7,30,bitmap,Kloon007,,0,68,109,320,240,8,-102,1561,0x215b8,BITD:1779@0x3c25d6
+7,31,bitmap,Kloon007,,0,68,110,320,240,8,-102,1782,0x21620,BITD:352@0x3c2e8c
+7,32,bitmap,Kloon007,,0,68,110,320,240,8,-102,864,0x21688,BITD:1317@0x3c3758
+7,33,bitmap,Kloon007,,0,68,109,320,240,8,-102,1732,0x216f0,BITD:1725@0x3c4020
+7,34,shape,,,0,,,,,,,1446,0x21758,
+7,35,script,,score,7,,,,,,,766,0x2177e,
+7,36,shape,,,0,,,,,,,896,0x218a2,
+7,37,script,,score,8,,,,,,,1580,0x218c8,
+7,38,script,,score,9,,,,,,,750,0x219aa,
+7,39,shape,,,0,,,,,,,976,0x21a6e,
+7,40,script,,score,10,,,,,,,1786,0x21a94,
+7,41,shape,,,0,,,,,,,2018,0x21b56,
+7,42,bitmap,Kloonn0A,,0,38,42,320,240,8,-102,1826,0x21b7c,BITD:1828@0x3a72e0
+7,43,bitmap,Kloonn0B,,0,37,42,320,240,8,-102,684,0x21be4,BITD:1417@0x3ac0c6
+7,44,script,,score,11,,,,,,,1928,0x21c4c,
+7,45,script,,score,12,,,,,,,33,0x21d1c,
+7,47,bitmap,Tvh2,,0,457,317,272,198,8,-102,2318,0x21e3e,BITD:1701@0xed6a2c THUM:1849@0x97606
+7,48,script,,score,14,,,,,,,82,0x21ea2,
+7,49,script,,score,15,,,,,,,2933,0x21f66,
+7,50,shape,,,0,,,,,,,3344,0x22068,
+7,51,shape,,,0,,,,,,,3215,0x2208e,
+7,52,bitmap,Kloon006,,0,159,189,320,240,8,-102,1777,0x220b4,BITD:1778@0xef02ee THUM:1781@0x97e6c
+7,53,bitmap,Kista,,0,92,201,156,132,8,-102,1783,0x2211c,BITD:1784@0xef4b60 THUM:1535@0x983f4
+7,54,bitmap,Kistb,,0,123,93,89,147,8,-102,1529,0x22182,BITD:1838@0x667ca0 THUM:1498@0x9863a
+7,55,bitmap,Kistc,,0,127,78,85,107,8,-102,1499,0x221e8,BITD:1788@0x62261e
+7,56,bitmap,Kistd,,0,128,67,82,68,8,-102,1791,0x2224e,BITD:1792@0x5b6fce
+7,57,bitmap,Kloon006,,0,157,188,320,240,8,-102,1794,0x222b4,BITD:1795@0x5b8516 THUM:2369@0x98ef6
+7,58,script,,score,16,,,,,,,2419,0x2231c,
+7,59,bitmap,box1,,0,161,143,320,240,8,-102,1604,0x2241e,BITD:1603@0x3a78fc THUM:1458@0x99326
+7,60,bitmap,box3,,0,161,143,320,240,8,-102,825,0x22482,BITD:834@0x3a26d8 THUM:1955@0x99a9a
+7,61,bitmap,box2,,0,161,143,320,240,8,-102,817,0x224e6,BITD:795@0x3b69e0 THUM:521@0x9a20e
+7,62,script,,score,17,,,,,,,2881,0x2254a,
+7,63,script,,score,18,,,,,,,2864,0x2260c,
+7,64,script,,score,19,,,,,,,2786,0x226ce,
+7,66,shape,,,0,,,,,,,1866,0x22790,
+7,67,bitmap,Kistd,,0,85,67,82,68,8,-102,793,0x227b6,BITD:1972@0x3ac712
+7,68,bitmap,Kistc,,0,84,78,85,107,8,-102,683,0x2281c,BITD:1487@0x3ad4f6
+7,69,script,,score,21,,,,,,,1847,0x22882,
+7,72,bitmap,xxkop,,0,433,104,320,240,8,-102,474,0x22944,BITD:2019@0x7465a4 THUM:1531@0x9a982
+7,73,bitmap,xxkop,,0,433,104,320,240,8,-102,1999,0x229aa,BITD:2531@0x749d6c THUM:2009@0x9ac70
+7,80,bitmap,KLOONx3,,0,57,100,320,240,8,-102,3112,0x22a10,BITD:2284@0x3b2280
+7,81,bitmap,KLOONx3,,0,57,100,320,240,8,-102,2777,0x22a78,BITD:2185@0x3b4624
+7,82,bitmap,KLOONx3,,0,57,100,320,240,8,-102,788,0x22ae0,BITD:3048@0x3bb1ac
+7,83,bitmap,KLOONx3,,0,57,100,320,240,8,-102,312,0x22b48,BITD:16@0x3bd0e0
+7,84,bitmap,KLOONx3,,0,57,100,320,240,8,-102,2125,0x22bb0,BITD:2163@0x3bf024
+7,85,bitmap,KLOONx3,,0,57,100,320,240,8,-102,1000,0x22c18,BITD:810@0x3c0f60
+7,86,shape,,,0,,,,,,,2283,0x22c80,
+7,87,bitmap,,,0,9,9,2,32,16,-102,866,0x22ca6,BITD:2774@0x936124
+7,88,shape,,,0,,,,,,,3550,0x22cd6,

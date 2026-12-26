@@ -1,0 +1,4 @@
+castLib,script,member,memberName,scriptType,lscrSection,lscrFileOffset,length,handlers,properties,globals
+1,1,3,,score,211,0x92ae,184,1,,
+1,2,51,,score,220,0x936e,148,1,,
+1,3,52,,score,25,0x940a,204,1,,

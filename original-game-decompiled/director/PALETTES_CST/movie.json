@@ -1,0 +1,49 @@
+{
+ "movie": "PALETTES_CST",
+ "file": "PALETTES.CST",
+ "codec": "MC95",
+ "config": {
+  "length": 80,
+  "fileVersion": 1217,
+  "stage": {
+   "top": 0,
+   "left": 0,
+   "bottom": 0,
+   "right": 0,
+   "width": 0,
+   "height": 0
+  },
+  "minMember": 1,
+  "maxMember": 18,
+  "stageColor": 0,
+  "bitDepth": 0,
+  "directorVersion": 1217,
+  "frameRate": 0,
+  "platform": 1,
+  "protection": 20978,
+  "checksum": 2939719318
+ },
+ "castLists": [
+  {
+   "name": "Internal",
+   "minMember": 1
+  }
+ ],
+ "xtraStrings": [],
+ "chunkCounts": {
+  "CAS*": 1,
+  "CASt": 14,
+  "CLUT": 13,
+  "Cinf": 1,
+  "Fmap": 1,
+  "KEY*": 1,
+  "RIFX": 1,
+  "STXT": 1,
+  "VWCF": 1,
+  "imap": 1,
+  "mmap": 1
+ },
+ "members": 14,
+ "scripts": 0,
+ "handlers": 0
+}

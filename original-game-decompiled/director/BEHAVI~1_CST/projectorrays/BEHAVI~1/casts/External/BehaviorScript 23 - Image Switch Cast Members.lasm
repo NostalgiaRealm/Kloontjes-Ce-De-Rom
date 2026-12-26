@@ -1,0 +1,293 @@
+property name, setting, MemberAlt, MemberOne, GroupName, MemberAltName
+
+on setstate me, state, Addressee
+  [  0] getparam 16 ............................. <Addressee>
+  [  2] pusharglist 1 ........................... <Addressee>
+  [  4] extcall 115 ............................. <voidp(Addressee)>
+  [  6] jmpifz [ 20] ............................ if voidp(Addressee) then / else
+  [  9] getparam 0 .............................. <me>
+  [ 11] getparam 8 .............................. <state>
+  [ 13] pusharglistnoret 2 ...................... <me, state>
+  [ 15] localcall 2 ............................. do_SetState(me, state)
+  [ 17] jmp [ 82]
+  [ 20] getparam 16 ............................. <Addressee>
+  [ 22] peek 0 .................................. case Addressee of
+  [ 24] pushsymb 116 ............................ <#all>
+  [ 26] eq
+  [ 27] jmpifz [ 41] ............................ (case) #all:
+  [ 30] getparam 0 .............................. <me>
+  [ 32] getparam 8 .............................. <state>
+  [ 34] pusharglistnoret 2 ...................... <me, state>
+  [ 36] localcall 2 ............................. do_SetState(me, state)
+  [ 38] jmp [ 80]
+  [ 41] peek 0
+  [ 43] getparam 0 .............................. <me>
+  [ 45] getobjprop 60 ........................... <the name of me>
+  [ 47] eq
+  [ 48] jmpifz [ 62] ............................ (case) (the name of me):
+  [ 51] getparam 0 .............................. <me>
+  [ 53] getparam 8 .............................. <state>
+  [ 55] pusharglistnoret 2 ...................... <me, state>
+  [ 57] localcall 2 ............................. do_SetState(me, state)
+  [ 59] jmp [ 80]
+  [ 62] peek 0
+  [ 64] getparam 0 .............................. <me>
+  [ 66] getobjprop 117 .......................... <the GroupName of me>
+  [ 68] eq
+  [ 69] jmpifz [ 80] ............................ (case) (the GroupName of me):
+  [ 72] getparam 0 .............................. <me>
+  [ 74] getparam 8 .............................. <state>
+  [ 76] pusharglistnoret 2 ...................... <me, state>
+  [ 78] localcall 2 ............................. do_SetState(me, state)
+  [ 80] pop 1 ................................... end case
+  [ 82] ret
+end
+
+on SwitchStates me, Addressee
+  [  0] getparam 8 .............................. <Addressee>
+  [  2] pusharglist 1 ........................... <Addressee>
+  [  4] extcall 115 ............................. <voidp(Addressee)>
+  [  6] jmpifz [ 18] ............................ if voidp(Addressee) then / else
+  [  9] getparam 0 .............................. <me>
+  [ 11] pusharglistnoret 1 ...................... <me>
+  [ 13] localcall 3 ............................. do_SwitchStates(me)
+  [ 15] jmp [ 74]
+  [ 18] getparam 8 .............................. <Addressee>
+  [ 20] peek 0 .................................. case Addressee of
+  [ 22] pushsymb 116 ............................ <#all>
+  [ 24] eq
+  [ 25] jmpifz [ 37] ............................ (case) #all:
+  [ 28] getparam 0 .............................. <me>
+  [ 30] pusharglistnoret 1 ...................... <me>
+  [ 32] localcall 3 ............................. do_SwitchStates(me)
+  [ 34] jmp [ 72]
+  [ 37] peek 0
+  [ 39] getparam 0 .............................. <me>
+  [ 41] getobjprop 60 ........................... <the name of me>
+  [ 43] eq
+  [ 44] jmpifz [ 56] ............................ (case) (the name of me):
+  [ 47] getparam 0 .............................. <me>
+  [ 49] pusharglistnoret 1 ...................... <me>
+  [ 51] localcall 3 ............................. do_SwitchStates(me)
+  [ 53] jmp [ 72]
+  [ 56] peek 0
+  [ 58] getparam 0 .............................. <me>
+  [ 60] getobjprop 117 .......................... <the GroupName of me>
+  [ 62] eq
+  [ 63] jmpifz [ 72] ............................ (case) (the GroupName of me):
+  [ 66] getparam 0 .............................. <me>
+  [ 68] pusharglistnoret 1 ...................... <me>
+  [ 70] localcall 3 ............................. do_SwitchStates(me)
+  [ 72] pop 1 ................................... end case
+  [ 74] ret
+end
+
+on do_SetState me, state
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 8 .............................. <state>
+  [  4] setobjprop 119 .......................... set the setting of me to state
+  [  6] getparam 8 .............................. <state>
+  [  8] pushint8 1 .............................. <1>
+  [ 10] eq ...................................... <state = 1>
+  [ 11] jmpifz [ 29] ............................ if state = 1 then / else
+  [ 14] getparam 0 .............................. <me>
+  [ 16] getobjprop 120 .......................... <the spriteNum of me>
+  [ 18] getparam 0 .............................. <me>
+  [ 20] getobjprop 121 .......................... <the MemberOne of me>
+  [ 22] pushint8 37 ............................. <37>
+  [ 24] set 6 ................................... set the member of sprite the spriteNum of me to the MemberOne of me
+  [ 26] jmp [ 41]
+  [ 29] getparam 0 .............................. <me>
+  [ 31] getobjprop 120 .......................... <the spriteNum of me>
+  [ 33] getparam 0 .............................. <me>
+  [ 35] getobjprop 122 .......................... <the MemberAlt of me>
+  [ 37] pushint8 37 ............................. <37>
+  [ 39] set 6 ................................... set the member of sprite the spriteNum of me to the MemberAlt of me
+  [ 41] ret
+end
+
+on do_SwitchStates me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 119 .......................... <the setting of me>
+  [  4] pushint8 1 .............................. <1>
+  [  6] eq ...................................... <the setting of me = 1>
+  [  7] jmpifz [ 31] ............................ if the setting of me = 1 then / else
+  [ 10] getparam 0 .............................. <me>
+  [ 12] pushint8 2 .............................. <2>
+  [ 14] setobjprop 119 .......................... set the setting of me to 2
+  [ 16] getparam 0 .............................. <me>
+  [ 18] getobjprop 120 .......................... <the spriteNum of me>
+  [ 20] getparam 0 .............................. <me>
+  [ 22] getobjprop 122 .......................... <the MemberAlt of me>
+  [ 24] pushint8 37 ............................. <37>
+  [ 26] set 6 ................................... set the member of sprite the spriteNum of me to the MemberAlt of me
+  [ 28] jmp [ 59]
+  [ 31] getparam 0 .............................. <me>
+  [ 33] getobjprop 119 .......................... <the setting of me>
+  [ 35] pushint8 2 .............................. <2>
+  [ 37] eq ...................................... <the setting of me = 2>
+  [ 38] jmpifz [ 59] ............................ if the setting of me = 2 then
+  [ 41] getparam 0 .............................. <me>
+  [ 43] pushint8 1 .............................. <1>
+  [ 45] setobjprop 119 .......................... set the setting of me to 1
+  [ 47] getparam 0 .............................. <me>
+  [ 49] getobjprop 120 .......................... <the spriteNum of me>
+  [ 51] getparam 0 .............................. <me>
+  [ 53] getobjprop 121 .......................... <the MemberOne of me>
+  [ 55] pushint8 37 ............................. <37>
+  [ 57] set 6 ................................... set the member of sprite the spriteNum of me to the MemberOne of me
+  [ 59] getparam 0 .............................. <me>
+  [ 61] getobjprop 119 .......................... <the setting of me>
+  [ 63] pusharglistnoret 1 ...................... <the setting of me>
+  [ 65] extcall 4 ............................... return the setting of me
+  [ 67] ret
+end
+
+on beginSprite me
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 0 .............................. <me>
+  [  4] getobjprop 120 .......................... <the spriteNum of me>
+  [  6] pushint8 37 ............................. <37>
+  [  8] get 6 ................................... <the member of sprite the spriteNum of me>
+  [ 10] setobjprop 121 .......................... set the MemberOne of me to the member of sprite the spriteNum of me
+  [ 12] getparam 0 .............................. <me>
+  [ 14] getparam 0 .............................. <me>
+  [ 16] getobjprop 123 .......................... <the MemberAltName of me>
+  [ 18] pusharglist 1 ........................... <the MemberAltName of me>
+  [ 20] extcall 124 ............................. <member the MemberAltName of me>
+  [ 22] setobjprop 122 .......................... set the MemberAlt of me to member the MemberAltName of me
+  [ 24] getprop 119 ............................. <setting>
+  [ 26] pushint8 1 .............................. <1>
+  [ 28] eq ...................................... <setting = 1>
+  [ 29] jmpifz [ 43] ............................ if setting = 1 then / else
+  [ 32] getparam 0 .............................. <me>
+  [ 34] pushint8 2 .............................. <2>
+  [ 36] pusharglistnoret 2 ...................... <me, 2>
+  [ 38] localcall 2 ............................. do_SetState(me, 2)
+  [ 40] jmp [ 51]
+  [ 43] getparam 0 .............................. <me>
+  [ 45] pushint8 1 .............................. <1>
+  [ 47] pusharglistnoret 2 ...................... <me, 1>
+  [ 49] localcall 2 ............................. do_SetState(me, 1)
+  [ 51] ret
+end
+
+on getPropertyDescriptionList
+  [  0] getmovieprop 125 ........................ <the currentSpriteNum>
+  [  2] pushzero ................................ <0>
+  [  3] eq ...................................... <the currentSpriteNum = 0>
+  [  4] jmpifz [ 13] ............................ if the currentSpriteNum = 0 then / else
+  [  7] pushzero ................................ <0>
+  [  8] setlocal 0 .............................. set memdefault to 0
+  [ 10] jmp [ 46]
+  [ 13] getmovieprop 125 ........................ <the currentSpriteNum>
+  [ 15] pushint8 37 ............................. <37>
+  [ 17] get 6 ................................... <the member of sprite the currentSpriteNum>
+  [ 19] setlocal 8 .............................. set memref to the member of sprite the currentSpriteNum
+  [ 21] getlocal 8 .............................. <memref>
+  [ 23] getobjprop 126 .......................... <the castLibNum of memref>
+  [ 25] setlocal 16 ............................. set castLibNum to the castLibNum of memref
+  [ 27] getlocal 8 .............................. <memref>
+  [ 29] pusharglist 1 ........................... <memref>
+  [ 31] extcall 124 ............................. <member memref>
+  [ 33] getobjprop 127 .......................... <the memberNum of member memref>
+  [ 35] pushint8 1 .............................. <1>
+  [ 37] add ..................................... <the memberNum of member memref + 1>
+  [ 38] getlocal 16 ............................. <castLibNum>
+  [ 40] pusharglist 2 ........................... <the memberNum of member memref + 1, castLibNum>
+  [ 42] extcall 124 ............................. <member (the memberNum of member memref + 1) of castLib castLibNum>
+  [ 44] setlocal 0 .............................. set memdefault to member (the memberNum of member memref + 1) of castLib castLibNum
+  [ 46] pushsymb 60 ............................. <#name>
+  [ 48] pushsymb 15 ............................. <#comment>
+  [ 50] pushcons 0 .............................. <"Item Name:">
+  [ 52] pushsymb 16 ............................. <#format>
+  [ 54] pushsymb 19 ............................. <#symbol>
+  [ 56] pushsymb 18 ............................. <#default>
+  [ 58] pushsymb 128 ............................ <#twostate1>
+  [ 60] pusharglist 6 ........................... <[#comment: "Item Name:", #format: #symbol, #default: #twostate1]>
+  [ 62] pushproplist ............................ <[#comment: "Item Name:", #format: #symbol, #default: #twostate1]>
+  [ 63] pushsymb 123 ............................ <#MemberAltName>
+  [ 65] pushsymb 15 ............................. <#comment>
+  [ 67] pushcons 8 .............................. <"Alternate Image Name:">
+  [ 69] pushsymb 16 ............................. <#format>
+  [ 71] pushsymb 129 ............................ <#graphic>
+  [ 73] pushsymb 18 ............................. <#default>
+  [ 75] getlocal 0 .............................. <memdefault>
+  [ 77] pusharglist 6 ........................... <[#comment: "Alternate Image Name:", #format: #graphic, #default: memdefault]>
+  [ 79] pushproplist ............................ <[#comment: "Alternate Image Name:", #format: #graphic, #default: memdefault]>
+  [ 80] pushsymb 119 ............................ <#setting>
+  [ 82] pushsymb 15 ............................. <#comment>
+  [ 84] pushcons 16 ............................. <"Initially Toggled:">
+  [ 86] pushsymb 16 ............................. <#format>
+  [ 88] pushsymb 72 ............................. <#boolean>
+  [ 90] pushsymb 18 ............................. <#default>
+  [ 92] pushzero ................................ <0>
+  [ 93] pusharglist 6 ........................... <[#comment: "Initially Toggled:", #format: #boolean, #default: 0]>
+  [ 95] pushproplist ............................ <[#comment: "Initially Toggled:", #format: #boolean, #default: 0]>
+  [ 96] pushsymb 117 ............................ <#GroupName>
+  [ 98] pushsymb 15 ............................. <#comment>
+  [100] pushcons 24 ............................. <"Group Name:">
+  [102] pushsymb 16 ............................. <#format>
+  [104] pushsymb 19 ............................. <#symbol>
+  [106] pushsymb 18 ............................. <#default>
+  [108] pushsymb 130 ............................ <#group1>
+  [110] pusharglist 6 ........................... <[#comment: "Group Name:", #format: #symbol, #default: #group1]>
+  [112] pushproplist ............................ <[#comment: "Group Name:", #format: #symbol, #default: #group1]>
+  [113] pusharglist 8 ........................... <[#name: [#comment: "Item Name:", #format: #symbol, #default: #twostate1], #MemberAltName: [#comment: "Alternate Image Name:", #format: #graphic, #default: memdefault], #setting: [#comment: "Initially Toggled:", #format: #boolean, #default: 0], #GroupName: [#comment: "Group Name:", #format: #symbol, #default: #group1]]>
+  [115] pushproplist ............................ <[#name: [#comment: "Item Name:", #format: #symbol, #default: #twostate1], #MemberAltName: [#comment: "Alternate Image Name:", #format: #graphic, #default: memdefault], #setting: [#comment: "Initially Toggled:", #format: #boolean, #default: 0], #GroupName: [#comment: "Group Name:", #format: #symbol, #default: #group1]]>
+  [116] setlocal 24 ............................. set p_list to [#name: [#comment: "Item Name:", #format: #symbol, #default: #twostate1], #MemberAltName: [#comment: "Alternate Image Name:", #format: #graphic, #default: memdefault], #setting: [#comment: "Initially Toggled:", #format: #boolean, #default: 0], #GroupName: [#comment: "Group Name:", #format: #symbol, #default: #group1]]
+  [118] getlocal 24 ............................. <p_list>
+  [120] pusharglistnoret 1 ...................... <p_list>
+  [122] extcall 4 ............................... return p_list
+  [124] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 32 ............................. <"Switches cast members when the SwitchStates message is received. Switches to a particular state when the SetState message is received. Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. ">
+  [  2] pushcons 40 ............................. <RETURN>
+  [  4] joinstr ................................. <"Switches cast members when the SwitchStates message is received. Switches to a particular state when the SetState message is received. Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. " & RETURN>
+  [  5] pushcons 48 ............................. <"PARAMETERS:">
+  [  7] joinstr ................................. <"Switches cast members when the SwitchStates message is received. Switches to a particular state when the SetState message is received. Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. " & RETURN & "PARAMETERS:">
+  [  8] pushcons 56 ............................. <RETURN>
+  [ 10] joinstr ................................. <"Switches cast members when the SwitchStates message is received. Switches to a particular state when the SetState message is received. Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. " & RETURN & "PARAMETERS:" & RETURN>
+  [ 11] pushcons 64 ............................. <"\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors.">
+  [ 13] joinstr ................................. <"Switches cast members when the SwitchStates message is received. Switches to a particular state when the SetState message is received. Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors.">
+  [ 14] pushcons 72 ............................. <RETURN>
+  [ 16] joinstr ................................. <"Switches cast members when the SwitchStates message is received. Switches to a particular state when the SetState message is received. Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN>
+  [ 17] pushcons 80 ............................. <"\xA5 Alternate Image - number of castmember whose image will replace normal image.  Must be stored in same cast library as Normal castmember.">
+  [ 19] joinstr ................................. <"Switches cast members when the SwitchStates message is received. Switches to a particular state when the SetState message is received. Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 Alternate Image - number of castmember whose image will replace normal image.  Must be stored in same cast library as Normal castmember.">
+  [ 20] pushcons 88 ............................. <RETURN>
+  [ 22] joinstr ................................. <"Switches cast members when the SwitchStates message is received. Switches to a particular state when the SetState message is received. Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 Alternate Image - number of castmember whose image will replace normal image.  Must be stored in same cast library as Normal castmember." & RETURN>
+  [ 23] pushcons 96 ............................. <"\xA5 Initially Toggled - Turn this option on if sprite's current cast member represents the alternate rather than the normal state of the sprite.">
+  [ 25] joinstr ................................. <"Switches cast members when the SwitchStates message is received. Switches to a particular state when the SetState message is received. Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 Alternate Image - number of castmember whose image will replace normal image.  Must be stored in same cast library as Normal castmember." & RETURN & "\xA5 Initially Toggled - Turn this option on if sprite's current cast member represents the alternate rather than the normal state of the sprite.">
+  [ 26] pushcons 104 ............................ <RETURN>
+  [ 28] joinstr ................................. <"Switches cast members when the SwitchStates message is received. Switches to a particular state when the SetState message is received. Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 Alternate Image - number of castmember whose image will replace normal image.  Must be stored in same cast library as Normal castmember." & RETURN & "\xA5 Initially Toggled - Turn this option on if sprite's current cast member represents the alternate rather than the normal state of the sprite." & RETURN>
+  [ 29] pushcons 112 ............................ <"\xA5 Group Name - (optional) Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors.">
+  [ 31] joinstr ................................. <"Switches cast members when the SwitchStates message is received. Switches to a particular state when the SetState message is received. Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 Alternate Image - number of castmember whose image will replace normal image.  Must be stored in same cast library as Normal castmember." & RETURN & "\xA5 Initially Toggled - Turn this option on if sprite's current cast member represents the alternate rather than the normal state of the sprite." & RETURN & "\xA5 Group Name - (optional) Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors.">
+  [ 32] pushcons 120 ............................ <RETURN>
+  [ 34] joinstr ................................. <"Switches cast members when the SwitchStates message is received. Switches to a particular state when the SetState message is received. Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 Alternate Image - number of castmember whose image will replace normal image.  Must be stored in same cast library as Normal castmember." & RETURN & "\xA5 Initially Toggled - Turn this option on if sprite's current cast member represents the alternate rather than the normal state of the sprite." & RETURN & "\xA5 Group Name - (optional) Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN>
+  [ 35] pushcons 128 ............................ <"MESSAGES:">
+  [ 37] joinstr ................................. <"Switches cast members when the SwitchStates message is received. Switches to a particular state when the SetState message is received. Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 Alternate Image - number of castmember whose image will replace normal image.  Must be stored in same cast library as Normal castmember." & RETURN & "\xA5 Initially Toggled - Turn this option on if sprite's current cast member represents the alternate rather than the normal state of the sprite." & RETURN & "\xA5 Group Name - (optional) Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "MESSAGES:">
+  [ 38] pushcons 136 ............................ <RETURN>
+  [ 40] joinstr ................................. <"Switches cast members when the SwitchStates message is received. Switches to a particular state when the SetState message is received. Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 Alternate Image - number of castmember whose image will replace normal image.  Must be stored in same cast library as Normal castmember." & RETURN & "\xA5 Initially Toggled - Turn this option on if sprite's current cast member represents the alternate rather than the normal state of the sprite." & RETURN & "\xA5 Group Name - (optional) Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "MESSAGES:" & RETURN>
+  [ 41] pushcons 144 ............................ <"\xA5 SwitchStates [ID] - Switches the sprite's cast member. ID is the Item Name or Group Name of the sprite. Returns the current state of the sprite, 0 (normal) or 1 (alternate).">
+  [ 43] joinstr ................................. <"Switches cast members when the SwitchStates message is received. Switches to a particular state when the SetState message is received. Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 Alternate Image - number of castmember whose image will replace normal image.  Must be stored in same cast library as Normal castmember." & RETURN & "\xA5 Initially Toggled - Turn this option on if sprite's current cast member represents the alternate rather than the normal state of the sprite." & RETURN & "\xA5 Group Name - (optional) Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "MESSAGES:" & RETURN & "\xA5 SwitchStates [ID] - Switches the sprite's cast member. ID is the Item Name or Group Name of the sprite. Returns the current state of the sprite, 0 (normal) or 1 (alternate).">
+  [ 44] pushcons 152 ............................ <RETURN>
+  [ 46] joinstr ................................. <"Switches cast members when the SwitchStates message is received. Switches to a particular state when the SetState message is received. Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 Alternate Image - number of castmember whose image will replace normal image.  Must be stored in same cast library as Normal castmember." & RETURN & "\xA5 Initially Toggled - Turn this option on if sprite's current cast member represents the alternate rather than the normal state of the sprite." & RETURN & "\xA5 Group Name - (optional) Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "MESSAGES:" & RETURN & "\xA5 SwitchStates [ID] - Switches the sprite's cast member. ID is the Item Name or Group Name of the sprite. Returns the current state of the sprite, 0 (normal) or 1 (alternate)." & RETURN>
+  [ 47] pushcons 160 ............................ <"\xA5 SetState {0 or 1}, [ID] - Sets the sprite to state 0 (normal) or 1 (alternate). ID is the Item Name or Group Name of the sprite. If the ID is omitted any sprite receiving the message will SetState.">
+  [ 49] joinstr ................................. <"Switches cast members when the SwitchStates message is received. Switches to a particular state when the SetState message is received. Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 Alternate Image - number of castmember whose image will replace normal image.  Must be stored in same cast library as Normal castmember." & RETURN & "\xA5 Initially Toggled - Turn this option on if sprite's current cast member represents the alternate rather than the normal state of the sprite." & RETURN & "\xA5 Group Name - (optional) Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "MESSAGES:" & RETURN & "\xA5 SwitchStates [ID] - Switches the sprite's cast member. ID is the Item Name or Group Name of the sprite. Returns the current state of the sprite, 0 (normal) or 1 (alternate)." & RETURN & "\xA5 SetState {0 or 1}, [ID] - Sets the sprite to state 0 (normal) or 1 (alternate). ID is the Item Name or Group Name of the sprite. If the ID is omitted any sprite receiving the message will SetState.">
+  [ 50] pusharglistnoret 1 ...................... <"Switches cast members when the SwitchStates message is received. Switches to a particular state when the SetState message is received. Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 Alternate Image - number of castmember whose image will replace normal image.  Must be stored in same cast library as Normal castmember." & RETURN & "\xA5 Initially Toggled - Turn this option on if sprite's current cast member represents the alternate rather than the normal state of the sprite." & RETURN & "\xA5 Group Name - (optional) Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "MESSAGES:" & RETURN & "\xA5 SwitchStates [ID] - Switches the sprite's cast member. ID is the Item Name or Group Name of the sprite. Returns the current state of the sprite, 0 (normal) or 1 (alternate)." & RETURN & "\xA5 SetState {0 or 1}, [ID] - Sets the sprite to state 0 (normal) or 1 (alternate). ID is the Item Name or Group Name of the sprite. If the ID is omitted any sprite receiving the message will SetState.">
+  [ 52] extcall 4 ............................... return "Switches cast members when the SwitchStates message is received. Switches to a particular state when the SetState message is received. Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 Alternate Image - number of castmember whose image will replace normal image.  Must be stored in same cast library as Normal castmember." & RETURN & "\xA5 Initially Toggled - Turn this option on if sprite's current cast member represents the alternate rather than the normal state of the sprite." & RETURN & "\xA5 Group Name - (optional) Enter a Group Name to include the current sprite in a group of sprites that respond to the same message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "MESSAGES:" & RETURN & "\xA5 SwitchStates [ID] - Switches the sprite's cast member. ID is the Item Name or Group Name of the sprite. Returns the current state of the sprite, 0 (normal) or 1 (alternate)." & RETURN & "\xA5 SetState {0 or 1}, [ID] - Sets the sprite to state 0 (normal) or 1 (alternate). ID is the Item Name or Group Name of the sprite. If the ID is omitted any sprite receiving the message will SetState."
+  [ 54] ret
+end
+
+on getAssocMembers
+  [  0] getprop 123 ............................. <MemberAltName>
+  [  2] pusharglist 1 ........................... <[MemberAltName]>
+  [  4] pushlist ................................ <[MemberAltName]>
+  [  5] setlocal 0 .............................. set myPropList to [MemberAltName]
+  [  7] getlocal 0 .............................. <myPropList>
+  [  9] pusharglistnoret 1 ...................... <myPropList>
+  [ 11] extcall 4 ............................... return myPropList
+  [ 13] ret
+end

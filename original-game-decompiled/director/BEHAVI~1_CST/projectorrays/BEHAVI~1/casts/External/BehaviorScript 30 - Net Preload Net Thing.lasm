@@ -1,0 +1,304 @@
+property pListURLs, pDebug, pAutoLoad, pURL, pInitializeDone, pWaitingList, pDispatchedListURL, pDispatchedListNetID
+
+on getPropertyDescriptionList
+  [  0] pusharglist 0 ........................... <[:]>
+  [  2] pushproplist ............................ <[:]>
+  [  3] setlocal 0 .............................. set description to [:]
+  [  5] getlocal 0 .............................. <description>
+  [  7] pushsymb 212 ............................ <#pListURLs>
+  [  9] pushsymb 18 ............................. <#default>
+  [ 11] pushint8 1 .............................. <1>
+  [ 13] pusharglist 1 ........................... <1>
+  [ 15] extcall 124 ............................. <member 1>
+  [ 17] pushsymb 16 ............................. <#format>
+  [ 19] pushsymb 213 ............................ <#field>
+  [ 21] pushsymb 15 ............................. <#comment>
+  [ 23] pushcons 0 .............................. <"Member name of URL list:">
+  [ 25] pusharglist 6 ........................... <[#default: member 1, #format: #field, #comment: "Member name of URL list:"]>
+  [ 27] pushproplist ............................ <[#default: member 1, #format: #field, #comment: "Member name of URL list:"]>
+  [ 28] pusharglistnoret 3 ...................... <description, #pListURLs, [#default: member 1, #format: #field, #comment: "Member name of URL list:"]>
+  [ 30] extcall 211 ............................. addProp(description, #pListURLs, [#default: member 1, #format: #field, #comment: "Member name of URL list:"])
+  [ 32] getlocal 0 .............................. <description>
+  [ 34] pushsymb 214 ............................ <#pDebug>
+  [ 36] pushsymb 18 ............................. <#default>
+  [ 38] pushzero ................................ <0>
+  [ 39] pushsymb 16 ............................. <#format>
+  [ 41] pushsymb 72 ............................. <#boolean>
+  [ 43] pushsymb 15 ............................. <#comment>
+  [ 45] pushcons 8 .............................. <"Debug:">
+  [ 47] pusharglist 6 ........................... <[#default: 0, #format: #boolean, #comment: "Debug:"]>
+  [ 49] pushproplist ............................ <[#default: 0, #format: #boolean, #comment: "Debug:"]>
+  [ 50] pusharglistnoret 3 ...................... <description, #pDebug, [#default: 0, #format: #boolean, #comment: "Debug:"]>
+  [ 52] extcall 211 ............................. addProp(description, #pDebug, [#default: 0, #format: #boolean, #comment: "Debug:"])
+  [ 54] getlocal 0 .............................. <description>
+  [ 56] pushsymb 215 ............................ <#pAutoLoad>
+  [ 58] pushsymb 18 ............................. <#default>
+  [ 60] pushsymb 216 ............................ <#AutoLoad>
+  [ 62] pushsymb 16 ............................. <#format>
+  [ 64] pushsymb 19 ............................. <#symbol>
+  [ 66] pushsymb 15 ............................. <#comment>
+  [ 68] pushcons 16 ............................. <"AutoLoad URL:">
+  [ 70] pushsymb 20 ............................. <#range>
+  [ 72] pushsymb 216 ............................ <#AutoLoad>
+  [ 74] pushsymb 217 ............................ <#Manual>
+  [ 76] pusharglist 2 ........................... <[#AutoLoad, #Manual]>
+  [ 78] pushlist ................................ <[#AutoLoad, #Manual]>
+  [ 79] pusharglist 8 ........................... <[#default: #AutoLoad, #format: #symbol, #comment: "AutoLoad URL:", #range: [#AutoLoad, #Manual]]>
+  [ 81] pushproplist ............................ <[#default: #AutoLoad, #format: #symbol, #comment: "AutoLoad URL:", #range: [#AutoLoad, #Manual]]>
+  [ 82] pusharglistnoret 3 ...................... <description, #pAutoLoad, [#default: #AutoLoad, #format: #symbol, #comment: "AutoLoad URL:", #range: [#AutoLoad, #Manual]]>
+  [ 84] extcall 211 ............................. addProp(description, #pAutoLoad, [#default: #AutoLoad, #format: #symbol, #comment: "AutoLoad URL:", #range: [#AutoLoad, #Manual]])
+  [ 86] getlocal 0 .............................. <description>
+  [ 88] pushsymb 195 ............................ <#pURL>
+  [ 90] pushsymb 18 ............................. <#default>
+  [ 92] pushcons 24 ............................. <"http://">
+  [ 94] pushsymb 16 ............................. <#format>
+  [ 96] pushsymb 35 ............................. <#string>
+  [ 98] pushsymb 15 ............................. <#comment>
+  [100] pushcons 32 ............................. <"Target URL for AutoLoad:">
+  [102] pusharglist 6 ........................... <[#default: "http://", #format: #string, #comment: "Target URL for AutoLoad:"]>
+  [104] pushproplist ............................ <[#default: "http://", #format: #string, #comment: "Target URL for AutoLoad:"]>
+  [105] pusharglistnoret 3 ...................... <description, #pURL, [#default: "http://", #format: #string, #comment: "Target URL for AutoLoad:"]>
+  [107] extcall 211 ............................. addProp(description, #pURL, [#default: "http://", #format: #string, #comment: "Target URL for AutoLoad:"])
+  [109] getlocal 0 .............................. <description>
+  [111] pusharglistnoret 1 ...................... <description>
+  [113] extcall 4 ............................... return description
+  [115] ret
+end
+
+on beginSprite me
+  [  0] pushzero ................................ <0>
+  [  1] setprop 219 ............................. set pInitializeDone to 0
+  [  3] ret
+end
+
+on exitFrame me
+  [  0] getprop 219 ............................. <pInitializeDone>
+  [  2] not ..................................... <not pInitializeDone>
+  [  3] pushint8 1 .............................. <1>
+  [  5] eq ...................................... <not pInitializeDone = 1>
+  [  6] jmpifz [ 23] ............................ if not pInitializeDone = 1 then
+  [  9] pusharglistnoret 0 ...................... <>
+  [ 11] localcall 3 ............................. InitializeNetList()
+  [ 13] pushint8 4 .............................. <4>
+  [ 15] pusharglistnoret 1 ...................... <4>
+  [ 17] extcall 196 ............................. cursor(4)
+  [ 19] pushint8 1 .............................. <1>
+  [ 21] setprop 219 ............................. set pInitializeDone to 1
+  [ 23] pusharglist 0 ........................... <>
+  [ 25] localcall 4 ............................. <NetDoneLIst()>
+  [ 27] pushzero ................................ <0>
+  [ 28] gt ...................................... <NetDoneLIst() > 0>
+  [ 29] jmpifz [ 43] ............................ if NetDoneLIst() > 0 then / else
+  [ 32] pusharglist 0 ........................... <>
+  [ 34] thebuiltin 2 ............................ <the frame>
+  [ 36] pusharglistnoret 1 ...................... <the frame>
+  [ 38] extcall 3 ............................... go(the frame)
+  [ 40] jmp [ 76]
+  [ 43] getprop 215 ............................. <pAutoLoad>
+  [ 45] pushint8 1 .............................. <1>
+  [ 47] eq ...................................... <pAutoLoad = 1>
+  [ 48] jmpifz [ 65] ............................ if pAutoLoad = 1 then / else
+  [ 51] pushzero ................................ <0>
+  [ 52] pusharglistnoret 1 ...................... <0>
+  [ 54] extcall 196 ............................. cursor(0)
+  [ 56] getprop 195 ............................. <pURL>
+  [ 58] pusharglistnoret 1 ...................... <pURL>
+  [ 60] extcall 37 .............................. gotoNetPage(pURL)
+  [ 62] jmp [ 76]
+  [ 65] pushcons 40 ............................. <"done">
+  [ 67] pusharglistnoret 1 ...................... <"done">
+  [ 69] extcall 3 ............................... go("done")
+  [ 71] pushzero ................................ <0>
+  [ 72] pusharglistnoret 1 ...................... <0>
+  [ 74] extcall 196 ............................. cursor(0)
+  [ 76] ret
+end
+
+on InitializeNetList me
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] setprop 220 ............................. set pWaitingList to []
+  [  5] pusharglist 0 ........................... <[]>
+  [  7] pushlist ................................ <[]>
+  [  8] setprop 221 ............................. set pDispatchedListURL to []
+  [ 10] pusharglist 0 ........................... <[]>
+  [ 12] pushlist ................................ <[]>
+  [ 13] setprop 222 ............................. set pDispatchedListNetID to []
+  [ 15] pushint8 1 .............................. <1>
+  [ 17] setlocal 0
+  [ 19] getlocal 0
+  [ 21] getprop 212 ............................. <pListURLs>
+  [ 23] pusharglist 1 ........................... <pListURLs>
+  [ 25] extcall 124 ............................. <member pListURLs>
+  [ 27] getobjprop 223 .......................... <the lineCount of member pListURLs>
+  [ 29] lteq
+  [ 30] jmpifz [ 66] ............................ repeat with i = 1 to the lineCount of member pListURLs
+  [ 33] pushzero ................................ <0>
+  [ 34] pushzero ................................ <0>
+  [ 35] pushzero ................................ <0>
+  [ 36] pushzero ................................ <0>
+  [ 37] pushzero ................................ <0>
+  [ 38] pushzero ................................ <0>
+  [ 39] getlocal 0 .............................. <i>
+  [ 41] pushzero ................................ <0>
+  [ 42] getprop 212 ............................. <pListURLs>
+  [ 44] pushzero ................................ <0>
+  [ 45] getfield ................................ <field pListURLs>
+  [ 46] getchunk ................................ <line i of (field pListURLs)>
+  [ 47] setlocal 8 .............................. set theLine to line i of (field pListURLs)
+  [ 49] getprop 220 ............................. <pWaitingList>
+  [ 51] getlocal 8 .............................. <theLine>
+  [ 53] pusharglistnoret 2 ...................... <pWaitingList, theLine>
+  [ 55] extcall 224 ............................. append(pWaitingList, theLine)
+  [ 57] pushint8 1
+  [ 59] getlocal 0
+  [ 61] add
+  [ 62] setlocal 0
+  [ 64] endrepeat [ 19]
+  [ 66] getprop 214 ............................. <pDebug>
+  [ 68] pushint8 1 .............................. <1>
+  [ 70] eq ...................................... <pDebug = 1>
+  [ 71] jmpifz [ 89] ............................ if pDebug = 1 then
+  [ 74] pushcons 48 ............................. <"List of assets to preload">
+  [ 76] pushcons 56 ............................. <RETURN>
+  [ 78] joinstr ................................. <"List of assets to preload" & RETURN>
+  [ 79] getprop 220 ............................. <pWaitingList>
+  [ 81] joinstr ................................. <"List of assets to preload" & RETURN & pWaitingList>
+  [ 82] pushcons 64 ............................. <RETURN>
+  [ 84] joinstr ................................. <"List of assets to preload" & RETURN & pWaitingList & RETURN>
+  [ 85] pusharglistnoret 1 ...................... <"List of assets to preload" & RETURN & pWaitingList & RETURN>
+  [ 87] extcall 202 ............................. put "List of assets to preload" & RETURN & pWaitingList & RETURN
+  [ 89] ret
+end
+
+on NetDoneLIst me
+  [  0] pushint8 1 .............................. <1>
+  [  2] setlocal 0
+  [  4] getlocal 0
+  [  6] getprop 221 ............................. <pDispatchedListURL>
+  [  8] pusharglist 1 ........................... <pDispatchedListURL>
+  [ 10] extcall 58 .............................. <count(pDispatchedListURL)>
+  [ 12] lteq
+  [ 13] jmpifz [ 79] ............................ repeat with iListasset = 1 to count(pDispatchedListURL)
+  [ 16] getprop 222 ............................. <pDispatchedListNetID>
+  [ 18] getlocal 0 .............................. <iListasset>
+  [ 20] pusharglist 2 ........................... <pDispatchedListNetID, iListasset>
+  [ 22] extcall 59 .............................. <getAt(pDispatchedListNetID, iListasset)>
+  [ 24] pusharglist 1 ........................... <getAt(pDispatchedListNetID, iListasset)>
+  [ 26] extcall 178 ............................. <netDone(getAt(pDispatchedListNetID, iListasset))>
+  [ 28] jmpifz [ 70] ............................ if netDone(getAt(pDispatchedListNetID, iListasset)) then
+  [ 31] getprop 214 ............................. <pDebug>
+  [ 33] pushint8 1 .............................. <1>
+  [ 35] eq ...................................... <pDebug = 1>
+  [ 36] jmpifz [ 54] ............................ if pDebug = 1 then
+  [ 39] pushcons 72 ............................. <"Asset Received:">
+  [ 41] getprop 221 ............................. <pDispatchedListURL>
+  [ 43] getlocal 0 .............................. <iListasset>
+  [ 45] pusharglist 2 ........................... <pDispatchedListURL, iListasset>
+  [ 47] extcall 59 .............................. <getAt(pDispatchedListURL, iListasset)>
+  [ 49] joinstr ................................. <"Asset Received:" & getAt(pDispatchedListURL, iListasset)>
+  [ 50] pusharglistnoret 1 ...................... <"Asset Received:" & getAt(pDispatchedListURL, iListasset)>
+  [ 52] extcall 202 ............................. put "Asset Received:" & getAt(pDispatchedListURL, iListasset)
+  [ 54] getprop 221 ............................. <pDispatchedListURL>
+  [ 56] getlocal 0 .............................. <iListasset>
+  [ 58] pusharglistnoret 2 ...................... <pDispatchedListURL, iListasset>
+  [ 60] extcall 226 ............................. deleteAt(pDispatchedListURL, iListasset)
+  [ 62] getprop 222 ............................. <pDispatchedListNetID>
+  [ 64] getlocal 0 .............................. <iListasset>
+  [ 66] pusharglistnoret 2 ...................... <pDispatchedListNetID, iListasset>
+  [ 68] extcall 226 ............................. deleteAt(pDispatchedListNetID, iListasset)
+  [ 70] pushint8 1
+  [ 72] getlocal 0
+  [ 74] add
+  [ 75] setlocal 0
+  [ 77] endrepeat [  4]
+  [ 79] getprop 220 ............................. <pWaitingList>
+  [ 81] pusharglist 1 ........................... <pWaitingList>
+  [ 83] extcall 58 .............................. <count(pWaitingList)>
+  [ 85] pushint8 4 .............................. <4>
+  [ 87] getprop 221 ............................. <pDispatchedListURL>
+  [ 89] pusharglist 1 ........................... <pDispatchedListURL>
+  [ 91] extcall 58 .............................. <count(pDispatchedListURL)>
+  [ 93] sub ..................................... <4 - count(pDispatchedListURL)>
+  [ 94] pusharglist 2 ........................... <count(pWaitingList), 4 - count(pDispatchedListURL)>
+  [ 96] extcall 227 ............................. <min(count(pWaitingList), 4 - count(pDispatchedListURL))>
+  [ 98] setlocal 8 .............................. set iCOuntDispatch to min(count(pWaitingList), 4 - count(pDispatchedListURL))
+  [100] pushint8 1 .............................. <1>
+  [102] setlocal 16
+  [104] getlocal 16
+  [106] getlocal 8 .............................. <iCOuntDispatch>
+  [108] lteq
+  [109] jmpifz [185] ............................ repeat with iFreeSpot = 1 to iCOuntDispatch
+  [112] getprop 220 ............................. <pWaitingList>
+  [114] pushint8 1 .............................. <1>
+  [116] pusharglist 2 ........................... <pWaitingList, 1>
+  [118] extcall 59 .............................. <getAt(pWaitingList, 1)>
+  [120] setlocal 24 ............................. set getMe to getAt(pWaitingList, 1)
+  [122] getprop 214 ............................. <pDebug>
+  [124] pushint8 1 .............................. <1>
+  [126] eq ...................................... <pDebug = 1>
+  [127] jmpifz [138] ............................ if pDebug = 1 then
+  [130] pushcons 80 ............................. <"Asset Preloading">
+  [132] getlocal 24 ............................. <getMe>
+  [134] pusharglistnoret 2 ...................... <"Asset Preloading", getMe>
+  [136] extcall 202 ............................. put "Asset Preloading", getMe
+  [138] getlocal 24 ............................. <getMe>
+  [140] pusharglistnoret 1 ...................... <getMe>
+  [142] extcall 177 ............................. preloadNetThing(getMe)
+  [144] getprop 221 ............................. <pDispatchedListURL>
+  [146] getprop 220 ............................. <pWaitingList>
+  [148] pushint8 1 .............................. <1>
+  [150] pusharglist 2 ........................... <pWaitingList, 1>
+  [152] extcall 59 .............................. <getAt(pWaitingList, 1)>
+  [154] pusharglistnoret 2 ...................... <pDispatchedListURL, getAt(pWaitingList, 1)>
+  [156] extcall 224 ............................. append(pDispatchedListURL, getAt(pWaitingList, 1))
+  [158] getprop 222 ............................. <pDispatchedListNetID>
+  [160] pusharglist 0 ........................... <>
+  [162] extcall 228 ............................. <getLatestNetID()>
+  [164] pusharglistnoret 2 ...................... <pDispatchedListNetID, getLatestNetID()>
+  [166] extcall 224 ............................. append(pDispatchedListNetID, getLatestNetID())
+  [168] getprop 220 ............................. <pWaitingList>
+  [170] pushint8 1 .............................. <1>
+  [172] pusharglistnoret 2 ...................... <pWaitingList, 1>
+  [174] extcall 226 ............................. deleteAt(pWaitingList, 1)
+  [176] pushint8 1
+  [178] getlocal 16
+  [180] add
+  [181] setlocal 16
+  [183] endrepeat [104]
+  [185] getprop 221 ............................. <pDispatchedListURL>
+  [187] pusharglist 1 ........................... <pDispatchedListURL>
+  [189] extcall 58 .............................. <count(pDispatchedListURL)>
+  [191] getprop 220 ............................. <pWaitingList>
+  [193] pusharglist 1 ........................... <pWaitingList>
+  [195] extcall 58 .............................. <count(pWaitingList)>
+  [197] add ..................................... <count(pDispatchedListURL) + count(pWaitingList)>
+  [198] setlocal 32 ............................. set netDoneListCount to count(pDispatchedListURL) + count(pWaitingList)
+  [200] getprop 214 ............................. <pDebug>
+  [202] pushint8 1 .............................. <1>
+  [204] eq ...................................... <pDebug = 1>
+  [205] jmpifz [216] ............................ if pDebug = 1 then
+  [208] pushcons 88 ............................. <"Assets remaining to process:">
+  [210] getlocal 32 ............................. <netDoneListCount>
+  [212] pusharglistnoret 2 ...................... <"Assets remaining to process:", netDoneListCount>
+  [214] extcall 202 ............................. put "Assets remaining to process:", netDoneListCount
+  [216] getlocal 32 ............................. <netDoneListCount>
+  [218] pusharglistnoret 1 ...................... <netDoneListCount>
+  [220] extcall 4 ............................... return netDoneListCount
+  [222] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 96 ............................. <"Preloads a file from the internet to the disk cache so it can be used later without a download delay. Loads the file while the current movie continues playing. After an item is preloaded, it can be displayed immediately because it is taken from the local browser\xD5s cache rather than from the network. ">
+  [  2] pushcons 104 ............................ <RETURN>
+  [  4] joinstr ................................. <"Preloads a file from the internet to the disk cache so it can be used later without a download delay. Loads the file while the current movie continues playing. After an item is preloaded, it can be displayed immediately because it is taken from the local browser\xD5s cache rather than from the network. " & RETURN>
+  [  5] pushcons 112 ............................ <"PARAMETERS:">
+  [  7] joinstr ................................. <"Preloads a file from the internet to the disk cache so it can be used later without a download delay. Loads the file while the current movie continues playing. After an item is preloaded, it can be displayed immediately because it is taken from the local browser\xD5s cache rather than from the network. " & RETURN & "PARAMETERS:">
+  [  8] pushcons 120 ............................ <RETURN>
+  [ 10] joinstr ................................. <"Preloads a file from the internet to the disk cache so it can be used later without a download delay. Loads the file while the current movie continues playing. After an item is preloaded, it can be displayed immediately because it is taken from the local browser\xD5s cache rather than from the network. " & RETURN & "PARAMETERS:" & RETURN>
+  [ 11] pushcons 128 ............................ <"\xA5 Channel Number of Field - this is the field that will contain the list">
+  [ 13] joinstr ................................. <"Preloads a file from the internet to the disk cache so it can be used later without a download delay. Loads the file while the current movie continues playing. After an item is preloaded, it can be displayed immediately because it is taken from the local browser\xD5s cache rather than from the network. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Channel Number of Field - this is the field that will contain the list">
+  [ 14] pusharglistnoret 1 ...................... <"Preloads a file from the internet to the disk cache so it can be used later without a download delay. Loads the file while the current movie continues playing. After an item is preloaded, it can be displayed immediately because it is taken from the local browser\xD5s cache rather than from the network. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Channel Number of Field - this is the field that will contain the list">
+  [ 16] extcall 4 ............................... return "Preloads a file from the internet to the disk cache so it can be used later without a download delay. Loads the file while the current movie continues playing. After an item is preloaded, it can be displayed immediately because it is taken from the local browser\xD5s cache rather than from the network. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Channel Number of Field - this is the field that will contain the list"
+  [ 18] ret
+end

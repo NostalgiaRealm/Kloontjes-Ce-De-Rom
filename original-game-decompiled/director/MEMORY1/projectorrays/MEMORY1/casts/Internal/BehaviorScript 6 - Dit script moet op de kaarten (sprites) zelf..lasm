@@ -1,0 +1,8 @@
+on mouseDown
+  [  0] pushcons 0 .............................. <"flip cards">
+  [  2] pusharglist 0 ........................... <>
+  [  4] thebuiltin 45 ........................... <the clickOn>
+  [  6] pusharglistnoret 2 ...................... <"flip cards", the clickOn>
+  [  8] extcall 0 ............................... Set_Memory_Double("flip cards", the clickOn)
+  [ 10] ret
+end

@@ -1,0 +1,582 @@
+address,length,type,value,referenced_from_functions
+10026e18,7,string,AfxWnd,1001414f;1001ef9c
+10026e20,14,string,AfxControlBar,1001ef9c
+10026e30,12,string,AfxMDIFrame,1001ef9c
+10026e40,15,string,AfxFrameOrView,10018579;1001a7c2;1001ef9c
+100284b8,9,string,combobox,1001824d
+10028528,9,string,Software,1001ed2b
+10028538,20,string,Recent File List,
+10028558,9,string,Settings,1001ff65
+10028568,13,string,PreviewPages,1001ff65
+1002a008,9,string,msgTable,100021c0
+1002a014,23,string,XtraLoadControlOptions,100021c0;10008cf0
+1002a02c,6,string,Arial,10002360;10003870
+1002a040,20,string,.PAVCException@@,
+1002a054,12,string,macTEStyles,10004bd0
+1002a060,12,string,moaTEStyles,10004bd0
+1002a06c,11,string,textStyles,10004bd0
+1002a078,10,string,moaHandle,10004bd0
+1002a08c,7,string,winDIB,10004bd0
+1002a094,6,string,Image,10004bd0
+1002a09c,6,string,value,10004e30
+1002a0a4,24,string,the member of sprite ,10004e30
+1002a0c4,12,string,PrintOMatic,100050d0
+1002a0f0,18,string,CPrinterException,1002a0d8
+1002a140,16,string,.PAVCObject@@,
+1002a198,24,string,.PAVCPrinterException@@,
+1002a1f8,11,string,PreviewWin,10006e80
+1002a204,15,string,Preview Window,10007350
+1002a214,11,string,folderName,10007ab0
+1002a240,8,string,command,10008cf0;10008fa0
+1002a248,14,string,alwaysEnabled,10008cf0
+1002a258,22,string,displayCategoryString,10008cf0
+1002a270,18,string,displayNameString,10008cf0
+1002a2a0,15,string,CPictException,1002a288
+1002a2b8,24,string,.PAVCMemoryException@@,
+1002a338,8,string,CObject,1002a320
+1002a358,8,string,CObList,1002a340
+1002a360,8,string,"[open(""",10018b08
+1002a388,8,string,CDialog,1002a370
+1002a3b0,14,string,AfxOldWndProc,10013b4f
+1002a3c0,16,string,Afx:%x:%x:%x:%x,1001460b
+1002a3d0,7,string,Afx:%x,1001460b
+1002a3e0,24,string,.PAVCUserException@@,
+1002a418,11,string,CCmdTarget,1002a400
+1002a4b8,11,string,CScrollBar,1002a4a0
+1002a4c4,6,string,CEdit,1002a488
+1002a4cc,10,string,CComboBox,1002a470
+1002a4d8,9,string,CListBox,1002a458
+1002a4e4,8,string,CButton,1002a440
+1002a4ec,8,string,CStatic,1002a428
+1002a4f4,7,string,STATIC,10019f43
+1002a640,9,string,CPalette,1002a608
+1002a64c,8,string,CBitmap,1002a5f0
+1002a654,6,string,CFont,1002a5d8
+1002a65c,7,string,CBrush,1002a5c0
+1002a66c,11,string,CGdiObject,1002a590
+1002a678,9,string,CPaintDC,1002a578
+1002a684,10,string,CWindowDC,1002a560
+1002a690,10,string,CClientDC,1002a548
+1002a6a0,15,string,CUserException,1002a518
+1002a6b0,19,string,CResourceException,1002a500
+1002a6d0,28,string,.PAVCResourceException@@,
+1002a780,23,string,CNotSupportedException,1002a768
+1002a798,17,string,CMemoryException,1002a750
+1002a7ac,11,string,CException,1002a738
+1002a7c0,32,string,.PAVCNotSupportedException@@,
+1002a848,8,string,CWinApp,1002a830
+1002a868,11,string,CWinThread,1002a850
+1002a890,13,string,CPrintDialog,1002a878
+1002a8a0,20,string,commdlg_SetRGBColor,100118ef
+1002a8b4,13,string,commdlg_help,100118ef
+1002a8c4,16,string,commdlg_ColorOK,100118ef
+1002a8d4,19,string,commdlg_FileNameOK,100118ef
+1002a8e8,23,string,commdlg_ShareViolation,100118ef
+1002a900,27,string,commdlg_LBSelChangedNotify,100118ef
+1002a938,6,string,CFile,1002a920
+1002a958,9,string,CPtrList,1002a940
+1002a964,14,string,GetScrollInfo,1001e58c
+1002a974,14,string,SetScrollInfo,1001e58c
+1002a984,11,string,USER32.DLL,1001e58c
+1002a9e8,12,string,CControlBar,1002a9d0
+1002a9f4,6,string,CView,1002a9b8
+1002a9fc,10,string,CFrameWnd,1002a9a0
+1002aa28,13,string,CMapPtrToPtr,1002aa10
+1002aa50,6,string,CMenu,1002aa38
+1002aa78,15,string,CFileException,1002aa60
+1002aaa0,18,string,CArchiveException,1002aa88
+1002aac0,24,string,.PAVCArchiveException@@,
+1002ab38,10,string,CPtrArray,1002ab20
+1002ab60,10,string,CEditView,1002ab48
+1002ab6c,20,string,commdlg_FindReplace,1001c06d
+1002aba0,13,string,CSplitterWnd,1002ab88
+1002abc8,11,string,CUIntArray,1002abb0
+1002abf0,19,string,CFindReplaceDialog,1002abd8
+1002ac20,10,string,CDocument,1002ac08
+1002ac48,12,string,CFileDialog,1002ac30
+1002b7b0,13,string,kernel32.dll,1000e025
+1002b7c0,15,string,GetStringTypeW,1000e025
+1002b7d4,15,string,GetStringTypeA,1000e025
+1002be18,40,string,"R6002
+- floating point not loaded
+",
+1002be40,42,string,"R6008
+- not enough space for arguments
+",1000e6cd;1002c014
+1002be6c,44,string,"R6009
+- not enough space for environment
+",1000e6cd;1002c01c
+1002be98,36,string,"
+abnormal program termination
+",
+1002bebc,44,string,"R6016
+- not enough space for thread data
+",
+1002bee8,48,string,"R6017
+- unexpected multithread lock error
+",
+1002bf18,36,string,"R6018
+- unexpected heap error
+",
+1002bf3c,44,string,"R6019
+- unable to open console device
+",
+1002bf68,52,string,"R6024
+- not enough space for _onexit/atexit table",
+1002bf9c,40,string,"R6025
+- pure virtual function call
+",
+1002bfc4,16,string,"DOMAIN error
+",
+1002bfd4,16,string,"SING error
+",
+1002bfe4,16,string,"TLOSS error
+",
+1002bff8,16,string,runtime error ,
+1002c088,44,string,"_ValidateRead( %p, %d ): Invalid Pointer!",
+1002c0b4,44,string,"_ValidateWrite( %p, %d ): Invalid Pointer!",
+1002c0e0,52,string,_ValidateExecute( %p ): Invalid Function Address!,
+1002c1d8,13,string,kernel32.dll,1000ed82
+1002c1e8,13,string,LCMapStringW,1000ed82
+1002c1fc,13,string,LCMapStringA,1000ed82
+1002d85e,11,TerminatedCString,GlobalFree,
+1002d86c,13,TerminatedCString,GlobalUnlock,
+1002d87c,11,TerminatedCString,GlobalLock,
+1002d88a,12,TerminatedCString,GlobalAlloc,
+1002d898,21,TerminatedCString,LeaveCriticalSection,
+1002d8b0,21,TerminatedCString,EnterCriticalSection,
+1002d8c8,9,TerminatedCString,lstrlenA,
+1002d8d4,20,TerminatedCString,WideCharToMultiByte,
+1002d8ea,20,TerminatedCString,MultiByteToWideChar,
+1002d900,15,TerminatedCString,GlobalAddAtomA,
+1002d912,19,TerminatedCString,GetCurrentThreadId,
+1002d928,9,TerminatedCString,lstrcatA,
+1002d934,13,TerminatedCString,FreeResource,
+1002d944,13,TerminatedCString,LockResource,
+1002d954,13,TerminatedCString,LoadResource,
+1002d964,7,TerminatedCString,MulDiv,
+1002d96e,17,TerminatedCString,GetCurrentThread,
+1002d982,17,TerminatedCString,GlobalDeleteAtom,
+1002d996,12,TerminatedCString,TlsSetValue,
+1002d9a4,12,TerminatedCString,CloseHandle,
+1002d9b2,13,TerminatedCString,GetLastError,
+1002d9c2,10,TerminatedCString,WriteFile,
+1002d9ce,15,TerminatedCString,SetFilePointer,
+1002d9e0,17,TerminatedCString,FlushFileBuffers,
+1002d9f4,22,TerminatedCString,GetVolumeInformationA,
+1002da0c,17,TerminatedCString,GetFullPathNameA,
+1002da20,10,TerminatedCString,lstrcmpiA,
+1002da2c,9,TerminatedCString,lstrcmpA,
+1002da38,15,TerminatedCString,GetProcAddress,
+1002da4a,17,TerminatedCString,GetModuleHandleA,
+1002da5e,11,TerminatedCString,GetVersion,
+1002da6c,26,TerminatedCString,InitializeCriticalSection,
+1002da88,22,TerminatedCString,DeleteCriticalSection,
+1002daa0,11,TerminatedCString,LocalAlloc,
+1002daae,10,TerminatedCString,LocalFree,
+1002daba,12,TerminatedCString,TlsGetValue,
+1002dac8,19,TerminatedCString,GlobalGetAtomNameA,
+1002dade,9,TerminatedCString,lstrcpyA,
+1002daea,14,TerminatedCString,FindResourceA,
+1002dafa,9,TerminatedCString,TlsAlloc,
+1002db06,8,TerminatedCString,TlsFree,
+1002db10,27,TerminatedCString,WritePrivateProfileStringA,
+1002db2e,12,TerminatedCString,LocalUnlock,
+1002db3c,10,TerminatedCString,LocalLock,
+1002db48,19,TerminatedCString,GetModuleFileNameA,
+1002db5e,10,TerminatedCString,RtlUnwind,
+1002db6a,15,TerminatedCString,RaiseException,
+1002db7c,22,TerminatedCString,GetEnvironmentStrings,
+1002db94,16,TerminatedCString,GetCommandLineA,
+1002dba6,7,TerminatedCString,GetACP,
+1002dbb0,9,TerminatedCString,GetOEMCP,
+1002dbbc,10,TerminatedCString,GetCPInfo,
+1002dbc8,12,TerminatedCString,ExitProcess,
+1002dbd6,28,TerminatedCString,SetUnhandledExceptionFilter,
+1002dbf4,12,TerminatedCString,VirtualFree,
+1002dc02,13,TerminatedCString,VirtualAlloc,
+1002dc12,13,TerminatedCString,GetStdHandle,
+1002dc22,12,TerminatedCString,GetFileType,
+1002dc30,16,TerminatedCString,GetStartupInfoA,
+1002dc42,13,TerminatedCString,IsBadReadPtr,
+1002dc52,14,TerminatedCString,IsBadWritePtr,
+1002dc62,13,TerminatedCString,IsBadCodePtr,
+1002dc72,13,TerminatedCString,SetStdHandle,
+1002dc80,13,TerminatedCString,KERNEL32.dll,
+1002dc90,6,TerminatedCString,GetDC,
+1002dc98,14,TerminatedCString,GetClientRect,
+1002dca8,11,TerminatedCString,ShowWindow,
+1002dcb6,12,TerminatedCString,LoadBitmapA,
+1002dcc4,13,TerminatedCString,SetWindowPos,
+1002dcd4,14,TerminatedCString,GetWindowRect,
+1002dce4,17,TerminatedCString,GetDesktopWindow,
+1002dcf8,11,TerminatedCString,GetDlgItem,
+1002dd06,11,TerminatedCString,OffsetRect,
+1002dd14,17,TerminatedCString,GetSystemMetrics,
+1002dd28,12,TerminatedCString,GetSysColor,
+1002dd36,15,TerminatedCString,RegisterClassA,
+1002dd48,13,TerminatedCString,UpdateWindow,
+1002dd58,15,TerminatedCString,InvalidateRect,
+1002dd6a,15,TerminatedCString,DefWindowProcA,
+1002dd7c,12,TerminatedCString,GetKeyState,
+1002dd8a,12,TerminatedCString,MessageBeep,
+1002dd98,9,TerminatedCString,EndPaint,
+1002dda4,11,TerminatedCString,BeginPaint,
+1002ddb2,14,TerminatedCString,DestroyWindow,
+1002ddc2,12,TerminatedCString,GetMessageA,
+1002ddd0,17,TerminatedCString,DispatchMessageA,
+1002dde4,17,TerminatedCString,TranslateMessage,
+1002ddf8,10,TerminatedCString,ReleaseDC,
+1002de04,16,TerminatedCString,CreateWindowExA,
+1002de16,9,TerminatedCString,WinHelpA,
+1002de22,12,TerminatedCString,MessageBoxA,
+1002de30,12,TerminatedCString,LoadStringA,
+1002de3e,15,TerminatedCString,SetWindowTextA,
+1002de50,13,TerminatedCString,PeekMessageA,
+1002de60,13,TerminatedCString,SendMessageA,
+1002de70,9,TerminatedCString,CopyRect,
+1002de7c,16,TerminatedCString,IsWindowVisible,
+1002de8e,16,TerminatedCString,ShowOwnedPopups,
+1002dea0,10,TerminatedCString,SetCursor,
+1002deac,19,TerminatedCString,GetLastActivePopup,
+1002dec2,16,TerminatedCString,IsWindowEnabled,
+1002ded4,13,TerminatedCString,EnableWindow,
+1002dee4,10,TerminatedCString,EndDialog,
+1002def0,10,TerminatedCString,GetParent,
+1002defc,15,TerminatedCString,GetWindowLongA,
+1002df0e,10,TerminatedCString,GetWindow,
+1002df1a,19,TerminatedCString,CreateDialogParamA,
+1002df30,16,TerminatedCString,DialogBoxParamA,
+1002df42,24,TerminatedCString,DialogBoxIndirectParamA,
+1002df5c,15,TerminatedCString,SetWindowLongA,
+1002df6e,20,TerminatedCString,SetForegroundWindow,
+1002df84,20,TerminatedCString,GetForegroundWindow,
+1002df9a,14,TerminatedCString,GetMessagePos,
+1002dfaa,15,TerminatedCString,GetMessageTime,
+1002dfbc,16,TerminatedCString,CallWindowProcA,
+1002dfce,12,TerminatedCString,RemovePropA,
+1002dfdc,9,TerminatedCString,GetPropA,
+1002dfe8,9,TerminatedCString,SetPropA,
+1002dff4,18,TerminatedCString,SetWindowsHookExA,
+1002e008,20,TerminatedCString,UnhookWindowsHookEx,
+1002e01e,15,TerminatedCString,CallNextHookEx,
+1002e030,15,TerminatedCString,GetWindowTextA,
+1002e042,21,TerminatedCString,GetWindowTextLengthA,
+1002e05a,14,TerminatedCString,GetMenuItemID,
+1002e06a,11,TerminatedCString,GetSubMenu,
+1002e078,17,TerminatedCString,GetMenuItemCount,
+1002e08c,8,TerminatedCString,GetMenu,
+1002e096,14,TerminatedCString,GetClassInfoA,
+1002e0a6,10,TerminatedCString,wsprintfA,
+1002e0b2,11,TerminatedCString,GetCapture,
+1002e0c0,13,TerminatedCString,GetDlgCtrlID,
+1002e0d0,13,TerminatedCString,GetTopWindow,
+1002e0e0,18,TerminatedCString,EndDeferWindowPos,
+1002e0f4,20,TerminatedCString,BeginDeferWindowPos,
+1002e10a,15,TerminatedCString,DeferWindowPos,
+1002e11c,10,TerminatedCString,EqualRect,
+1002e128,15,TerminatedCString,ScreenToClient,
+1002e13a,19,TerminatedCString,AdjustWindowRectEx,
+1002e150,9,TerminatedCString,SetFocus,
+1002e15c,16,TerminatedCString,SetActiveWindow,
+1002e16e,9,TerminatedCString,GetFocus,
+1002e17a,20,TerminatedCString,SendDlgItemMessageA,
+1002e190,17,TerminatedCString,IsDialogMessageA,
+1002e1a4,18,TerminatedCString,GetNextDlgTabItem,
+1002e1b8,15,TerminatedCString,EnableMenuItem,
+1002e1ca,14,TerminatedCString,CheckMenuItem,
+1002e1da,19,TerminatedCString,SetMenuItemBitmaps,
+1002e1f0,12,TerminatedCString,ModifyMenuA,
+1002e1fe,27,TerminatedCString,GetMenuCheckMarkDimensions,
+1002e21c,15,TerminatedCString,TabbedTextOutA,
+1002e22e,10,TerminatedCString,DrawTextA,
+1002e23a,12,TerminatedCString,GrayStringA,
+1002e248,16,TerminatedCString,PostQuitMessage,
+1002e25a,13,TerminatedCString,PostMessageA,
+1002e26a,13,TerminatedCString,GetCursorPos,
+1002e27a,13,TerminatedCString,ValidateRect,
+1002e28a,23,TerminatedCString,RegisterWindowMessageA,
+1002e2a4,11,TerminatedCString,CharUpperA,
+1002e2b2,11,TerminatedCString,OemToCharA,
+1002e2c0,11,TerminatedCString,CharToOemA,
+1002e2ce,12,TerminatedCString,LoadCursorA,
+1002e2dc,13,TerminatedCString,SetRectEmpty,
+1002e2ec,18,TerminatedCString,LoadAcceleratorsA,
+1002e300,22,TerminatedCString,TranslateAcceleratorA,
+1002e318,15,TerminatedCString,ReleaseCapture,
+1002e32a,9,TerminatedCString,IsWindow,
+1002e336,12,TerminatedCString,DestroyMenu,
+1002e344,10,TerminatedCString,LoadMenuA,
+1002e350,10,TerminatedCString,LoadIconA,
+1002e35c,8,TerminatedCString,SetMenu,
+1002e366,15,TerminatedCString,ReuseDDElParam,
+1002e378,16,TerminatedCString,UnpackDDElParam,
+1002e38a,9,TerminatedCString,IsIconic,
+1002e396,17,TerminatedCString,BringWindowToTop,
+1002e3aa,14,TerminatedCString,GetClassNameA,
+1002e3ba,21,TerminatedCString,GetTabbedTextExtentA,
+1002e3d2,8,TerminatedCString,SetRect,
+1002e3dc,27,TerminatedCString,IsClipboardFormatAvailable,
+1002e3fa,9,TerminatedCString,FillRect,
+1002e406,12,TerminatedCString,InflateRect,
+1002e414,10,TerminatedCString,KillTimer,
+1002e420,15,TerminatedCString,ClientToScreen,
+1002e432,16,TerminatedCString,WindowFromPoint,
+1002e444,8,TerminatedCString,IsChild,
+1002e44e,9,TerminatedCString,SetTimer,
+1002e45a,17,TerminatedCString,UnregisterClassA,
+1002e46e,16,TerminatedCString,SetDlgItemTextA,
+1002e47e,11,TerminatedCString,USER32.dll,
+1002e48c,12,TerminatedCString,CreateFontA,
+1002e49a,13,TerminatedCString,DeleteObject,
+1002e4aa,10,TerminatedCString,GetDIBits,
+1002e4b6,15,TerminatedCString,RealizePalette,
+1002e4c8,11,TerminatedCString,GetObjectA,
+1002e4d6,15,TerminatedCString,GetStockObject,
+1002e4e8,14,TerminatedCString,StretchDIBits,
+1002e4f8,14,TerminatedCString,GetDeviceCaps,
+1002e508,7,TerminatedCString,Escape,
+1002e512,20,TerminatedCString,GetTextExtentPointA,
+1002e528,16,TerminatedCString,GetTextMetricsA,
+1002e53a,10,TerminatedCString,CreateDCA,
+1002e546,10,TerminatedCString,StartDocA,
+1002e552,13,TerminatedCString,SetAbortProc,
+1002e562,10,TerminatedCString,StartPage,
+1002e56e,8,TerminatedCString,EndPage,
+1002e578,7,TerminatedCString,EndDoc,
+1002e582,17,TerminatedCString,SetViewportOrgEx,
+1002e596,13,TerminatedCString,SetTextColor,
+1002e5a6,11,TerminatedCString,SetBkColor,
+1002e5b4,13,TerminatedCString,CreateBitmap,
+1002e5c4,9,TerminatedCString,DeleteDC,
+1002e5d0,7,TerminatedCString,SaveDC,
+1002e5da,10,TerminatedCString,RestoreDC,
+1002e5e6,13,TerminatedCString,SelectObject,
+1002e5f6,14,TerminatedCString,SelectPalette,
+1002e606,10,TerminatedCString,SetBkMode,
+1002e612,11,TerminatedCString,SetMapMode,
+1002e620,20,TerminatedCString,OffsetViewportOrgEx,
+1002e636,17,TerminatedCString,SetViewportExtEx,
+1002e64a,19,TerminatedCString,ScaleViewportExtEx,
+1002e660,15,TerminatedCString,SetWindowOrgEx,
+1002e672,15,TerminatedCString,SetWindowExtEx,
+1002e684,17,TerminatedCString,ScaleWindowExtEx,
+1002e698,11,TerminatedCString,GetClipBox,
+1002e6a6,18,TerminatedCString,IntersectClipRect,
+1002e6ba,10,TerminatedCString,CreatePen,
+1002e6c6,17,TerminatedCString,CreateSolidBrush,
+1002e6da,10,TerminatedCString,PtVisible,
+1002e6e6,12,TerminatedCString,RectVisible,
+1002e6f4,9,TerminatedCString,TextOutA,
+1002e700,12,TerminatedCString,ExtTextOutA,
+1002e70e,20,TerminatedCString,CreateFontIndirectA,
+1002e724,7,TerminatedCString,DPtoLP,
+1002e72e,14,TerminatedCString,GetCharWidthA,
+1002e73e,9,TerminatedCString,AbortDoc,
+1002e74a,9,TerminatedCString,ResetDCA,
+1002e754,10,TerminatedCString,GDI32.dll,
+1002e760,10,TerminatedCString,PrintDlgA,
+1002e76c,14,TerminatedCString,GetFileTitleA,
+1002e77c,13,TerminatedCString,ReplaceTextA,
+1002e78c,10,TerminatedCString,FindTextA,
+1002e798,21,TerminatedCString,CommDlgExtendedError,
+1002e7ae,13,TerminatedCString,comdlg32.dll,
+1002e7be,12,TerminatedCString,RegCloseKey,
+1002e7cc,16,TerminatedCString,RegCreateKeyExA,
+1002e7de,14,TerminatedCString,RegOpenKeyExA,
+1002e7ee,15,TerminatedCString,RegSetValueExA,
+1002e7fe,13,TerminatedCString,ADVAPI32.dll,
+1002e80e,11,TerminatedCString,DragFinish,
+1002e81c,15,TerminatedCString,DragQueryFileA,
+1002e82c,12,TerminatedCString,SHELL32.dll,
+1002f05a,21,TerminatedCString,PrintOMatic_Lite.x32,1002f00c
+1002f06f,16,TerminatedCString,DllCanUnloadNow,1002f03c
+1002f07f,16,TerminatedCString,DllGetClassForm,1002f040
+1002f08f,16,TerminatedCString,DllGetClassInfo,1002f044
+1002f09f,18,TerminatedCString,DllGetClassObject,1002f048
+1002f0b1,16,TerminatedCString,DllGetInterface,1002f04c
+10038d86,30,TerminatedUnicode,StringFileInfo,
+10038daa,18,TerminatedUnicode,040904b0,
+10038dc2,24,TerminatedUnicode,CompanyName,
+10038ddc,30,TerminatedUnicode,Electronic Ink,
+10038e02,32,TerminatedUnicode,FileDescription,
+10038e24,44,TerminatedUnicode,PrintOMatic Lite Xtra,
+10038e56,24,TerminatedUnicode,FileVersion,
+10038e70,12,TerminatedUnicode,1.5.3,
+10038e82,26,TerminatedUnicode,InternalName,
+10038e9c,34,TerminatedUnicode,PrintOMatic_Lite,
+10038ec6,30,TerminatedUnicode,LegalCopyright,
+10038ee4,64,TerminatedUnicode,Copyright © 1996 Electronic Ink,
+10038f2a,34,TerminatedUnicode,OriginalFilename,
+10038f4c,24,TerminatedUnicode,POMLite.x32,
+10038f6a,24,TerminatedUnicode,ProductName,
+10038f84,44,TerminatedUnicode,PrintOMatic Lite Xtra,
+10038fb6,30,TerminatedUnicode,ProductVersion,
+10038fd4,12,TerminatedUnicode,1.5.3,
+10038fe6,24,TerminatedUnicode,VarFileInfo,
+10039006,24,TerminatedUnicode,Translation,
+10039024,2,PascalUnicode,,
+10039026,2,PascalUnicode,,
+10039028,2,PascalUnicode,,
+1003902a,2,PascalUnicode,,
+1003902c,2,PascalUnicode,,
+1003902e,2,PascalUnicode,,
+10039030,2,PascalUnicode,,
+10039032,2,PascalUnicode,,
+10039034,2,PascalUnicode,,
+10039036,34,PascalUnicode,PrintOMatic Lite,10008cf0
+10039058,52,PascalUnicode,About PrintOMatic Lite...,10008cf0
+1003908c,44,PascalUnicode,PrintOMatic Lite Help,10008cf0
+100390b8,2,PascalUnicode,,
+100390ba,2,PascalUnicode,,
+100390bc,2,PascalUnicode,,
+100390be,2,PascalUnicode,,
+100390c0,2,PascalUnicode,,1001923c
+100390c2,62,PascalUnicode,"PrintOMatic Lite Xtra error:
+
+",10001f40
+10039100,32,PascalUnicode,"
+
+Error code = ",10001f40
+10039120,114,PascalUnicode,Please specify at least one item to add to the document.,10004120
+10039192,62,PascalUnicode,Can't print this type of data.,10004a00
+100391d0,76,PascalUnicode,Can't print this type of cast member.,
+1003921c,62,PascalUnicode,Can't print an empty document.,10003f10;10004120
+1003925a,78,PascalUnicode,Can't print preview an empty document.,100040c0;10004120
+100392a8,82,PascalUnicode,Can't do job setup on an empty document.,10004120;100065e0
+100392fa,112,PascalUnicode,Can't change page setup on a document that's not empty.,10004120;100064f0
+1003936a,120,PascalUnicode,Can't change landscape mode on a document that's not empty.,10004120;10006720
+100393e2,114,PascalUnicode,Can't change the margins on a document that's not empty.,10004120
+10039454,116,PascalUnicode,Can't use autoAppend when adding text to the master page.,10003ce0;10003d50
+100394c8,114,PascalUnicode,Internal error: MOA passed null string data to the Xtra.,
+1003953a,132,PascalUnicode,Internal error: MOA passed un-terminated string data to the Xtra.,
+100395be,116,PascalUnicode,Internal error: MOA passed null picture data to the Xtra.,
+10039634,144,PascalUnicode,Internal error: the Xtra could not create its offscreen drawing buffer.,
+100396c4,122,PascalUnicode,Internal error: the Xtra could not construct a new text box.,
+1003973e,128,PascalUnicode,Internal error: the Xtra could not allocate a new print record.,
+100397be,52,PascalUnicode,Can't create a PICT file.,
+100397f2,56,PascalUnicode,Can't write to a PICT file.,
+1003982a,374,PascalUnicode,"You are using a printer whose page orientation settings need to be recorded in a printer database.
+
+In the next dialog box, please set the page orientation to PORTRAIT mode and click OK.",
+100399a0,302,PascalUnicode,"Now, landscape settings must be recorded in the printer database.
+
+In the next dialog, please set the page orientation to LANDSCAPE mode and click OK.",
+10039ace,166,PascalUnicode,One or more print attributes were changed to match the currently selected printer.,
+10039b74,92,PascalUnicode,The current printer could not be initialized.,10004120;10006bd0
+10039bd0,56,PascalUnicode,An internal error occurred.,
+10039c08,72,PascalUnicode,An invalid rectangle was specified.,
+10039c50,30,PascalUnicode,Out of memory.,
+10039c6e,64,PascalUnicode,An illegal color was specified.,
+10039cae,212,PascalUnicode,Could not find the PrintOMatic Lite Help file POMLITE.HLP. Please move it to the same folder as Director.,
+10039d82,116,PascalUnicode,An error occurred opening the PrintOMatic Lite Help file.,
+10039df6,124,PascalUnicode,Can't append text without a current text box to flow it into.,
+10039e74,200,PascalUnicode,"The specified EPS file contains no bounding box information, and can't be placed into the document.",
+10039f3c,216,PascalUnicode,Can't link frames between a master page and a body page. The specified frame was not added to the document.,
+1003a014,182,PascalUnicode,Can't interpret a parameter as a file name. Please use text strings to specify file names.,
+1003a0ca,188,PascalUnicode,The value passed to setProgressPict must be a picture cast member or a PICT or BMP file name.,
+1003a186,70,PascalUnicode,This feature is not yet supported.,10004120
+1003a1cc,2,PascalUnicode,,
+1003a1ce,2,PascalUnicode,,
+1003a1d0,2,PascalUnicode,,
+1003a1d2,2,PascalUnicode,,
+1003a1d4,2,PascalUnicode,,
+1003a1d6,2,PascalUnicode,,
+1003a1d8,2,PascalUnicode,,
+1003a1da,2,PascalUnicode,,
+1003a1dc,2,PascalUnicode,,
+1003a1de,2,PascalUnicode,,
+1003a1e0,2,PascalUnicode,,
+1003a1e4,62,PascalUnicode,Can't find the specified file.,
+1003a222,70,PascalUnicode,Can't find the specified resource.,
+1003a268,74,PascalUnicode,One or more parameters were invalid.,
+1003a2b2,92,PascalUnicode,The wrong number of parameters were provided.,
+1003a30e,62,PascalUnicode,Can't open the specified file.,
+1003a34c,82,PascalUnicode,An error occurred reading from the file.,
+1003a39e,78,PascalUnicode,The specified file is an invalid type.,
+1003a3ec,76,PascalUnicode,Couldn't take a picture of the Stage.,
+1003a438,112,PascalUnicode,Can't set the progress message on an unregistered copy.,
+1003a4a8,112,PascalUnicode,Can't set the progress picture on an unregistered copy.,
+1003a518,66,PascalUnicode,Can't find the specified folder.,
+1003a55a,64,PascalUnicode,Couldn't save the print record.,
+1003a59a,64,PascalUnicode,Couldn't load the print record.,
+1003a5da,46,PascalUnicode,Invalid serial number.,
+1003a608,112,PascalUnicode,This feature is not implemented in the Windows version.,
+1003a678,116,PascalUnicode,This feature is not implemented in the Macintosh version.,
+1003a6ec,2,PascalUnicode,,
+1003a6ee,2,PascalUnicode,,
+1003a6f0,2,PascalUnicode,,
+1003a6f2,2,PascalUnicode,,
+1003a6f4,2,PascalUnicode,,
+1003a6f6,58,PascalUnicode,PrintOMatic Lite Xtra Output,10006180
+1003a730,22,PascalUnicode,"Printing """,10006bd0
+1003a746,4,PascalUnicode,"""",10006bd0
+1003a74a,12,PascalUnicode,page ,1000abc0
+1003a756,10,PascalUnicode, of ,1000abc0
+1003a760,4,PascalUnicode, ,1000abc0
+1003a764,14,PascalUnicode,Cancel,1000a810
+1003a772,26,PascalUnicode,\POMLITE.HLP,10007ab0
+1003a78c,12,PascalUnicode,1.5.3,100022a0
+1003a798,2,PascalUnicode,,
+1003a79a,2,PascalUnicode,,
+1003a79c,2,PascalUnicode,,
+1003a79e,2,PascalUnicode,,
+1003a7a0,2,PascalUnicode,,
+1003a7a2,2,PascalUnicode,,
+1003a7a4,2,PascalUnicode,,
+1003a7a6,2,PascalUnicode,,
+1003a7a8,2,PascalUnicode,,
+1003a7aa,2,PascalUnicode,,
+1003a7ac,2,PascalUnicode,,
+1003a7ae,2,PascalUnicode,,
+1003a7b0,2,PascalUnicode,,
+1003a7b2,2,PascalUnicode,,
+1003a7b4,2,PascalUnicode,,
+1003a7b6,226,PascalUnicode,"xtra PrintOMatic_Lite 
+-- 
+-- PrintOMatic Lite Xtra 
+-- Version 1.5.3 
+-- Copyright 1994-96 Electronic Ink 
+-- 
+",100051b0
+1003a898,166,PascalUnicode,"-- CREATE/DESTROY/RESET A DOCUMENT 
+new object  
+forget object 
+reset object 
+-- 
+",
+1003a93e,326,PascalUnicode,"-- DOCUMENT PRINTING SETUP 
+doPageSetup object 
+doJobSetup object 
+setLandscapeMode object, boolean 
+setMargins object, rect 
+setDocumentName object, string 
+-- 
+",
+1003aa84,214,PascalUnicode,"-- TEXT ATTRIBUTES 
+setTextFont object, string 
+setTextSize object, int 
+setTextStyle object, string 
+-- 
+",
+1003ab5a,92,PascalUnicode,"-- APPEND TO DOCUMENT 
+append object, * 
+-- 
+",
+1003abb6,86,PascalUnicode,"-- PRINTING 
+* printPreview * 
+* print * 
+",
+1003ac0c,2,PascalUnicode,,
+1003ac0e,2,PascalUnicode,,
+1003ac10,2,PascalUnicode,,
+1003ac12,2,PascalUnicode,,
+1003ac14,2,PascalUnicode,,
+1003ac16,2,PascalUnicode,,
+1003ac18,2,PascalUnicode,,
+1003ac1a,2,PascalUnicode,,
+1003ac1c,2,PascalUnicode,,
+1003ac1e,2,PascalUnicode,,
+1003ac20,2,PascalUnicode,,
+1003ac22,2,PascalUnicode,,
+1003ac24,2,PascalUnicode,,

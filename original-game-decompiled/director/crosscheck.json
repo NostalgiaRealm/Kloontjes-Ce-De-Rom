@@ -1,0 +1,658 @@
+{
+ "EMBEDDED_KLNTJES1": {
+  "scripts": 1,
+  "ls_files": 1,
+  "handlers": 1,
+  "ls_handlers": 1,
+  "rc": 0,
+  "match": true
+ },
+ "KLNTJEST": {
+  "scripts": 3,
+  "ls_files": 3,
+  "handlers": 3,
+  "ls_handlers": 3,
+  "rc": 0,
+  "match": true
+ },
+ "5JAAR": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "DANSEN": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "DOOLHK10": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "DOOLHK11": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "DOOLHK12": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "DOOLHKL1": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "DOOLHKL2": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "DOOLHKL3": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "DOOLHKL4": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "DOOLHKL5": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "DOOLHKL6": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "DOOLHKL7": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "DOOLHKL8": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "DOOLHKL9": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "DOOLHOF": {
+  "scripts": 24,
+  "ls_files": 24,
+  "handlers": 23,
+  "ls_handlers": 23,
+  "rc": 0,
+  "match": true
+ },
+ "DOOLHOF1": {
+  "scripts": 30,
+  "ls_files": 30,
+  "handlers": 28,
+  "ls_handlers": 28,
+  "rc": 0,
+  "match": true
+ },
+ "DOOLHOF2": {
+  "scripts": 45,
+  "ls_files": 45,
+  "handlers": 45,
+  "ls_handlers": 45,
+  "rc": 0,
+  "match": true
+ },
+ "DOOLHOF3": {
+  "scripts": 56,
+  "ls_files": 56,
+  "handlers": 56,
+  "ls_handlers": 56,
+  "rc": 0,
+  "match": true
+ },
+ "DOOLHOF4": {
+  "scripts": 35,
+  "ls_files": 35,
+  "handlers": 35,
+  "ls_handlers": 35,
+  "rc": 0,
+  "match": true
+ },
+ "GEZICHT": {
+  "scripts": 1,
+  "ls_files": 1,
+  "handlers": 1,
+  "ls_handlers": 1,
+  "rc": 0,
+  "match": true
+ },
+ "GEZICHT2": {
+  "scripts": 1,
+  "ls_files": 1,
+  "handlers": 1,
+  "ls_handlers": 1,
+  "rc": 0,
+  "match": true
+ },
+ "KLKOS": {
+  "scripts": 3,
+  "ls_files": 3,
+  "handlers": 3,
+  "ls_handlers": 3,
+  "rc": 0,
+  "match": true
+ },
+ "KLKOS_CST": {
+  "scripts": 6,
+  "ls_files": 6,
+  "handlers": 6,
+  "ls_handlers": 6,
+  "rc": 0,
+  "match": true
+ },
+ "KLKOS1": {
+  "scripts": 1,
+  "ls_files": 1,
+  "handlers": 1,
+  "ls_handlers": 1,
+  "rc": 0,
+  "match": true
+ },
+ "KLKOS2": {
+  "scripts": 1,
+  "ls_files": 1,
+  "handlers": 1,
+  "ls_handlers": 1,
+  "rc": 0,
+  "match": true
+ },
+ "KLKOS3": {
+  "scripts": 3,
+  "ls_files": 3,
+  "handlers": 3,
+  "ls_handlers": 3,
+  "rc": 0,
+  "match": true
+ },
+ "KLKOS4": {
+  "scripts": 1,
+  "ls_files": 1,
+  "handlers": 1,
+  "ls_handlers": 1,
+  "rc": 0,
+  "match": true
+ },
+ "KLKOS5": {
+  "scripts": 1,
+  "ls_files": 1,
+  "handlers": 1,
+  "ls_handlers": 1,
+  "rc": 0,
+  "match": true
+ },
+ "KLKOS6": {
+  "scripts": 1,
+  "ls_files": 1,
+  "handlers": 1,
+  "ls_handlers": 1,
+  "rc": 0,
+  "match": true
+ },
+ "KLKOS7": {
+  "scripts": 1,
+  "ls_files": 1,
+  "handlers": 1,
+  "ls_handlers": 1,
+  "rc": 0,
+  "match": true
+ },
+ "KLNKL01": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "KLNKL02": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "KLNKL03": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "KLNKL04": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "KLNKL05": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "KLNKL06": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "KLNKL07": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "KLNKL08": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "KLNKL09": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "KLNKL10": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "KLNKL11": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "KLNKL12": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "KLNKL13": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "KLNKO": {
+  "scripts": 3,
+  "ls_files": 3,
+  "handlers": 3,
+  "ls_handlers": 3,
+  "rc": 0,
+  "match": true
+ },
+ "KLNTJE00": {
+  "scripts": 17,
+  "ls_files": 17,
+  "handlers": 15,
+  "ls_handlers": 15,
+  "rc": 0,
+  "match": true
+ },
+ "KLNTJE01": {
+  "scripts": 28,
+  "ls_files": 28,
+  "handlers": 27,
+  "ls_handlers": 27,
+  "rc": 0,
+  "match": true
+ },
+ "KLNTJE02": {
+  "scripts": 135,
+  "ls_files": 135,
+  "handlers": 135,
+  "ls_handlers": 135,
+  "rc": 0,
+  "match": true
+ },
+ "KLNTJE~1": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "KLONKO": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "KLOONKO": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "KLEURPL": {
+  "scripts": 9,
+  "ls_files": 9,
+  "handlers": 9,
+  "ls_handlers": 9,
+  "rc": 0,
+  "match": true
+ },
+ "KLNTJE0X": {
+  "scripts": 14,
+  "ls_files": 14,
+  "handlers": 12,
+  "ls_handlers": 12,
+  "rc": 0,
+  "match": true
+ },
+ "KLNTJES1": {
+  "scripts": 1,
+  "ls_files": 1,
+  "handlers": 1,
+  "ls_handlers": 1,
+  "rc": 0,
+  "match": true
+ },
+ "KLNTJEXX": {
+  "scripts": 16,
+  "ls_files": 16,
+  "handlers": 14,
+  "ls_handlers": 14,
+  "rc": 0,
+  "match": true
+ },
+ "MEMORY1": {
+  "scripts": 10,
+  "ls_files": 10,
+  "handlers": 10,
+  "ls_handlers": 10,
+  "rc": 0,
+  "match": true
+ },
+ "MEM_IVO": {
+  "scripts": 12,
+  "ls_files": 12,
+  "handlers": 16,
+  "ls_handlers": 16,
+  "rc": 0,
+  "match": true
+ },
+ "MEM_IVO2": {
+  "scripts": 10,
+  "ls_files": 10,
+  "handlers": 14,
+  "ls_handlers": 14,
+  "rc": 0,
+  "match": true
+ },
+ "MOEILIJK": {
+  "scripts": 30,
+  "ls_files": 30,
+  "handlers": 29,
+  "ls_handlers": 29,
+  "rc": 0,
+  "match": true
+ },
+ "MUIS": {
+  "scripts": 1,
+  "ls_files": 1,
+  "handlers": 1,
+  "ls_handlers": 1,
+  "rc": 0,
+  "match": true
+ },
+ "MUIS2": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "MUIS3": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "MUIS4": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "MAK1": {
+  "scripts": 12,
+  "ls_files": 12,
+  "handlers": 12,
+  "ls_handlers": 12,
+  "rc": 0,
+  "match": true
+ },
+ "MUIS3X": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "MUIS4X": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "PUZZEL": {
+  "scripts": 26,
+  "ls_files": 26,
+  "handlers": 34,
+  "ls_handlers": 34,
+  "rc": 0,
+  "match": true
+ },
+ "RIDDERGR": {
+  "scripts": 13,
+  "ls_files": 13,
+  "handlers": 13,
+  "ls_handlers": 13,
+  "rc": 0,
+  "match": true
+ },
+ "SAP": {
+  "scripts": 13,
+  "ls_files": 13,
+  "handlers": 13,
+  "ls_handlers": 13,
+  "rc": 0,
+  "match": true
+ },
+ "SAPKO": {
+  "scripts": 3,
+  "ls_files": 3,
+  "handlers": 3,
+  "ls_handlers": 3,
+  "rc": 0,
+  "match": true
+ },
+ "SAPKX": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "SJIEK": {
+  "scripts": 14,
+  "ls_files": 14,
+  "handlers": 14,
+  "ls_handlers": 14,
+  "rc": 0,
+  "match": true
+ },
+ "SJIKO": {
+  "scripts": 3,
+  "ls_files": 3,
+  "handlers": 3,
+  "ls_handlers": 3,
+  "rc": 0,
+  "match": true
+ },
+ "STRIPB": {
+  "scripts": 47,
+  "ls_files": 47,
+  "handlers": 47,
+  "ls_handlers": 47,
+  "rc": 0,
+  "match": true
+ },
+ "TREKPOP": {
+  "scripts": 1,
+  "ls_files": 1,
+  "handlers": 1,
+  "ls_handlers": 1,
+  "rc": 0,
+  "match": true
+ },
+ "ZWAAIEN": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "XX": {
+  "scripts": 1,
+  "ls_files": 1,
+  "handlers": 1,
+  "ls_handlers": 1,
+  "rc": 0,
+  "match": true
+ },
+ "BEHAVI~1_CST": {
+  "scripts": 37,
+  "ls_files": 37,
+  "handlers": 273,
+  "ls_handlers": 273,
+  "rc": 0,
+  "match": true
+ },
+ "BUTTON~1_CST": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "BUTTON~2_CST": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ },
+ "PALETTES_CST": {
+  "scripts": 0,
+  "ls_files": 0,
+  "handlers": 0,
+  "ls_handlers": 0,
+  "rc": 0,
+  "match": true
+ }
+}

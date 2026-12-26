@@ -1,0 +1,142 @@
+address,length,type,value,referenced_from_functions
+100063a4,6,string,IsTNT,10002320
+100063ac,13,string,kernel32.dll,10002320
+10006404,16,string,runtime error ,
+10006418,16,string,"TLOSS error
+",
+10006428,16,string,"SING error
+",
+10006438,16,string,"DOMAIN error
+",
+10006448,56,string,"R6027
+- not enough space for lowio initialization
+",
+10006480,56,string,"R6026
+- not enough space for stdio initialization
+",
+100064b8,40,string,"R6025
+- pure virtual function call
+",
+100064e0,56,string,"R6024
+- not enough space for _onexit/atexit table
+",
+10006518,44,string,"R6019
+- unable to open console device
+",
+10006544,36,string,"R6018
+- unexpected heap error
+",
+10006568,48,string,"R6017
+- unexpected multithread lock error
+",
+10006598,44,string,"R6016
+- not enough space for thread data
+",
+100065c4,36,string,"
+abnormal program termination
+",
+100065e8,44,string,"R6009
+- not enough space for environment
+",10004050;1000747c
+10006614,44,string,"R6008
+- not enough space for arguments
+",
+10006640,40,string,"R6002
+- floating point not loaded
+",
+10006668,37,string,Microsoft Visual C++ Runtime Library,10004050
+10006694,28,string,"Runtime Error!
+
+Program: ",10004050
+100066b4,24,string,<program name unknown>,10004050
+10006700,19,string,GetLastActivePopup,10004860
+10006714,16,string,GetActiveWindow,10004860
+10006724,12,string,MessageBoxA,10004860
+10006730,11,string,user32.dll,10004860
+100067ca,19,TerminatedCString,Palette Import.x32,1000677c
+100067dd,16,TerminatedCString,DllCanUnloadNow,100067ac
+100067ed,16,TerminatedCString,DllGetClassForm,100067b0
+100067fd,16,TerminatedCString,DllGetClassInfo,100067b4
+1000680d,18,TerminatedCString,DllGetClassObject,100067b8
+1000681f,16,TerminatedCString,DllGetInterface,100067bc
+10007038,20,string,UnderstoodReceptors,10001453
+1000704c,9,string,FileExts,10001453
+10007058,6,string,*.pal,10001453
+10007060,14,string,MacScrapTypes,10001453
+10007070,10,string,FileTypes,10001453
+10007084,12,string,FileCreator,10001453
+10007098,7,string,Format,10001453
+100070a0,21,string,kMoaCfFormat_Palette,10001453;100019bb
+100070c0,18,string,Microsoft Palette,10001453
+100091cc,11,TerminatedCString,USER32.dll,
+100091da,10,TerminatedCString,RtlUnwind,
+100091e6,16,TerminatedCString,GetCommandLineA,
+100091f8,15,TerminatedCString,GetProcAddress,
+1000920a,17,TerminatedCString,GetModuleHandleA,
+1000921e,11,TerminatedCString,GetVersion,
+1000922c,26,TerminatedCString,InitializeCriticalSection,
+10009248,22,TerminatedCString,DeleteCriticalSection,
+10009260,21,TerminatedCString,EnterCriticalSection,
+10009278,21,TerminatedCString,LeaveCriticalSection,
+10009290,12,TerminatedCString,ExitProcess,
+1000929e,19,TerminatedCString,GetCurrentThreadId,
+100092b4,12,TerminatedCString,TlsSetValue,
+100092c2,9,TerminatedCString,TlsAlloc,
+100092ce,8,TerminatedCString,TlsFree,
+100092d8,13,TerminatedCString,SetLastError,
+100092e8,12,TerminatedCString,TlsGetValue,
+100092f6,13,TerminatedCString,GetLastError,
+10009306,17,TerminatedCString,TerminateProcess,
+1000931a,18,TerminatedCString,GetCurrentProcess,
+1000932e,11,TerminatedCString,HeapCreate,
+1000933c,12,TerminatedCString,HeapDestroy,
+1000934a,15,TerminatedCString,SetHandleCount,
+1000935c,12,TerminatedCString,GetFileType,
+1000936a,13,TerminatedCString,GetStdHandle,
+1000937a,16,TerminatedCString,GetStartupInfoA,
+1000938c,19,TerminatedCString,GetModuleFileNameA,
+100093a2,10,TerminatedCString,GetCPInfo,
+100093ae,7,TerminatedCString,GetACP,
+100093b8,9,TerminatedCString,GetOEMCP,
+100093c4,24,TerminatedCString,FreeEnvironmentStringsA,
+100093de,22,TerminatedCString,GetEnvironmentStrings,
+100093f6,24,TerminatedCString,FreeEnvironmentStringsW,
+10009410,23,TerminatedCString,GetEnvironmentStringsW,
+1000942a,20,TerminatedCString,WideCharToMultiByte,
+10009440,10,TerminatedCString,WriteFile,
+1000944c,9,TerminatedCString,HeapFree,
+10009458,10,TerminatedCString,HeapAlloc,
+10009464,28,TerminatedCString,SetUnhandledExceptionFilter,
+10009482,13,TerminatedCString,IsBadReadPtr,
+10009492,14,TerminatedCString,IsBadWritePtr,
+100094a2,13,TerminatedCString,IsBadCodePtr,
+100094b2,13,TerminatedCString,LoadLibraryA,
+100094c2,17,TerminatedCString,FlushFileBuffers,
+100094d6,12,TerminatedCString,HeapReAlloc,
+100094e4,9,TerminatedCString,HeapSize,
+100094f0,12,TerminatedCString,CloseHandle,
+100094fe,13,TerminatedCString,SetStdHandle,
+1000950e,15,TerminatedCString,SetFilePointer,
+1000951e,13,TerminatedCString,KERNEL32.dll,
+1000a0c2,30,TerminatedUnicode,StringFileInfo,
+1000a0e6,18,TerminatedUnicode,040904b0,
+1000a0fe,24,TerminatedUnicode,CompanyName,
+1000a118,34,TerminatedUnicode,"Macromedia, Inc.",
+1000a142,32,TerminatedUnicode,FileDescription,
+1000a164,30,TerminatedUnicode,Palette Import,
+1000a18a,24,TerminatedUnicode,FileVersion,
+1000a1a4,12,TerminatedUnicode,1.0.2,
+1000a1b6,26,TerminatedUnicode,InternalName,
+1000a1d0,30,TerminatedUnicode,Palette Import,
+1000a1f6,30,TerminatedUnicode,LegalCopyright,
+1000a214,110,TerminatedUnicode,"Copyright © 1997 Macromedia, Inc. All rights reserved.",
+1000a28a,32,TerminatedUnicode,LegalTrademarks,
+1000a2ac,110,TerminatedUnicode,"Copyright © 1997, Macromedia Inc. All rights reserved.",
+1000a322,34,TerminatedUnicode,OriginalFilename,
+1000a344,38,TerminatedUnicode,Palette Import.x32,
+1000a372,24,TerminatedUnicode,ProductName,
+1000a38c,38,TerminatedUnicode,Macromedia Studios,
+1000a3ba,30,TerminatedUnicode,ProductVersion,
+1000a3d8,12,TerminatedUnicode,1.0.2,
+1000a3ea,24,TerminatedUnicode,VarFileInfo,
+1000a40a,24,TerminatedUnicode,Translation,

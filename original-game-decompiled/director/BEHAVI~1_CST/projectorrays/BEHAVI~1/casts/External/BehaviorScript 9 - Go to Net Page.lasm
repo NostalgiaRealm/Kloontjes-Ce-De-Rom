@@ -1,0 +1,103 @@
+property whichevent, WhichURL
+
+on initGotoNetPage me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] localcall 4 ............................. init(me)
+  [  6] ret
+end
+
+on mouseUp me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 6 .............................. <#mouseUp>
+  [  4] eq ...................................... <whichevent = #mouseUp>
+  [  5] jmpifz [ 14] ............................ if whichevent = #mouseUp then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 4 ............................. init(me)
+  [ 14] ret
+end
+
+on prepareFrame me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 7 .............................. <#prepareFrame>
+  [  4] eq ...................................... <whichevent = #prepareFrame>
+  [  5] jmpifz [ 14] ............................ if whichevent = #prepareFrame then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 4 ............................. init(me)
+  [ 14] ret
+end
+
+on exitFrame me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 0 .............................. <#exitFrame>
+  [  4] eq ...................................... <whichevent = #exitFrame>
+  [  5] jmpifz [ 14] ............................ if whichevent = #exitFrame then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 4 ............................. init(me)
+  [ 14] ret
+end
+
+on init me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 38 ........................... <the WhichURL of me>
+  [  4] pusharglistnoret 1 ...................... <the WhichURL of me>
+  [  6] extcall 37 .............................. gotoNetPage(the WhichURL of me)
+  [  8] ret
+end
+
+on getPropertyDescriptionList
+  [  0] pushsymb 38 ............................. <#WhichURL>
+  [  2] pushsymb 15 ............................. <#comment>
+  [  4] pushcons 0 .............................. <"Destination URL:">
+  [  6] pushsymb 16 ............................. <#format>
+  [  8] pushsymb 35 ............................. <#string>
+  [ 10] pushsymb 18 ............................. <#default>
+  [ 12] pushcons 8 .............................. <"http://www.macromedia.com                  ">
+  [ 14] pusharglist 6 ........................... <[#comment: "Destination URL:", #format: #string, #default: "http://www.macromedia.com                  "]>
+  [ 16] pushproplist ............................ <[#comment: "Destination URL:", #format: #string, #default: "http://www.macromedia.com                  "]>
+  [ 17] pushsymb 11 ............................. <#whichevent>
+  [ 19] pushsymb 15 ............................. <#comment>
+  [ 21] pushcons 16 ............................. <"Initializing Event:">
+  [ 23] pushsymb 16 ............................. <#format>
+  [ 25] pushsymb 19 ............................. <#symbol>
+  [ 27] pushsymb 20 ............................. <#range>
+  [ 29] pushsymb 6 .............................. <#mouseUp>
+  [ 31] pushsymb 7 .............................. <#prepareFrame>
+  [ 33] pushsymb 0 .............................. <#exitFrame>
+  [ 35] pushsymb 36 ............................. <#initGotoNetPage>
+  [ 37] pusharglist 4 ........................... <[#mouseUp, #prepareFrame, #exitFrame, #initGotoNetPage]>
+  [ 39] pushlist ................................ <[#mouseUp, #prepareFrame, #exitFrame, #initGotoNetPage]>
+  [ 40] pushsymb 18 ............................. <#default>
+  [ 42] pushsymb 6 .............................. <#mouseUp>
+  [ 44] pusharglist 8 ........................... <[#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initGotoNetPage], #default: #mouseUp]>
+  [ 46] pushproplist ............................ <[#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initGotoNetPage], #default: #mouseUp]>
+  [ 47] pusharglist 4 ........................... <[#WhichURL: [#comment: "Destination URL:", #format: #string, #default: "http://www.macromedia.com                  "], #whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initGotoNetPage], #default: #mouseUp]]>
+  [ 49] pushproplist ............................ <[#WhichURL: [#comment: "Destination URL:", #format: #string, #default: "http://www.macromedia.com                  "], #whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initGotoNetPage], #default: #mouseUp]]>
+  [ 50] setlocal 0 .............................. set p_list to [#WhichURL: [#comment: "Destination URL:", #format: #string, #default: "http://www.macromedia.com                  "], #whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initGotoNetPage], #default: #mouseUp]]
+  [ 52] getlocal 0 .............................. <p_list>
+  [ 54] pusharglistnoret 1 ...................... <p_list>
+  [ 56] extcall 4 ............................... return p_list
+  [ 58] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 24 ............................. <"Loads the designated HTML Page when the specified event occurs.  When called from a Shockwave movie, this behavior replaces the current page displayed in the web browser.  When called from a projector or in authoring mode, it opens a browser to display the requested page.">
+  [  2] pushcons 32 ............................. <RETURN>
+  [  4] joinstr ................................. <"Loads the designated HTML Page when the specified event occurs.  When called from a Shockwave movie, this behavior replaces the current page displayed in the web browser.  When called from a projector or in authoring mode, it opens a browser to display the requested page." & RETURN>
+  [  5] pushcons 40 ............................. <"PARAMETERS:">
+  [  7] joinstr ................................. <"Loads the designated HTML Page when the specified event occurs.  When called from a Shockwave movie, this behavior replaces the current page displayed in the web browser.  When called from a projector or in authoring mode, it opens a browser to display the requested page." & RETURN & "PARAMETERS:">
+  [  8] pushcons 48 ............................. <RETURN>
+  [ 10] joinstr ................................. <"Loads the designated HTML Page when the specified event occurs.  When called from a Shockwave movie, this behavior replaces the current page displayed in the web browser.  When called from a projector or in authoring mode, it opens a browser to display the requested page." & RETURN & "PARAMETERS:" & RETURN>
+  [ 11] pushcons 56 ............................. <"\xA5 Destination URL - Enter the complete URL of the destination page. Include http://.">
+  [ 13] joinstr ................................. <"Loads the designated HTML Page when the specified event occurs.  When called from a Shockwave movie, this behavior replaces the current page displayed in the web browser.  When called from a projector or in authoring mode, it opens a browser to display the requested page." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Destination URL - Enter the complete URL of the destination page. Include http://.">
+  [ 14] pushcons 64 ............................. <RETURN>
+  [ 16] joinstr ................................. <"Loads the designated HTML Page when the specified event occurs.  When called from a Shockwave movie, this behavior replaces the current page displayed in the web browser.  When called from a projector or in authoring mode, it opens a browser to display the requested page." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Destination URL - Enter the complete URL of the destination page. Include http://." & RETURN>
+  [ 17] pushcons 72 ............................. <"\xA5 Initializing Event - Specify the event that triggers the behavior.">
+  [ 19] joinstr ................................. <"Loads the designated HTML Page when the specified event occurs.  When called from a Shockwave movie, this behavior replaces the current page displayed in the web browser.  When called from a projector or in authoring mode, it opens a browser to display the requested page." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Destination URL - Enter the complete URL of the destination page. Include http://." & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior.">
+  [ 20] pusharglistnoret 1 ...................... <"Loads the designated HTML Page when the specified event occurs.  When called from a Shockwave movie, this behavior replaces the current page displayed in the web browser.  When called from a projector or in authoring mode, it opens a browser to display the requested page." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Destination URL - Enter the complete URL of the destination page. Include http://." & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior.">
+  [ 22] extcall 4 ............................... return "Loads the designated HTML Page when the specified event occurs.  When called from a Shockwave movie, this behavior replaces the current page displayed in the web browser.  When called from a projector or in authoring mode, it opens a browser to display the requested page." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Destination URL - Enter the complete URL of the destination page. Include http://." & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior."
+  [ 24] ret
+end

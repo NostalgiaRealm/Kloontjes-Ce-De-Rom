@@ -1,0 +1,587 @@
+address,length,type,value,referenced_from_functions
+10033d58,6,string,IsTNT,100266d0
+10033d60,13,string,kernel32.dll,100266d0
+10033d87,21,string,?GetCurrentThread,
+10033d9c,22,string,SetThreadAffinityMask,10026a70
+10033db4,18,string,GetCurrentProcess,10026a70
+10033dc8,23,string,GetProcessAffinityMask,10026a70
+10033de0,9,string,KERNEL32,10026a70
+10033ee4,8,string,floor,
+10033f6a,12,unicode,null),10029db0
+10033f79,6,string,null),10029db0
+10033fdc,8,string,LC_TIME,10035d64
+10033fe4,11,string,LC_NUMERIC,10035d58
+10033ff0,12,string,LC_MONETARY,10035d4c
+10033ffc,9,string,LC_CTYPE,10035d40
+10034008,11,string,LC_COLLATE,10035d34
+10034014,8,string,LC_ALL,
+10034024,16,string,runtime error ,
+10034038,16,string,"TLOSS error
+",
+10034048,16,string,"SING error
+",
+10034058,16,string,"DOMAIN error
+",
+10034068,56,string,"R6027
+- not enough space for lowio initialization
+",
+100340a0,56,string,"R6026
+- not enough space for stdio initialization
+",
+100340d8,40,string,"R6025
+- pure virtual function call
+",
+10034100,56,string,"R6024
+- not enough space for _onexit/atexit table
+",
+10034138,44,string,"R6019
+- unable to open console device
+",
+10034164,36,string,"R6018
+- unexpected heap error
+",
+10034188,48,string,"R6017
+- unexpected multithread lock error
+",
+100341b8,44,string,"R6016
+- not enough space for thread data
+",
+100341e4,36,string,"
+abnormal program termination
+",
+10034208,44,string,"R6009
+- not enough space for environment
+",1002b9e0;100361ec
+10034234,44,string,"R6008
+- not enough space for arguments
+",
+10034260,40,string,"R6002
+- floating point not loaded
+",
+10034288,37,string,Microsoft Visual C++ Runtime Library,1002b9e0
+100342b4,28,string,"Runtime Error!
+
+Program: ",1002b9e0
+100342d4,24,string,<program name unknown>,1002b9e0
+1003434f,17,string,?united-states,
+10034360,16,string,united-kingdom,
+10034370,16,string,united states,
+10034380,16,string,united kingdom,
+10034394,8,string,turkey,
+100343a8,12,string,switzerland,
+100343b4,8,string,sweden,
+100343c4,8,string,spain,
+100343cc,12,string,south-korea,
+100343d8,12,string,south korea,
+100343e8,12,string,singapore,
+100343f4,8,string,russia,
+10034400,12,string,pr-china,
+1003440c,12,string,pr china,
+10034418,12,string,portugal,
+10034424,8,string,poland,
+10034438,8,string,norway,
+10034440,12,string,new-zealand,
+1003444c,12,string,new zealand,
+10034458,12,string,netherlands,
+10034464,8,string,mexico,
+10034470,8,string,korea,
+10034478,8,string,japan,
+10034480,8,string,italy,
+1003448c,8,string,ireland,
+10034494,8,string,iceland,
+1003449c,8,string,hungary,
+100344a4,12,string,hong-kong,
+100344b0,12,string,hong kong,
+100344bc,8,string,holland,
+100344c8,8,string,greece,
+100344d0,16,string,great britain,
+100344e4,8,string,germany,
+100344f0,8,string,france,
+100344f8,8,string,finland,
+10034500,8,string,england,
+1003450c,8,string,denmark,
+1003451c,8,string,china,
+10034528,8,string,canada,
+10034534,8,string,britain,
+10034548,8,string,belgium,
+10034558,8,string,austria,
+10034560,12,string,australia,
+10034570,8,string,america,
+10034584,8,string,turkish,
+10034590,8,string,swiss,
+10034598,8,string,swedish,
+100345a4,16,string,spanish-modern,
+100345b4,16,string,spanish-mexican,
+100345c4,8,string,spanish,
+100345d8,8,string,russian,
+100345ec,24,string,portuguese-brazilian,
+10034604,12,string,portuguese,
+10034610,8,string,polish,
+1003461c,20,string,norwegian-nynorsk,
+10034630,20,string,norwegian-bokmal,
+10034644,12,string,norwegian,
+10034660,8,string,korean,
+10034670,12,string,japanese,
+10034680,16,string,italian-swiss,
+10034690,8,string,italian,
+100346a0,16,string,irish-english,
+100346b0,12,string,icelandic,
+100346bc,12,string,hungarian,
+100346cc,8,string,greek,
+100346d4,16,string,german-swiss,
+100346e4,16,string,german-austrian,
+100346f4,8,string,german,
+10034700,16,string,french-swiss,
+10034710,16,string,french-canadian,
+10034720,16,string,french-belgian,
+10034730,8,string,french,
+10034744,8,string,finnish,
+10034768,12,string,english-usa,
+10034774,12,string,english-us,
+10034780,12,string,english-uk,
+1003478c,12,string,english-nz,
+10034798,12,string,english-ire,
+100347a4,12,string,english-can,
+100347b0,12,string,english-aus,
+100347bc,20,string,english-american,
+100347d0,8,string,english,
+100347e8,16,string,dutch-belgian,
+100347f8,8,string,dutch,
+1003480c,8,string,danish,
+1003482c,20,string,chinese-traditional,
+10034840,20,string,chinese-singapore,
+10034854,20,string,chinese-simplified,
+10034868,20,string,chinese-hongkong,
+1003487c,8,string,chinese,
+1003488c,12,string,canadian,
+10034898,8,string,belgian,
+100348a0,12,string,australian,
+100348ac,20,string,american-english,
+100348c0,20,string,american english,
+100348d4,12,string,american,
+100348e0,19,string,GetLastActivePopup,100305d0
+100348f4,16,string,GetActiveWindow,100305d0
+10034904,12,string,MessageBoxA,100305d0
+10034910,11,string,user32.dll,100305d0
+10034980,8,string,H:mm:ss,100371d0
+10034988,20,string,"dddd, MMMM dd, yyyy",100371cc
+1003499c,7,string,M/d/yy,100371c8
+100349a8,9,string,December,100371bc
+100349b4,9,string,November,100371b8
+100349c0,8,string,October,100371b4
+100349c8,10,string,September,100371b0
+100349d4,7,string,August,100371ac
+100349ec,6,string,April,1003719c
+100349f4,6,string,March,10037198
+100349fc,9,string,February,10037194
+10034a08,8,string,January,10037190
+10034a40,9,string,Saturday,1003715c
+10034a4c,7,string,Friday,10037158
+10034a54,9,string,Thursday,10037154
+10034a60,10,string,Wednesday,10037150
+10034a6c,8,string,Tuesday,1003714c
+10034a74,7,string,Monday,10037148
+10034a7c,7,string,Sunday,10037144
+10034ab0,24,string,SunMonTueWedThuFriSat,
+10034ac8,40,string,JanFebMarAprMayJunJulAugSepOctNovDec,
+10034f2a,15,TerminatedCString,ALPHAMANIA.x32,10034edc
+10034f39,16,TerminatedCString,DllCanUnloadNow,10034f0c
+10034f49,16,TerminatedCString,DllGetClassForm,10034f10
+10034f59,16,TerminatedCString,DllGetClassInfo,10034f14
+10034f69,18,TerminatedCString,DllGetClassObject,10034f18
+10034f7b,16,TerminatedCString,DllGetInterface,10034f1c
+10035048,14,string,Changes Alpha,10007000;100198d0
+10035058,6,string,Scale,10007000;10010710
+10035060,6,string,scale,10007000;10010480
+10035068,11,string,My Version,10007000
+10035074,21,string,Architecture Version,10007000
+1003508c,16,string,Interface Movie,10007000;100198d0
+1003509c,7,string,Set FX,10007000;1000d180;10010780
+100350a4,12,string,Null Effect,10007000;1000d110
+100350b0,7,string,nullfx,10007000;1000d210
+100350bc,10,string,assetCaps,10007000
+100350c8,10,string,actorType,10007000
+100350d4,22,string,displayCategoryString,10007000
+100350ec,18,string,displayNameString,10007000;100198d0
+10035100,13,string,symbolString,10007000;100198d0
+10035110,16,string,ThumbIcon_BW,10007000
+10035120,16,string,ThumbIcon_Color,10007000
+10035130,16,string,Media Lab Media,10007000
+10035140,11,string,AlphaMania,10007000
+1003514c,6,string,alpha,10007000
+10035154,7,string,normal,10007560;10007ae0
+1003515c,6,string,apply,10007560;10007ae0
+10035164,7,string,reveal,10007560;10007ae0
+1003516c,18,string,sourceRelToSprite,10007560;10007ae0
+10035180,12,string,fullVersion,10007560
+1003518c,12,string,betaVersion,10007560
+10035198,14,string,bugFixVersion,10007560
+100351a8,13,string,minorVersion,10007560
+100351b8,13,string,majorVersion,10007560
+100351c8,10,string,alphaOnly,10007560;1000c170
+100351d4,15,string,sourcePosition,10007560;10007ae0
+100351e4,11,string,drawMethod,10007560;10007ae0
+100351f0,13,string,sourceMember,10007560;10007ae0
+10035200,11,string,boundsRect,10007560;10007ae0
+1003520c,9,string,erection,10007560;10007ae0
+10035218,6,string,erect,10007560;10007ae0
+10035228,7,string,dither,10007560;10007ae0;1000c170
+10035230,12,string,reggaePoint,10007560;10007ae0
+1003523c,9,string,regPoint,10007560;10007ae0;100205e0
+10035248,7,string,bitmap,10007ae0
+10035250,26,string,No description available.,10008320
+1003526c,10,string,LoadMedia,10008320
+10035278,14,string,upgradeMember,10008320
+10035288,10,string,PopUpMenu,10008320
+10035294,19,string,IsEffectRegistered,10008320
+100352a8,20,string,GetListOfAllEffects,10008320
+100352bc,15,string,DescribeEffect,10008320
+100352cc,17,string,RemoveAllEffects,10008320;1000a140
+100352e0,13,string,RemoveEffect,10008320;1000a140
+100352f0,14,string,GetEffectArgs,10008320
+10035300,14,string,GetEffectList,10008320;1000a140
+10035310,12,string,EndAllTests,10008320
+1003531c,8,string,EndTest,10008320
+10035324,11,string,TestEffect,10008320
+10035330,11,string,GetFXMovie,10008320
+1003533c,10,string,GetFXPage,10008320
+10035348,10,string,AddEffect,10008320;1000a140
+10035354,14,string,GetPixelAlpha,10008320;1000a140
+10035364,24,string,AlphaMania Multi-Import,10008df0
+10035384,12,string,Importing: ,10008df0
+10035394,15,string,clickThreshold,1000a060;1000a0c0
+100353a4,16,string,ResetAllEffects,1000a140
+100353b4,19,string,ContinueAllEffects,1000a140
+100353c8,16,string,PauseAllEffects,1000a140
+100353d8,12,string,ResetEffect,1000a140
+100353e4,15,string,ContinueEffect,1000a140
+100353f4,12,string,PauseEffect,1000a140
+10035400,6,string,Range,1000a140
+10035408,7,string,Static,1000a140
+10035410,9,string,Infinite,1000a140
+1003541c,15,string,whiteReduction,1000c170
+1003542c,17,string,preserveRegPoint,1000c170
+10035440,6,string,layer,1000c170
+10035448,6,string,%05lu,1000c520;10020ce0;10020fe0
+10035450,7,string,BWIcon,1000cf70
+10035458,10,string,colorIcon,1000cf70
+10035464,120,string," Effect:  Null Effect Symbol:  #nullfx The Null Effect has no args or custom functions. It never returns errors.",1000d070
+100354dc,8,string,easeOut,100107f0
+100354e4,7,string,easeIn,100107f0
+100354ec,11,string,percentage,100107f0
+100354f8,12,string,startHeight,100107f0
+10035504,11,string,startWidth,100107f0
+10035510,10,string,endHeight,100107f0
+1003551c,7,string,height,100107f0
+10035524,9,string,endWidth,100107f0
+10035530,6,string,width,100107f0
+10035538,16,string,startPercentage,100107f0
+10035548,14,string,endPercentage,100107f0
+10035558,10,string,numFrames,100107f0
+10035564,14,string,interpolation,100107f0
+10035574,9,string,animMode,100107f0
+10035580,17,string,SetInterpolation,10011590
+10035594,15,string,InterpolateNow,10011590
+100355a4,7,string,Follow,10011590
+100355ac,10,string,MDESCRIBE,10017020
+100355b8,7,string,follow,10017290
+100355c0,9,string,pendulum,10017290
+100355cc,9,string,infinite,10017290
+100355d8,6,string,range,10017290
+100355e0,7,string,static,10017290
+100355f0,6,string,yummy,10017dc0
+100355fc,8,string,LICENSE,10018730
+10035618,14,string,IDD_NTOPENDLG,10019df0
+1003562c,9,string,TGA File,10019df0
+10035650,8,string,Targa,1001aa80
+10035659,6,string,*.tga,1001aa80
+10035664,36,string,0123456789ABCDEFGHIJKLMNPQRSTUVWXYZ,1001bc00
+10035694,6,string,%5.1f,1001c460
+1003569c,12,string,Projector,1001fe10
+100356a8,8,string,version,1001fe10
+100356b4,7,string,winDIB,100203c0
+100356bc,6,string,image,100203c0
+100356c4,9,string,castType,10020620
+100356d8,18,string,whoa!  WinWindow!,10020c60
+100356ec,12,string,whoa!  DDB!,10020c60
+100356f8,7,string,ACBDFE,10020ce0
+10035700,10,string,selection,10022c50;10022de0;10023000
+1003570c,11,string,activeCast,10022c50;10022de0;10023000
+10035770,16,string,.?AVistream@@,
+10035788,16,string,.?AVifstream@@,
+100357a0,16,string,.?AVstreambuf@@,
+100357d0,16,string,.?AVostream@@,
+100357e8,16,string,.?AVofstream@@,
+10035840,16,string,.?AVtype_info@@,
+10039466,21,TerminatedCString,GetWindowsDirectoryA,
+1003947e,13,TerminatedCString,FreeResource,
+1003948e,15,TerminatedCString,SizeofResource,
+100394a0,13,TerminatedCString,LockResource,
+100394b0,13,TerminatedCString,LoadResource,
+100394c0,14,TerminatedCString,FindResourceA,
+100394d0,14,TerminatedCString,GetVersionExA,
+100394e0,14,TerminatedCString,FindNextFileA,
+100394f0,15,TerminatedCString,FindFirstFileA,
+10039502,13,TerminatedCString,GlobalUnlock,
+10039512,11,TerminatedCString,GlobalLock,
+10039520,9,TerminatedCString,lstrcpyA,
+1003952c,20,TerminatedCString,MultiByteToWideChar,
+10039540,13,TerminatedCString,KERNEL32.dll,
+10039550,11,TerminatedCString,OffsetRect,
+1003955e,10,TerminatedCString,FrameRect,
+1003956a,12,TerminatedCString,MessageBoxA,
+10039578,13,TerminatedCString,SendMessageA,
+10039588,15,TerminatedCString,SetWindowLongA,
+1003959a,15,TerminatedCString,GetWindowLongA,
+100395ac,17,TerminatedCString,GetSystemMetrics,
+100395c0,14,TerminatedCString,GetClientRect,
+100395d0,17,TerminatedCString,CheckRadioButton,
+100395e4,11,TerminatedCString,GetDlgItem,
+100395f2,19,TerminatedCString,IsDlgButtonChecked,
+10039608,10,TerminatedCString,EndDialog,
+10039614,16,TerminatedCString,DialogBoxParamA,
+10039626,16,TerminatedCString,SetDlgItemTextA,
+10039638,16,TerminatedCString,GetDlgItemTextA,
+1003964a,11,TerminatedCString,ShowWindow,
+10039658,10,TerminatedCString,GetParent,
+10039664,13,TerminatedCString,EnableWindow,
+10039674,16,TerminatedCString,IsWindowEnabled,
+10039686,14,TerminatedCString,SetDlgItemInt,
+10039696,10,TerminatedCString,ReleaseDC,
+100396a2,6,TerminatedCString,GetDC,
+100396aa,14,TerminatedCString,GetDlgItemInt,
+100396ba,13,TerminatedCString,PeekMessageA,
+100396ca,12,TerminatedCString,DestroyMenu,
+100396d8,15,TerminatedCString,TrackPopupMenu,
+100396ea,14,TerminatedCString,GetWindowRect,
+100396fa,12,TerminatedCString,AppendMenuA,
+10039708,16,TerminatedCString,CreatePopupMenu,
+1003971a,12,TerminatedCString,LoadStringA,
+10039726,11,TerminatedCString,USER32.dll,
+10039734,13,TerminatedCString,DeleteObject,
+10039744,17,TerminatedCString,CreateSolidBrush,
+10039758,14,TerminatedCString,StretchDIBits,
+10039768,10,TerminatedCString,GetRgnBox,
+10039774,11,TerminatedCString,CombineRgn,
+10039782,11,TerminatedCString,GetClipBox,
+10039790,11,TerminatedCString,GetClipRgn,
+1003979e,14,TerminatedCString,CreateRectRgn,
+100397ae,24,TerminatedCString,GetSystemPaletteEntries,
+100397c8,10,TerminatedCString,GetDIBits,
+100397d4,15,TerminatedCString,CreateDIBitmap,
+100397e4,10,TerminatedCString,GDI32.dll,
+100397f0,17,TerminatedCString,GetOpenFileNameA,
+10039802,13,TerminatedCString,comdlg32.dll,
+10039812,15,TerminatedCString,CoUninitialize,
+10039824,13,TerminatedCString,CoInitialize,
+10039834,17,TerminatedCString,CoCreateInstance,
+10039846,10,TerminatedCString,ole32.dll,
+10039850,13,TerminatedCString,COMCTL32.dll,
+10039860,9,TerminatedCString,HeapFree,
+1003986c,10,TerminatedCString,HeapAlloc,
+10039878,16,TerminatedCString,GetCommandLineA,
+1003988a,15,TerminatedCString,GetProcAddress,
+1003989c,17,TerminatedCString,GetModuleHandleA,
+100398b0,11,TerminatedCString,GetVersion,
+100398be,10,TerminatedCString,RtlUnwind,
+100398ca,26,TerminatedCString,InitializeCriticalSection,
+100398e6,22,TerminatedCString,DeleteCriticalSection,
+100398fe,21,TerminatedCString,EnterCriticalSection,
+10039916,21,TerminatedCString,LeaveCriticalSection,
+1003992e,13,TerminatedCString,GetLastError,
+1003993e,12,TerminatedCString,CloseHandle,
+1003994c,10,TerminatedCString,WriteFile,
+10039958,9,TerminatedCString,ReadFile,
+10039964,15,TerminatedCString,SetFilePointer,
+10039976,15,TerminatedCString,SetHandleCount,
+10039988,12,TerminatedCString,GetFileType,
+10039996,13,TerminatedCString,GetStdHandle,
+100399a6,16,TerminatedCString,GetStartupInfoA,
+100399b8,15,TerminatedCString,RaiseException,
+100399ca,11,TerminatedCString,HeapCreate,
+100399d8,12,TerminatedCString,HeapDestroy,
+100399e6,19,TerminatedCString,GetCurrentThreadId,
+100399fc,12,TerminatedCString,TlsSetValue,
+10039a0a,9,TerminatedCString,TlsAlloc,
+10039a16,8,TerminatedCString,TlsFree,
+10039a20,13,TerminatedCString,SetLastError,
+10039a30,12,TerminatedCString,TlsGetValue,
+10039a3e,12,TerminatedCString,ExitProcess,
+10039a4c,13,TerminatedCString,LCMapStringA,
+10039a5c,20,TerminatedCString,WideCharToMultiByte,
+10039a72,13,TerminatedCString,LCMapStringW,
+10039a82,17,TerminatedCString,TerminateProcess,
+10039a96,18,TerminatedCString,GetCurrentProcess,
+10039aaa,19,TerminatedCString,GetModuleFileNameA,
+10039ac0,10,TerminatedCString,GetCPInfo,
+10039acc,7,TerminatedCString,GetACP,
+10039ad6,9,TerminatedCString,GetOEMCP,
+10039ae2,24,TerminatedCString,FreeEnvironmentStringsA,
+10039afc,22,TerminatedCString,GetEnvironmentStrings,
+10039b14,24,TerminatedCString,FreeEnvironmentStringsW,
+10039b2e,23,TerminatedCString,GetEnvironmentStringsW,
+10039b48,12,TerminatedCString,CreateFileA,
+10039b56,13,TerminatedCString,SetStdHandle,
+10039b66,15,TerminatedCString,GetStringTypeA,
+10039b78,15,TerminatedCString,GetStringTypeW,
+10039b8a,13,TerminatedCString,LoadLibraryA,
+10039b9a,28,TerminatedCString,SetUnhandledExceptionFilter,
+10039bb8,13,TerminatedCString,IsBadReadPtr,
+10039bc8,14,TerminatedCString,IsBadWritePtr,
+10039bd8,13,TerminatedCString,IsBadCodePtr,
+10039be8,13,TerminatedCString,SetEndOfFile,
+10039bf8,17,TerminatedCString,FlushFileBuffers,
+10039c0c,15,TerminatedCString,GetLocaleInfoA,
+10039c1e,15,TerminatedCString,GetLocaleInfoW,
+10039c30,12,TerminatedCString,HeapReAlloc,
+10039c3e,9,TerminatedCString,HeapSize,
+100474a6,30,TerminatedUnicode,StringFileInfo,
+100474ca,18,TerminatedUnicode,040904b0,
+100474e2,18,TerminatedUnicode,Comments,
+100474f4,62,TerminatedUnicode,"Distributed by Media Lab, Inc.",
+1004753a,24,TerminatedUnicode,CompanyName,
+10047554,30,TerminatedUnicode,As Is Software,
+1004757a,32,TerminatedUnicode,FileDescription,
+1004759c,22,TerminatedUnicode,AlphaMania,
+100475ba,24,TerminatedUnicode,FileVersion,
+100475d4,22,TerminatedUnicode,"2, 0, 4, 0",
+100475f2,26,TerminatedUnicode,InternalName,
+1004760c,22,TerminatedUnicode,AlphaMania,
+1004762a,30,TerminatedUnicode,LegalCopyright,
+10047648,106,TerminatedUnicode,"Copyright © 1998 As Is Software, All Rights Reserved",
+100476ba,34,TerminatedUnicode,OriginalFilename,
+100476dc,22,TerminatedUnicode,Alpha..x32,
+100476fa,24,TerminatedUnicode,ProductName,
+10047714,22,TerminatedUnicode,AlphaMania,
+10047732,30,TerminatedUnicode,ProductVersion,
+10047750,22,TerminatedUnicode,"2, 0, 4, 0",
+1004776e,24,TerminatedUnicode,VarFileInfo,
+1004778e,24,TerminatedUnicode,Translation,
+10047e4c,2,PascalUnicode,,
+10047e4e,10,PascalUnicode,Hey!,
+10047e58,90,PascalUnicode,General Error.  Probablly not enough memory.,
+10047eb2,4,PascalUnicode,B,
+10047eb6,36,PascalUnicode,AlphaMania v2.0.4,
+10047eda,2,PascalUnicode,,
+10047edc,2,PascalUnicode,,
+10047ede,2,PascalUnicode,,
+10047ee0,2,PascalUnicode,,
+10047ee2,2,PascalUnicode,,
+10047ee4,2,PascalUnicode,,
+10047ee6,2,PascalUnicode,,
+10047ee8,2,PascalUnicode,,
+10047eea,2,PascalUnicode,,
+10047eec,2,PascalUnicode,,
+10047eee,2,PascalUnicode,,
+10047ef0,2,PascalUnicode,,
+10047ef2,2,PascalUnicode,,
+10047ef4,2,PascalUnicode,,
+10047ef6,2,PascalUnicode,,
+10047ef8,32,PascalUnicode,Media Lab Media,
+10047f18,26,PascalUnicode,AlphaMania 2,
+10047f32,2,PascalUnicode,,
+10047f34,2,PascalUnicode,,
+10047f36,2,PascalUnicode,,
+10047f38,2,PascalUnicode,,
+10047f3a,2,PascalUnicode,,
+10047f3c,36,PascalUnicode,AlphaMania v2.0.4,
+10047f60,2,PascalUnicode,,
+10047f62,14,PascalUnicode,v2.0.4,
+10047f70,132,PascalUnicode,Thank you for purchasing AlphaMania!  Good luck to you and yours.,
+10047ff4,18,PascalUnicode,Rockin!!,
+10048008,2,PascalUnicode,,
+1004800a,22,PascalUnicode,Registered,
+10048020,26,PascalUnicode,Unregistered,
+1004803a,12,PascalUnicode,  -  ,
+10048046,14,PascalUnicode,v2.0.4,
+10048054,2,PascalUnicode,,
+10048056,2,PascalUnicode,,
+10048058,2,PascalUnicode,,
+1004805a,12,PascalUnicode,Hey !,
+10048066,2,PascalUnicode,,
+10048068,2,PascalUnicode,,
+1004806a,2,PascalUnicode,,
+1004806c,114,PascalUnicode,Something is wrong with this file.  It may be corrupted.,
+100480de,96,PascalUnicode,This evalutation copy of AlphaMania is expired.,
+1004813e,256,PascalUnicode,"To purchase AlphaMania call 1-800-282-5361xtra-sales@medialab.com+1.303.499.5411  FAX:+1.303.665.0827http://www.medialab.com",
+1004823e,122,PascalUnicode,Tech Support is available via email:  xtra-help@medialab.com,
+100482b8,2,PascalUnicode,,
+100482ba,2,PascalUnicode,,
+100482bc,2,PascalUnicode,,
+100482be,2,PascalUnicode,,
+100482c0,2,PascalUnicode,,
+100482c2,2,PascalUnicode,,
+100482c4,2,PascalUnicode,,
+100482c6,32,PascalUnicode,Resource Error!,
+100482e6,2,PascalUnicode,,
+100482e8,178,PascalUnicode,Install Error!  Try deleting the AlphaMania prefs file and re-entering your unlock code.,
+1004839a,114,PascalUnicode,This layer does not have an alpha channel or layer mask.,
+1004840c,58,PascalUnicode,This layer contains no data.,
+10048446,94,PascalUnicode,Oh brave new world that has such Xtras in it! ,
+100484a4,114,PascalUnicode,"Transparency, transparency, my kingdom for transparency!",
+10048516,50,PascalUnicode,"Out, out damned jaggies!",
+10048548,72,PascalUnicode,AlphaMania is but a walking shadow.,
+10048590,38,PascalUnicode,Not enough memory.,
+100485b6,208,PascalUnicode,Only 32 bit files (24 bit files with an additional 8 bit alpha channel) can be imported with AlphaMania,
+10048686,114,PascalUnicode,Only 8 bit alpha channels are supported by AlphaMania.  ,
+100486f8,48,PascalUnicode,Alpha Channel is Empty!,
+10048728,36,PascalUnicode,Unknown TGA type.,
+1004874c,192,PascalUnicode,Unknown version number.  I am unable to read this (newer) version of the AlphaMania castmember.,
+1004880c,38,PascalUnicode,Unknown file type.,
+10048832,14,PascalUnicode,Normal,
+10048840,14,PascalUnicode,Reveal,
+1004884e,20,PascalUnicode,Apply F/X,
+10048862,58,PascalUnicode,There is no FX by that name.,
+1004889c,90,PascalUnicode,Wrong number of arguments for that function.,
+100488f6,46,PascalUnicode,Invalid mode argument.,
+10048924,2,PascalUnicode,,
+10048926,2,PascalUnicode,,
+10048928,2,PascalUnicode,,
+1004892c,132,PascalUnicode,"There's an Xtra that shapes our ends, rough hew them how we will.",
+100489b0,98,PascalUnicode,"But soft, what light through yonder Xtra breaks.",
+10048a12,118,PascalUnicode,The alpha's the thing to catch the conscience of the king.,
+10048a88,96,PascalUnicode,"To alias or not to alias, that is the question.",
+10048ae8,92,PascalUnicode," If AlphaMania be the Xtra of love, play on! ",
+10048b44,170,PascalUnicode,"The quality of graphics is not strained, it droppeth as the gentle rain from heaven.",
+10048bee,78,PascalUnicode,"Neither a borrower, nor a renderer be.",
+10048c3c,168,PascalUnicode,What a piece of work is a AlphaMania! in form and moving how express and admirable!,
+10048ce4,126,PascalUnicode,Let me not to the marriage of four channels admit impediment. ,
+10048d62,138,PascalUnicode,"Foot it featly here and there and, sweet sprites, the burthen bear. ",
+10048dec,100,PascalUnicode,"These be fine things, an if they be not sprites. ",
+10048e50,152,PascalUnicode,"Come, sisters, cheer we up his sprites, And show the best of our delights. ",
+10048ee8,134,PascalUnicode,Or else you are that shrewd and knavish sprite call'd AlphaMania. ,
+10048f6e,150,PascalUnicode,"They rendered him smoothly on the stage, hey non nonny, nonny, hey nonny. ",
+10049004,86,PascalUnicode,"How now a jaggie? Dead for a ducat, dead. ",
+1004905a,78,PascalUnicode,"[Throws the meat, &c. about the stage]",
+100490a8,134,PascalUnicode,"All the world's a stage, and all the Xtra sprites merely players. ",
+1004912e,166,PascalUnicode,"If this were played upon a stage now, I could condemn it as an improbable fiction.",
+100491d4,80,PascalUnicode,"AlphaMania: a hit, a very palpable hit!",
+10049224,186,PascalUnicode,The AlphaManiacs are at hand and by their show you shall know all that you are like to know.,
+100492de,78,PascalUnicode,I'll prove a busy actor in their play.,
+1004932c,106,PascalUnicode,A showing of a heavenly effect in an earthly actor. ,
+10049396,118,PascalUnicode,These our Xtras were all spirits and are melted into air. ,
+1004940c,182,PascalUnicode,His glassy essence plays such fantastic tricks before high heaven as make the angels weep.,
+100494c2,136,PascalUnicode,Clear's not clear which alters when it different background finds. ,
+1004954a,172,PascalUnicode,"Like to the glorious sun's transparent beams, do calm the fury of this mad-bred flaw.",
+100495f6,84,PascalUnicode,"We'll yoke together, like a drop shadow. ",
+1004964a,172,PascalUnicode,"Shine out, fair Xtra, till I have bought a glass, that I may see my shadow as I pass.",
+100496f6,136,PascalUnicode,And so he vanish'd: then came wandering by a shadow like an angel. ,
+1004977e,92,PascalUnicode,"Nay, good my lord, be not afraid of shadows. ",
+100497da,148,PascalUnicode,"And make it but a shadow, as I am. Swift as a shadow, short as any dream.",
+1004986e,78,PascalUnicode,The best in this kind are but shadows.,
+100498bc,88,PascalUnicode,As with your shadow I with these did play. ,
+10049914,118,PascalUnicode,AlphaMania: that smooth'st it so with king and commonweal!,
+1004998a,50,PascalUnicode,No layers were selected.,
+100499bc,114,PascalUnicode,Not all the files/layers in the batch could be imported.,
+10049a2e,2,PascalUnicode,,
+10049a30,2,PascalUnicode,,
+10049a32,2,PascalUnicode,,
+10049a34,2,PascalUnicode,,
+10049a36,2,PascalUnicode,,
+10049a38,2,PascalUnicode,,
+10049a3a,2,PascalUnicode,,
+10049a3c,2,PascalUnicode,,
+10049a3e,2,PascalUnicode,,
+10049a40,2,PascalUnicode,,
+10049a42,2,PascalUnicode,,
+10049a44,2,PascalUnicode,,

@@ -1,0 +1,15 @@
+{
+ "bitmaps": 12,
+ "sounds": 50,
+ "palettes": 0,
+ "skipped": [
+  [
+   4,
+   "snd format"
+  ],
+  [
+   5,
+   "snd format"
+  ]
+ ]
+}

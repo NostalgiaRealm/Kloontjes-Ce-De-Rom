@@ -1,0 +1,214 @@
+property GroupName, GroupSetting, selectedButton, default
+
+on mouseUp me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] localcall 4 ............................. setGroupValue(me)
+  [  6] ret
+end
+
+on beginSprite me
+  [  0] getprop 18 .............................. <default>
+  [  2] pushint8 1 .............................. <1>
+  [  4] eq ...................................... <default = 1>
+  [  5] jmpifz [ 32] ............................ if default = 1 then / else
+  [  8] pushsymb 253 ............................ <#clearGroup>
+  [ 10] getprop 117 ............................. <GroupName>
+  [ 12] pusharglistnoret 2 ...................... <#clearGroup, GroupName>
+  [ 14] extcall 255 ............................. sendAllSprites(#clearGroup, GroupName)
+  [ 16] getparam 0 .............................. <me>
+  [ 18] getobjprop 120 .......................... <the spriteNum of me>
+  [ 20] setprop 256 ............................. set selectedButton to the spriteNum of me
+  [ 23] getparam 0 .............................. <me>
+  [ 25] pusharglistnoret 1 ...................... <me>
+  [ 27] localcall 4 ............................. setGroupValue(me)
+  [ 29] jmp [ 40]
+  [ 32] pushsymb 253 ............................ <#clearGroup>
+  [ 34] getprop 117 ............................. <GroupName>
+  [ 36] pusharglistnoret 2 ...................... <#clearGroup, GroupName>
+  [ 38] extcall 255 ............................. sendAllSprites(#clearGroup, GroupName)
+  [ 40] ret
+end
+
+on getRadioValue me, GName
+  [  0] getparam 8 .............................. <GName>
+  [  2] getparam 0 .............................. <me>
+  [  4] getobjprop 117 .......................... <the GroupName of me>
+  [  6] eq ...................................... <GName = the GroupName of me>
+  [  7] jmpifz [ 34] ............................ if GName = the GroupName of me then
+  [ 10] pusharglistnoret 0 ...................... <>
+  [ 12] extcall 257 ............................. dontPassEvent()
+  [ 15] getparam 0 .............................. <me>
+  [ 17] getobjprop 256 .......................... <the selectedButton of me>
+  [ 20] pushint8 37 ............................. <37>
+  [ 22] get 6 ................................... <the member of sprite the selectedButton of me>
+  [ 24] pusharglist 1 ........................... <the member of sprite the selectedButton of me>
+  [ 26] extcall 124 ............................. <member the member of sprite the selectedButton of me>
+  [ 28] getobjprop 205 .......................... <the text of member the member of sprite the selectedButton of me>
+  [ 30] pusharglistnoret 1 ...................... <the text of member the member of sprite the selectedButton of me>
+  [ 32] extcall 4 ............................... return the text of member the member of sprite the selectedButton of me
+  [ 34] ret
+end
+
+on setRadioValue me, GName, selected_sprite_num
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 120 .......................... <the spriteNum of me>
+  [  4] pushint8 37 ............................. <37>
+  [  6] get 6 ................................... <the member of sprite the spriteNum of me>
+  [  8] setlocal 0 .............................. set MNum to the member of sprite the spriteNum of me
+  [ 10] getparam 8 .............................. <GName>
+  [ 12] getparam 0 .............................. <me>
+  [ 14] getobjprop 117 .......................... <the GroupName of me>
+  [ 16] eq ...................................... <GName = the GroupName of me>
+  [ 17] jmpifz [ 44] ............................ if GName = the GroupName of me then
+  [ 20] getparam 0 .............................. <me>
+  [ 22] getobjprop 120 .......................... <the spriteNum of me>
+  [ 24] getparam 16 ............................. <selected_sprite_num>
+  [ 26] nteq .................................... <the spriteNum of me <> selected_sprite_num>
+  [ 27] jmpifz [ 37] ............................ if the spriteNum of me <> selected_sprite_num then
+  [ 30] getparam 0 .............................. <me>
+  [ 32] pushzero ................................ <0>
+  [ 33] pusharglistnoret 2 ...................... <me, 0>
+  [ 35] localcall 9 ............................. RadioHilite(me, 0)
+  [ 37] getparam 0 .............................. <me>
+  [ 39] getparam 16 ............................. <selected_sprite_num>
+  [ 41] setobjprop 256 .......................... set the selectedButton of me to selected_sprite_num
+  [ 44] ret
+end
+
+on setGroupValue me
+  [  0] pushsymb 251 ............................ <#setRadioValue>
+  [  2] getparam 0 .............................. <me>
+  [  4] getobjprop 117 .......................... <the GroupName of me>
+  [  6] getparam 0 .............................. <me>
+  [  8] getobjprop 120 .......................... <the spriteNum of me>
+  [ 10] pusharglistnoret 3 ...................... <#setRadioValue, the GroupName of me, the spriteNum of me>
+  [ 12] extcall 255 ............................. sendAllSprites(#setRadioValue, the GroupName of me, the spriteNum of me)
+  [ 14] getparam 0 .............................. <me>
+  [ 16] pushint8 1 .............................. <1>
+  [ 18] pusharglistnoret 2 ...................... <me, 1>
+  [ 20] localcall 9 ............................. RadioHilite(me, 1)
+  [ 22] ret
+end
+
+on clearGroup me, GName
+  [  0] getparam 8 .............................. <GName>
+  [  2] getparam 0 .............................. <me>
+  [  4] getobjprop 117 .......................... <the GroupName of me>
+  [  6] eq ...................................... <GName = the GroupName of me>
+  [  7] jmpifz [ 35] ............................ if GName = the GroupName of me then
+  [ 10] getprop 18 .............................. <default>
+  [ 12] pushzero ................................ <0>
+  [ 13] eq ...................................... <default = 0>
+  [ 14] jmpifz [ 27] ............................ if default = 0 then / else
+  [ 17] getparam 0 .............................. <me>
+  [ 19] pushzero ................................ <0>
+  [ 20] pusharglistnoret 2 ...................... <me, 0>
+  [ 22] localcall 9 ............................. RadioHilite(me, 0)
+  [ 24] jmp [ 35]
+  [ 27] getparam 0 .............................. <me>
+  [ 29] pushint8 1 .............................. <1>
+  [ 31] pusharglistnoret 2 ...................... <me, 1>
+  [ 33] localcall 9 ............................. RadioHilite(me, 1)
+  [ 35] ret
+end
+
+on getPropertyDescriptionList
+  [  0] pushsymb 117 ............................ <#GroupName>
+  [  2] pushsymb 18 ............................. <#default>
+  [  4] pushsymb 130 ............................ <#group1>
+  [  6] pushsymb 16 ............................. <#format>
+  [  8] pushsymb 19 ............................. <#symbol>
+  [ 10] pushsymb 15 ............................. <#comment>
+  [ 12] pushcons 0 .............................. <"Group Name">
+  [ 14] pusharglist 6 ........................... <[#default: #group1, #format: #symbol, #comment: "Group Name"]>
+  [ 16] pushproplist ............................ <[#default: #group1, #format: #symbol, #comment: "Group Name"]>
+  [ 17] pushsymb 18 ............................. <#default>
+  [ 19] pushsymb 18 ............................. <#default>
+  [ 21] pushzero ................................ <0>
+  [ 22] pushsymb 16 ............................. <#format>
+  [ 24] pushsymb 72 ............................. <#boolean>
+  [ 26] pushsymb 15 ............................. <#comment>
+  [ 28] pushcons 8 .............................. <"Initially Selected?">
+  [ 30] pusharglist 6 ........................... <[#default: 0, #format: #boolean, #comment: "Initially Selected?"]>
+  [ 32] pushproplist ............................ <[#default: 0, #format: #boolean, #comment: "Initially Selected?"]>
+  [ 33] pusharglist 4 ........................... <[#GroupName: [#default: #group1, #format: #symbol, #comment: "Group Name"], #default: [#default: 0, #format: #boolean, #comment: "Initially Selected?"]]>
+  [ 35] pushproplist ............................ <[#GroupName: [#default: #group1, #format: #symbol, #comment: "Group Name"], #default: [#default: 0, #format: #boolean, #comment: "Initially Selected?"]]>
+  [ 36] pusharglistnoret 1 ...................... <[#GroupName: [#default: #group1, #format: #symbol, #comment: "Group Name"], #default: [#default: 0, #format: #boolean, #comment: "Initially Selected?"]]>
+  [ 38] extcall 4 ............................... return [#GroupName: [#default: #group1, #format: #symbol, #comment: "Group Name"], #default: [#default: 0, #format: #boolean, #comment: "Initially Selected?"]]
+  [ 40] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 16 ............................. <"Includes the current sprite in a radio button group. Attach to toggle buttons controlled by the UI Toggle Button behavior, or radio buttons created with the Radio Button tool on the Tools palette. The GetRadioValue message returns the text of the selected button. ">
+  [  2] pushcons 24 ............................. <RETURN>
+  [  4] joinstr ................................. <"Includes the current sprite in a radio button group. Attach to toggle buttons controlled by the UI Toggle Button behavior, or radio buttons created with the Radio Button tool on the Tools palette. The GetRadioValue message returns the text of the selected button. " & RETURN>
+  [  5] pushcons 32 ............................. <"PARAMETERS:">
+  [  7] joinstr ................................. <"Includes the current sprite in a radio button group. Attach to toggle buttons controlled by the UI Toggle Button behavior, or radio buttons created with the Radio Button tool on the Tools palette. The GetRadioValue message returns the text of the selected button. " & RETURN & "PARAMETERS:">
+  [  8] pushcons 40 ............................. <RETURN>
+  [ 10] joinstr ................................. <"Includes the current sprite in a radio button group. Attach to toggle buttons controlled by the UI Toggle Button behavior, or radio buttons created with the Radio Button tool on the Tools palette. The GetRadioValue message returns the text of the selected button. " & RETURN & "PARAMETERS:" & RETURN>
+  [ 11] pushcons 48 ............................. <"\xA5 Group Name - Enter the name of the group to which this radio button belongs.  Only one member of the group can be selected at at time. Do not use spaces.">
+  [ 13] joinstr ................................. <"Includes the current sprite in a radio button group. Attach to toggle buttons controlled by the UI Toggle Button behavior, or radio buttons created with the Radio Button tool on the Tools palette. The GetRadioValue message returns the text of the selected button. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Group Name - Enter the name of the group to which this radio button belongs.  Only one member of the group can be selected at at time. Do not use spaces.">
+  [ 14] pushcons 56 ............................. <RETURN>
+  [ 16] joinstr ................................. <"Includes the current sprite in a radio button group. Attach to toggle buttons controlled by the UI Toggle Button behavior, or radio buttons created with the Radio Button tool on the Tools palette. The GetRadioValue message returns the text of the selected button. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Group Name - Enter the name of the group to which this radio button belongs.  Only one member of the group can be selected at at time. Do not use spaces." & RETURN>
+  [ 17] pushcons 64 ............................. <"\xA5\xCAInitially Selected - Turn this option on to make this radio button selected when the sprite first appears.  If more than one radio button has Initially Selected on, the highest numbered sprite is selected. ">
+  [ 19] joinstr ................................. <"Includes the current sprite in a radio button group. Attach to toggle buttons controlled by the UI Toggle Button behavior, or radio buttons created with the Radio Button tool on the Tools palette. The GetRadioValue message returns the text of the selected button. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Group Name - Enter the name of the group to which this radio button belongs.  Only one member of the group can be selected at at time. Do not use spaces." & RETURN & "\xA5\xCAInitially Selected - Turn this option on to make this radio button selected when the sprite first appears.  If more than one radio button has Initially Selected on, the highest numbered sprite is selected. ">
+  [ 20] pushcons 72 ............................. <RETURN>
+  [ 22] joinstr ................................. <"Includes the current sprite in a radio button group. Attach to toggle buttons controlled by the UI Toggle Button behavior, or radio buttons created with the Radio Button tool on the Tools palette. The GetRadioValue message returns the text of the selected button. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Group Name - Enter the name of the group to which this radio button belongs.  Only one member of the group can be selected at at time. Do not use spaces." & RETURN & "\xA5\xCAInitially Selected - Turn this option on to make this radio button selected when the sprite first appears.  If more than one radio button has Initially Selected on, the highest numbered sprite is selected. " & RETURN>
+  [ 23] pushcons 80 ............................. <"MESSAGES:">
+  [ 25] joinstr ................................. <"Includes the current sprite in a radio button group. Attach to toggle buttons controlled by the UI Toggle Button behavior, or radio buttons created with the Radio Button tool on the Tools palette. The GetRadioValue message returns the text of the selected button. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Group Name - Enter the name of the group to which this radio button belongs.  Only one member of the group can be selected at at time. Do not use spaces." & RETURN & "\xA5\xCAInitially Selected - Turn this option on to make this radio button selected when the sprite first appears.  If more than one radio button has Initially Selected on, the highest numbered sprite is selected. " & RETURN & "MESSAGES:">
+  [ 26] pushcons 88 ............................. <RETURN>
+  [ 28] joinstr ................................. <"Includes the current sprite in a radio button group. Attach to toggle buttons controlled by the UI Toggle Button behavior, or radio buttons created with the Radio Button tool on the Tools palette. The GetRadioValue message returns the text of the selected button. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Group Name - Enter the name of the group to which this radio button belongs.  Only one member of the group can be selected at at time. Do not use spaces." & RETURN & "\xA5\xCAInitially Selected - Turn this option on to make this radio button selected when the sprite first appears.  If more than one radio button has Initially Selected on, the highest numbered sprite is selected. " & RETURN & "MESSAGES:" & RETURN>
+  [ 29] pushcons 96 ............................. <"\xA5 GetRadioValue group_name - Returns the text of the named radio group's selected button.">
+  [ 31] joinstr ................................. <"Includes the current sprite in a radio button group. Attach to toggle buttons controlled by the UI Toggle Button behavior, or radio buttons created with the Radio Button tool on the Tools palette. The GetRadioValue message returns the text of the selected button. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Group Name - Enter the name of the group to which this radio button belongs.  Only one member of the group can be selected at at time. Do not use spaces." & RETURN & "\xA5\xCAInitially Selected - Turn this option on to make this radio button selected when the sprite first appears.  If more than one radio button has Initially Selected on, the highest numbered sprite is selected. " & RETURN & "MESSAGES:" & RETURN & "\xA5 GetRadioValue group_name - Returns the text of the named radio group's selected button.">
+  [ 32] pushcons 104 ............................ <RETURN>
+  [ 34] joinstr ................................. <"Includes the current sprite in a radio button group. Attach to toggle buttons controlled by the UI Toggle Button behavior, or radio buttons created with the Radio Button tool on the Tools palette. The GetRadioValue message returns the text of the selected button. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Group Name - Enter the name of the group to which this radio button belongs.  Only one member of the group can be selected at at time. Do not use spaces." & RETURN & "\xA5\xCAInitially Selected - Turn this option on to make this radio button selected when the sprite first appears.  If more than one radio button has Initially Selected on, the highest numbered sprite is selected. " & RETURN & "MESSAGES:" & RETURN & "\xA5 GetRadioValue group_name - Returns the text of the named radio group's selected button." & RETURN>
+  [ 35] pushcons 112 ............................ <"\xA5 SetRadioValue group_name, sprite_number - Sets the named radio button group's setting to be the sprite.">
+  [ 37] joinstr ................................. <"Includes the current sprite in a radio button group. Attach to toggle buttons controlled by the UI Toggle Button behavior, or radio buttons created with the Radio Button tool on the Tools palette. The GetRadioValue message returns the text of the selected button. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Group Name - Enter the name of the group to which this radio button belongs.  Only one member of the group can be selected at at time. Do not use spaces." & RETURN & "\xA5\xCAInitially Selected - Turn this option on to make this radio button selected when the sprite first appears.  If more than one radio button has Initially Selected on, the highest numbered sprite is selected. " & RETURN & "MESSAGES:" & RETURN & "\xA5 GetRadioValue group_name - Returns the text of the named radio group's selected button." & RETURN & "\xA5 SetRadioValue group_name, sprite_number - Sets the named radio button group's setting to be the sprite.">
+  [ 38] pushcons 120 ............................ <RETURN>
+  [ 40] joinstr ................................. <"Includes the current sprite in a radio button group. Attach to toggle buttons controlled by the UI Toggle Button behavior, or radio buttons created with the Radio Button tool on the Tools palette. The GetRadioValue message returns the text of the selected button. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Group Name - Enter the name of the group to which this radio button belongs.  Only one member of the group can be selected at at time. Do not use spaces." & RETURN & "\xA5\xCAInitially Selected - Turn this option on to make this radio button selected when the sprite first appears.  If more than one radio button has Initially Selected on, the highest numbered sprite is selected. " & RETURN & "MESSAGES:" & RETURN & "\xA5 GetRadioValue group_name - Returns the text of the named radio group's selected button." & RETURN & "\xA5 SetRadioValue group_name, sprite_number - Sets the named radio button group's setting to be the sprite." & RETURN>
+  [ 41] pushcons 128 ............................ <"\xA5 SetGroupValue - Sets the sprite to the group setting.">
+  [ 43] joinstr ................................. <"Includes the current sprite in a radio button group. Attach to toggle buttons controlled by the UI Toggle Button behavior, or radio buttons created with the Radio Button tool on the Tools palette. The GetRadioValue message returns the text of the selected button. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Group Name - Enter the name of the group to which this radio button belongs.  Only one member of the group can be selected at at time. Do not use spaces." & RETURN & "\xA5\xCAInitially Selected - Turn this option on to make this radio button selected when the sprite first appears.  If more than one radio button has Initially Selected on, the highest numbered sprite is selected. " & RETURN & "MESSAGES:" & RETURN & "\xA5 GetRadioValue group_name - Returns the text of the named radio group's selected button." & RETURN & "\xA5 SetRadioValue group_name, sprite_number - Sets the named radio button group's setting to be the sprite." & RETURN & "\xA5 SetGroupValue - Sets the sprite to the group setting.">
+  [ 44] pusharglistnoret 1 ...................... <"Includes the current sprite in a radio button group. Attach to toggle buttons controlled by the UI Toggle Button behavior, or radio buttons created with the Radio Button tool on the Tools palette. The GetRadioValue message returns the text of the selected button. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Group Name - Enter the name of the group to which this radio button belongs.  Only one member of the group can be selected at at time. Do not use spaces." & RETURN & "\xA5\xCAInitially Selected - Turn this option on to make this radio button selected when the sprite first appears.  If more than one radio button has Initially Selected on, the highest numbered sprite is selected. " & RETURN & "MESSAGES:" & RETURN & "\xA5 GetRadioValue group_name - Returns the text of the named radio group's selected button." & RETURN & "\xA5 SetRadioValue group_name, sprite_number - Sets the named radio button group's setting to be the sprite." & RETURN & "\xA5 SetGroupValue - Sets the sprite to the group setting.">
+  [ 46] extcall 4 ............................... return "Includes the current sprite in a radio button group. Attach to toggle buttons controlled by the UI Toggle Button behavior, or radio buttons created with the Radio Button tool on the Tools palette. The GetRadioValue message returns the text of the selected button. " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Group Name - Enter the name of the group to which this radio button belongs.  Only one member of the group can be selected at at time. Do not use spaces." & RETURN & "\xA5\xCAInitially Selected - Turn this option on to make this radio button selected when the sprite first appears.  If more than one radio button has Initially Selected on, the highest numbered sprite is selected. " & RETURN & "MESSAGES:" & RETURN & "\xA5 GetRadioValue group_name - Returns the text of the named radio group's selected button." & RETURN & "\xA5 SetRadioValue group_name, sprite_number - Sets the named radio button group's setting to be the sprite." & RETURN & "\xA5 SetGroupValue - Sets the sprite to the group setting."
+  [ 48] ret
+end
+
+on getAssocMembers
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] setlocal 0 .............................. set myPropList to []
+  [  5] getlocal 0 .............................. <myPropList>
+  [  7] pusharglistnoret 1 ...................... <myPropList>
+  [  9] extcall 4 ............................... return myPropList
+  [ 11] ret
+end
+
+on RadioHilite me, val
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 120 .......................... <the spriteNum of me>
+  [  4] pushint8 35 ............................. <35>
+  [  6] get 6 ................................... <the memberNum of sprite the spriteNum of me>
+  [  8] pusharglist 1 ........................... <the memberNum of sprite the spriteNum of me>
+  [ 10] extcall 124 ............................. <member the memberNum of sprite the spriteNum of me>
+  [ 12] getobjprop 261 .......................... <the type of member the memberNum of sprite the spriteNum of me>
+  [ 15] pushsymb 262 ............................ <#button>
+  [ 18] eq ...................................... <the type of member the memberNum of sprite the spriteNum of me = #button>
+  [ 19] jmpifz [ 42] ............................ if the type of member the memberNum of sprite the spriteNum of me = #button then / else
+  [ 22] getparam 0 .............................. <me>
+  [ 24] getobjprop 120 .......................... <the spriteNum of me>
+  [ 26] pushint8 37 ............................. <37>
+  [ 28] get 6 ................................... <the member of sprite the spriteNum of me>
+  [ 30] pusharglist 1 ........................... <the member of sprite the spriteNum of me>
+  [ 32] extcall 124 ............................. <member the member of sprite the spriteNum of me>
+  [ 34] getparam 8 .............................. <val>
+  [ 36] setobjprop 263 .......................... set the hilite of member the member of sprite the spriteNum of me to val
+  [ 39] jmp [ 55]
+  [ 42] getparam 0 .............................. <me>
+  [ 44] getobjprop 120 .......................... <the spriteNum of me>
+  [ 46] pushsymb 243 ............................ <#SetToggleValue>
+  [ 48] getparam 8 .............................. <val>
+  [ 50] pusharglistnoret 3 ...................... <the spriteNum of me, #SetToggleValue, val>
+  [ 52] extcall 264 ............................. sendSprite(the spriteNum of me, #SetToggleValue, val)
+  [ 55] ret
+end

@@ -1,0 +1,77 @@
+{
+ "movie": "DOOLHOF1",
+ "file": "DOOLHOF1.DIR",
+ "codec": "MV93",
+ "config": {
+  "length": 84,
+  "fileVersion": 1223,
+  "stage": {
+   "top": 0,
+   "left": 0,
+   "bottom": 480,
+   "right": 640,
+   "width": 640,
+   "height": 480
+  },
+  "minMember": 1,
+  "maxMember": 68,
+  "stageColor": 82,
+  "bitDepth": 16,
+  "directorVersion": 1223,
+  "frameRate": 15,
+  "platform": 2,
+  "protection": 31114,
+  "checksum": 927053806
+ },
+ "castLists": [
+  {
+   "name": "Internal",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "ANIMATIES",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "GELUID",
+   "filePath": "",
+   "preload": 0
+  }
+ ],
+ "xtraStrings": [
+  "MIX32.X32",
+  "Sound Import Export.x32"
+ ],
+ "chunkCounts": {
+  "BITD": 12,
+  "CAS*": 3,
+  "CASt": 129,
+  "Cinf": 3,
+  "DRCF": 1,
+  "FXmp": 1,
+  "Fmap": 1,
+  "KEY*": 1,
+  "Lctx": 2,
+  "Lnam": 2,
+  "Lscr": 30,
+  "MCsL": 1,
+  "RIFX": 1,
+  "STXT": 10,
+  "Sord": 1,
+  "THUM": 2,
+  "VWFI": 1,
+  "VWLB": 1,
+  "VWSC": 1,
+  "XTRl": 1,
+  "imap": 1,
+  "mmap": 1,
+  "snd ": 52,
+  "sndH": 50,
+  "sndS": 50
+ },
+ "members": 129,
+ "scripts": 30,
+ "handlers": 28
+}

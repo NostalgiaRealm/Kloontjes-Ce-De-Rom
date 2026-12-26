@@ -1,0 +1,452 @@
+property RCustomImage, Rpointerstyle, RCustomMask, speed, enabled, membermin, membermax, cycling, goingup, currentcursor, numstates, tickcount, useCustom, startBegin, stopEnd
+
+on startanimation me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushint8 1 .............................. <1>
+  [  4] setobjprop 138 .......................... set the enabled of me to 1
+  [  6] ret
+end
+
+on stopanimation me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushzero ................................ <0>
+  [  3] setobjprop 138 .......................... set the enabled of me to 0
+  [  5] getparam 0 .............................. <me>
+  [  7] getprop 312 ............................. <Rpointerstyle>
+  [ 10] getprop 313 ............................. <RCustomImage>
+  [ 13] getprop 314 ............................. <RCustomMask>
+  [ 16] getprop 379 ............................. <useCustom>
+  [ 19] pusharglist 5 ........................... <me, Rpointerstyle, RCustomImage, RCustomMask, useCustom>
+  [ 21] localcall 2 ............................. <translate_cursor(me, Rpointerstyle, RCustomImage, RCustomMask, useCustom)>
+  [ 23] setlocal 0 .............................. set currentPointer to translate_cursor(me, Rpointerstyle, RCustomImage, RCustomMask, useCustom)
+  [ 25] getlocal 0 .............................. <currentPointer>
+  [ 27] pusharglistnoret 1 ...................... <currentPointer>
+  [ 29] extcall 196 ............................. cursor(currentPointer)
+  [ 31] ret
+end
+
+on translate_cursor me, setting, image, mask, Custom
+  [  0] getparam 32 ............................. <Custom>
+  [  2] jmpifz [ 28] ............................ if Custom then
+  [  5] getparam 16 ............................. <image>
+  [  7] pusharglist 1 ........................... <image>
+  [  9] extcall 124 ............................. <member image>
+  [ 11] getparam 24 ............................. <mask>
+  [ 13] pusharglist 1 ........................... <mask>
+  [ 15] extcall 124 ............................. <member mask>
+  [ 17] pusharglist 2 ........................... <[member image, member mask]>
+  [ 19] pushlist ................................ <[member image, member mask]>
+  [ 20] setlocal 0 .............................. set val to [member image, member mask]
+  [ 22] getlocal 0 .............................. <val>
+  [ 24] pusharglistnoret 1 ...................... <val>
+  [ 26] extcall 4 ............................... return val
+  [ 28] getparam 8 .............................. <setting>
+  [ 30] pusharglistnoret 1 ...................... <setting>
+  [ 32] extcall 4 ............................... return setting
+  [ 34] ret
+end
+
+on setcursor me, statenum
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 138 .......................... <the enabled of me>
+  [  4] jmpifz [ 50] ............................ if the enabled of me then
+  [  7] getparam 8 .............................. <statenum>
+  [  9] getparam 0 .............................. <me>
+  [ 11] getobjprop 139 .......................... <the numstates of me>
+  [ 13] gt ...................................... <statenum > the numstates of me>
+  [ 14] jmpifz [ 23] ............................ if statenum > the numstates of me then
+  [ 17] getparam 0 .............................. <me>
+  [ 19] getobjprop 139 .......................... <the numstates of me>
+  [ 21] setparam 8 .............................. set statenum to the numstates of me
+  [ 23] getparam 8 .............................. <statenum>
+  [ 25] getparam 0 .............................. <me>
+  [ 27] getobjprop 140 .......................... <the membermin of me>
+  [ 29] pusharglist 1 ........................... <the membermin of me>
+  [ 31] extcall 124 ............................. <member the membermin of me>
+  [ 33] getobjprop 127 .......................... <the memberNum of member the membermin of me>
+  [ 35] add ..................................... <statenum + the memberNum of member the membermin of me>
+  [ 36] pushint8 1 .............................. <1>
+  [ 38] sub ..................................... <statenum + the memberNum of member the membermin of me - 1>
+  [ 39] pusharglist 1 ........................... <statenum + the memberNum of member the membermin of me - 1>
+  [ 41] extcall 124 ............................. <member (statenum + the memberNum of member the membermin of me - 1)>
+  [ 43] pusharglist 1 ........................... <[member (statenum + the memberNum of member the membermin of me - 1)]>
+  [ 45] pushlist ................................ <[member (statenum + the memberNum of member the membermin of me - 1)]>
+  [ 46] pusharglistnoret 1 ...................... <[member (statenum + the memberNum of member the membermin of me - 1)]>
+  [ 48] extcall 196 ............................. cursor([member (statenum + the memberNum of member the membermin of me - 1)])
+  [ 50] ret
+end
+
+on setgoingup me, value
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 8 .............................. <value>
+  [  4] setobjprop 331 .......................... set the goingup of me to value
+  [  7] ret
+end
+
+on setcycle me, value
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 8 .............................. <value>
+  [  4] setobjprop 332 .......................... set the cycling of me to value
+  [  7] ret
+end
+
+on prepareFrame me
+  [  0] pusharglist 0 ........................... <>
+  [  2] thebuiltin 199 .......................... <the ticks>
+  [  4] getparam 0 .............................. <me>
+  [  6] getobjprop 333 .......................... <the tickcount of me>
+  [  9] getparam 0 .............................. <me>
+  [ 11] getobjprop 334 .......................... <the speed of me>
+  [ 14] add ..................................... <the tickcount of me + the speed of me>
+  [ 15] gt ...................................... <the ticks > (the tickcount of me + the speed of me)>
+  [ 16] jmpifz [ 34] ............................ if the ticks > (the tickcount of me + the speed of me) then
+  [ 19] getparam 0 .............................. <me>
+  [ 21] pusharglistnoret 1 ...................... <me>
+  [ 23] localcall 7 ............................. NextState(me)
+  [ 25] getparam 0 .............................. <me>
+  [ 27] pusharglist 0 ........................... <>
+  [ 29] thebuiltin 199 .......................... <the ticks>
+  [ 31] setobjprop 333 .......................... set the tickcount of me to the ticks
+  [ 34] ret
+end
+
+on NextState me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 138 .......................... <the enabled of me>
+  [  4] jmpifz [165] ............................ if the enabled of me then
+  [  7] getparam 0 .............................. <me>
+  [  9] getobjprop 332 .......................... <the cycling of me>
+  [ 12] jmpifz [ 77] ............................ if the cycling of me then / else
+  [ 15] getparam 0 .............................. <me>
+  [ 17] getobjprop 331 .......................... <the goingup of me>
+  [ 20] jmpifz [ 50] ............................ if the goingup of me then / else
+  [ 23] getparam 0 .............................. <me>
+  [ 25] getobjprop 335 .......................... <the currentcursor of me>
+  [ 28] pushint8 1 .............................. <1>
+  [ 30] add ..................................... <the currentcursor of me + 1>
+  [ 31] setlocal 0 .............................. set curr to the currentcursor of me + 1
+  [ 33] getlocal 0 .............................. <curr>
+  [ 35] getparam 0 .............................. <me>
+  [ 37] getobjprop 139 .......................... <the numstates of me>
+  [ 39] gt ...................................... <curr > the numstates of me>
+  [ 40] jmpifz [ 47] ............................ if curr > the numstates of me then
+  [ 43] pushint8 1 .............................. <1>
+  [ 45] setlocal 0 .............................. set curr to 1
+  [ 47] jmp [ 74]
+  [ 50] getparam 0 .............................. <me>
+  [ 52] getobjprop 335 .......................... <the currentcursor of me>
+  [ 55] pushint8 1 .............................. <1>
+  [ 57] sub ..................................... <the currentcursor of me - 1>
+  [ 58] setlocal 0 .............................. set curr to the currentcursor of me - 1
+  [ 60] getlocal 0 .............................. <curr>
+  [ 62] pushint8 1 .............................. <1>
+  [ 64] lt ...................................... <curr < 1>
+  [ 65] jmpifz [ 74] ............................ if curr < 1 then
+  [ 68] getparam 0 .............................. <me>
+  [ 70] getobjprop 139 .......................... <the numstates of me>
+  [ 72] setlocal 0 .............................. set curr to the numstates of me
+  [ 74] jmp [150]
+  [ 77] getparam 0 .............................. <me>
+  [ 79] getobjprop 331 .......................... <the goingup of me>
+  [ 82] jmpifz [121] ............................ if the goingup of me then / else
+  [ 85] getparam 0 .............................. <me>
+  [ 87] getobjprop 335 .......................... <the currentcursor of me>
+  [ 90] pushint8 1 .............................. <1>
+  [ 92] add ..................................... <the currentcursor of me + 1>
+  [ 93] setlocal 0 .............................. set curr to the currentcursor of me + 1
+  [ 95] getlocal 0 .............................. <curr>
+  [ 97] getparam 0 .............................. <me>
+  [ 99] getobjprop 139 .......................... <the numstates of me>
+  [101] gt ...................................... <curr > the numstates of me>
+  [102] jmpifz [118] ............................ if curr > the numstates of me then
+  [105] getlocal 0 .............................. <curr>
+  [107] pushint8 2 .............................. <2>
+  [109] sub ..................................... <curr - 2>
+  [110] setlocal 0 .............................. set curr to curr - 2
+  [112] getparam 0 .............................. <me>
+  [114] pushzero ................................ <0>
+  [115] setobjprop 331 .......................... set the goingup of me to 0
+  [118] jmp [150]
+  [121] getparam 0 .............................. <me>
+  [123] getobjprop 335 .......................... <the currentcursor of me>
+  [126] pushint8 1 .............................. <1>
+  [128] sub ..................................... <the currentcursor of me - 1>
+  [129] setlocal 0 .............................. set curr to the currentcursor of me - 1
+  [131] getlocal 0 .............................. <curr>
+  [133] pushint8 1 .............................. <1>
+  [135] lt ...................................... <curr < 1>
+  [136] jmpifz [150] ............................ if curr < 1 then
+  [139] pushint8 2 .............................. <2>
+  [141] setlocal 0 .............................. set curr to 2
+  [143] getparam 0 .............................. <me>
+  [145] pushint8 1 .............................. <1>
+  [147] setobjprop 331 .......................... set the goingup of me to 1
+  [150] getparam 0 .............................. <me>
+  [152] getlocal 0 .............................. <curr>
+  [154] setobjprop 335 .......................... set the currentcursor of me to curr
+  [157] getparam 0 .............................. <me>
+  [159] getlocal 0 .............................. <curr>
+  [161] pusharglistnoret 2 ...................... <me, curr>
+  [163] localcall 3 ............................. setcursor(me, curr)
+  [165] ret
+end
+
+on beginSprite me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushzero ................................ <0>
+  [  3] setobjprop 138 .......................... set the enabled of me to 0
+  [  5] getparam 0 .............................. <me>
+  [  7] getparam 0 .............................. <me>
+  [  9] getobjprop 151 .......................... <the membermax of me>
+  [ 11] getparam 0 .............................. <me>
+  [ 13] getobjprop 140 .......................... <the membermin of me>
+  [ 15] sub ..................................... <the membermax of me - the membermin of me>
+  [ 16] pushint8 1 .............................. <1>
+  [ 18] add ..................................... <the membermax of me - the membermin of me + 1>
+  [ 19] setobjprop 139 .......................... set the numstates of me to the membermax of me - the membermin of me + 1
+  [ 21] getparam 0 .............................. <me>
+  [ 23] pusharglist 0 ........................... <>
+  [ 25] thebuiltin 199 .......................... <the ticks>
+  [ 27] setobjprop 333 .......................... set the tickcount of me to the ticks
+  [ 30] getprop 332 ............................. <cycling>
+  [ 33] pushsymb 146 ............................ <#repeat>
+  [ 35] eq ...................................... <cycling = #repeat>
+  [ 36] jmpifz [ 44] ............................ if cycling = #repeat then
+  [ 39] pushint8 1 .............................. <1>
+  [ 41] setprop 332 ............................. set cycling to 1
+  [ 44] getprop 332 ............................. <cycling>
+  [ 47] pushsymb 155 ............................ <#Reverse>
+  [ 49] eq ...................................... <cycling = #Reverse>
+  [ 50] jmpifz [ 57] ............................ if cycling = #Reverse then
+  [ 53] pushzero ................................ <0>
+  [ 54] setprop 332 ............................. set cycling to 0
+  [ 57] getprop 331 ............................. <goingup>
+  [ 60] pushint8 1 .............................. <1>
+  [ 62] eq ...................................... <goingup = 1>
+  [ 63] jmpifz [ 73] ............................ if goingup = 1 then / else
+  [ 66] pushzero ................................ <0>
+  [ 67] setprop 331 ............................. set goingup to 0
+  [ 70] jmp [ 78]
+  [ 73] pushint8 1 .............................. <1>
+  [ 75] setprop 331 ............................. set goingup to 1
+  [ 78] getprop 381 ............................. <startBegin>
+  [ 81] jmpifz [ 90] ............................ if startBegin then
+  [ 84] getparam 0 .............................. <me>
+  [ 86] pusharglistnoret 1 ...................... <me>
+  [ 88] localcall 0 ............................. startanimation(me)
+  [ 90] ret
+end
+
+on endSprite me
+  [  0] getprop 382 ............................. <stopEnd>
+  [  3] jmpifz [ 32] ............................ if stopEnd then
+  [  6] getparam 0 .............................. <me>
+  [  8] getprop 312 ............................. <Rpointerstyle>
+  [ 11] getprop 313 ............................. <RCustomImage>
+  [ 14] getprop 314 ............................. <RCustomMask>
+  [ 17] getprop 379 ............................. <useCustom>
+  [ 20] pusharglist 5 ........................... <me, Rpointerstyle, RCustomImage, RCustomMask, useCustom>
+  [ 22] localcall 2 ............................. <translate_cursor(me, Rpointerstyle, RCustomImage, RCustomMask, useCustom)>
+  [ 24] setlocal 0 .............................. set currentPointer to translate_cursor(me, Rpointerstyle, RCustomImage, RCustomMask, useCustom)
+  [ 26] getlocal 0 .............................. <currentPointer>
+  [ 28] pusharglistnoret 1 ...................... <currentPointer>
+  [ 30] extcall 196 ............................. cursor(currentPointer)
+  [ 32] ret
+end
+
+on getPropertyDescriptionList
+  [  0] pushsymb 381 ............................ <#startBegin>
+  [  3] pushsymb 15 ............................. <#comment>
+  [  5] pushcons 0 .............................. <"Start Animation on beginSprite:">
+  [  7] pushsymb 16 ............................. <#format>
+  [  9] pushsymb 72 ............................. <#boolean>
+  [ 11] pushsymb 18 ............................. <#default>
+  [ 13] pushzero ................................ <0>
+  [ 14] pusharglist 6 ........................... <[#comment: "Start Animation on beginSprite:", #format: #boolean, #default: 0]>
+  [ 16] pushproplist ............................ <[#comment: "Start Animation on beginSprite:", #format: #boolean, #default: 0]>
+  [ 17] pushsymb 382 ............................ <#stopEnd>
+  [ 20] pushsymb 15 ............................. <#comment>
+  [ 22] pushcons 8 .............................. <"Restore Cursor on endSprite:">
+  [ 24] pushsymb 16 ............................. <#format>
+  [ 26] pushsymb 72 ............................. <#boolean>
+  [ 28] pushsymb 18 ............................. <#default>
+  [ 30] pushint8 1 .............................. <1>
+  [ 32] pusharglist 6 ........................... <[#comment: "Restore Cursor on endSprite:", #format: #boolean, #default: 1]>
+  [ 34] pushproplist ............................ <[#comment: "Restore Cursor on endSprite:", #format: #boolean, #default: 1]>
+  [ 35] pushsymb 140 ............................ <#membermin>
+  [ 37] pushsymb 15 ............................. <#comment>
+  [ 39] pushcons 16 ............................. <"First Image:">
+  [ 41] pushsymb 16 ............................. <#format>
+  [ 43] pushsymb 324 ............................ <#bitmap>
+  [ 46] pushsymb 18 ............................. <#default>
+  [ 48] pushint8 1 .............................. <1>
+  [ 50] pusharglist 1 ........................... <1>
+  [ 52] extcall 124 ............................. <member 1>
+  [ 54] pusharglist 6 ........................... <[#comment: "First Image:", #format: #bitmap, #default: member 1]>
+  [ 56] pushproplist ............................ <[#comment: "First Image:", #format: #bitmap, #default: member 1]>
+  [ 57] pushsymb 151 ............................ <#membermax>
+  [ 59] pushsymb 15 ............................. <#comment>
+  [ 61] pushcons 24 ............................. <"Last Image:">
+  [ 63] pushsymb 16 ............................. <#format>
+  [ 65] pushsymb 324 ............................ <#bitmap>
+  [ 68] pushsymb 18 ............................. <#default>
+  [ 70] pushint8 1 .............................. <1>
+  [ 72] pusharglist 1 ........................... <1>
+  [ 74] extcall 124 ............................. <member 1>
+  [ 76] pusharglist 6 ........................... <[#comment: "Last Image:", #format: #bitmap, #default: member 1]>
+  [ 78] pushproplist ............................ <[#comment: "Last Image:", #format: #bitmap, #default: member 1]>
+  [ 79] pushsymb 334 ............................ <#speed>
+  [ 82] pushsymb 15 ............................. <#comment>
+  [ 84] pushcons 32 ............................. <"Step Rate:">
+  [ 86] pushsymb 16 ............................. <#format>
+  [ 88] pushsymb 17 ............................. <#integer>
+  [ 90] pushsymb 18 ............................. <#default>
+  [ 92] pushint8 10 ............................. <10>
+  [ 94] pusharglist 6 ........................... <[#comment: "Step Rate:", #format: #integer, #default: 10]>
+  [ 96] pushproplist ............................ <[#comment: "Step Rate:", #format: #integer, #default: 10]>
+  [ 97] pushsymb 332 ............................ <#cycling>
+  [100] pushsymb 15 ............................. <#comment>
+  [102] pushcons 40 ............................. <"Cycle Mode:">
+  [104] pushsymb 16 ............................. <#format>
+  [106] pushsymb 19 ............................. <#symbol>
+  [108] pushsymb 20 ............................. <#range>
+  [110] pushsymb 146 ............................ <#repeat>
+  [112] pushsymb 155 ............................ <#Reverse>
+  [114] pusharglist 2 ........................... <[#repeat, #Reverse]>
+  [116] pushlist ................................ <[#repeat, #Reverse]>
+  [117] pushsymb 18 ............................. <#default>
+  [119] pushsymb 146 ............................ <#repeat>
+  [121] pusharglist 8 ........................... <[#comment: "Cycle Mode:", #format: #symbol, #range: [#repeat, #Reverse], #default: #repeat]>
+  [123] pushproplist ............................ <[#comment: "Cycle Mode:", #format: #symbol, #range: [#repeat, #Reverse], #default: #repeat]>
+  [124] pushsymb 331 ............................ <#goingup>
+  [127] pushsymb 15 ............................. <#comment>
+  [129] pushcons 48 ............................. <"Reverse Order:">
+  [131] pushsymb 16 ............................. <#format>
+  [133] pushsymb 72 ............................. <#boolean>
+  [135] pushsymb 18 ............................. <#default>
+  [137] pushzero ................................ <0>
+  [138] pusharglist 6 ........................... <[#comment: "Reverse Order:", #format: #boolean, #default: 0]>
+  [140] pushproplist ............................ <[#comment: "Reverse Order:", #format: #boolean, #default: 0]>
+  [141] pushsymb 312 ............................ <#Rpointerstyle>
+  [144] pushsymb 15 ............................. <#comment>
+  [146] pushcons 56 ............................. <"Restored Pointer Image:">
+  [148] pushsymb 16 ............................. <#format>
+  [150] pushsymb 196 ............................ <#cursor>
+  [152] pushsymb 18 ............................. <#default>
+  [154] pushint8 1 .............................. <1>
+  [156] pusharglist 6 ........................... <[#comment: "Restored Pointer Image:", #format: #cursor, #default: 1]>
+  [158] pushproplist ............................ <[#comment: "Restored Pointer Image:", #format: #cursor, #default: 1]>
+  [159] pushsymb 379 ............................ <#useCustom>
+  [162] pushsymb 15 ............................. <#comment>
+  [164] pushcons 64 ............................. <"Restore Custom Pointer:">
+  [166] pushsymb 16 ............................. <#format>
+  [168] pushsymb 72 ............................. <#boolean>
+  [170] pushsymb 18 ............................. <#default>
+  [172] pushzero ................................ <0>
+  [173] pusharglist 6 ........................... <[#comment: "Restore Custom Pointer:", #format: #boolean, #default: 0]>
+  [175] pushproplist ............................ <[#comment: "Restore Custom Pointer:", #format: #boolean, #default: 0]>
+  [176] pushsymb 313 ............................ <#RCustomImage>
+  [179] pushsymb 15 ............................. <#comment>
+  [181] pushcons 72 ............................. <"Restored Custom Image:">
+  [183] pushsymb 16 ............................. <#format>
+  [185] pushsymb 324 ............................ <#bitmap>
+  [188] pushsymb 18 ............................. <#default>
+  [190] pushint8 1 .............................. <1>
+  [192] pusharglist 1 ........................... <1>
+  [194] extcall 124 ............................. <member 1>
+  [196] pusharglist 6 ........................... <[#comment: "Restored Custom Image:", #format: #bitmap, #default: member 1]>
+  [198] pushproplist ............................ <[#comment: "Restored Custom Image:", #format: #bitmap, #default: member 1]>
+  [199] pushsymb 314 ............................ <#RCustomMask>
+  [202] pushsymb 15 ............................. <#comment>
+  [204] pushcons 80 ............................. <"Restored Custom Mask:">
+  [206] pushsymb 16 ............................. <#format>
+  [208] pushsymb 324 ............................ <#bitmap>
+  [211] pushsymb 18 ............................. <#default>
+  [213] pushint8 1 .............................. <1>
+  [215] pusharglist 1 ........................... <1>
+  [217] extcall 124 ............................. <member 1>
+  [219] pusharglist 6 ........................... <[#comment: "Restored Custom Mask:", #format: #bitmap, #default: member 1]>
+  [221] pushproplist ............................ <[#comment: "Restored Custom Mask:", #format: #bitmap, #default: member 1]>
+  [222] pusharglist 22 .......................... <[#startBegin: [#comment: "Start Animation on beginSprite:", #format: #boolean, #default: 0], #stopEnd: [#comment: "Restore Cursor on endSprite:", #format: #boolean, #default: 1], #membermin: [#comment: "First Image:", #format: #bitmap, #default: member 1], #membermax: [#comment: "Last Image:", #format: #bitmap, #default: member 1], #speed: [#comment: "Step Rate:", #format: #integer, #default: 10], #cycling: [#comment: "Cycle Mode:", #format: #symbol, #range: [#repeat, #Reverse], #default: #repeat], #goingup: [#comment: "Reverse Order:", #format: #boolean, #default: 0], #Rpointerstyle: [#comment: "Restored Pointer Image:", #format: #cursor, #default: 1], #useCustom: [#comment: "Restore Custom Pointer:", #format: #boolean, #default: 0], #RCustomImage: [#comment: "Restored Custom Image:", #format: #bitmap, #default: member 1], #RCustomMask: [#comment: "Restored Custom Mask:", #format: #bitmap, #default: member 1]]>
+  [224] pushproplist ............................ <[#startBegin: [#comment: "Start Animation on beginSprite:", #format: #boolean, #default: 0], #stopEnd: [#comment: "Restore Cursor on endSprite:", #format: #boolean, #default: 1], #membermin: [#comment: "First Image:", #format: #bitmap, #default: member 1], #membermax: [#comment: "Last Image:", #format: #bitmap, #default: member 1], #speed: [#comment: "Step Rate:", #format: #integer, #default: 10], #cycling: [#comment: "Cycle Mode:", #format: #symbol, #range: [#repeat, #Reverse], #default: #repeat], #goingup: [#comment: "Reverse Order:", #format: #boolean, #default: 0], #Rpointerstyle: [#comment: "Restored Pointer Image:", #format: #cursor, #default: 1], #useCustom: [#comment: "Restore Custom Pointer:", #format: #boolean, #default: 0], #RCustomImage: [#comment: "Restored Custom Image:", #format: #bitmap, #default: member 1], #RCustomMask: [#comment: "Restored Custom Mask:", #format: #bitmap, #default: member 1]]>
+  [225] setlocal 0 .............................. set p_list to [#startBegin: [#comment: "Start Animation on beginSprite:", #format: #boolean, #default: 0], #stopEnd: [#comment: "Restore Cursor on endSprite:", #format: #boolean, #default: 1], #membermin: [#comment: "First Image:", #format: #bitmap, #default: member 1], #membermax: [#comment: "Last Image:", #format: #bitmap, #default: member 1], #speed: [#comment: "Step Rate:", #format: #integer, #default: 10], #cycling: [#comment: "Cycle Mode:", #format: #symbol, #range: [#repeat, #Reverse], #default: #repeat], #goingup: [#comment: "Reverse Order:", #format: #boolean, #default: 0], #Rpointerstyle: [#comment: "Restored Pointer Image:", #format: #cursor, #default: 1], #useCustom: [#comment: "Restore Custom Pointer:", #format: #boolean, #default: 0], #RCustomImage: [#comment: "Restored Custom Image:", #format: #bitmap, #default: member 1], #RCustomMask: [#comment: "Restored Custom Mask:", #format: #bitmap, #default: member 1]]
+  [227] getlocal 0 .............................. <p_list>
+  [229] pusharglistnoret 1 ...................... <p_list>
+  [231] extcall 4 ............................... return p_list
+  [233] pushsymb 218 ............................ <#description>
+  [235] pusharglistnoret 1 ...................... <description>
+  [237] pushvarref 4 ............................ <return>
+  [239] objcallv4 1 ............................. return(description)
+  [241] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 88 ............................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel.">
+  [  2] pushcons 96 ............................. <RETURN>
+  [  4] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN>
+  [  5] pushcons 104 ............................ <"PARAMETERS:">
+  [  7] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:">
+  [  8] pushcons 112 ............................ <RETURN>
+  [ 10] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN>
+  [ 11] pushcons 120 ............................ <"\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins.">
+  [ 13] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins.">
+  [ 14] pushcons 128 ............................ <RETURN>
+  [ 16] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN>
+  [ 17] pushcons 136 ............................ <"\xA5 Restore - Turn this option to restore the pointer when the sprite ends.">
+  [ 19] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends.">
+  [ 20] pushcons 144 ............................ <RETURN>
+  [ 22] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN>
+  [ 23] pushcons 152 ............................ <"\xA5 First Image - Choose the first cast member in the animation sequence.">
+  [ 25] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence.">
+  [ 26] pushcons 160 ............................ <RETURN>
+  [ 28] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence." & RETURN>
+  [ 29] pushcons 168 ............................ <"\xA5 Last Image  - Choose the last cast member in the animation sequence.">
+  [ 31] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence." & RETURN & "\xA5 Last Image  - Choose the last cast member in the animation sequence.">
+  [ 32] pushcons 176 ............................ <RETURN>
+  [ 34] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence." & RETURN & "\xA5 Last Image  - Choose the last cast member in the animation sequence." & RETURN>
+  [ 35] pushcons 184 ............................ <"\xA5 Initial Image - Choose the cast member that should be visible when the animation begins.">
+  [ 37] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence." & RETURN & "\xA5 Last Image  - Choose the last cast member in the animation sequence." & RETURN & "\xA5 Initial Image - Choose the cast member that should be visible when the animation begins.">
+  [ 38] pushcons 192 ............................ <RETURN>
+  [ 40] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence." & RETURN & "\xA5 Last Image  - Choose the last cast member in the animation sequence." & RETURN & "\xA5 Initial Image - Choose the cast member that should be visible when the animation begins." & RETURN>
+  [ 41] pushcons 200 ............................ <"\xA5 Step Rate - Enter the rate, in ticks ( 1/60 second units ) at which the pointer image should change during animation.">
+  [ 43] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence." & RETURN & "\xA5 Last Image  - Choose the last cast member in the animation sequence." & RETURN & "\xA5 Initial Image - Choose the cast member that should be visible when the animation begins." & RETURN & "\xA5 Step Rate - Enter the rate, in ticks ( 1/60 second units ) at which the pointer image should change during animation.">
+  [ 44] pushcons 208 ............................ <RETURN>
+  [ 46] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence." & RETURN & "\xA5 Last Image  - Choose the last cast member in the animation sequence." & RETURN & "\xA5 Initial Image - Choose the cast member that should be visible when the animation begins." & RETURN & "\xA5 Step Rate - Enter the rate, in ticks ( 1/60 second units ) at which the pointer image should change during animation." & RETURN>
+  [ 47] pushcons 216 ............................ <"\xA5 Cycle Mode - Choose Repeat to show the same sequence every time.  Choose Reverse to alternate between playing the sequence forward and backward.">
+  [ 49] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence." & RETURN & "\xA5 Last Image  - Choose the last cast member in the animation sequence." & RETURN & "\xA5 Initial Image - Choose the cast member that should be visible when the animation begins." & RETURN & "\xA5 Step Rate - Enter the rate, in ticks ( 1/60 second units ) at which the pointer image should change during animation." & RETURN & "\xA5 Cycle Mode - Choose Repeat to show the same sequence every time.  Choose Reverse to alternate between playing the sequence forward and backward.">
+  [ 50] pushcons 224 ............................ <RETURN>
+  [ 52] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence." & RETURN & "\xA5 Last Image  - Choose the last cast member in the animation sequence." & RETURN & "\xA5 Initial Image - Choose the cast member that should be visible when the animation begins." & RETURN & "\xA5 Step Rate - Enter the rate, in ticks ( 1/60 second units ) at which the pointer image should change during animation." & RETURN & "\xA5 Cycle Mode - Choose Repeat to show the same sequence every time.  Choose Reverse to alternate between playing the sequence forward and backward." & RETURN>
+  [ 53] pushcons 232 ............................ <"\xA5 Reverse Order - Turn this option on to proceed from the last to first image by default.">
+  [ 55] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence." & RETURN & "\xA5 Last Image  - Choose the last cast member in the animation sequence." & RETURN & "\xA5 Initial Image - Choose the cast member that should be visible when the animation begins." & RETURN & "\xA5 Step Rate - Enter the rate, in ticks ( 1/60 second units ) at which the pointer image should change during animation." & RETURN & "\xA5 Cycle Mode - Choose Repeat to show the same sequence every time.  Choose Reverse to alternate between playing the sequence forward and backward." & RETURN & "\xA5 Reverse Order - Turn this option on to proceed from the last to first image by default.">
+  [ 56] pushcons 240 ............................ <RETURN>
+  [ 58] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence." & RETURN & "\xA5 Last Image  - Choose the last cast member in the animation sequence." & RETURN & "\xA5 Initial Image - Choose the cast member that should be visible when the animation begins." & RETURN & "\xA5 Step Rate - Enter the rate, in ticks ( 1/60 second units ) at which the pointer image should change during animation." & RETURN & "\xA5 Cycle Mode - Choose Repeat to show the same sequence every time.  Choose Reverse to alternate between playing the sequence forward and backward." & RETURN & "\xA5 Reverse Order - Turn this option on to proceed from the last to first image by default." & RETURN>
+  [ 59] pushcons 248 ............................ <"\xA5 Restored Pointer - Choose one of Director's included pointers to be displayed when the sprite ends.">
+  [ 61] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence." & RETURN & "\xA5 Last Image  - Choose the last cast member in the animation sequence." & RETURN & "\xA5 Initial Image - Choose the cast member that should be visible when the animation begins." & RETURN & "\xA5 Step Rate - Enter the rate, in ticks ( 1/60 second units ) at which the pointer image should change during animation." & RETURN & "\xA5 Cycle Mode - Choose Repeat to show the same sequence every time.  Choose Reverse to alternate between playing the sequence forward and backward." & RETURN & "\xA5 Reverse Order - Turn this option on to proceed from the last to first image by default." & RETURN & "\xA5 Restored Pointer - Choose one of Director's included pointers to be displayed when the sprite ends.">
+  [ 62] pushcons 256 ............................ <RETURN>
+  [ 65] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence." & RETURN & "\xA5 Last Image  - Choose the last cast member in the animation sequence." & RETURN & "\xA5 Initial Image - Choose the cast member that should be visible when the animation begins." & RETURN & "\xA5 Step Rate - Enter the rate, in ticks ( 1/60 second units ) at which the pointer image should change during animation." & RETURN & "\xA5 Cycle Mode - Choose Repeat to show the same sequence every time.  Choose Reverse to alternate between playing the sequence forward and backward." & RETURN & "\xA5 Reverse Order - Turn this option on to proceed from the last to first image by default." & RETURN & "\xA5 Restored Pointer - Choose one of Director's included pointers to be displayed when the sprite ends." & RETURN>
+  [ 66] pushcons 264 ............................ <"\xA5 Use Custom Pointer - Turn this option on to use a cast member instead of an included pointer as the restored pointer image.">
+  [ 69] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence." & RETURN & "\xA5 Last Image  - Choose the last cast member in the animation sequence." & RETURN & "\xA5 Initial Image - Choose the cast member that should be visible when the animation begins." & RETURN & "\xA5 Step Rate - Enter the rate, in ticks ( 1/60 second units ) at which the pointer image should change during animation." & RETURN & "\xA5 Cycle Mode - Choose Repeat to show the same sequence every time.  Choose Reverse to alternate between playing the sequence forward and backward." & RETURN & "\xA5 Reverse Order - Turn this option on to proceed from the last to first image by default." & RETURN & "\xA5 Restored Pointer - Choose one of Director's included pointers to be displayed when the sprite ends." & RETURN & "\xA5 Use Custom Pointer - Turn this option on to use a cast member instead of an included pointer as the restored pointer image.">
+  [ 70] pushcons 272 ............................ <RETURN>
+  [ 73] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence." & RETURN & "\xA5 Last Image  - Choose the last cast member in the animation sequence." & RETURN & "\xA5 Initial Image - Choose the cast member that should be visible when the animation begins." & RETURN & "\xA5 Step Rate - Enter the rate, in ticks ( 1/60 second units ) at which the pointer image should change during animation." & RETURN & "\xA5 Cycle Mode - Choose Repeat to show the same sequence every time.  Choose Reverse to alternate between playing the sequence forward and backward." & RETURN & "\xA5 Reverse Order - Turn this option on to proceed from the last to first image by default." & RETURN & "\xA5 Restored Pointer - Choose one of Director's included pointers to be displayed when the sprite ends." & RETURN & "\xA5 Use Custom Pointer - Turn this option on to use a cast member instead of an included pointer as the restored pointer image." & RETURN>
+  [ 74] pushcons 280 ............................ <"\xA5 Restored Custom Image  - ( optional ) Choose which cast member to use as the restored pointer image.">
+  [ 77] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence." & RETURN & "\xA5 Last Image  - Choose the last cast member in the animation sequence." & RETURN & "\xA5 Initial Image - Choose the cast member that should be visible when the animation begins." & RETURN & "\xA5 Step Rate - Enter the rate, in ticks ( 1/60 second units ) at which the pointer image should change during animation." & RETURN & "\xA5 Cycle Mode - Choose Repeat to show the same sequence every time.  Choose Reverse to alternate between playing the sequence forward and backward." & RETURN & "\xA5 Reverse Order - Turn this option on to proceed from the last to first image by default." & RETURN & "\xA5 Restored Pointer - Choose one of Director's included pointers to be displayed when the sprite ends." & RETURN & "\xA5 Use Custom Pointer - Turn this option on to use a cast member instead of an included pointer as the restored pointer image." & RETURN & "\xA5 Restored Custom Image  - ( optional ) Choose which cast member to use as the restored pointer image.">
+  [ 78] pushcons 288 ............................ <RETURN>
+  [ 81] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence." & RETURN & "\xA5 Last Image  - Choose the last cast member in the animation sequence." & RETURN & "\xA5 Initial Image - Choose the cast member that should be visible when the animation begins." & RETURN & "\xA5 Step Rate - Enter the rate, in ticks ( 1/60 second units ) at which the pointer image should change during animation." & RETURN & "\xA5 Cycle Mode - Choose Repeat to show the same sequence every time.  Choose Reverse to alternate between playing the sequence forward and backward." & RETURN & "\xA5 Reverse Order - Turn this option on to proceed from the last to first image by default." & RETURN & "\xA5 Restored Pointer - Choose one of Director's included pointers to be displayed when the sprite ends." & RETURN & "\xA5 Use Custom Pointer - Turn this option on to use a cast member instead of an included pointer as the restored pointer image." & RETURN & "\xA5 Restored Custom Image  - ( optional ) Choose which cast member to use as the restored pointer image." & RETURN>
+  [ 82] pushcons 296 ............................ <"\xA5 Restored Custom Mask - ( optional ) Choose a cast member to use as a mask image when sprite ends.  ">
+  [ 85] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence." & RETURN & "\xA5 Last Image  - Choose the last cast member in the animation sequence." & RETURN & "\xA5 Initial Image - Choose the cast member that should be visible when the animation begins." & RETURN & "\xA5 Step Rate - Enter the rate, in ticks ( 1/60 second units ) at which the pointer image should change during animation." & RETURN & "\xA5 Cycle Mode - Choose Repeat to show the same sequence every time.  Choose Reverse to alternate between playing the sequence forward and backward." & RETURN & "\xA5 Reverse Order - Turn this option on to proceed from the last to first image by default." & RETURN & "\xA5 Restored Pointer - Choose one of Director's included pointers to be displayed when the sprite ends." & RETURN & "\xA5 Use Custom Pointer - Turn this option on to use a cast member instead of an included pointer as the restored pointer image." & RETURN & "\xA5 Restored Custom Image  - ( optional ) Choose which cast member to use as the restored pointer image." & RETURN & "\xA5 Restored Custom Mask - ( optional ) Choose a cast member to use as a mask image when sprite ends.  ">
+  [ 86] pushcons 304 ............................ <RETURN>
+  [ 89] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence." & RETURN & "\xA5 Last Image  - Choose the last cast member in the animation sequence." & RETURN & "\xA5 Initial Image - Choose the cast member that should be visible when the animation begins." & RETURN & "\xA5 Step Rate - Enter the rate, in ticks ( 1/60 second units ) at which the pointer image should change during animation." & RETURN & "\xA5 Cycle Mode - Choose Repeat to show the same sequence every time.  Choose Reverse to alternate between playing the sequence forward and backward." & RETURN & "\xA5 Reverse Order - Turn this option on to proceed from the last to first image by default." & RETURN & "\xA5 Restored Pointer - Choose one of Director's included pointers to be displayed when the sprite ends." & RETURN & "\xA5 Use Custom Pointer - Turn this option on to use a cast member instead of an included pointer as the restored pointer image." & RETURN & "\xA5 Restored Custom Image  - ( optional ) Choose which cast member to use as the restored pointer image." & RETURN & "\xA5 Restored Custom Mask - ( optional ) Choose a cast member to use as a mask image when sprite ends.  " & RETURN>
+  [ 90] pushcons 312 ............................ <"MESSAGES:">
+  [ 93] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence." & RETURN & "\xA5 Last Image  - Choose the last cast member in the animation sequence." & RETURN & "\xA5 Initial Image - Choose the cast member that should be visible when the animation begins." & RETURN & "\xA5 Step Rate - Enter the rate, in ticks ( 1/60 second units ) at which the pointer image should change during animation." & RETURN & "\xA5 Cycle Mode - Choose Repeat to show the same sequence every time.  Choose Reverse to alternate between playing the sequence forward and backward." & RETURN & "\xA5 Reverse Order - Turn this option on to proceed from the last to first image by default." & RETURN & "\xA5 Restored Pointer - Choose one of Director's included pointers to be displayed when the sprite ends." & RETURN & "\xA5 Use Custom Pointer - Turn this option on to use a cast member instead of an included pointer as the restored pointer image." & RETURN & "\xA5 Restored Custom Image  - ( optional ) Choose which cast member to use as the restored pointer image." & RETURN & "\xA5 Restored Custom Mask - ( optional ) Choose a cast member to use as a mask image when sprite ends.  " & RETURN & "MESSAGES:">
+  [ 94] pushcons 320 ............................ <RETURN>
+  [ 97] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence." & RETURN & "\xA5 Last Image  - Choose the last cast member in the animation sequence." & RETURN & "\xA5 Initial Image - Choose the cast member that should be visible when the animation begins." & RETURN & "\xA5 Step Rate - Enter the rate, in ticks ( 1/60 second units ) at which the pointer image should change during animation." & RETURN & "\xA5 Cycle Mode - Choose Repeat to show the same sequence every time.  Choose Reverse to alternate between playing the sequence forward and backward." & RETURN & "\xA5 Reverse Order - Turn this option on to proceed from the last to first image by default." & RETURN & "\xA5 Restored Pointer - Choose one of Director's included pointers to be displayed when the sprite ends." & RETURN & "\xA5 Use Custom Pointer - Turn this option on to use a cast member instead of an included pointer as the restored pointer image." & RETURN & "\xA5 Restored Custom Image  - ( optional ) Choose which cast member to use as the restored pointer image." & RETURN & "\xA5 Restored Custom Mask - ( optional ) Choose a cast member to use as a mask image when sprite ends.  " & RETURN & "MESSAGES:" & RETURN>
+  [ 98] pushcons 328 ............................ <"\xA5 StartAnimation - Begin the pointer animation.">
+  [101] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence." & RETURN & "\xA5 Last Image  - Choose the last cast member in the animation sequence." & RETURN & "\xA5 Initial Image - Choose the cast member that should be visible when the animation begins." & RETURN & "\xA5 Step Rate - Enter the rate, in ticks ( 1/60 second units ) at which the pointer image should change during animation." & RETURN & "\xA5 Cycle Mode - Choose Repeat to show the same sequence every time.  Choose Reverse to alternate between playing the sequence forward and backward." & RETURN & "\xA5 Reverse Order - Turn this option on to proceed from the last to first image by default." & RETURN & "\xA5 Restored Pointer - Choose one of Director's included pointers to be displayed when the sprite ends." & RETURN & "\xA5 Use Custom Pointer - Turn this option on to use a cast member instead of an included pointer as the restored pointer image." & RETURN & "\xA5 Restored Custom Image  - ( optional ) Choose which cast member to use as the restored pointer image." & RETURN & "\xA5 Restored Custom Mask - ( optional ) Choose a cast member to use as a mask image when sprite ends.  " & RETURN & "MESSAGES:" & RETURN & "\xA5 StartAnimation - Begin the pointer animation.">
+  [102] pushcons 336 ............................ <RETURN>
+  [105] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence." & RETURN & "\xA5 Last Image  - Choose the last cast member in the animation sequence." & RETURN & "\xA5 Initial Image - Choose the cast member that should be visible when the animation begins." & RETURN & "\xA5 Step Rate - Enter the rate, in ticks ( 1/60 second units ) at which the pointer image should change during animation." & RETURN & "\xA5 Cycle Mode - Choose Repeat to show the same sequence every time.  Choose Reverse to alternate between playing the sequence forward and backward." & RETURN & "\xA5 Reverse Order - Turn this option on to proceed from the last to first image by default." & RETURN & "\xA5 Restored Pointer - Choose one of Director's included pointers to be displayed when the sprite ends." & RETURN & "\xA5 Use Custom Pointer - Turn this option on to use a cast member instead of an included pointer as the restored pointer image." & RETURN & "\xA5 Restored Custom Image  - ( optional ) Choose which cast member to use as the restored pointer image." & RETURN & "\xA5 Restored Custom Mask - ( optional ) Choose a cast member to use as a mask image when sprite ends.  " & RETURN & "MESSAGES:" & RETURN & "\xA5 StartAnimation - Begin the pointer animation." & RETURN>
+  [106] pushcons 344 ............................ <"\xA5 StopAnimation - End the pointer animation.">
+  [109] joinstr ................................. <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence." & RETURN & "\xA5 Last Image  - Choose the last cast member in the animation sequence." & RETURN & "\xA5 Initial Image - Choose the cast member that should be visible when the animation begins." & RETURN & "\xA5 Step Rate - Enter the rate, in ticks ( 1/60 second units ) at which the pointer image should change during animation." & RETURN & "\xA5 Cycle Mode - Choose Repeat to show the same sequence every time.  Choose Reverse to alternate between playing the sequence forward and backward." & RETURN & "\xA5 Reverse Order - Turn this option on to proceed from the last to first image by default." & RETURN & "\xA5 Restored Pointer - Choose one of Director's included pointers to be displayed when the sprite ends." & RETURN & "\xA5 Use Custom Pointer - Turn this option on to use a cast member instead of an included pointer as the restored pointer image." & RETURN & "\xA5 Restored Custom Image  - ( optional ) Choose which cast member to use as the restored pointer image." & RETURN & "\xA5 Restored Custom Mask - ( optional ) Choose a cast member to use as a mask image when sprite ends.  " & RETURN & "MESSAGES:" & RETURN & "\xA5 StartAnimation - Begin the pointer animation." & RETURN & "\xA5 StopAnimation - End the pointer animation.">
+  [110] pusharglistnoret 1 ...................... <"Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence." & RETURN & "\xA5 Last Image  - Choose the last cast member in the animation sequence." & RETURN & "\xA5 Initial Image - Choose the cast member that should be visible when the animation begins." & RETURN & "\xA5 Step Rate - Enter the rate, in ticks ( 1/60 second units ) at which the pointer image should change during animation." & RETURN & "\xA5 Cycle Mode - Choose Repeat to show the same sequence every time.  Choose Reverse to alternate between playing the sequence forward and backward." & RETURN & "\xA5 Reverse Order - Turn this option on to proceed from the last to first image by default." & RETURN & "\xA5 Restored Pointer - Choose one of Director's included pointers to be displayed when the sprite ends." & RETURN & "\xA5 Use Custom Pointer - Turn this option on to use a cast member instead of an included pointer as the restored pointer image." & RETURN & "\xA5 Restored Custom Image  - ( optional ) Choose which cast member to use as the restored pointer image." & RETURN & "\xA5 Restored Custom Mask - ( optional ) Choose a cast member to use as a mask image when sprite ends.  " & RETURN & "MESSAGES:" & RETURN & "\xA5 StartAnimation - Begin the pointer animation." & RETURN & "\xA5 StopAnimation - End the pointer animation.">
+  [112] extcall 4 ............................... return "Animates the pointer image using a series of adjacent 1-bit bitmapped cast members.  Drag to any sprite or place in the sript channel." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Start on BeginSprite - Turn this option on to start animation when the sprite begins." & RETURN & "\xA5 Restore - Turn this option to restore the pointer when the sprite ends." & RETURN & "\xA5 First Image - Choose the first cast member in the animation sequence." & RETURN & "\xA5 Last Image  - Choose the last cast member in the animation sequence." & RETURN & "\xA5 Initial Image - Choose the cast member that should be visible when the animation begins." & RETURN & "\xA5 Step Rate - Enter the rate, in ticks ( 1/60 second units ) at which the pointer image should change during animation." & RETURN & "\xA5 Cycle Mode - Choose Repeat to show the same sequence every time.  Choose Reverse to alternate between playing the sequence forward and backward." & RETURN & "\xA5 Reverse Order - Turn this option on to proceed from the last to first image by default." & RETURN & "\xA5 Restored Pointer - Choose one of Director's included pointers to be displayed when the sprite ends." & RETURN & "\xA5 Use Custom Pointer - Turn this option on to use a cast member instead of an included pointer as the restored pointer image." & RETURN & "\xA5 Restored Custom Image  - ( optional ) Choose which cast member to use as the restored pointer image." & RETURN & "\xA5 Restored Custom Mask - ( optional ) Choose a cast member to use as a mask image when sprite ends.  " & RETURN & "MESSAGES:" & RETURN & "\xA5 StartAnimation - Begin the pointer animation." & RETURN & "\xA5 StopAnimation - End the pointer animation."
+  [114] ret
+end

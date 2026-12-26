@@ -1,0 +1,274 @@
+castLib,script,member,memberName,scriptType,handler,args,locals,bytecodeOffsetInLscr,bytecodeFileOffset,bytecodeLength
+1,1,2,Hold on Current Frame,score,exitFrame,,,92,0x24ac4,9
+1,1,2,Hold on Current Frame,score,getBehaviorDescription,,,104,0x24ad0,7
+1,2,3,Go to Frame,score,initGotoFrame,me,,92,0x24c7e,7
+1,2,3,Go to Frame,score,mouseUp,me,,104,0x24c8a,15
+1,2,3,Go to Frame,score,prepareFrame,me,,124,0x24c9e,15
+1,2,3,Go to Frame,score,exitFrame,me,,144,0x24cb2,15
+1,2,3,Go to Frame,score,init,me,,164,0x24cc6,30
+1,2,3,Go to Frame,score,getPropertyDescriptionList,,p_list,202,0x24cec,85
+1,2,3,Go to Frame,score,getBehaviorDescription,,,306,0x24d54,31
+1,3,4,Go to Marker,score,initGotoMarker,me,,92,0x25260,7
+1,3,4,Go to Marker,score,mouseUp,me,,104,0x2526c,15
+1,3,4,Go to Marker,score,prepareFrame,me,,124,0x25280,15
+1,3,4,Go to Marker,score,exitFrame,me,,144,0x25294,15
+1,3,4,Go to Marker,score,init,me,,164,0x252a8,160
+1,3,4,Go to Marker,score,getPropertyDescriptionList,,p_list,344,0x2535c,85
+1,3,4,Go to Marker,score,getBehaviorDescription,,,446,0x253c2,31
+1,4,5,Go to Previous Marker,score,initGotoPreviousMarker,me,,92,0x2591a,7
+1,4,5,Go to Previous Marker,score,mouseUp,me,,104,0x25926,15
+1,4,5,Go to Previous Marker,score,prepareFrame,me,,124,0x2593a,15
+1,4,5,Go to Previous Marker,score,exitFrame,me,,144,0x2594e,15
+1,4,5,Go to Previous Marker,score,init,me,,164,0x25962,12
+1,4,5,Go to Previous Marker,score,getPropertyDescriptionList,,p_list,182,0x25974,42
+1,4,5,Go to Previous Marker,score,getBehaviorDescription,,,236,0x259aa,19
+1,5,6,Go to Next Marker,score,initGotoNextMarker,me,,92,0x25ca6,7
+1,5,6,Go to Next Marker,score,mouseUp,me,,104,0x25cb2,15
+1,5,6,Go to Next Marker,score,prepareFrame,me,,124,0x25cc6,15
+1,5,6,Go to Next Marker,score,exitFrame,me,,144,0x25cda,15
+1,5,6,Go to Next Marker,score,init,me,,164,0x25cee,11
+1,5,6,Go to Next Marker,score,getPropertyDescriptionList,,p_list,180,0x25cfe,42
+1,5,6,Go to Next Marker,score,getBehaviorDescription,,,234,0x25d34,19
+1,6,8,Go to Movie,score,initGotoMovie,me,,92,0x2602c,7
+1,6,8,Go to Movie,score,mouseUp,me,,104,0x26038,15
+1,6,8,Go to Movie,score,prepareFrame,me,,124,0x2604c,15
+1,6,8,Go to Movie,score,exitFrame,me,,144,0x26060,15
+1,6,8,Go to Movie,score,init,me,,164,0x26074,50
+1,6,8,Go to Movie,score,get_filename,f_name,,224,0x260b0,55
+1,6,8,Go to Movie,score,getPropertyDescriptionList,,p_list,294,0x260f6,85
+1,6,8,Go to Movie,score,getBehaviorDescription,,,398,0x2615e,25
+1,7,9,Go to Net Page,score,initGotoNetPage,me,,92,0x26670,7
+1,7,9,Go to Net Page,score,mouseUp,me,,104,0x2667c,15
+1,7,9,Go to Net Page,score,prepareFrame,me,,124,0x26690,15
+1,7,9,Go to Net Page,score,exitFrame,me,,144,0x266a4,15
+1,7,9,Go to Net Page,score,init,me,,164,0x266b8,9
+1,7,9,Go to Net Page,score,getPropertyDescriptionList,,p_list,178,0x266c6,59
+1,7,9,Go to Net Page,score,getBehaviorDescription,,,250,0x2670e,25
+1,8,10,Open Movie in a Window,score,initOpenMIAW,me,,92,0x26b66,7
+1,8,10,Open Movie in a Window,score,mouseUp,me,,104,0x26b72,15
+1,8,10,Open Movie in a Window,score,prepareFrame,me,,124,0x26b86,15
+1,8,10,Open Movie in a Window,score,exitFrame,me,,144,0x26b9a,15
+1,8,10,Open Movie in a Window,score,init,me,w,164,0x26bae,132
+1,8,10,Open Movie in a Window,score,get_previous_instance,w_list w_name,i w,320,0x26c4a,59
+1,8,10,Open Movie in a Window,score,get_window_style,me,t,396,0x26c96,163
+1,8,10,Open Movie in a Window,score,get_filename,f_name,,596,0x26d5e,55
+1,8,10,Open Movie in a Window,score,getPropertyDescriptionList,,p_list,666,0x26da4,210
+1,8,10,Open Movie in a Window,score,getBehaviorDescription,,,920,0x26ea2,71
+1,9,11,Play Done,score,initPlayDone,me,,92,0x27906,7
+1,9,11,Play Done,score,mouseUp,me,,104,0x27912,15
+1,9,11,Play Done,score,prepareFrame,me,,124,0x27926,15
+1,9,11,Play Done,score,exitFrame,me,,144,0x2793a,15
+1,9,11,Play Done,score,init,me,,164,0x2794e,5
+1,9,11,Play Done,score,getPropertyDescriptionList,,p_list,174,0x27958,42
+1,9,11,Play Done,score,getBehaviorDescription,,,228,0x2798e,19
+1,10,14,Message Sprite ,score,initSendSprite,me,,92,0x27cec,7
+1,10,14,Message Sprite ,score,mouseUp,me,,104,0x27cf8,15
+1,10,14,Message Sprite ,score,mouseDown,me,,124,0x27d0c,15
+1,10,14,Message Sprite ,score,prepareFrame,me,,144,0x27d20,15
+1,10,14,Message Sprite ,score,enterFrame,me,,164,0x27d34,15
+1,10,14,Message Sprite ,score,exitFrame,me,,184,0x27d48,15
+1,10,14,Message Sprite ,score,init,me,doit,204,0x27d5c,14
+1,10,14,Message Sprite ,score,getPropertyDescriptionList,,p_list,224,0x27d70,97
+1,10,14,Message Sprite ,score,getBehaviorDescription,,,342,0x27de6,49
+1,11,15,Message All Sprites,score,initSendAllSprites,me,,92,0x28460,7
+1,11,15,Message All Sprites,score,mouseUp,me,,104,0x2846c,15
+1,11,15,Message All Sprites,score,mouseDown,me,,124,0x28480,15
+1,11,15,Message All Sprites,score,prepareFrame,me,,144,0x28494,15
+1,11,15,Message All Sprites,score,enterFrame,me,,164,0x284a8,15
+1,11,15,Message All Sprites,score,exitFrame,me,,184,0x284bc,15
+1,11,15,Message All Sprites,score,init,me,doit,204,0x284d0,14
+1,11,15,Message All Sprites,score,getPropertyDescriptionList,,p_list,224,0x284e4,80
+1,11,15,Message All Sprites,score,getBehaviorDescription,,,322,0x28546,31
+1,12,16,Message Movie in a Window,score,initMIAWMessage,me,,92,0x289e2,7
+1,12,16,Message Movie in a Window,score,mouseUp,me,,104,0x289ee,15
+1,12,16,Message Movie in a Window,score,mouseDown,me,,124,0x28a02,15
+1,12,16,Message Movie in a Window,score,prepareFrame,me,,144,0x28a16,15
+1,12,16,Message Movie in a Window,score,enterFrame,me,,164,0x28a2a,15
+1,12,16,Message Movie in a Window,score,exitFrame,me,,184,0x28a3e,15
+1,12,16,Message Movie in a Window,score,init,me,argv,204,0x28a52,116
+1,12,16,Message Movie in a Window,score,getPropertyDescriptionList,,p_list,332,0x28ad2,97
+1,12,16,Message Movie in a Window,score,getBehaviorDescription,,,450,0x28b48,49
+1,13,20,Sound Beep,score,initBeep,me,,92,0x29206,5
+1,13,20,Sound Beep,score,mouseUp,me,,102,0x29210,15
+1,13,20,Sound Beep,score,mouseDown,me,,122,0x29224,15
+1,13,20,Sound Beep,score,mouseWithin,me,,142,0x29238,15
+1,13,20,Sound Beep,score,prepareFrame,me,,162,0x2924c,15
+1,13,20,Sound Beep,score,mouseEnter,me,,182,0x29260,15
+1,13,20,Sound Beep,score,mouseLeave,me,,202,0x29274,15
+1,13,20,Sound Beep,score,enterFrame,me,,222,0x29288,15
+1,13,20,Sound Beep,score,exitFrame,me,,242,0x2929c,15
+1,13,20,Sound Beep,score,getPropertyDescriptionList,,p_list,262,0x292b0,52
+1,13,20,Sound Beep,score,getBehaviorDescription,,,326,0x292f0,13
+1,14,21,Sound Play Castmember,score,initPlayMember,me,,92,0x29620,7
+1,14,21,Sound Play Castmember,score,mouseUp,me,,104,0x2962c,15
+1,14,21,Sound Play Castmember,score,mouseDown,me,,124,0x29640,15
+1,14,21,Sound Play Castmember,score,prepareFrame,me,,144,0x29654,15
+1,14,21,Sound Play Castmember,score,enterFrame,me,,164,0x29668,15
+1,14,21,Sound Play Castmember,score,exitFrame,me,,184,0x2967c,15
+1,14,21,Sound Play Castmember,score,init,me,,204,0x29690,24
+1,14,21,Sound Play Castmember,score,getPropertyDescriptionList,,p_list,232,0x296ac,80
+1,14,21,Sound Play Castmember,score,getBehaviorDescription,,,330,0x2970e,31
+1,15,22,Sound Play File,score,initPlayFile,me,,92,0x29b34,7
+1,15,22,Sound Play File,score,mouseUp,me,,104,0x29b40,15
+1,15,22,Sound Play File,score,mouseDown,me,,124,0x29b54,15
+1,15,22,Sound Play File,score,prepareFrame,me,,144,0x29b68,15
+1,15,22,Sound Play File,score,enterFrame,me,,164,0x29b7c,15
+1,15,22,Sound Play File,score,exitFrame,me,,184,0x29b90,15
+1,15,22,Sound Play File,score,init,me,,204,0x29ba4,15
+1,15,22,Sound Play File,score,getPropertyDescriptionList,,p_list,224,0x29bb8,80
+1,15,22,Sound Play File,score,beginSprite,me,f,320,0x29c18,41
+1,15,22,Sound Play File,score,getBehaviorDescription,,,374,0x29c4e,31
+1,16,23,Image Switch Cast Members,score,setstate,me state Addressee,,92,0x2a168,83
+1,16,23,Image Switch Cast Members,score,SwitchStates,me Addressee,,192,0x2a1cc,75
+1,16,23,Image Switch Cast Members,score,do_SetState,me state,,282,0x2a226,42
+1,16,23,Image Switch Cast Members,score,do_SwitchStates,me,,334,0x2a25a,68
+1,16,23,Image Switch Cast Members,score,beginSprite,me,,412,0x2a2a8,52
+1,16,23,Image Switch Cast Members,score,getPropertyDescriptionList,,memdefault memref castLibNum p_list,476,0x2a2e8,125
+1,16,23,Image Switch Cast Members,score,getBehaviorDescription,,,636,0x2a388,55
+1,16,23,Image Switch Cast Members,score,getAssocMembers,,myPropList,704,0x2a3cc,14
+1,17,24,Image Cycle Cast Members,score,CycleState,me name,,92,0x2ac54,17
+1,17,24,Image Cycle Cast Members,score,setstate,me statenum,,118,0x2ac6e,63
+1,17,24,Image Cycle Cast Members,score,setgoingDown,me value,,196,0x2acbc,7
+1,17,24,Image Cycle Cast Members,score,SetCycleStyle,me value,,210,0x2acca,7
+1,17,24,Image Cycle Cast Members,score,bumpstate_intern,me,curr,224,0x2acd8,161
+1,17,24,Image Cycle Cast Members,score,beginSprite,me,,422,0x2ad9e,95
+1,17,24,Image Cycle Cast Members,score,getPropertyDescriptionList,,memdefault memref castLibNum p_list,532,0x2ae0c,151
+1,17,24,Image Cycle Cast Members,score,getBehaviorDescription,,,722,0x2aeca,61
+1,18,26,Media Preload,score,beginSprite,me,,92,0x2b5de,13
+1,18,26,Media Preload,score,init,me,,112,0x2b5f2,17
+1,18,26,Media Preload,score,do_it,me,,134,0x2b608,365
+1,18,26,Media Preload,score,initPreLoad,me,,590,0x2b7d0,7
+1,18,26,Media Preload,score,mouseUp,me,,602,0x2b7dc,15
+1,18,26,Media Preload,score,prepareFrame,me,,622,0x2b7f0,15
+1,18,26,Media Preload,score,getPropertyDescriptionList,,p_list,642,0x2b804,215
+1,18,26,Media Preload,score,getBehaviorDescription,,,900,0x2b906,43
+1,19,27,Net Show Proxy,score,beginSprite,me,,92,0x2c1e2,58
+1,19,27,Net Show Proxy,score,prepareFrame,me,,156,0x2c222,30
+1,19,27,Net Show Proxy,score,getPropertyDescriptionList,,memdefault memref castLibNum p_list,192,0x2c246,75
+1,19,27,Net Show Proxy,score,getBehaviorDescription,,,290,0x2c2a8,19
+1,20,28,Net Hold Until Frame Ready,score,beginSprite,me,,92,0x2c616,55
+1,20,28,Net Hold Until Frame Ready,score,prepareFrame,me,,164,0x2c65e,47
+1,20,28,Net Hold Until Frame Ready,score,getPropertyDescriptionList,,p_list,224,0x2c69a,106
+1,20,28,Net Hold Until Frame Ready,score,getBehaviorDescription,,,352,0x2c71a,43
+1,21,29,Net Get Text,score,mouseUp,,,92,0x2cb3e,46
+1,21,29,Net Get Text,score,prepareFrame,me,,148,0x2cb76,13
+1,21,29,Net Get Text,score,exitFrame,me,,168,0x2cb8a,89
+1,21,29,Net Get Text,score,finishOperation,me,outputMember,280,0x2cbfa,162
+1,21,29,Net Get Text,score,beginSprite,me,,476,0x2ccbe,4
+1,21,29,Net Get Text,score,getPropertyDescriptionList,,p_list,484,0x2ccc6,89
+1,21,29,Net Get Text,score,getBehaviorDescription,,,594,0x2cd34,37
+1,22,30,Net Preload Net Thing,score,getPropertyDescriptionList,,description,92,0x2d29a,116
+1,22,30,Net Preload Net Thing,score,beginSprite,me,,226,0x2d320,4
+1,22,30,Net Preload Net Thing,score,exitFrame,me,,234,0x2d328,77
+1,22,30,Net Preload Net Thing,score,InitializeNetList,me,i theLine,334,0x2d38c,90
+1,22,30,Net Preload Net Thing,score,NetDoneLIst,me,iListasset iCOuntDispatch iFreeSpot getMe netDoneListCount,446,0x2d3fc,223
+1,22,30,Net Preload Net Thing,score,getBehaviorDescription,,,722,0x2d510,19
+1,23,32,UI Pushbutton,score,mouseDown,me,,92,0x2d9ca,23
+1,23,32,UI Pushbutton,score,mouseUp,me,,120,0x2d9e6,22
+1,23,32,UI Pushbutton,score,mouseEnter,me,,146,0x2da00,24
+1,23,32,UI Pushbutton,score,mouseLeave,me,,176,0x2da1e,24
+1,23,32,UI Pushbutton,score,mouseUpOutSide,me,,206,0x2da3c,6
+1,23,32,UI Pushbutton,score,beginSprite,me,,216,0x2da46,40
+1,23,32,UI Pushbutton,score,endSprite,me,,268,0x2da7a,1
+1,23,32,UI Pushbutton,score,getPropertyDescriptionList,,memdefault memref castLibNum p_list,274,0x2da80,75
+1,23,32,UI Pushbutton,score,getBehaviorDescription,,,372,0x2dae2,19
+1,24,33,UI Toggle Button,score,mouseDown,me,,92,0x2dea2,13
+1,24,33,UI Toggle Button,score,mouseEnter,me,,110,0x2deb4,14
+1,24,33,UI Toggle Button,score,mouseLeave,me,,130,0x2dec8,14
+1,24,33,UI Toggle Button,score,mouseUp,me,,150,0x2dedc,13
+1,24,33,UI Toggle Button,score,mouseUpOutSide,me,,170,0x2def0,13
+1,24,33,UI Toggle Button,score,Toggle,me,,190,0x2df04,12
+1,24,33,UI Toggle Button,score,setValue,me v_me,,206,0x2df14,50
+1,24,33,UI Toggle Button,score,beginSprite,me,s,268,0x2df52,75
+1,24,33,UI Toggle Button,score,getPropertyDescriptionList,,memdefault memref castLibNum p_list,358,0x2dfac,91
+1,24,33,UI Toggle Button,score,SetToggleValue,me v_me,,476,0x2e022,50
+1,24,33,UI Toggle Button,score,getBehaviorDescription,,,540,0x2e062,43
+1,25,34,UI Radio Group Item,score,mouseUp,me,,92,0x2e600,7
+1,25,34,UI Radio Group Item,score,beginSprite,me,,104,0x2e60c,41
+1,25,34,UI Radio Group Item,score,getRadioValue,me GName,,156,0x2e640,35
+1,25,34,UI Radio Group Item,score,setRadioValue,me GName selected_sprite_num,MNum,200,0x2e66c,45
+1,25,34,UI Radio Group Item,score,setGroupValue,me,,262,0x2e6aa,23
+1,25,34,UI Radio Group Item,score,clearGroup,me GName,,290,0x2e6c6,36
+1,25,34,UI Radio Group Item,score,getPropertyDescriptionList,,,338,0x2e6f6,41
+1,25,34,UI Radio Group Item,score,getBehaviorDescription,,,386,0x2e726,49
+1,25,34,UI Radio Group Item,score,getAssocMembers,,myPropList,446,0x2e762,12
+1,25,34,UI Radio Group Item,score,RadioHilite,me val,,464,0x2e774,56
+1,26,38,Video Rewind,score,mouseUp,me,,92,0x2ee4e,11
+1,26,38,Video Rewind,score,getPropertyDescriptionList,,p_list,108,0x2ee5e,30
+1,26,38,Video Rewind,score,getBehaviorDescription,,,146,0x2ee84,19
+1,27,39,Video Play,score,mouseUp,me,,92,0x2f0b2,12
+1,27,39,Video Play,score,getPropertyDescriptionList,,p_list,108,0x2f0c2,30
+1,27,39,Video Play,score,getBehaviorDescription,,,148,0x2f0ea,19
+1,28,40,Video Stop,score,mouseUp,me,,92,0x2f316,11
+1,28,40,Video Stop,score,getPropertyDescriptionList,,p_list,108,0x2f326,30
+1,28,40,Video Stop,score,getBehaviorDescription,,,148,0x2f34e,19
+1,29,41,Video Control,score,InitVidControl,me,,92,0x2f578,103
+1,29,41,Video Control,score,mouseUp,me,,210,0x2f5ee,7
+1,29,41,Video Control,score,getPropertyDescriptionList,,p_list,222,0x2f5fa,64
+1,29,41,Video Control,score,getBehaviorDescription,,,298,0x2f646,25
+1,30,42,Video slider,score,getPropertyDescriptionList,,memdefault memref castLibNum description,92,0x2f908,178
+1,30,42,Video slider,score,getBehaviorDescription,,,306,0x2f9de,7
+1,30,42,Video slider,score,compute_val,me,val,316,0x2f9e8,53
+1,30,42,Video slider,score,send_the_val,me val,,380,0x2fa28,20
+1,30,42,Video slider,score,beginSprite,me,handle,408,0x2fa44,241
+1,30,42,Video slider,score,prepareFrame,me,handle extent x ScreenX ScreenY,692,0x2fb60,544
+1,30,42,Video slider,score,mouseDown,me,temp,1330,0x2fdde,39
+1,30,42,Video slider,score,mouseUp,me,temp x,1378,0x2fe0e,62
+1,30,42,Video slider,score,mouseUpOutSide,me,temp x,1456,0x2fe5c,62
+1,30,42,Video slider,score,mouseEnter,me,,1534,0x2feaa,1
+1,30,42,Video slider,score,mouseLeave,me,,1540,0x2feb0,1
+1,31,47,UI Rollover and Mouse Down Pointer Change,score,translate_cursor,me setting image mask Custom,val,92,0x5a736,35
+1,31,47,UI Rollover and Mouse Down Pointer Change,score,beginSprite,me,val,146,0x5a76c,44
+1,31,47,UI Rollover and Mouse Down Pointer Change,score,endSprite,me,,198,0x5a7a0,12
+1,31,47,UI Rollover and Mouse Down Pointer Change,score,mouseDown,me,val,214,0x5a7b0,33
+1,31,47,UI Rollover and Mouse Down Pointer Change,score,mouseUpOutSide,me,val,254,0x5a7d8,33
+1,31,47,UI Rollover and Mouse Down Pointer Change,score,mouseUp,me,val,294,0x5a800,33
+1,31,47,UI Rollover and Mouse Down Pointer Change,score,getPropertyDescriptionList,,p_list,334,0x5a828,174
+1,31,47,UI Rollover and Mouse Down Pointer Change,score,getBehaviorDescription,,,540,0x5a8f6,61
+1,32,46,UI Rollover Change Pointer ,score,translate_cursor,me setting image mask Custom,val,92,0x30c8c,35
+1,32,46,UI Rollover Change Pointer ,score,beginSprite,me,val,146,0x30cc2,44
+1,32,46,UI Rollover Change Pointer ,score,endSprite,me,,198,0x30cf6,12
+1,32,46,UI Rollover Change Pointer ,score,getPropertyDescriptionList,,p_list,214,0x30d06,93
+1,32,46,UI Rollover Change Pointer ,score,getBehaviorDescription,,,328,0x30d78,37
+1,33,45,UI Pointer Animate,score,startanimation,me,,92,0x31210,7
+1,33,45,UI Pointer Animate,score,stopanimation,me,currentPointer,104,0x3121c,32
+1,33,45,UI Pointer Animate,score,translate_cursor,me setting image mask Custom,val,144,0x31244,35
+1,33,45,UI Pointer Animate,score,setcursor,me statenum,,198,0x3127a,51
+1,33,45,UI Pointer Animate,score,setgoingup,me value,,258,0x312b6,8
+1,33,45,UI Pointer Animate,score,setcycle,me value,,272,0x312c4,8
+1,33,45,UI Pointer Animate,score,prepareFrame,me,,286,0x312d2,35
+1,33,45,UI Pointer Animate,score,NextState,me,curr,328,0x312fc,166
+1,33,45,UI Pointer Animate,score,beginSprite,me,,530,0x313c6,91
+1,33,45,UI Pointer Animate,score,endSprite,me,currentPointer,636,0x31430,33
+1,33,45,UI Pointer Animate,score,getPropertyDescriptionList,,p_list,680,0x3145c,242
+1,33,45,UI Pointer Animate,score,getBehaviorDescription,,,962,0x31576,115
+1,34,44,UI Pointer Change,score,beginSprite,me,,92,0x32132,13
+1,34,44,UI Pointer Change,score,endSprite,me,,112,0x32146,13
+1,34,44,UI Pointer Change,score,ChangeCursor,me,,132,0x3215a,29
+1,34,44,UI Pointer Change,score,restoreCursor,me,,166,0x3217c,29
+1,34,44,UI Pointer Change,score,translate_cursor,me setting image mask Custom,val,200,0x3219e,35
+1,34,44,UI Pointer Change,score,getPropertyDescriptionList,,p_list,254,0x321d4,208
+1,34,44,UI Pointer Change,score,getBehaviorDescription,,,494,0x322c4,98
+1,35,48,UI Rollover Change Member,score,mouseEnter,me,,92,0x32cd6,14
+1,35,48,UI Rollover Change Member,score,mouseLeave,me,,110,0x32ce8,14
+1,35,48,UI Rollover Change Member,score,beginSprite,me,memref castLibNum memdefault,128,0x32cfa,61
+1,35,48,UI Rollover Change Member,score,getPropertyDescriptionList,,memdefault memref castLibNum p_list,208,0x32d4a,94
+1,35,48,UI Rollover Change Member,score,getBehaviorDescription,,,330,0x32dc4,25
+1,36,51,UI Drag Snap to Sprite List,score,beginSprite,me,isprite boxrecord,92,0x5b1fc,127
+1,36,51,UI Drag Snap to Sprite List,score,prepareFrame,me,,240,0x5b290,158
+1,36,51,UI Drag Snap to Sprite List,score,mouseDown,me,,430,0x5b34e,39
+1,36,51,UI Drag Snap to Sprite List,score,mouseUp,me,,476,0x5b37c,4
+1,36,51,UI Drag Snap to Sprite List,score,snap,me snapTarget,,484,0x5b384,29
+1,36,51,UI Drag Snap to Sprite List,score,inanybox,me x y,index ibox boxvals,520,0x5b3a8,150
+1,36,51,UI Drag Snap to Sprite List,score,inabox,me x y boxindex,ibox boxvals,702,0x5b45e,100
+1,36,51,UI Drag Snap to Sprite List,score,getPropertyDescriptionList,,p_list,828,0x5b4dc,48
+1,36,51,UI Drag Snap to Sprite List,score,getBehaviorDescription,,,888,0x5b518,25
+1,36,51,UI Drag Snap to Sprite List,score,convertstring,spritestring,newlist count,920,0x5b538,68
+1,37,50,UI Drag Snap to Sprite,score,beginSprite,me,,92,0x5b9ca,57
+1,37,50,UI Drag Snap to Sprite,score,prepareFrame,me,,158,0x5ba0c,76
+1,37,50,UI Drag Snap to Sprite,score,mouseDown,me,,244,0x5ba62,39
+1,37,50,UI Drag Snap to Sprite,score,mouseUp,me,,290,0x5ba90,4
+1,37,50,UI Drag Snap to Sprite,score,snap,me,,298,0x5ba98,31
+1,37,50,UI Drag Snap to Sprite,score,inbox,me x y,,334,0x5babc,42
+1,37,50,UI Drag Snap to Sprite,score,getPropertyDescriptionList,,p_list,386,0x5baf0,48
+1,37,50,UI Drag Snap to Sprite,score,getBehaviorDescription,,,446,0x5bb2c,25

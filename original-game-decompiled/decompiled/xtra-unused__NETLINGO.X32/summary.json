@@ -1,0 +1,23 @@
+{
+ "program": "NETLINGO.X32",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "10000000",
+ "ghidra_version": "12.1.4",
+ "functions": 866,
+ "decompiled": 866,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 263,
+ "instructions": 19487,
+ "executable_bytes": 73216,
+ "executable_bytes_without_instructions": 20811,
+ "gap_padding_bytes": 6684,
+ "gap_defined_data_bytes": 16,
+ "gap_ambiguous_bytes": 13579,
+ "instruction_bytes_outside_functions": 12,
+ "unreachable_after_noreturn_regions": 2,
+ "unreachable_after_noreturn_bytes": 8,
+ "error_bookmarks": 2
+}

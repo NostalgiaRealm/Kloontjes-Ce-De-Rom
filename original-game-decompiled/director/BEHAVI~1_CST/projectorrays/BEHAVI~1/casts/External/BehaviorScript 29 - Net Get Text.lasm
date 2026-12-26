@@ -1,0 +1,264 @@
+property pNetID, pResult, pStartAction, pExitFrameDone, pWhichEvent, pURL, pTicks, pEndTicks
+
+on mouseUp
+  [  0] getprop 192 ............................. <pStartAction>
+  [  2] pushzero ................................ <0>
+  [  3] eq ...................................... <pStartAction = 0>
+  [  4] jmpifz [ 45] ............................ if pStartAction = 0 then
+  [  7] getprop 195 ............................. <pURL>
+  [  9] pusharglist 1 ........................... <pURL>
+  [ 11] extcall 194 ............................. <getNetText(pURL)>
+  [ 13] setprop 193 ............................. set pNetID to getNetText(pURL)
+  [ 15] pushint8 4 .............................. <4>
+  [ 17] pusharglistnoret 1 ...................... <4>
+  [ 19] extcall 196 ............................. cursor(4)
+  [ 21] pushint8 1 .............................. <1>
+  [ 23] setprop 192 ............................. set pStartAction to 1
+  [ 25] getprop 198 ............................. <pTicks>
+  [ 27] setprop 197 ............................. set pEndTicks to pTicks
+  [ 29] getprop 197 ............................. <pEndTicks>
+  [ 31] pushint8 60 ............................. <60>
+  [ 33] mul ..................................... <pEndTicks * 60>
+  [ 34] setprop 197 ............................. set pEndTicks to pEndTicks * 60
+  [ 36] pusharglist 0 ........................... <>
+  [ 38] thebuiltin 199 .......................... <the ticks>
+  [ 40] getprop 197 ............................. <pEndTicks>
+  [ 42] add ..................................... <the ticks + pEndTicks>
+  [ 43] setprop 197 ............................. set pEndTicks to the ticks + pEndTicks
+  [ 45] ret
+end
+
+on prepareFrame me
+  [  0] getprop 200 ............................. <pWhichEvent>
+  [  2] pushsymb 6 .............................. <#mouseUp>
+  [  4] eq ...................................... <pWhichEvent = #mouseUp>
+  [  5] jmpifz [ 12] ............................ if pWhichEvent = #mouseUp then
+  [  8] pusharglistnoret 0 ...................... <>
+  [ 10] localcall 3 ............................. finishOperation()
+  [ 12] ret
+end
+
+on exitFrame me
+  [  0] getprop 200 ............................. <pWhichEvent>
+  [  2] pushsymb 0 .............................. <#exitFrame>
+  [  4] eq ...................................... <pWhichEvent = #exitFrame>
+  [  5] getprop 201 ............................. <pExitFrameDone>
+  [  7] not ..................................... <not pExitFrameDone>
+  [  8] pushint8 1 .............................. <1>
+  [ 10] eq ...................................... <not pExitFrameDone = 1>
+  [ 11] and ..................................... <(pWhichEvent = #exitFrame) and (not pExitFrameDone = 1)>
+  [ 12] jmpifz [ 88] ............................ if (pWhichEvent = #exitFrame) and (not pExitFrameDone = 1) then
+  [ 15] getprop 201 ............................. <pExitFrameDone>
+  [ 17] pusharglistnoret 1 ...................... <pExitFrameDone>
+  [ 19] extcall 202 ............................. put pExitFrameDone
+  [ 21] getprop 192 ............................. <pStartAction>
+  [ 23] not ..................................... <not pStartAction>
+  [ 24] pushint8 1 .............................. <1>
+  [ 26] eq ...................................... <not pStartAction = 1>
+  [ 27] jmpifz [ 68] ............................ if not pStartAction = 1 then
+  [ 30] getprop 195 ............................. <pURL>
+  [ 32] pusharglist 1 ........................... <pURL>
+  [ 34] extcall 194 ............................. <getNetText(pURL)>
+  [ 36] setprop 193 ............................. set pNetID to getNetText(pURL)
+  [ 38] pushint8 4 .............................. <4>
+  [ 40] pusharglistnoret 1 ...................... <4>
+  [ 42] extcall 196 ............................. cursor(4)
+  [ 44] pushint8 1 .............................. <1>
+  [ 46] setprop 192 ............................. set pStartAction to 1
+  [ 48] getprop 198 ............................. <pTicks>
+  [ 50] setprop 197 ............................. set pEndTicks to pTicks
+  [ 52] getprop 197 ............................. <pEndTicks>
+  [ 54] pushint8 60 ............................. <60>
+  [ 56] mul ..................................... <pEndTicks * 60>
+  [ 57] setprop 197 ............................. set pEndTicks to pEndTicks * 60
+  [ 59] pusharglist 0 ........................... <>
+  [ 61] thebuiltin 199 .......................... <the ticks>
+  [ 63] getprop 197 ............................. <pEndTicks>
+  [ 65] add ..................................... <the ticks + pEndTicks>
+  [ 66] setprop 197 ............................. set pEndTicks to the ticks + pEndTicks
+  [ 68] getprop 192 ............................. <pStartAction>
+  [ 70] pushint8 1 .............................. <1>
+  [ 72] eq ...................................... <pStartAction = 1>
+  [ 73] jmpifz [ 88] ............................ if pStartAction = 1 then
+  [ 76] pusharglistnoret 0 ...................... <>
+  [ 78] localcall 3 ............................. finishOperation()
+  [ 80] pusharglist 0 ........................... <>
+  [ 82] thebuiltin 2 ............................ <the frame>
+  [ 84] pusharglistnoret 1 ...................... <the frame>
+  [ 86] extcall 3 ............................... go(the frame)
+  [ 88] ret
+end
+
+on finishOperation me
+  [  0] getprop 192 ............................. <pStartAction>
+  [  2] pushint8 1 .............................. <1>
+  [  4] eq ...................................... <pStartAction = 1>
+  [  5] pusharglist 0 ........................... <>
+  [  7] thebuiltin 199 .......................... <the ticks>
+  [  9] getprop 197 ............................. <pEndTicks>
+  [ 11] gt ...................................... <the ticks > pEndTicks>
+  [ 12] and ..................................... <(pStartAction = 1) and (the ticks > pEndTicks)>
+  [ 13] jmpifz [ 51] ............................ if (pStartAction = 1) and (the ticks > pEndTicks) then / else
+  [ 16] getprop 193 ............................. <pNetID>
+  [ 18] pusharglistnoret 1 ...................... <pNetID>
+  [ 20] extcall 203 ............................. netAbort(pNetID)
+  [ 22] getprop 204 ............................. <pResult>
+  [ 24] pushint8 37 ............................. <37>
+  [ 26] get 6 ................................... <the member of sprite pResult>
+  [ 28] setlocal 0 .............................. set outputMember to the member of sprite pResult
+  [ 30] getlocal 0 .............................. <outputMember>
+  [ 32] pushcons 0 .............................. <"Timeout!">
+  [ 34] setobjprop 205 .......................... set the text of outputMember to "Timeout!"
+  [ 36] pushzero ................................ <0>
+  [ 37] setprop 192 ............................. set pStartAction to 0
+  [ 39] pushint8 1 .............................. <1>
+  [ 41] setprop 201 ............................. set pExitFrameDone to 1
+  [ 43] pushzero ................................ <0>
+  [ 44] pusharglistnoret 1 ...................... <0>
+  [ 46] extcall 196 ............................. cursor(0)
+  [ 48] jmp [161]
+  [ 51] getprop 192 ............................. <pStartAction>
+  [ 53] pushint8 1 .............................. <1>
+  [ 55] eq ...................................... <pStartAction = 1>
+  [ 56] getprop 193 ............................. <pNetID>
+  [ 58] pusharglist 1 ........................... <pNetID>
+  [ 60] extcall 178 ............................. <netDone(pNetID)>
+  [ 62] pushint8 1 .............................. <1>
+  [ 64] eq ...................................... <netDone(pNetID) = 1>
+  [ 65] and ..................................... <(pStartAction = 1) and (netDone(pNetID) = 1)>
+  [ 66] jmpifz [161] ............................ if (pStartAction = 1) and (netDone(pNetID) = 1) then
+  [ 69] getprop 193 ............................. <pNetID>
+  [ 71] pusharglist 1 ........................... <pNetID>
+  [ 73] extcall 206 ............................. <netError(pNetID)>
+  [ 75] pushcons 8 .............................. <EMPTY>
+  [ 77] eq ...................................... <netError(pNetID) = EMPTY>
+  [ 78] not ..................................... <not (netError(pNetID) = EMPTY)>
+  [ 79] jmpifz [161] ............................ if not (netError(pNetID) = EMPTY) then
+  [ 82] pusharglist 0 ........................... <>
+  [ 84] extcall 206 ............................. <netError()>
+  [ 86] pushcons 16 ............................. <"OK">
+  [ 88] eq ...................................... <netError() = "OK">
+  [ 89] pusharglist 0 ........................... <>
+  [ 91] extcall 206 ............................. <netError()>
+  [ 93] pushcons 24 ............................. <"none">
+  [ 95] eq ...................................... <netError() = "none">
+  [ 96] or ...................................... <(netError() = "OK") or (netError() = "none")>
+  [ 97] jmpifz [133] ............................ if (netError() = "OK") or (netError() = "none") then / else
+  [100] getprop 204 ............................. <pResult>
+  [102] pushint8 37 ............................. <37>
+  [104] get 6 ................................... <the member of sprite pResult>
+  [106] setlocal 0 .............................. set outputMember to the member of sprite pResult
+  [108] getlocal 0 .............................. <outputMember>
+  [110] getprop 193 ............................. <pNetID>
+  [112] pusharglist 1 ........................... <pNetID>
+  [114] extcall 207 ............................. <netTextResult(pNetID)>
+  [116] setobjprop 205 .......................... set the text of outputMember to netTextResult(pNetID)
+  [118] pushzero ................................ <0>
+  [119] setprop 192 ............................. set pStartAction to 0
+  [121] pushint8 1 .............................. <1>
+  [123] setprop 201 ............................. set pExitFrameDone to 1
+  [125] pushzero ................................ <0>
+  [126] pusharglistnoret 1 ...................... <0>
+  [128] extcall 196 ............................. cursor(0)
+  [130] jmp [161]
+  [133] getprop 204 ............................. <pResult>
+  [135] pushint8 37 ............................. <37>
+  [137] get 6 ................................... <the member of sprite pResult>
+  [139] setlocal 0 .............................. set outputMember to the member of sprite pResult
+  [141] getlocal 0 .............................. <outputMember>
+  [143] pusharglist 0 ........................... <>
+  [145] extcall 206 ............................. <netError()>
+  [147] setobjprop 205 .......................... set the text of outputMember to netError()
+  [149] pushzero ................................ <0>
+  [150] setprop 192 ............................. set pStartAction to 0
+  [152] pushint8 1 .............................. <1>
+  [154] setprop 201 ............................. set pExitFrameDone to 1
+  [156] pushzero ................................ <0>
+  [157] pusharglistnoret 1 ...................... <0>
+  [159] extcall 196 ............................. cursor(0)
+  [161] ret
+end
+
+on beginSprite me
+  [  0] pushzero ................................ <0>
+  [  1] setprop 192 ............................. set pStartAction to 0
+  [  3] ret
+end
+
+on getPropertyDescriptionList
+  [  0] pushsymb 195 ............................ <#pURL>
+  [  2] pushsymb 15 ............................. <#comment>
+  [  4] pushcons 32 ............................. <"Source URL:">
+  [  6] pushsymb 16 ............................. <#format>
+  [  8] pushsymb 35 ............................. <#string>
+  [ 10] pushsymb 18 ............................. <#default>
+  [ 12] pushcons 40 ............................. <"http://www.cedub.com/bin/fortune.cgi">
+  [ 14] pusharglist 6 ........................... <[#comment: "Source URL:", #format: #string, #default: "http://www.cedub.com/bin/fortune.cgi"]>
+  [ 16] pushproplist ............................ <[#comment: "Source URL:", #format: #string, #default: "http://www.cedub.com/bin/fortune.cgi"]>
+  [ 17] pushsymb 204 ............................ <#pResult>
+  [ 19] pushsymb 15 ............................. <#comment>
+  [ 21] pushcons 48 ............................. <"Target Sprite:">
+  [ 23] pushsymb 16 ............................. <#format>
+  [ 25] pushsymb 17 ............................. <#integer>
+  [ 27] pushsymb 18 ............................. <#default>
+  [ 29] pushint8 1 .............................. <1>
+  [ 31] pusharglist 6 ........................... <[#comment: "Target Sprite:", #format: #integer, #default: 1]>
+  [ 33] pushproplist ............................ <[#comment: "Target Sprite:", #format: #integer, #default: 1]>
+  [ 34] pushsymb 200 ............................ <#pWhichEvent>
+  [ 36] pushsymb 15 ............................. <#comment>
+  [ 38] pushcons 56 ............................. <"Initializing Event:">
+  [ 40] pushsymb 16 ............................. <#format>
+  [ 42] pushsymb 19 ............................. <#symbol>
+  [ 44] pushsymb 20 ............................. <#range>
+  [ 46] pushsymb 6 .............................. <#mouseUp>
+  [ 48] pushsymb 0 .............................. <#exitFrame>
+  [ 50] pusharglist 2 ........................... <[#mouseUp, #exitFrame]>
+  [ 52] pushlist ................................ <[#mouseUp, #exitFrame]>
+  [ 53] pushsymb 18 ............................. <#default>
+  [ 55] pushsymb 6 .............................. <#mouseUp>
+  [ 57] pusharglist 8 ........................... <[#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #exitFrame], #default: #mouseUp]>
+  [ 59] pushproplist ............................ <[#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #exitFrame], #default: #mouseUp]>
+  [ 60] pushsymb 198 ............................ <#pTicks>
+  [ 62] pushsymb 15 ............................. <#comment>
+  [ 64] pushcons 64 ............................. <"Network Timeout:">
+  [ 66] pushsymb 16 ............................. <#format>
+  [ 68] pushsymb 17 ............................. <#integer>
+  [ 70] pushsymb 18 ............................. <#default>
+  [ 72] pushint8 40 ............................. <40>
+  [ 74] pusharglist 6 ........................... <[#comment: "Network Timeout:", #format: #integer, #default: 40]>
+  [ 76] pushproplist ............................ <[#comment: "Network Timeout:", #format: #integer, #default: 40]>
+  [ 77] pusharglist 8 ........................... <[#pURL: [#comment: "Source URL:", #format: #string, #default: "http://www.cedub.com/bin/fortune.cgi"], #pResult: [#comment: "Target Sprite:", #format: #integer, #default: 1], #pWhichEvent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #exitFrame], #default: #mouseUp], #pTicks: [#comment: "Network Timeout:", #format: #integer, #default: 40]]>
+  [ 79] pushproplist ............................ <[#pURL: [#comment: "Source URL:", #format: #string, #default: "http://www.cedub.com/bin/fortune.cgi"], #pResult: [#comment: "Target Sprite:", #format: #integer, #default: 1], #pWhichEvent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #exitFrame], #default: #mouseUp], #pTicks: [#comment: "Network Timeout:", #format: #integer, #default: 40]]>
+  [ 80] setlocal 0 .............................. set p_list to [#pURL: [#comment: "Source URL:", #format: #string, #default: "http://www.cedub.com/bin/fortune.cgi"], #pResult: [#comment: "Target Sprite:", #format: #integer, #default: 1], #pWhichEvent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #exitFrame], #default: #mouseUp], #pTicks: [#comment: "Network Timeout:", #format: #integer, #default: 40]]
+  [ 82] getlocal 0 .............................. <p_list>
+  [ 84] pusharglistnoret 1 ...................... <p_list>
+  [ 86] extcall 4 ............................... return p_list
+  [ 88] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 72 ............................. <"Loads text retrieved from the designated URL into a field castmember. Attach to sprites or frames.">
+  [  2] pushcons 80 ............................. <RETURN>
+  [  4] joinstr ................................. <"Loads text retrieved from the designated URL into a field castmember. Attach to sprites or frames." & RETURN>
+  [  5] pushcons 88 ............................. <"PARAMETERS:">
+  [  7] joinstr ................................. <"Loads text retrieved from the designated URL into a field castmember. Attach to sprites or frames." & RETURN & "PARAMETERS:">
+  [  8] pushcons 96 ............................. <RETURN>
+  [ 10] joinstr ................................. <"Loads text retrieved from the designated URL into a field castmember. Attach to sprites or frames." & RETURN & "PARAMETERS:" & RETURN>
+  [ 11] pushcons 104 ............................ <"\xA5 Source URL - Enter the full URL of the desired text.">
+  [ 13] joinstr ................................. <"Loads text retrieved from the designated URL into a field castmember. Attach to sprites or frames." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Source URL - Enter the full URL of the desired text.">
+  [ 14] pushcons 112 ............................ <RETURN>
+  [ 16] joinstr ................................. <"Loads text retrieved from the designated URL into a field castmember. Attach to sprites or frames." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Source URL - Enter the full URL of the desired text." & RETURN>
+  [ 17] pushcons 120 ............................ <"\xA5 Target Sprite - Enter the channel number of a sprite with a field cast member in the current frame. The field cast member will hold the retrieved text.">
+  [ 19] joinstr ................................. <"Loads text retrieved from the designated URL into a field castmember. Attach to sprites or frames." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Source URL - Enter the full URL of the desired text." & RETURN & "\xA5 Target Sprite - Enter the channel number of a sprite with a field cast member in the current frame. The field cast member will hold the retrieved text.">
+  [ 20] pushcons 128 ............................ <RETURN>
+  [ 22] joinstr ................................. <"Loads text retrieved from the designated URL into a field castmember. Attach to sprites or frames." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Source URL - Enter the full URL of the desired text." & RETURN & "\xA5 Target Sprite - Enter the channel number of a sprite with a field cast member in the current frame. The field cast member will hold the retrieved text." & RETURN>
+  [ 23] pushcons 136 ............................ <"\xA5 Initializing Event - Specify the event that will trigger the behavior.">
+  [ 25] joinstr ................................. <"Loads text retrieved from the designated URL into a field castmember. Attach to sprites or frames." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Source URL - Enter the full URL of the desired text." & RETURN & "\xA5 Target Sprite - Enter the channel number of a sprite with a field cast member in the current frame. The field cast member will hold the retrieved text." & RETURN & "\xA5 Initializing Event - Specify the event that will trigger the behavior.">
+  [ 26] pushcons 144 ............................ <RETURN>
+  [ 28] joinstr ................................. <"Loads text retrieved from the designated URL into a field castmember. Attach to sprites or frames." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Source URL - Enter the full URL of the desired text." & RETURN & "\xA5 Target Sprite - Enter the channel number of a sprite with a field cast member in the current frame. The field cast member will hold the retrieved text." & RETURN & "\xA5 Initializing Event - Specify the event that will trigger the behavior." & RETURN>
+  [ 29] pushcons 152 ............................ <"\xA5 Network Timeout - Enter the number of seconds to wait before canceling operation due to no response from remote server.">
+  [ 31] joinstr ................................. <"Loads text retrieved from the designated URL into a field castmember. Attach to sprites or frames." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Source URL - Enter the full URL of the desired text." & RETURN & "\xA5 Target Sprite - Enter the channel number of a sprite with a field cast member in the current frame. The field cast member will hold the retrieved text." & RETURN & "\xA5 Initializing Event - Specify the event that will trigger the behavior." & RETURN & "\xA5 Network Timeout - Enter the number of seconds to wait before canceling operation due to no response from remote server.">
+  [ 32] pusharglistnoret 1 ...................... <"Loads text retrieved from the designated URL into a field castmember. Attach to sprites or frames." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Source URL - Enter the full URL of the desired text." & RETURN & "\xA5 Target Sprite - Enter the channel number of a sprite with a field cast member in the current frame. The field cast member will hold the retrieved text." & RETURN & "\xA5 Initializing Event - Specify the event that will trigger the behavior." & RETURN & "\xA5 Network Timeout - Enter the number of seconds to wait before canceling operation due to no response from remote server.">
+  [ 34] extcall 4 ............................... return "Loads text retrieved from the designated URL into a field castmember. Attach to sprites or frames." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Source URL - Enter the full URL of the desired text." & RETURN & "\xA5 Target Sprite - Enter the channel number of a sprite with a field cast member in the current frame. The field cast member will hold the retrieved text." & RETURN & "\xA5 Initializing Event - Specify the event that will trigger the behavior." & RETURN & "\xA5 Network Timeout - Enter the number of seconds to wait before canceling operation due to no response from remote server."
+  [ 36] ret
+end

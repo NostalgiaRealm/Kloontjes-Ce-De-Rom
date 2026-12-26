@@ -1,0 +1,6 @@
+on exitFrame
+  [  0] pushcons 0 .............................. <"YOEPIE">
+  [  2] pusharglistnoret 1 ...................... <"YOEPIE">
+  [  4] extcall 30 .............................. puppetSound("YOEPIE")
+  [  6] ret
+end

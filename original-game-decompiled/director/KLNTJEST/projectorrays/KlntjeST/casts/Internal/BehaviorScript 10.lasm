@@ -1,0 +1,22 @@
+on exitFrame
+  [  0] pushcons 0 .............................. <"c:\\KLOONTJE">
+  [  2] pushcons 8 .............................. <"d:\\KLOONTJE">
+  [  4] pushcons 16 ............................. <"e:\\KLOONTJE">
+  [  6] pushcons 24 ............................. <"f:\\KLOONTJE">
+  [  8] pushcons 32 ............................. <"g:\\KLOONTJE">
+  [ 10] pushcons 40 ............................. <"h:\\KLOONTJE">
+  [ 12] pushcons 48 ............................. <"i:\\KLOONTJE">
+  [ 14] pushcons 56 ............................. <"j:\\KLOONTJE">
+  [ 16] pushcons 64 ............................. <"k:\\KLOONTJE">
+  [ 18] pushcons 72 ............................. <"l:\\KLOONTJE">
+  [ 20] pushcons 80 ............................. <"m:\\KLOONTJE">
+  [ 22] pushcons 88 ............................. <"n:\\KLOONTJE">
+  [ 24] pusharglist 12 .......................... <["c:\\KLOONTJE", "d:\\KLOONTJE", "e:\\KLOONTJE", "f:\\KLOONTJE", "g:\\KLOONTJE", "h:\\KLOONTJE", "i:\\KLOONTJE", "j:\\KLOONTJE", "k:\\KLOONTJE", "l:\\KLOONTJE", "m:\\KLOONTJE", "n:\\KLOONTJE"]>
+  [ 26] pushlist ................................ <["c:\\KLOONTJE", "d:\\KLOONTJE", "e:\\KLOONTJE", "f:\\KLOONTJE", "g:\\KLOONTJE", "h:\\KLOONTJE", "i:\\KLOONTJE", "j:\\KLOONTJE", "k:\\KLOONTJE", "l:\\KLOONTJE", "m:\\KLOONTJE", "n:\\KLOONTJE"]>
+  [ 27] setmovieprop 1 .......................... set the searchPath to ["c:\\KLOONTJE", "d:\\KLOONTJE", "e:\\KLOONTJE", "f:\\KLOONTJE", "g:\\KLOONTJE", "h:\\KLOONTJE", "i:\\KLOONTJE", "j:\\KLOONTJE", "k:\\KLOONTJE", "l:\\KLOONTJE", "m:\\KLOONTJE", "n:\\KLOONTJE"]
+  [ 29] pushint8 1 .............................. <1>
+  [ 31] pushcons 96 ............................. <"KLNTJE00.DIR">
+  [ 33] pusharglistnoret 2 ...................... <1, "KLNTJE00.DIR">
+  [ 35] extcall 4 ............................... play movie "KLNTJE00.DIR"
+  [ 37] ret
+end

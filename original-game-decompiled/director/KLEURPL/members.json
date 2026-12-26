@@ -1,0 +1,839 @@
+[
+ {
+  "type": "script",
+  "typeId": 11,
+  "name": "Colorize",
+  "scriptId": 1,
+  "flags": 0,
+  "scriptText": "on Colorize param1, param2\r  global color_list\r  global first_pencil\r  global what_pencil\r  global what_part\r  global move_pencil\r  global start_point\r  global move_coords\r  \r  \r  if param1 = \"set pencils\" then\r    \r    -- de potloden krijgen de kleuren die gebruikt kunnen worden.\r    repeat with i = 1 to (count (color_list))\r      set spriteNum = i + first_pencil - 1\r      set work_list = getAt (color_list, i)\r      set hshift = getAt (work_list,1)\r      set bshift = getAt (work_list,2)\r      set brshift = getAt (work_list,3)\r      hsb(sprite spriteNum, [#animMode: #static, #hueShift: hshift, #brightShift: brshift, #satShift: bshift])  \r    end repeat\r    \r  else if param1 = \"picked one\" then\r    \r    -- het vorige potlood moet worden gedeselecteerd.\r    puppetsprite ((what_pencil + first_pencil) - 1), false\r    puppetsprite (((what_pencil + first_pencil) + count (color_list)) - 1), false\r    \r    -- het gekozen potlood wordt gekozen en naar voren geplaatst.\r    set s = (param2 + first_pencil) - 1\r    set the loc of sprite s to start_point\r    puppetsprite s, true\r    set s = s + count (color_list)\r    set the loc of sprite s to start_point\r    puppetsprite s, true\r    set what_pencil = param2\r    \r  else if param1 = \"move pencil\" then  \r    \r    set s1 = (first_pencil + what_pencil - 1)\r    set s2 = s1 + count (color_list)\r    set p = getAt (move_coords, 1)\r    deleteAt (move_coords, 1)\r    \r    if p = \"inkleuren\" then\r      -- het potlood is op plaats van bestemming.\r      set spriteNum = what_part\r      set work_list = getAt (color_list, what_pencil)\r      set hshift = getAt (work_list,1)\r      set bshift = getAt (work_list,2)\r      set brshift = getAt (work_list,3)\r      hsb(sprite spriteNum, [#animMode: #static, #hueShift: hshift, #brightShift: brshift, #satShift: bshift])  \r    else if p = \"klaar\" then\r      -- het potlood is terug op zijn plaats. Het volgende element kan gekozen worden.\r      set move_coords = []\r      set move_pencil = \"no\"\r      set what_part = 0\r    else\r      -- verplaats het potlood.\r      set the loc of sprite s1 to p\r      set the loc of sprite s2 to p\r    end if\r  end if\r  \rend\r",
+  "scriptType": "movie",
+  "specHex": "0003",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 1,
+  "section": 134,
+  "castOffset": 8514,
+  "children": []
+ },
+ {
+  "type": "script",
+  "typeId": 11,
+  "name": "Make_Path",
+  "scriptId": 2,
+  "flags": 0,
+  "scriptText": "on Make_Path param\r  global start_point\r  global what_part\r  global what_pencil\r  global first_pencil\r  global move_coords\r  global pencil_speed\r  \r  \r  set h_correctie = - 165    -- punt van het potlood t.o.v. het reg.punt\r  set v_correctie = + 104    -- punt van het potlood t.o.v. het reg.punt\r  \r  \r  -- ************************** bepalen van de absolute afstand en de grootte van de stappen.\r  \r  set dh = getAt (param, 1) - (getAt (start_point,1) + h_correctie)\r  set dv = getAt (param, 2) - (getAt (start_point,2) + v_correctie)\r  set distance = sqrt ((power ((abs (dh)),2))+ (power ((abs (dv)),2)))\r  \r  set num_steps = integer (distance / (1.000 * pencil_speed))\r  if num_steps < 1 then set num_steps = 1\r  set h_steps = (dh / num_steps)\r  set v_steps = (dv / num_steps)\r  \r  \r  -- ************************** aanmaken van de lijst (coordinaten)\r  \r  set move_coords = []\r  repeat with i = 1 to num_steps\r    set new_point = start_point + point ((i * h_steps),(i*v_steps))\r    add move_coords, new_point\r    if i = num_steps then add move_coords, \"inkleuren\"\r  end repeat\r  repeat with i = 1 to num_steps\r    set new_point = start_point + point (((num_steps-i) * h_steps),((num_steps-i)*v_steps))\r    if i = num_steps then \r      add move_coords, start_point\r      add move_coords, \"klaar\"\r    else\r      add move_coords, new_point\r    end if\r  end repeat\r  \rend\r",
+  "scriptType": "movie",
+  "specHex": "0003",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 2,
+  "section": 120,
+  "castOffset": 10898,
+  "children": []
+ },
+ {
+  "type": "script",
+  "typeId": 11,
+  "name": "",
+  "scriptId": 3,
+  "flags": 0,
+  "scriptText": "on exitFrame\r  puppetSound \"kloon5z\"\r  global color_list\r  global first_pencil\r  global what_pencil \r  global start_point\r  global pencil_speed\r  global move_pencil\r  \r  \r  set color_list = value (the text of field \"color list\")\r  set first_pencil = 51\r  set what_pencil = 0\r  set start_point = point (390, 170)\r  set pencil_speed = 90\r  set move_pencil = \"no\"\rend",
+  "scriptType": "score",
+  "specHex": "0001",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 3,
+  "section": 116,
+  "castOffset": 12506,
+  "children": []
+ },
+ {
+  "type": "script",
+  "typeId": 11,
+  "name": "",
+  "scriptId": 4,
+  "flags": 0,
+  "scriptText": "on mouseWithin me\r  if the mouseDown then\r    put the mouseH - the locH of sprite the spriteNum of me into x\r    put the mouseV - the locV of sprite the spriteNum of me into y\r    \r    if x = 0 then put -.0001 into x\r    \r    put atan(float(y)/x)+0.5*pi() into a\r    if x < 1 then put a+pi() into a\r    \r    put -integer((a/(2*pi()))*360)+90 into a\r    if a > 360 then put a - 360 into a\r    \r    put min(255,sqrt(x*x+y*y)*7) into d\r    \r    put a, d\r    \r    set spriteNum = 27\r    --set spriteNum = the spriteNum of me - 30\r    hsb(sprite spriteNum, [#animMode: #static, #hueShift: a, #brightShift: 0, #satShift: d])\r    \r  end if\rend",
+  "scriptType": "score",
+  "specHex": "0001",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 4,
+  "section": 15,
+  "castOffset": 13076,
+  "children": []
+ },
+ {
+  "type": "script",
+  "typeId": 11,
+  "name": "",
+  "scriptId": 5,
+  "flags": 0,
+  "scriptText": "on exitFrame\r  global move_pencil\r  \r  if move_pencil <> \"no\" then\r    Colorize (\"move pencil\", 0)\r  end if\r  \r  updatestage\r  go to the frame\rend",
+  "scriptType": "score",
+  "specHex": "0001",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 5,
+  "section": 11,
+  "castOffset": 13878,
+  "children": []
+ },
+ {
+  "type": "script",
+  "typeId": 11,
+  "name": "",
+  "scriptId": 6,
+  "flags": 0,
+  "scriptText": "on prepareFrame\r  Colorize (\"set pencils\", 0)\rend\r",
+  "scriptType": "score",
+  "specHex": "0001",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 6,
+  "section": 38,
+  "castOffset": 14230,
+  "children": []
+ },
+ {
+  "type": "script",
+  "typeId": 11,
+  "name": "Dit script ",
+  "scriptId": 7,
+  "flags": 0,
+  "scriptText": "on mouseUp\r  global what_pencil\r  global move_pencil\r  global what_part\r  \r  if move_pencil = \"no\" and what_pencil <> 0 then\r    set what_part = the clickon\r    Make_Path (point (the mouseH, the mouseV))\r    set move_pencil = \"yes\"\r  end if\r  \rend",
+  "scriptType": "score",
+  "specHex": "0001",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 7,
+  "section": 119,
+  "castOffset": 14486,
+  "children": []
+ },
+ {
+  "type": "script",
+  "typeId": 11,
+  "name": "Dit script moet op de krijtjes komen",
+  "scriptId": 8,
+  "flags": 0,
+  "scriptText": "on mouseUp\r  global color_list\r  global first_pencil\r  \r  set c = count (color_list)\r  set s = the clickon - (first_pencil - 1)\r  if s > c then set s = s - c\r  \r  Colorize (\"picked one\", s)\r  \rend\r\r",
+  "scriptType": "score",
+  "specHex": "0001",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 8,
+  "section": 133,
+  "castOffset": 14952,
+  "children": []
+ },
+ {
+  "type": "text",
+  "typeId": 3,
+  "name": "color list",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   0,
+   0,
+   815,
+   9
+  ],
+  "specHex": "000000000000ffffffffffff0000000000000009032f000900000009",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 9,
+  "section": 118,
+  "castOffset": 15394,
+  "children": [
+   "STXT:121@0x46a18"
+  ]
+ },
+ {
+  "type": "shape",
+  "typeId": 8,
+  "name": "",
+  "scriptId": 0,
+  "shapeType": 1,
+  "rect": [
+   0,
+   0,
+   45,
+   484
+  ],
+  "foreColor": 0,
+  "backColor": 0,
+  "fillType": 1,
+  "lineSize": 2,
+  "specHex": "00010000000001e4002d00010000010205",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 10,
+  "section": 101,
+  "castOffset": 15544,
+  "children": []
+ },
+ {
+  "type": "text",
+  "typeId": 3,
+  "name": "color list (origineel)",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   0,
+   0,
+   735,
+   18
+  ],
+  "specHex": "000000000000ffffffffffff000000000000001202df001200000012",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 11,
+  "section": 36,
+  "castOffset": 15582,
+  "children": [
+   "STXT:37@0x37a98"
+  ]
+ },
+ {
+  "type": "script",
+  "typeId": 11,
+  "name": "",
+  "scriptId": 9,
+  "flags": 0,
+  "scriptText": "on mouseUp\r  go to frame 1356 of movie \"Klntje02.DIR\"\rend",
+  "scriptType": "score",
+  "specHex": "0001",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 12,
+  "section": 18,
+  "castOffset": 15744,
+  "children": []
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   8,
+   -2,
+   82,
+   72
+  ],
+  "width": 74,
+  "height": 74,
+  "regY": 35,
+  "regX": 45,
+  "pitch": 296,
+  "depth": 32,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -1,
+  "specHex": "8128fffe00080048005200000925b8ffc2ff0023002d0020ffff0000",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 17,
+  "section": 21,
+  "castOffset": 15968,
+  "children": [
+   "BITD:22@0x3449e",
+   "THUM:24@0x433b6"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "gezicht",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ff0000002e0000004600000000020000110000000000000000000000000000003f00000039000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 21,
+  "section": 29,
+  "castOffset": 16054,
+  "children": [
+   "XMED:39@0xde0a"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "ogen",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ff000000210000003a00000000020000110000000000000000000000000000002100000017000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 22,
+  "section": 43,
+  "castOffset": 16550,
+  "children": [
+   "XMED:45@0xf710"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "mond",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ff000000270000003100000000020000110000000000000000000000000000003000000021000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 23,
+  "section": 46,
+  "castOffset": 17042,
+  "children": [
+   "XMED:52@0xff38"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "li strikjes 2",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ff0000005d0000005100000000020000110000000000000000000000000000003a00000032000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 24,
+  "section": 54,
+  "castOffset": 17534,
+  "children": [
+   "XMED:57@0x10a90"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "li strikjes",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ff000000600000005100000000020000110000000000000000000000000000004000000021000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 25,
+  "section": 59,
+  "castOffset": 18036,
+  "children": [
+   "XMED:62@0x117d6"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "haar",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ff0000005b000000540000000002000011000000000000000000000000000000a000000039000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 26,
+  "section": 63,
+  "castOffset": 18536,
+  "children": [
+   "XMED:64@0x12568"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "re strikjes 2",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000fffffffff30000004d0000000002000011000000000000000000000000000000180000003a000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 27,
+  "section": 65,
+  "castOffset": 19028,
+  "children": [
+   "XMED:66@0x15480"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "re strikjes",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000fffffffff70000005500000000020000110000000000000000000000000000004a00000020000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 28,
+  "section": 67,
+  "castOffset": 19530,
+  "children": [
+   "XMED:68@0x15e20"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "re hand",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ffffffffa20000001f0000000002000011000000000000000000000000000000100000001b000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 29,
+  "section": 69,
+  "castOffset": 20030,
+  "children": [
+   "XMED:70@0x16b4e"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "re arm",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ffffffffd50000001400000000020000110000000000000000000000000000003f00000027000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 30,
+  "section": 71,
+  "castOffset": 20526,
+  "children": [
+   "XMED:72@0x16ffe"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "kos 2",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ffffffffb9000000670000000002000011000000000000000000000000000000790000009b000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 31,
+  "section": 73,
+  "castOffset": 21020,
+  "children": [
+   "XMED:74@0x17d62"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "kos 1",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ffffffff9a0000000a00000000020000110000000000000000000000000000003200000033000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 32,
+  "section": 75,
+  "castOffset": 21514,
+  "children": [
+   "XMED:76@0x1c112"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "boompje",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ff0000002c0000007a00000000020000110000000000000000000000000000003f0000003d000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 33,
+  "section": 77,
+  "castOffset": 22008,
+  "children": [
+   "XMED:78@0x1ce10"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "li arm",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ff000000940000000f00000000020000110000000000000000000000000000004400000024000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 34,
+  "section": 79,
+  "castOffset": 22504,
+  "children": [
+   "XMED:80@0x1e60a"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "li hand",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ff000000bd000000160000000002000011000000000000000000000000000000300000002c000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 35,
+  "section": 81,
+  "castOffset": 22998,
+  "children": [
+   "XMED:82@0x1f38c"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "mauw 2",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ffffffffe50000001500000000020000110000000000000000000000000000001c0000001d000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 36,
+  "section": 83,
+  "castOffset": 23494,
+  "children": [
+   "XMED:84@0x1fff4"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "mauw li",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ff000000570000001400000000020000110000000000000000000000000000001600000020000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 37,
+  "section": 85,
+  "castOffset": 23988,
+  "children": [
+   "XMED:86@0x20708"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "strook",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ff00000031ffffffe500000000020000110000000000000000000000000000003e00000022000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 38,
+  "section": 87,
+  "castOffset": 24484,
+  "children": [
+   "XMED:88@0x20ece"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "gulp 3",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ff00000012ffffffd80000000002000011000000000000000000000000000000070000000f000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 39,
+  "section": 89,
+  "castOffset": 24978,
+  "children": [
+   "XMED:90@0x2195a"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "gulp 2",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ff00000016ffffffd800000000020000110000000000000000000000000000000700000010000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 40,
+  "section": 91,
+  "castOffset": 25472,
+  "children": [
+   "XMED:92@0x21b38"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "gulp 1",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ff0000001bffffffd70000000002000011000000000000000000000000000000070000000f000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 41,
+  "section": 93,
+  "castOffset": 25966,
+  "children": [
+   "XMED:94@0x21d1c"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "boord 1",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ff000000260000001100000000020000110000000000000000000000000000002b00000025000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 42,
+  "section": 95,
+  "castOffset": 26460,
+  "children": [
+   "XMED:96@0x21ef0"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "boord 2",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ff0000002c000000120000000002000011000000000000000000000000000000390000002e000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 43,
+  "section": 97,
+  "castOffset": 26956,
+  "children": [
+   "XMED:98@0x22920"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "trui",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ff000000470000002200000000020000110000000000000000000000000000006e0000005a000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 44,
+  "section": 99,
+  "castOffset": 27452,
+  "children": [
+   "XMED:100@0x23bb2"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "broekspijp ",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ff0000002dffffffd100000000020000110000000000000000000000000000003900000019000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 45,
+  "section": 102,
+  "castOffset": 27944,
+  "children": [
+   "XMED:103@0x267da"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "re been",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ff0000001effffffbe00000000020000110000000000000000000000000000002a0000006d000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 46,
+  "section": 104,
+  "castOffset": 28444,
+  "children": [
+   "XMED:42@0x27006"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "li been",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ff00000025ffffffbd00000000020000110000000000000000000000000000003f00000068000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 47,
+  "section": 105,
+  "castOffset": 28940,
+  "children": [
+   "XMED:31@0x2855c"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "re sok ",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000fffffffff4ffffff6500000000020000110000000000000000000000000000001800000027000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 48,
+  "section": 32,
+  "castOffset": 29436,
+  "children": [
+   "XMED:106@0x29802"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "li sok",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ff00000026ffffff5900000000020000110000000000000000000000000000001f0000001b000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 49,
+  "section": 107,
+  "castOffset": 29932,
+  "children": [
+   "XMED:108@0x2a02e"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "re schoen",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000fffffffff5ffffff5e0000000002000011000000000000000000000000000000310000003a000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 50,
+  "section": 109,
+  "castOffset": 30426,
+  "children": [
+   "XMED:110@0x2a6d6"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "li schoen",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ff0000002cffffff500000000102000011000000000000000000000000000000280000002d000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 51,
+  "section": 111,
+  "castOffset": 30924,
+  "children": [
+   "XMED:112@0x2b83e"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "strepen",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ff00000098000000d90000000002000011000000000000000000000000000001260000010b000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 52,
+  "section": 115,
+  "castOffset": 31422,
+  "children": [
+   "XMED:151@0x2c780"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "Background copy",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ff000000a4ffffff9a0000000002000011000000000000000000000000000000110000000b000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 54,
+  "section": 60,
+  "castOffset": 31918,
+  "children": [
+   "XMED:51@0x33330"
+  ]
+ },
+ {
+  "type": "xtra",
+  "typeId": 15,
+  "name": "Background",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000005616c706861000001400000000800000000000000ff00000097ffffffe600000000020000110000000000000000000000000000005e00000051000000...",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 55,
+  "section": 58,
+  "castOffset": 32422,
+  "children": [
+   "XMED:166@0x334f4"
+  ]
+ },
+ {
+  "type": "sound",
+  "typeId": 6,
+  "name": "kloon5z",
+  "scriptId": 0,
+  "flags": 0,
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 56,
+  "section": 163,
+  "castOffset": 32920,
+  "children": [
+   "snd :167@0x914e",
+   "sndH:179@0x8fe2",
+   "sndS:40@0x4cdba"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "KLKOS0006",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   64,
+   66,
+   229,
+   179
+  ],
+  "width": 165,
+  "height": 113,
+  "regY": 120,
+  "regX": 160,
+  "pitch": 166,
+  "depth": 8,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "80a60042004000b300e500000801fcfffaff007800a00008ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 73,
+  "section": 13,
+  "castOffset": 33074,
+  "children": [
+   "BITD:48@0x2b633a",
+   "THUM:33@0x437cc"
+  ]
+ }
+]

@@ -1,0 +1,55 @@
+{
+ "movie": "KLKOS_CST",
+ "file": "KLKOS.cst",
+ "codec": "MC95",
+ "config": {
+  "length": 84,
+  "fileVersion": 1223,
+  "stage": {
+   "top": 0,
+   "left": 0,
+   "bottom": 0,
+   "right": 0,
+   "width": 0,
+   "height": 0
+  },
+  "minMember": 1,
+  "maxMember": 33,
+  "stageColor": 0,
+  "bitDepth": 0,
+  "directorVersion": 1223,
+  "frameRate": 0,
+  "platform": 2,
+  "protection": 2958,
+  "checksum": 3048979306
+ },
+ "castLists": [
+  {
+   "name": "Internal",
+   "minMember": 1
+  }
+ ],
+ "xtraStrings": [],
+ "chunkCounts": {
+  "BITD": 24,
+  "CAS*": 1,
+  "CASt": 33,
+  "Cinf": 1,
+  "DRCF": 1,
+  "KEY*": 1,
+  "Lctx": 1,
+  "Lnam": 1,
+  "Lscr": 6,
+  "RIFX": 1,
+  "SCVW": 1,
+  "THUM": 13,
+  "imap": 1,
+  "mmap": 1,
+  "snd ": 2,
+  "sndH": 2,
+  "sndS": 2
+ },
+ "members": 33,
+ "scripts": 6,
+ "handlers": 6
+}

@@ -1,0 +1,46 @@
+
+/* ==== FUN_10007a60 @ 10007a60 ==== 
+ * signature: undefined __stdcall FUN_10007a60(int param_1, undefined4 * param_2, int param_3, int param_4, int param_5)
+ * body: 10007a60-10007b36
+ */
+
+void FUN_10007a60(int param_1,undefined4 *param_2,int param_3,int param_4,int param_5)
+
+{
+  undefined4 local_c;
+  undefined4 local_8;
+  undefined4 local_4;
+  
+  if (*(int *)(*(int *)(param_1 + 4) + 0x1c) != 0) {
+    *param_2 = 1;
+  }
+  FUN_10007b40(param_1,&local_c,&local_8,&local_4);
+  *(undefined4 *)(*(int *)(param_1 + 4) + 0x1c) = 0;
+  *(undefined4 *)(*(int *)(param_1 + 4) + 0x2c) = 1;
+  *(undefined4 *)(*(int *)(param_1 + 4) + 0x20) = 0xffffffff;
+  *(undefined4 *)(*(int *)(param_1 + 4) + 0x24) = 1;
+  *(undefined4 *)(*(int *)(param_1 + 4) + 0x28) = 0;
+  if (param_3 != 0xf231) {
+    *(int *)(*(int *)(param_1 + 4) + 0x68) = param_3;
+  }
+  if (param_4 != 0xf231) {
+    *(int *)(*(int *)(param_1 + 4) + 0x6c) = param_4;
+  }
+  if (param_5 != 0xf231) {
+    *(int *)(*(int *)(param_1 + 4) + 0x70) = param_5;
+  }
+  *(undefined4 *)(*(int *)(param_1 + 4) + 0x5c) = 0;
+  *(undefined4 *)(*(int *)(param_1 + 4) + 0x60) = 0;
+  *(undefined4 *)(*(int *)(param_1 + 4) + 100) = 0;
+  *(undefined4 *)(*(int *)(param_1 + 4) + 0x38) = 0;
+  *(undefined4 *)(*(int *)(param_1 + 4) + 0x3c) = 0;
+  *(undefined4 *)(*(int *)(param_1 + 4) + 0x44) = 0;
+  *(undefined4 *)(*(int *)(param_1 + 4) + 0x4c) = 0;
+  *(undefined4 *)(*(int *)(param_1 + 4) + 0x54) = 0;
+  *(undefined4 *)(*(int *)(param_1 + 4) + 0x48) = 0;
+  *(undefined4 *)(*(int *)(param_1 + 4) + 0x50) = 0;
+  *(undefined4 *)(*(int *)(param_1 + 4) + 0x58) = 0;
+  return;
+}
+
+

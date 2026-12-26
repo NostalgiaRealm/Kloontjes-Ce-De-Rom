@@ -1,0 +1,43 @@
+
+/* ==== ___crtMessageBoxA @ 10009e90 ==== 
+ * signature: int __cdecl ___crtMessageBoxA(LPCSTR _LpText, LPCSTR _LpCaption, UINT _UType)
+ * body: 10009e90-10009f21
+ * note: Library Function - Single Match  ___crtMessageBoxA  Library: Visual Studio 1998 Release
+ */
+
+/* Library Function - Single Match
+    ___crtMessageBoxA
+   
+   Library: Visual Studio 1998 Release */
+
+int __cdecl ___crtMessageBoxA(LPCSTR _LpText,LPCSTR _LpCaption,UINT _UType)
+
+{
+  HMODULE hModule;
+  int iVar1;
+  
+  iVar1 = 0;
+  if (DAT_10014e4c != (FARPROC)0x0) {
+LAB_10009edf:
+    if (DAT_10014e50 != (FARPROC)0x0) {
+      iVar1 = (*DAT_10014e50)();
+    }
+    if ((iVar1 != 0) && (DAT_10014e54 != (FARPROC)0x0)) {
+      iVar1 = (*DAT_10014e54)(iVar1);
+    }
+    iVar1 = (*DAT_10014e4c)(iVar1,_LpText,_LpCaption,_UType);
+    return iVar1;
+  }
+  hModule = LoadLibraryA("user32.dll");
+  if (hModule != (HMODULE)0x0) {
+    DAT_10014e4c = GetProcAddress(hModule,"MessageBoxA");
+    if (DAT_10014e4c != (FARPROC)0x0) {
+      DAT_10014e50 = GetProcAddress(hModule,"GetActiveWindow");
+      DAT_10014e54 = GetProcAddress(hModule,"GetLastActivePopup");
+      goto LAB_10009edf;
+    }
+  }
+  return 0;
+}
+
+

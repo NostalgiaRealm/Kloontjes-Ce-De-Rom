@@ -1,0 +1,45 @@
+castLib,number,type,name,scriptType,scriptId,width,height,regX,regY,depth,palette,section,castOffset,children
+1,1,richText, ,,0,,,,,,,41,0x37828,RTE0:42@0x34db6 RTE1:43@0x3519c RTE2:44@0x351ae
+1,2,script,Hold on Current Frame,score,1,,,,,,,45,0x378c0,
+1,3,script,Go to Frame,score,2,,,,,,,49,0x37be2,
+1,4,script,Go to Marker,score,3,,,,,,,46,0x3871c,
+1,5,script,Go to Previous Marker,score,4,,,,,,,85,0x393ac,
+1,6,script,Go to Next Marker,score,5,,,,,,,47,0x39b40,
+1,7,richText, ,,0,,,,,,,99,0x3a258,RTE0:14@0x353be RTE1:20@0x3587a RTE2:139@0x35884
+1,8,script,Go to Movie,score,6,,,,,,,127,0x3a2f0,
+1,9,script,Go to Net Page,score,7,,,,,,,36,0x3b03e,
+1,10,script,Open Movie in a Window,score,8,,,,,,,87,0x3b99e,
+1,11,script,Play Done,score,9,,,,,,,29,0x3d72e,
+1,13,richText, ,,0,,,,,,,50,0x3de9a,RTE0:51@0x358b4 RTE1:52@0x35c98 RTE2:53@0x35caa
+1,14,script,Message Sprite ,score,10,,,,,,,88,0x3df32,
+1,15,script,Message All Sprites,score,11,,,,,,,92,0x3ed64,
+1,16,script,Message Movie in a Window,score,12,,,,,,,203,0x3f85e,
+1,19,richText, ,,0,,,,,,,59,0x40722,RTE0:60@0x35e9e RTE1:61@0x3627e RTE2:62@0x3628c
+1,20,script,Sound Beep,score,13,,,,,,,64,0x4078a,
+1,21,script,Sound Play Castmember,score,14,,,,,,,63,0x41096,
+1,22,script,Sound Play File,score,15,,,,,,,191,0x41b34,
+1,23,script,Image Switch Cast Members,score,16,,,,,,,35,0x4282a,
+1,24,script,Image Cycle Cast Members,score,17,,,,,,,213,0x43f5e,
+1,25,richText, ,,0,,,,,,,11,0x45808,RTE0:22@0x363bc RTE1:16@0x36878 RTE2:28@0x36882
+1,26,script,Media Preload,score,18,,,,,,,31,0x458a0,
+1,27,script,Net Show Proxy,score,19,,,,,,,107,0x479e8,
+1,28,script,Net Hold Until Frame Ready,score,20,,,,,,,123,0x482b0,
+1,29,script,Net Get Text,score,21,,,,,,,169,0x48dfa,
+1,30,script,Net Preload Net Thing,score,22,,,,,,,10,0x4a8a2,
+1,31,richText,  ,,0,,,,,,,72,0x4c556,RTE0:73@0x368b2 RTE1:74@0x36c96 RTE2:75@0x36ca6
+1,32,script,UI Pushbutton,score,23,,,,,,,154,0x4c5be,
+1,33,script,UI Toggle Button,score,24,,,,,,,106,0x4d064,
+1,34,script,UI Radio Group Item,score,25,,,,,,,112,0x4e0e2,
+1,38,script,Video Rewind,score,26,,,,,,,138,0x4f0e6,
+1,39,script,Video Play,score,27,,,,,,,102,0x4f5ba,
+1,40,script,Video Stop,score,28,,,,,,,78,0x4fa60,
+1,41,script,Video Control,score,29,,,,,,,94,0x4ff04,
+1,42,script,Video slider,score,30,,,,,,,158,0x506ea,
+1,43,richText, ,,0,,,,,,,201,0x52892,RTE0:80@0x36e26 RTE1:101@0x37214 RTE2:115@0x37226
+1,44,script,UI Pointer Change,score,34,,,,,,,131,0x5292a,
+1,45,script,UI Pointer Animate,score,33,,,,,,,129,0x53e3a,
+1,46,script,UI Rollover Change Pointer ,score,32,,,,,,,128,0x55db8,
+1,47,script,UI Rollover and Mouse Down Pointer Change,score,31,,,,,,,32,0x568c6,
+1,48,script,UI Rollover Change Member,score,35,,,,,,,114,0x57d0e,
+1,50,script,UI Drag Snap to Sprite,score,37,,,,,,,25,0x58688,
+1,51,script,UI Drag Snap to Sprite List,score,36,,,,,,,27,0x59026,

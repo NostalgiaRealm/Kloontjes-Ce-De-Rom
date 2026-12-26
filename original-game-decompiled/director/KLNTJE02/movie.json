@@ -1,0 +1,103 @@
+{
+ "movie": "KLNTJE02",
+ "file": "KLNTJE02.DIR",
+ "codec": "MV93",
+ "config": {
+  "length": 84,
+  "fileVersion": 1223,
+  "stage": {
+   "top": 0,
+   "left": 0,
+   "bottom": 480,
+   "right": 640,
+   "width": 640,
+   "height": 480
+  },
+  "minMember": 2,
+  "maxMember": 15,
+  "stageColor": 117,
+  "bitDepth": 16,
+  "directorVersion": 1223,
+  "frameRate": 15,
+  "platform": 2,
+  "protection": 20501,
+  "checksum": 168565942
+ },
+ "castLists": [
+  {
+   "name": "Internal",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "LIJNEN",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "EXTANIM",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "KOP",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "GELUID",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "KNOPPEN",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "VIDEO",
+   "filePath": "",
+   "preload": 0
+  }
+ ],
+ "xtraStrings": [
+  "AVI Agent.x32",
+  "BMP Import Export.x32",
+  "DEST",
+  "MIX32.X32",
+  "Sound Import Export.x32"
+ ],
+ "chunkCounts": {
+  "BITD": 255,
+  "CAS*": 7,
+  "CASt": 557,
+  "Cinf": 7,
+  "DRCF": 1,
+  "FXmp": 1,
+  "Fmap": 2,
+  "KEY*": 1,
+  "Lctx": 5,
+  "Lnam": 5,
+  "Lscr": 135,
+  "MCsL": 1,
+  "RIFX": 1,
+  "RTE0": 13,
+  "RTE1": 13,
+  "RTE2": 13,
+  "STXT": 2,
+  "Sord": 1,
+  "THUM": 163,
+  "VWFI": 1,
+  "VWLB": 1,
+  "VWSC": 1,
+  "XTRl": 1,
+  "imap": 1,
+  "mmap": 1,
+  "snd ": 63,
+  "sndH": 22,
+  "sndS": 21
+ },
+ "members": 557,
+ "scripts": 135,
+ "handlers": 135
+}

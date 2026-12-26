@@ -1,0 +1,10 @@
+on exitFrame
+  [  0] pushcons 0 .............................. <"klntje00.dir">
+  [  2] pusharglistnoret 1 ...................... <"klntje00.dir">
+  [  4] extcall 6 ............................... unloadMovie("klntje00.dir")
+  [  6] pushint8 1354 ........................... <1354>
+  [  9] pushcons 8 .............................. <"Klntje02.dir">
+  [ 11] pusharglistnoret 2 ...................... <1354, "Klntje02.dir">
+  [ 13] extcall 1 ............................... go(1354, "Klntje02.dir")
+  [ 15] ret
+end

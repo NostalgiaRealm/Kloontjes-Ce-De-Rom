@@ -1,0 +1,13 @@
+castLib,number,type,name,scriptType,scriptId,width,height,regX,regY,depth,palette,section,castOffset,children
+1,1,bitmap,muis20000,,0,127,47,320,240,8,-102,26,0x29fa,BITD:25@0x4bf6
+1,2,bitmap,muis20010,,0,127,54,320,240,8,-102,32,0x2a64,BITD:31@0x6a6c
+1,3,bitmap,muis20020,,0,127,60,320,240,8,-102,38,0x2ace,BITD:37@0x7094
+1,4,bitmap,muis20030,,0,125,65,320,240,8,-102,44,0x2b38,BITD:43@0x7772
+1,5,bitmap,muis20040,,0,122,68,320,240,8,-102,49,0x2ba2,BITD:86@0x51ee
+1,6,bitmap,muis20050,,0,119,70,320,240,8,-102,89,0x2c0c,BITD:33@0x6418
+1,7,bitmap,muis20060,,0,114,70,320,240,8,-102,55,0x2c76,BITD:6@0x7e5a
+1,8,bitmap,muis20070,,0,109,69,320,240,8,-102,59,0x2ce0,BITD:63@0x8510
+1,9,bitmap,muis20080,,0,104,66,320,240,8,-102,76,0x2d4a,BITD:80@0x5824
+1,10,bitmap,muis20090,,0,99,62,320,240,8,-102,54,0x2db4,BITD:53@0x5e28
+1,11,bitmap,muis20100,,0,95,57,320,240,8,-102,93,0x2e1e,BITD:94@0x8bb4
+1,12,bitmap,muis20100,,0,0,0,0,0,8,-102,91,0x2e88,

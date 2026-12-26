@@ -1,0 +1,150 @@
+on Make_Path param
+  [  0] pushint8 165 ............................ <165>
+  [  3] inv ..................................... <-165>
+  [  4] setlocal 0 .............................. set h_correctie to -165
+  [  6] pushint8 104 ............................ <104>
+  [  8] setlocal 8 .............................. set v_correctie to 104
+  [ 10] getparam 0 .............................. <param>
+  [ 12] pushint8 1 .............................. <1>
+  [ 14] pusharglist 2 ........................... <param, 1>
+  [ 16] extcall 4 ............................... <getAt(param, 1)>
+  [ 18] getglobal 14 ............................ <start_point>
+  [ 20] pushint8 1 .............................. <1>
+  [ 22] pusharglist 2 ........................... <start_point, 1>
+  [ 24] extcall 4 ............................... <getAt(start_point, 1)>
+  [ 26] getlocal 0 .............................. <h_correctie>
+  [ 28] add ..................................... <getAt(start_point, 1) + h_correctie>
+  [ 29] sub ..................................... <getAt(param, 1) - (getAt(start_point, 1) + h_correctie)>
+  [ 30] setlocal 16 ............................. set dh to getAt(param, 1) - (getAt(start_point, 1) + h_correctie)
+  [ 32] getparam 0 .............................. <param>
+  [ 34] pushint8 2 .............................. <2>
+  [ 36] pusharglist 2 ........................... <param, 2>
+  [ 38] extcall 4 ............................... <getAt(param, 2)>
+  [ 40] getglobal 14 ............................ <start_point>
+  [ 42] pushint8 2 .............................. <2>
+  [ 44] pusharglist 2 ........................... <start_point, 2>
+  [ 46] extcall 4 ............................... <getAt(start_point, 2)>
+  [ 48] getlocal 8 .............................. <v_correctie>
+  [ 50] add ..................................... <getAt(start_point, 2) + v_correctie>
+  [ 51] sub ..................................... <getAt(param, 2) - (getAt(start_point, 2) + v_correctie)>
+  [ 52] setlocal 24 ............................. set dv to getAt(param, 2) - (getAt(start_point, 2) + v_correctie)
+  [ 54] getlocal 16 ............................. <dh>
+  [ 56] pusharglist 1 ........................... <dh>
+  [ 58] extcall 34 .............................. <abs(dh)>
+  [ 60] pushint8 2 .............................. <2>
+  [ 62] pusharglist 2 ........................... <abs(dh), 2>
+  [ 64] extcall 33 .............................. <power(abs(dh), 2)>
+  [ 66] getlocal 24 ............................. <dv>
+  [ 68] pusharglist 1 ........................... <dv>
+  [ 70] extcall 34 .............................. <abs(dv)>
+  [ 72] pushint8 2 .............................. <2>
+  [ 74] pusharglist 2 ........................... <abs(dv), 2>
+  [ 76] extcall 33 .............................. <power(abs(dv), 2)>
+  [ 78] add ..................................... <power(abs(dh), 2) + power(abs(dv), 2)>
+  [ 79] pusharglist 1 ........................... <power(abs(dh), 2) + power(abs(dv), 2)>
+  [ 81] extcall 32 .............................. <sqrt(power(abs(dh), 2) + power(abs(dv), 2))>
+  [ 83] setlocal 32 ............................. set distance to sqrt(power(abs(dh), 2) + power(abs(dv), 2))
+  [ 85] getlocal 32 ............................. <distance>
+  [ 87] pushcons 0 .............................. <1.0>
+  [ 89] getglobal 36 ............................ <pencil_speed>
+  [ 91] mul ..................................... <1.0 * pencil_speed>
+  [ 92] div ..................................... <distance / (1.0 * pencil_speed)>
+  [ 93] pusharglist 1 ........................... <distance / (1.0 * pencil_speed)>
+  [ 95] extcall 35 .............................. <integer(distance / (1.0 * pencil_speed))>
+  [ 97] setlocal 40 ............................. set num_steps to integer(distance / (1.0 * pencil_speed))
+  [ 99] getlocal 40 ............................. <num_steps>
+  [101] pushint8 1 .............................. <1>
+  [103] lt ...................................... <num_steps < 1>
+  [104] jmpifz [111] ............................ if num_steps < 1 then
+  [107] pushint8 1 .............................. <1>
+  [109] setlocal 40 ............................. set num_steps to 1
+  [111] getlocal 16 ............................. <dh>
+  [113] getlocal 40 ............................. <num_steps>
+  [115] div ..................................... <dh / num_steps>
+  [116] setlocal 48 ............................. set h_steps to dh / num_steps
+  [118] getlocal 24 ............................. <dv>
+  [120] getlocal 40 ............................. <num_steps>
+  [122] div ..................................... <dv / num_steps>
+  [123] setlocal 56 ............................. set v_steps to dv / num_steps
+  [125] pusharglist 0 ........................... <[]>
+  [127] pushlist ................................ <[]>
+  [128] setglobal 15 ............................ set move_coords to []
+  [130] pushint8 1 .............................. <1>
+  [132] setlocal 64
+  [134] getlocal 64
+  [136] getlocal 40 ............................. <num_steps>
+  [138] lteq
+  [139] jmpifz [194] ............................ repeat with i = 1 to num_steps
+  [142] getglobal 14 ............................ <start_point>
+  [144] getlocal 64 ............................. <i>
+  [146] getlocal 48 ............................. <h_steps>
+  [148] mul ..................................... <i * h_steps>
+  [149] getlocal 64 ............................. <i>
+  [151] getlocal 56 ............................. <v_steps>
+  [153] mul ..................................... <i * v_steps>
+  [154] pusharglist 2 ........................... <i * h_steps, i * v_steps>
+  [156] extcall 37 .............................. <point(i * h_steps, i * v_steps)>
+  [158] add ..................................... <start_point + point(i * h_steps, i * v_steps)>
+  [159] setlocal 72 ............................. set new_point to start_point + point(i * h_steps, i * v_steps)
+  [161] getglobal 15 ............................ <move_coords>
+  [163] getlocal 72 ............................. <new_point>
+  [165] pusharglistnoret 2 ...................... <move_coords, new_point>
+  [167] extcall 38 .............................. add(move_coords, new_point)
+  [169] getlocal 64 ............................. <i>
+  [171] getlocal 40 ............................. <num_steps>
+  [173] eq ...................................... <i = num_steps>
+  [174] jmpifz [185] ............................ if i = num_steps then
+  [177] getglobal 15 ............................ <move_coords>
+  [179] pushcons 8 .............................. <"inkleuren">
+  [181] pusharglistnoret 2 ...................... <move_coords, "inkleuren">
+  [183] extcall 38 .............................. add(move_coords, "inkleuren")
+  [185] pushint8 1
+  [187] getlocal 64
+  [189] add
+  [190] setlocal 64
+  [192] endrepeat [134]
+  [194] pushint8 1 .............................. <1>
+  [196] setlocal 64
+  [198] getlocal 64
+  [200] getlocal 40 ............................. <num_steps>
+  [202] lteq
+  [203] jmpifz [275] ............................ repeat with i = 1 to num_steps
+  [206] getglobal 14 ............................ <start_point>
+  [208] getlocal 40 ............................. <num_steps>
+  [210] getlocal 64 ............................. <i>
+  [212] sub ..................................... <num_steps - i>
+  [213] getlocal 48 ............................. <h_steps>
+  [215] mul ..................................... <(num_steps - i) * h_steps>
+  [216] getlocal 40 ............................. <num_steps>
+  [218] getlocal 64 ............................. <i>
+  [220] sub ..................................... <num_steps - i>
+  [221] getlocal 56 ............................. <v_steps>
+  [223] mul ..................................... <(num_steps - i) * v_steps>
+  [224] pusharglist 2 ........................... <(num_steps - i) * h_steps, (num_steps - i) * v_steps>
+  [226] extcall 37 .............................. <point((num_steps - i) * h_steps, (num_steps - i) * v_steps)>
+  [228] add ..................................... <start_point + point((num_steps - i) * h_steps, (num_steps - i) * v_steps)>
+  [229] setlocal 72 ............................. set new_point to start_point + point((num_steps - i) * h_steps, (num_steps - i) * v_steps)
+  [231] getlocal 64 ............................. <i>
+  [233] getlocal 40 ............................. <num_steps>
+  [235] eq ...................................... <i = num_steps>
+  [236] jmpifz [258] ............................ if i = num_steps then
+  [239] getglobal 15 ............................ <move_coords>
+  [241] getglobal 14 ............................ <start_point>
+  [243] pusharglistnoret 2 ...................... <move_coords, start_point>
+  [245] extcall 38 .............................. add(move_coords, start_point)
+  [247] getglobal 15 ............................ <move_coords>
+  [249] pushcons 16 ............................. <"klaar">
+  [251] pusharglistnoret 2 ...................... <move_coords, "klaar">
+  [253] extcall 38 .............................. add(move_coords, "klaar")
+  [255] jmp [266] ............................... next repeat
+  [258] getglobal 15 ............................ <move_coords>
+  [260] getlocal 72 ............................. <new_point>
+  [262] pusharglistnoret 2 ...................... <move_coords, new_point>
+  [264] extcall 38 .............................. add(move_coords, new_point)
+  [266] pushint8 1
+  [268] getlocal 64
+  [270] add
+  [271] setlocal 64
+  [273] endrepeat [198]
+  [275] ret
+end

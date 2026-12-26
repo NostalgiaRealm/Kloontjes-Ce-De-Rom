@@ -1,0 +1,2042 @@
+[
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "Stilrg",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   0,
+   0,
+   640,
+   480
+  ],
+  "width": 640,
+  "height": 480,
+  "regY": 240,
+  "regX": 320,
+  "pitch": 2560,
+  "depth": 32,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "8a000000000001e0028000000400bbffcfff00f001400020ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 1,
+  "section": 19,
+  "castOffset": 14864960,
+  "children": [
+   "BITD:20@0x8816f0",
+   "THUM:22@0xe54568"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "Stilsj",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   0,
+   0,
+   640,
+   480
+  ],
+  "width": 640,
+  "height": 480,
+  "regY": 240,
+  "regX": 320,
+  "pitch": 2560,
+  "depth": 32,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "8a000000000001e0028000000400bbffcfff00f001400020ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 2,
+  "section": 23,
+  "castOffset": 14865062,
+  "children": [
+   "BITD:24@0x171f4",
+   "THUM:26@0xe54e24"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "000000000188020a000000000188020a01000000000c018800000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 3,
+  "section": 11,
+  "castOffset": 14865164,
+  "children": [
+   "RTE0:13@0x9644ce",
+   "RTE1:18@0x964ff0",
+   "RTE2:16@0x9656c8"
+  ]
+ },
+ {
+  "type": "sound",
+  "typeId": 6,
+  "name": "Kloon7",
+  "scriptId": 0,
+  "flags": 16,
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 4,
+  "section": 33,
+  "castOffset": 14865324,
+  "children": [
+   "snd :35@0x96ec3a",
+   "sndH:37@0x96ec4a",
+   "sndS:38@0x96edb6"
+  ]
+ },
+ {
+  "type": "sound",
+  "typeId": 6,
+  "name": "Kloon8",
+  "scriptId": 0,
+  "flags": 16,
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 5,
+  "section": 401,
+  "castOffset": 14865478,
+  "children": [
+   "snd :81@0xfa240",
+   "sndH:404@0xfa250",
+   "sndS:398@0xfa3bc"
+  ]
+ },
+ {
+  "type": "sound",
+  "typeId": 6,
+  "name": "Kloon7a",
+  "scriptId": 0,
+  "flags": 16,
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 6,
+  "section": 489,
+  "castOffset": 14865632,
+  "children": [
+   "snd :394@0x49423a",
+   "sndH:490@0x49424a",
+   "sndS:491@0x4943b6"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "3",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   246,
+   55,
+   640,
+   352
+  ],
+  "width": 394,
+  "height": 297,
+  "regY": 240,
+  "regX": 320,
+  "pitch": 394,
+  "depth": 8,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "818a003700f60160028000000300f1ffb00000f001400008ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 7,
+  "section": 28,
+  "castOffset": 14865786,
+  "children": [
+   "BITD:498@0xe3f068",
+   "THUM:32@0xe556e0"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "",
+  "scriptId": 0,
+  "rect": [
+   -170,
+   10,
+   -152,
+   28
+  ],
+  "width": 18,
+  "height": 18,
+  "regY": 19,
+  "regX": -161,
+  "pitch": 36,
+  "depth": 16,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "8024000aff56001cff6800000700c4ff10ff0013ff5f0010ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 9,
+  "section": 56,
+  "castOffset": 14865884,
+  "children": [
+   "BITD:58@0xdfd480"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "0000000006dc02a30000000002e802a301000000000c06dc00000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 10,
+  "section": 21,
+  "castOffset": 14865932,
+  "children": [
+   "RTE0:25@0xdfd55a",
+   "RTE1:59@0xdfe13c",
+   "RTE2:29@0xdfe814"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "000000000024027b000000000024027b01000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 11,
+  "section": 423,
+  "castOffset": 14866092,
+  "children": [
+   "RTE0:424@0x83a6d6",
+   "RTE1:425@0x83ab54",
+   "RTE2:426@0x83ab68"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "000000000024027b000000000024027b01000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 12,
+  "section": 427,
+  "castOffset": 14866252,
+  "children": [
+   "RTE0:428@0x83b2fa",
+   "RTE1:429@0x83b7cc",
+   "RTE2:430@0x83b7e0"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "3",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   360,
+   148,
+   422,
+   198
+  ],
+  "width": 62,
+  "height": 50,
+  "regY": 240,
+  "regX": 320,
+  "pitch": 62,
+  "depth": 8,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "803e0094016800c601a600000d004e00220100f001400008ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 13,
+  "section": 453,
+  "castOffset": 14866412,
+  "children": [
+   "BITD:454@0x841a0a"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402a30000000002e802a301000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 14,
+  "section": 47,
+  "castOffset": 14866510,
+  "children": [
+   "RTE0:48@0x80a916",
+   "RTE1:49@0x80addc",
+   "RTE2:50@0x80ae00"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402a30000000002e802a301000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 15,
+  "section": 97,
+  "castOffset": 14866670,
+  "children": [
+   "RTE0:98@0x80c06c",
+   "RTE1:64@0x80c56e",
+   "RTE2:57@0x80c592"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402a30000000002e802a301000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 16,
+  "section": 67,
+  "castOffset": 14866830,
+  "children": [
+   "RTE0:34@0x80d7fe",
+   "RTE1:60@0x80dca8",
+   "RTE2:69@0x80dcc2"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402a30000000002e802a301000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 17,
+  "section": 99,
+  "castOffset": 14866990,
+  "children": [
+   "RTE0:100@0x80e91a",
+   "RTE1:101@0x80ee18",
+   "RTE2:61@0x80ee32"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402a30000000002e802a301000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 18,
+  "section": 70,
+  "castOffset": 14867150,
+  "children": [
+   "RTE0:71@0x80fa8a",
+   "RTE1:6@0x80ff3e",
+   "RTE2:46@0x80ff62"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402a30000000002e802a301000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 19,
+  "section": 52,
+  "castOffset": 14867310,
+  "children": [
+   "RTE0:51@0x81125c",
+   "RTE1:53@0x811760",
+   "RTE2:54@0x811784"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402a30000000002e802a301000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 20,
+  "section": 15,
+  "castOffset": 14867470,
+  "children": [
+   "RTE0:62@0x812a7e",
+   "RTE1:45@0x812f38",
+   "RTE2:63@0x812f62"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402a30000000002e802a301000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 21,
+  "section": 31,
+  "castOffset": 14867630,
+  "children": [
+   "RTE0:102@0x814418",
+   "RTE1:87@0x81495e",
+   "RTE2:103@0x814988"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 22,
+  "section": 72,
+  "castOffset": 14867790,
+  "children": [
+   "RTE0:73@0x815e3e",
+   "RTE1:74@0x8162f4",
+   "RTE2:75@0x81631a"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 23,
+  "section": 85,
+  "castOffset": 14867950,
+  "children": [
+   "RTE0:86@0x817704",
+   "RTE1:106@0x817c0e",
+   "RTE2:107@0x817c34"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 24,
+  "section": 76,
+  "castOffset": 14868110,
+  "children": [
+   "RTE0:77@0x81901e",
+   "RTE1:78@0x8194cc",
+   "RTE2:79@0x8194ea"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 25,
+  "section": 27,
+  "castOffset": 14868270,
+  "children": [
+   "RTE0:88@0x81a37a",
+   "RTE1:90@0x81a87c",
+   "RTE2:89@0x81a89a"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 26,
+  "section": 92,
+  "castOffset": 14868430,
+  "children": [
+   "RTE0:91@0x81b72a",
+   "RTE1:93@0x81bbcc",
+   "RTE2:108@0x81bbe2"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 27,
+  "section": 109,
+  "castOffset": 14868590,
+  "children": [
+   "RTE0:110@0x81c590",
+   "RTE1:111@0x81ca86",
+   "RTE2:112@0x81ca9c"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 28,
+  "section": 113,
+  "castOffset": 14868750,
+  "children": [
+   "RTE0:114@0x81d44a",
+   "RTE1:115@0x81d8fa",
+   "RTE2:116@0x81d918"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 29,
+  "section": 117,
+  "castOffset": 14868910,
+  "children": [
+   "RTE0:118@0x81e954",
+   "RTE1:119@0x81ee58",
+   "RTE2:120@0x81ee76"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 30,
+  "section": 121,
+  "castOffset": 14869070,
+  "children": [
+   "RTE0:122@0x81feb2",
+   "RTE1:123@0x82036a",
+   "RTE2:124@0x820392"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 31,
+  "section": 125,
+  "castOffset": 14869230,
+  "children": [
+   "RTE0:126@0x821a5e",
+   "RTE1:127@0x821f6a",
+   "RTE2:128@0x821f92"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 32,
+  "section": 129,
+  "castOffset": 14869390,
+  "children": [
+   "RTE0:130@0x82365e",
+   "RTE1:131@0x823b0c",
+   "RTE2:132@0x823b28"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 33,
+  "section": 133,
+  "castOffset": 14869550,
+  "children": [
+   "RTE0:134@0x82490e",
+   "RTE1:135@0x824e0c",
+   "RTE2:136@0x824e28"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 34,
+  "section": 137,
+  "castOffset": 14869710,
+  "children": [
+   "RTE0:138@0x825c0e",
+   "RTE1:139@0x8260b8",
+   "RTE2:140@0x8260d2"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 35,
+  "section": 141,
+  "castOffset": 14869870,
+  "children": [
+   "RTE0:142@0x826cbc",
+   "RTE1:143@0x8271ba",
+   "RTE2:144@0x8271d4"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 36,
+  "section": 145,
+  "castOffset": 14870030,
+  "children": [
+   "RTE0:146@0x827dbe",
+   "RTE1:147@0x828278",
+   "RTE2:148@0x8282a0"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 37,
+  "section": 149,
+  "castOffset": 14870190,
+  "children": [
+   "RTE0:150@0x829766",
+   "RTE1:151@0x829c74",
+   "RTE2:152@0x829c9c"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 38,
+  "section": 153,
+  "castOffset": 14870350,
+  "children": [
+   "RTE0:154@0x82b162",
+   "RTE1:155@0x82b616",
+   "RTE2:156@0x82b63a"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 39,
+  "section": 157,
+  "castOffset": 14870510,
+  "children": [
+   "RTE0:158@0x82c770",
+   "RTE1:159@0x82cc76",
+   "RTE2:160@0x82cc9a"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 40,
+  "section": 161,
+  "castOffset": 14870670,
+  "children": [
+   "RTE0:162@0x82ddd0",
+   "RTE1:163@0x82e27c",
+   "RTE2:164@0x82e296"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 41,
+  "section": 165,
+  "castOffset": 14870830,
+  "children": [
+   "RTE0:166@0x82ef26",
+   "RTE1:167@0x82f422",
+   "RTE2:168@0x82f43c"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 42,
+  "section": 169,
+  "castOffset": 14870990,
+  "children": [
+   "RTE0:170@0x8300cc",
+   "RTE1:171@0x83057c",
+   "RTE2:172@0x83059a"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 43,
+  "section": 173,
+  "castOffset": 14871150,
+  "children": [
+   "RTE0:174@0x8314c8",
+   "RTE1:175@0x8319ba",
+   "RTE2:176@0x8319d8"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 44,
+  "section": 177,
+  "castOffset": 14871310,
+  "children": [
+   "RTE0:178@0x832906",
+   "RTE1:179@0x832db4",
+   "RTE2:180@0x832dd0"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 45,
+  "section": 181,
+  "castOffset": 14871470,
+  "children": [
+   "RTE0:182@0x833bd8",
+   "RTE1:183@0x8340da",
+   "RTE2:184@0x8340f6"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 46,
+  "section": 185,
+  "castOffset": 14871630,
+  "children": [
+   "RTE0:186@0x834efe",
+   "RTE1:187@0x8353b8",
+   "RTE2:188@0x8353e0"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 47,
+  "section": 189,
+  "castOffset": 14871790,
+  "children": [
+   "RTE0:190@0x836a74",
+   "RTE1:191@0x836f7e",
+   "RTE2:192@0x836fa6"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 48,
+  "section": 193,
+  "castOffset": 14871950,
+  "children": [
+   "RTE0:194@0x83863a",
+   "RTE1:195@0x838ae4",
+   "RTE2:196@0x838afc"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 49,
+  "section": 197,
+  "castOffset": 14872110,
+  "children": [
+   "RTE0:198@0x839660",
+   "RTE1:199@0x839b5a",
+   "RTE2:200@0x839b72"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 50,
+  "section": 201,
+  "castOffset": 14872270,
+  "children": [
+   "RTE0:202@0x83bf72",
+   "RTE1:203@0x83c42c",
+   "RTE2:204@0x83c456"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 51,
+  "section": 205,
+  "castOffset": 14872430,
+  "children": [
+   "RTE0:206@0x83da1c",
+   "RTE1:207@0x83df28",
+   "RTE2:208@0x83df52"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 52,
+  "section": 209,
+  "castOffset": 14872590,
+  "children": [
+   "RTE0:210@0x83f518",
+   "RTE1:211@0x83f9c2",
+   "RTE2:212@0x83f9dc"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 53,
+  "section": 213,
+  "castOffset": 14872750,
+  "children": [
+   "RTE0:214@0x840768",
+   "RTE1:215@0x840c64",
+   "RTE2:216@0x840c7e"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 54,
+  "section": 217,
+  "castOffset": 14872910,
+  "children": [
+   "RTE0:218@0x844d5a",
+   "RTE1:219@0x845210",
+   "RTE2:220@0x845234"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 55,
+  "section": 221,
+  "castOffset": 14873070,
+  "children": [
+   "RTE0:222@0x8464a0",
+   "RTE1:223@0x8469aa",
+   "RTE2:224@0x8469ce"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 56,
+  "section": 225,
+  "castOffset": 14873230,
+  "children": [
+   "RTE0:226@0x84bcb6",
+   "RTE1:227@0x84c16c",
+   "RTE2:228@0x84c192"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 57,
+  "section": 229,
+  "castOffset": 14873390,
+  "children": [
+   "RTE0:230@0x84d586",
+   "RTE1:231@0x84da90",
+   "RTE2:232@0x84dab6"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 58,
+  "section": 233,
+  "castOffset": 14873550,
+  "children": [
+   "RTE0:234@0x84eeaa",
+   "RTE1:235@0x84f35c",
+   "RTE2:236@0x84f37e"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 59,
+  "section": 237,
+  "castOffset": 14873710,
+  "children": [
+   "RTE0:238@0x8507a6",
+   "RTE1:239@0x850cac",
+   "RTE2:240@0x850cce"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 60,
+  "section": 241,
+  "castOffset": 14873870,
+  "children": [
+   "RTE0:242@0x8520f6",
+   "RTE1:243@0x852592",
+   "RTE2:244@0x8525a4"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 61,
+  "section": 245,
+  "castOffset": 14874030,
+  "children": [
+   "RTE0:246@0x852d2c",
+   "RTE1:247@0x85321c",
+   "RTE2:248@0x85322e"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 62,
+  "section": 249,
+  "castOffset": 14874190,
+  "children": [
+   "RTE0:250@0x8539b6",
+   "RTE1:251@0x853e64",
+   "RTE2:252@0x853e82"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 63,
+  "section": 253,
+  "castOffset": 14874350,
+  "children": [
+   "RTE0:254@0x854b44",
+   "RTE1:255@0x855046",
+   "RTE2:256@0x855064"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 64,
+  "section": 257,
+  "castOffset": 14874510,
+  "children": [
+   "RTE0:258@0x855d26",
+   "RTE1:259@0x8561d4",
+   "RTE2:260@0x8561f0"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 65,
+  "section": 261,
+  "castOffset": 14874670,
+  "children": [
+   "RTE0:262@0x85707c",
+   "RTE1:263@0x85757e",
+   "RTE2:264@0x85759a"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 66,
+  "section": 265,
+  "castOffset": 14874830,
+  "children": [
+   "RTE0:266@0x858426",
+   "RTE1:267@0x8588d6",
+   "RTE2:268@0x8588f6"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 67,
+  "section": 269,
+  "castOffset": 14874990,
+  "children": [
+   "RTE0:270@0x859792",
+   "RTE1:271@0x859c94",
+   "RTE2:272@0x859cb4"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 68,
+  "section": 273,
+  "castOffset": 14875150,
+  "children": [
+   "RTE0:274@0x85ab50",
+   "RTE1:275@0x85b000",
+   "RTE2:276@0x85b020"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 69,
+  "section": 277,
+  "castOffset": 14875310,
+  "children": [
+   "RTE0:278@0x85bf6c",
+   "RTE1:279@0x85c46e",
+   "RTE2:280@0x85c48e"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 70,
+  "section": 281,
+  "castOffset": 14875470,
+  "children": [
+   "RTE0:282@0x85d3da",
+   "RTE1:283@0x85d88a",
+   "RTE2:284@0x85d8aa"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 71,
+  "section": 285,
+  "castOffset": 14875630,
+  "children": [
+   "RTE0:286@0x85e8a2",
+   "RTE1:287@0x85eda6",
+   "RTE2:288@0x85edc6"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 72,
+  "section": 289,
+  "castOffset": 14875790,
+  "children": [
+   "RTE0:290@0x85fdbe",
+   "RTE1:291@0x86026a",
+   "RTE2:292@0x860286"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 73,
+  "section": 293,
+  "castOffset": 14875950,
+  "children": [
+   "RTE0:294@0x860f62",
+   "RTE1:295@0x861462",
+   "RTE2:296@0x86147e"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 74,
+  "section": 297,
+  "castOffset": 14876110,
+  "children": [
+   "RTE0:298@0x86215a",
+   "RTE1:299@0x86260a",
+   "RTE2:300@0x862628"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 75,
+  "section": 301,
+  "castOffset": 14876270,
+  "children": [
+   "RTE0:302@0x8635fe",
+   "RTE1:303@0x863b02",
+   "RTE2:304@0x863b20"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 76,
+  "section": 305,
+  "castOffset": 14876430,
+  "children": [
+   "RTE0:306@0x864af6",
+   "RTE1:307@0x864fa0",
+   "RTE2:308@0x864fba"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 77,
+  "section": 309,
+  "castOffset": 14876590,
+  "children": [
+   "RTE0:310@0x865ba4",
+   "RTE1:311@0x8660a2",
+   "RTE2:312@0x8660bc"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 78,
+  "section": 313,
+  "castOffset": 14876750,
+  "children": [
+   "RTE0:314@0x866ca6",
+   "RTE1:315@0x86715c",
+   "RTE2:316@0x867180"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 79,
+  "section": 317,
+  "castOffset": 14876910,
+  "children": [
+   "RTE0:318@0x8684f4",
+   "RTE1:319@0x8689fe",
+   "RTE2:320@0x868a22"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 80,
+  "section": 321,
+  "castOffset": 14877070,
+  "children": [
+   "RTE0:322@0x869d96",
+   "RTE1:323@0x86a24c",
+   "RTE2:324@0x86a272"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 81,
+  "section": 325,
+  "castOffset": 14877230,
+  "children": [
+   "RTE0:326@0x86b690",
+   "RTE1:327@0x86bb98",
+   "RTE2:328@0x86bbbe"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 82,
+  "section": 329,
+  "castOffset": 14877390,
+  "children": [
+   "RTE0:330@0x86cfdc",
+   "RTE1:331@0x86d48a",
+   "RTE2:332@0x86d4a8"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 83,
+  "section": 333,
+  "castOffset": 14877550,
+  "children": [
+   "RTE0:334@0x86e330",
+   "RTE1:335@0x86e832",
+   "RTE2:336@0x86e850"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 84,
+  "section": 337,
+  "castOffset": 14877710,
+  "children": [
+   "RTE0:338@0x86f6d8",
+   "RTE1:339@0x86fb90",
+   "RTE2:340@0x86fbb8"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 85,
+  "section": 341,
+  "castOffset": 14877870,
+  "children": [
+   "RTE0:342@0x871068",
+   "RTE1:343@0x871574",
+   "RTE2:344@0x87159c"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 86,
+  "section": 345,
+  "castOffset": 14878030,
+  "children": [
+   "RTE0:346@0x872a4c",
+   "RTE1:347@0x872f0c",
+   "RTE2:348@0x872f3a"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 87,
+  "section": 349,
+  "castOffset": 14878190,
+  "children": [
+   "RTE0:350@0x87482e",
+   "RTE1:351@0x874d3e",
+   "RTE2:352@0x874d6c"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 88,
+  "section": 353,
+  "castOffset": 14878350,
+  "children": [
+   "RTE0:354@0x876660",
+   "RTE1:355@0x876b02",
+   "RTE2:356@0x876b18"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 89,
+  "section": 357,
+  "castOffset": 14878510,
+  "children": [
+   "RTE0:358@0x877500",
+   "RTE1:359@0x8779f6",
+   "RTE2:360@0x877a0c"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 90,
+  "section": 361,
+  "castOffset": 14878670,
+  "children": [
+   "RTE0:362@0x8783f4",
+   "RTE1:363@0x8788a8",
+   "RTE2:364@0x8788cc"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 91,
+  "section": 365,
+  "castOffset": 14878830,
+  "children": [
+   "RTE0:366@0x879a6c",
+   "RTE1:367@0x879f74",
+   "RTE2:368@0x879f98"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 92,
+  "section": 369,
+  "castOffset": 14878990,
+  "children": [
+   "RTE0:370@0x87b138",
+   "RTE1:371@0x87b5d4",
+   "RTE2:372@0x87b5e4"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 93,
+  "section": 373,
+  "castOffset": 14879150,
+  "children": [
+   "RTE0:374@0x87bb7c",
+   "RTE1:375@0x87c06c",
+   "RTE2:376@0x87c07c"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 94,
+  "section": 377,
+  "castOffset": 14879310,
+  "children": [
+   "RTE0:378@0x87c614",
+   "RTE1:379@0x87cac8",
+   "RTE2:380@0x87caea"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 95,
+  "section": 381,
+  "castOffset": 14879470,
+  "children": [
+   "RTE0:382@0x87dd5e",
+   "RTE1:383@0x87e266",
+   "RTE2:384@0x87e288"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c002400000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 96,
+  "section": 385,
+  "castOffset": 14879630,
+  "children": [
+   "RTE0:386@0x87f4fc",
+   "RTE1:387@0x87f9aa",
+   "RTE2:388@0x87f9c6"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "Sjiek Rap",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002402800000000002e8028001000000000c00240066ffffffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 97,
+  "section": 389,
+  "castOffset": 14879790,
+  "children": [
+   "RTE0:390@0x8805cc",
+   "RTE1:391@0x880ace",
+   "RTE2:392@0x880aea"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "3",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   360,
+   148,
+   422,
+   198
+  ],
+  "width": 62,
+  "height": 50,
+  "regY": 240,
+  "regX": 320,
+  "pitch": 62,
+  "depth": 8,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "803e0094016800c601a6000015004e00220100f001400008ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 98,
+  "section": 96,
+  "castOffset": 14879950,
+  "children": [
+   "BITD:530@0x844136"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "3",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   359,
+   148,
+   422,
+   199
+  ],
+  "width": 63,
+  "height": 51,
+  "regY": 240,
+  "regX": 320,
+  "pitch": 64,
+  "depth": 8,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "80400094016700c701a6000012004e00210100f001400008ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 99,
+  "section": 432,
+  "castOffset": 14880048,
+  "children": [
+   "BITD:433@0x847c3a"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "3",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   359,
+   148,
+   422,
+   199
+  ],
+  "width": 63,
+  "height": 51,
+  "regY": 240,
+  "regX": 320,
+  "pitch": 64,
+  "depth": 8,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "80400094016700c701a6000015004e00210100f001400008ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 100,
+  "section": 537,
+  "castOffset": 14880146,
+  "children": [
+   "BITD:534@0x84965e"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "3",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   359,
+   148,
+   422,
+   199
+  ],
+  "width": 63,
+  "height": 51,
+  "regY": 240,
+  "regX": 320,
+  "pitch": 64,
+  "depth": 8,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "80400094016700c701a6000010004e00210100f001400008ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 101,
+  "section": 539,
+  "castOffset": 14880244,
+  "children": [
+   "BITD:436@0x84a326"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "3",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   359,
+   148,
+   422,
+   199
+  ],
+  "width": 63,
+  "height": 51,
+  "regY": 240,
+  "regX": 320,
+  "pitch": 64,
+  "depth": 8,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "80400094016700c701a6000015004e00210100f001400008ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 102,
+  "section": 437,
+  "castOffset": 14880342,
+  "children": [
+   "BITD:440@0x84afee"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "3",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   246,
+   306,
+   338,
+   353
+  ],
+  "width": 92,
+  "height": 47,
+  "regY": 240,
+  "regX": 320,
+  "pitch": 92,
+  "depth": 8,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "805c013200f60161015200001a00ec00b00000f001400008ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 106,
+  "section": 431,
+  "castOffset": 14880440,
+  "children": [
+   "BITD:441@0x84262e"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "3",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   245,
+   306,
+   338,
+   356
+  ],
+  "width": 93,
+  "height": 50,
+  "regY": 240,
+  "regX": 320,
+  "pitch": 94,
+  "depth": 8,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "805e013200f50164015200001000ec00af0000f001400008ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 107,
+  "section": 444,
+  "castOffset": 14880538,
+  "children": [
+   "BITD:446@0x843378"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "3",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   246,
+   306,
+   338,
+   355
+  ],
+  "width": 92,
+  "height": 49,
+  "regY": 240,
+  "regX": 320,
+  "pitch": 92,
+  "depth": 8,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "805c013200f60163015200001000ec00b00000f001400008ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 108,
+  "section": 447,
+  "castOffset": 14880636,
+  "children": [
+   "BITD:449@0x848902"
+  ]
+ }
+]

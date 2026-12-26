@@ -1,0 +1,9 @@
+on exitFrame
+  [  0] pushcons 0 .............................. <"gezicht">
+  [  2] pusharglistnoret 1 ...................... <"gezicht">
+  [  4] extcall 1 ............................... preloadMember("gezicht")
+  [  6] pushcons 8 .............................. <"gezicht2">
+  [  8] pusharglistnoret 1 ...................... <"gezicht2">
+  [ 10] extcall 1 ............................... preloadMember("gezicht2")
+  [ 12] ret
+end

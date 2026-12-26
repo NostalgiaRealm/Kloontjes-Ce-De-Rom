@@ -1,0 +1,10 @@
+castLib,script,member,memberName,scriptType,handler,args,locals,bytecodeOffsetInLscr,bytecodeFileOffset,bytecodeLength
+1,1,1,Colorize,movie,Colorize,param1 param2,i spriteNum work_list hshift bshift brshift s s1 s2 p,92,0x82d4,387
+1,2,2,Make_Path,movie,Make_Path,param,h_correctie v_correctie dh dv distance num_steps h_steps v_steps i new_point,92,0x85cc,276
+1,3,3,,score,exitFrame,,,92,0x87f6,47
+1,4,4,,score,mouseWithin,me,x y a d spriteNum,92,0x892c,198
+1,5,5,,score,exitFrame,,,92,0x8ade,28
+1,6,6,,score,prepareFrame,,,92,0x8bda,8
+1,7,7,Dit script ,score,mouseUp,,,92,0x8c96,40
+1,8,8,Dit script moet op de krijtjes komen,score,mouseUp,,c s,92,0x8d80,44
+1,9,12,,score,mouseUp,,,92,0x8e68,10

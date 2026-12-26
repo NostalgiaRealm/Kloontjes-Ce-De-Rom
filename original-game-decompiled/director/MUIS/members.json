@@ -1,0 +1,146 @@
+[
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "muis1",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   0,
+   309,
+   315,
+   480
+  ],
+  "width": 315,
+  "height": 171,
+  "regY": 240,
+  "regX": 320,
+  "pitch": 316,
+  "depth": 8,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "813c0135000001e0013b00003e00ef00baff00f001400008ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 1,
+  "section": 21,
+  "castOffset": 7514,
+  "children": [
+   "BITD:22@0x3dfe",
+   "THUM:24@0x1c7a2"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "muis2",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   0,
+   309,
+   315,
+   480
+  ],
+  "width": 315,
+  "height": 171,
+  "regY": 240,
+  "regX": 320,
+  "pitch": 316,
+  "depth": 8,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "813c0135000001e0013b00001300ef00baff00f001400008ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 2,
+  "section": 25,
+  "castOffset": 7616,
+  "children": [
+   "BITD:26@0xa122",
+   "THUM:28@0x1ce10"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "muis3",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   0,
+   309,
+   315,
+   480
+  ],
+  "width": 315,
+  "height": 171,
+  "regY": 240,
+  "regX": 320,
+  "pitch": 316,
+  "depth": 8,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "813c0135000001e0013b00001400ef00baff00f001400008ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 3,
+  "section": 29,
+  "castOffset": 7718,
+  "children": [
+   "BITD:30@0x10276",
+   "THUM:32@0x1d47e"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "muis4",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   0,
+   309,
+   315,
+   480
+  ],
+  "width": 315,
+  "height": 171,
+  "regY": 240,
+  "regX": 320,
+  "pitch": 316,
+  "depth": 8,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "813c0135000001e0013b00001500ef00baff00f001400008ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 4,
+  "section": 33,
+  "castOffset": 7820,
+  "children": [
+   "BITD:34@0x164fa",
+   "THUM:36@0x1daec"
+  ]
+ },
+ {
+  "type": "script",
+  "typeId": 11,
+  "name": "",
+  "scriptId": 1,
+  "flags": 0,
+  "scriptText": "on exitFrame\r  go to 1\rend",
+  "scriptType": "score",
+  "specHex": "0001",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 5,
+  "section": 37,
+  "castOffset": 7922,
+  "children": []
+ }
+]

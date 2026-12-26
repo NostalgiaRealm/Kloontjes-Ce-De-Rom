@@ -1,0 +1,14 @@
+
+/* ==== FUN_100084f0 @ 100084f0 ==== 
+ * signature: undefined __stdcall FUN_100084f0(int param_1, undefined4 param_2, undefined4 param_3)
+ * body: 100084f0-10008508
+ */
+
+void FUN_100084f0(int param_1,undefined4 param_2,undefined4 param_3)
+
+{
+  (**(code **)**(undefined4 **)(param_1 + 4))(*(undefined4 **)(param_1 + 4),param_2,param_3);
+  return;
+}
+
+

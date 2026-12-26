@@ -1,0 +1,30 @@
+
+/* ==== FUN_10014960 @ 10014960 ==== 
+ * signature: undefined4 __stdcall FUN_10014960(float * param_1, float * param_2, short * param_3, float * param_4, short param_5)
+ * body: 10014960-100149cf
+ */
+
+undefined4 FUN_10014960(float *param_1,float *param_2,short *param_3,float *param_4,short param_5)
+
+{
+  float fVar1;
+  float fVar2;
+  short sVar3;
+  short *psVar4;
+  
+  while (0 < param_5) {
+    param_5 = param_5 + -1;
+    fVar1 = *param_4;
+    fVar2 = *param_1;
+    psVar4 = param_3 + 1;
+    param_4 = param_4 + 1;
+    param_1 = param_1 + 1;
+    for (sVar3 = *param_3; param_3 = psVar4, 0 < sVar3; sVar3 = sVar3 + -1) {
+      *param_2 = fVar1 * fVar2;
+      param_2 = param_2 + 1;
+    }
+  }
+  return 1;
+}
+
+

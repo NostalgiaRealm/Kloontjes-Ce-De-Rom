@@ -1,0 +1,339 @@
+address,length,type,value,referenced_from_functions
+1007802c,9,string,Untitled,100034e0;10078020
+10078038,12,string,SWACNFG.INI,10001d20;10001e50;1007801c
+10078048,21,string,SWAConvertConfigData,10001d20;10001e50;10078018
+10078064,22,string,promptBeforeOverwrite,10001d20;10001e50;10078014
+10078080,9,string,inputDir,10001d20;10001e50;10078010
+1007808c,10,string,directory,10001d20;10001e50;1007800c
+10078098,14,string,preprocessing,10001d20;10001e50;10078008
+100780a8,8,string,quality,10001d20;10001e50;10078004
+100780b4,8,string,bitRate,10001d20;10001e50;10078000
+100780c4,14,string,alwaysEnabled,10001fd0
+100780d4,18,string,displayNameString,10001fd0
+10078128,12,string,MOA_DEBUG,100035f0
+10078154,10,string,xxx%d.tmp,10004aa0
+1008475c,62,string,"
+ Warning: Width of skale factor band to low (do loop error)",1000a870
+100847a8,39,string,"
+ Warning: shifterg and shiftthr > 0 ",1000a870
+100847d8,45,string,"
+ Please check oothr in preechocontrol (%g)",1000aab0
+10084810,44,string,"
+ Please check othr in preechocontrol (%g)",1000aab0
+10084844,52,string,"
+ UP thresh_short not implemented in simulation",1000ac70
+10084880,32,string,"
+ error in cal_erg_ms: cbw = 0",1000b100
+100858e9,35,string,ind_local_max is not implemented,
+100859d4,38,string,"fastcpy(): 'dest' pointer misaligned
+",10014650
+10085a04,37,string,"fastcpy(): 'scr' pointer misaligned
+",10014650
+10085a30,39,string,"fastcpy2(): 'dest' pointer misaligned
+",100146c0
+10085a60,38,string,"fastcpy2(): 'scr' pointer misaligned
+",100146c0
+10087284,57,string,"This intensity stereo mode is currently not supported !
+",1001a530
+1008ad24,32,string,%ld not an ISO MPEG1/2 bitrate,
+1008ad4c,24,string,Can't write AIFF file,
+1008ad68,24,string,Can't write WAVE file,
+1008ad84,24,string,Can't write SND file,
+1008ada0,52,string,Out of memory in read or write time signal function,
+1008ade0,28,string,Internal downsampling error,
+1008ae04,36,string,Can't close time signal input file,
+1008ae30,44,string,Can't read from time signal input file %s,
+1008ae64,24,string,Unknown file mode %s,
+1008ae80,36,string,Too many files (%i) in IO-channel,
+1008aea8,56,string,Can't open time signal input file %s with file mode %s,
+1008aeec,32,string,IO-channel number %i too big!,
+1008af10,44,string,resulting downsampling factor not supported,
+1008af44,52,string,sampling rate %ld does not fit with recognized rate,
+1008af84,36,string,Invalid nummer of snd channels: %i,
+1008afb0,32,string,(SND) File includes no PCM data,
+1008afd8,24,string,Not a valid snd file,
+1008aff4,28,string,Missing aiff 'SSND' spec.,
+1008b014,24,string,Invalid aiff parameter,
+1008b030,80,string,(AIFF) Don't support sample resolution of %i bits (need 16 bit audio samples),
+1008b090,36,string,Invalid nummer of aiff channels: %i,
+1008b0bc,36,string,(AIFC) File includes no PCM data,
+1008b0e4,28,string,Missing aiff 'COMM' spec.,
+1008b104,40,string,Can't support this aifc file version,
+1008b130,28,string,Missing aiff 'FVER' spec.,
+1008b150,24,string,Not a valid aiff file,
+1008b16c,28,string,Missing wave 'data' spec.,
+1008b18c,24,string,Invalid wave parameter,
+1008b1a8,80,string,(WAVE) Don't support sample resolution of %i bits (need 16 bit audio samples),
+1008b208,36,string,Invalid nummer of wave channels: %i,
+1008b234,32,string,Wave file includes no PCM data,
+1008b25c,28,string,Missing wave 'fmt'  spec.,
+1008b27c,24,string,Not a valid riff file,
+1008b298,60,string,small amount of bits available for the huffman encoder: %d,
+1008b2e0,64,string,negativ amount of bits available for the huffman encoder: %d,
+1008b32c,84,string,maximum of the quantised values is %d which is bigger than the allowed maximum %d,
+1008b390,20,string,(negative bitsum,
+1008b3a4,32,string,(unknown sub-division-mode: %u,
+1008b3cc,44,string,(huffcode fullsearch counts more bits: %u,
+1008b400,52,string,(huffenc_kernel_quads) value > 1 in count1 region,
+1008b43c,56,string,(huffenc_kernel_pairs) quantized value to big for table,
+1008b480,72,string,bitstream packer: word length exceeds thecurrently implemented maximum,
+1008b4d8,64,string,bitstream packer: word is longer than corresponding length info,
+1008b524,48,string,bitstream encoder: wrong huffman code bitsum,
+1008b55c,44,string,bitstream encoder: wrong scalefactor bitsum,
+1008b590,24,string,unknown mpeg1 mode: %u,
+1008b5ac,32,string,unknown sampling frequency: %lu,
+1008b5d4,40,string,unknown bitrate index    bitrate: %lu,
+1008b604,32,string,invalid segment split requested,
+1008b62c,36,string,too many segments in bit-assembling,
+1008b658,24,string,dynamic part too long,
+1008b674,24,string,backpointer too large,
+1008b690,36,string,global gain exceeds maximum range,
+1008b6b8,40,string,last bitstream part not byte alligned,
+1008b6e8,32,string,mc side-info not byte alligned,
+1008b710,36,string,ancillary data length not correct,
+1008b738,28,string,dynpart length not correct,
+1008b758,24,string,crc length not correct,
+1008b774,24,string,si length not correct,
+1008b790,28,string,header length not correct,
+1008b7b0,28,string,Negative bit-reservoir: %i,
+1008b7d0,32,string,To many channels specified: %i,
+1008b7f8,48,string,Bitrate not within the ISO-specifications: %lu,
+1008b830,52,string,Error during limiting pre-calculated MPEG1 bits %li,
+1008b870,32,string,missing %li bits to distribute,
+1008b898,40,string,more minbits than available bits: %lu,
+1008b8c8,44,string,Samplingrate not supported by MPEG-1: %lu,
+1008b8fc,32,string,Unknown common iteration mode,
+1008b920,72,string,No parameter set found for:  bitrate %lu  sampling-rate %lu  mode %lu,
+1008b974,28,string,Unknown mode specified: %lu,
+1008b998,36,string,Sampling rate not implemented: %lu,
+1008b9c4,52,string,Only two channels possible with packed stereo: (%i),
+1008ba04,44,string,Unimplemented debug output requested: %s,
+1008ba38,32,string,Unknown DSP->DSP frame type: %i,
+1008ba60,52,string,Syncword search: invalid word-length specified: %i,
+1008baa0,28,string,No syncword found till EOF,
+1008bac0,40,string,Could not write complete output frame,
+1008baf0,44,string,Invalid output-word-length specified: %i,
+1008bb24,56,string,Output frame doesn't start with a correct syncword: %ul,
+1008bb68,40,string,Invalid input-word-length specified: %i,
+1008bb98,40,string,No valid syncword in input frame: %ul,
+1008bbc8,40,string,Invalid input word lenght specified: %i,
+1008bbf8,44,string,Unknown multi-channel channel number: %i,
+1008bc2c,48,string,%d channels not allowed -- mono or stereo only,
+1008bc64,32,string,%ld is not an ISO sampling rate,
+1008bc8c,44,string,Too many argumnets in configuration file,
+1008bcc0,40,string,Too few argumnets in configuration file,
+1008bcf0,44,string,Error opening configuration data file %s,
+1008bd24,40,string,Error during writing loops debug info,
+1008bd54,40,string,Error during writing hybrid debug info,
+1008bd84,56,string,Problem reading the first frame that is to be encoded,
+1008bdc4,52,string,Could not jump over %ld number of frames due to EOF,
+1008be04,32,string,EOF during trigger delay %ld,
+1008be28,60,string,No value greater or equal trigger value %ld found till EOF,
+1008be70,60,string,Error during writing reconstructed time signal output file,
+1008beb8,52,string,Error during writing loops-output data output file,
+1008bef8,48,string,Error during writing hybrid data output file,
+1008bf30,56,string,Error during writing psychoacoustic data output file,
+1008bf70,44,string,Error during writing bitstream output file,
+1008bfa4,72,string,Error during reading psychoacoustic ratio output file or EOF reached,
+1008bff8,56,string,Error during writing psychoacoustic ratio output file,
+1008c038,44,string,EOF reached during frame input buffer fill,
+1008c06c,52,string,EOF reached during time signal input buffer fill,
+1008c0a8,40,string,Can't open time signal output file %s,
+1008c0d8,44,string,Can't open loops-out-data output file %s,
+1008c10c,44,string,Can't open hybrid-out-data output file %s,
+1008c140,44,string,Can't open psych-out-data output file %s,
+1008c174,36,string,Can't open bitstream output file %s,
+1008c1a0,32,string,Can't open psych ratio file %s,
+1008c1c8,36,string,Can't open psych parameter file %s,
+1008c1f4,48,string,ancillary data rate and file name must be given,
+1008c230,40,string,Can't open ancillary data input file %s,
+1008c260,40,string,Can't open loops-out-data input file %s,
+1008c290,41,string,Can't open hybrid-out-data input file %s,1001e870;1008a8dc
+1008c2c4,40,string,Can't open psych-out-data input file %s,
+1008c2f4,40,string,Can't open time signal input file %s,
+1008c320,21,string,NO_MESSAGE_AVAILABLE,1001e870
+1008c33c,62,string,"
+Unknown error type Error 0x%x    Frame #%8li   Granule #%1i
+",1001e8c0
+1008c388,37,string,"
+
+error_memory full: wrap around !!!",1001e8c0
+1008c3b4,54,string,"Recoverable Error 0x%x    Frame #%8li   Granule #%1i
+",1001e8c0
+1008c3f4,51,string,"New-Sync Error 0x%x    Frame #%8li   Granule #%1i
+",1001e8c0
+1008c438,48,string,"Fatal Error 0x%x    Frame #%8li   Granule #%1i
+",1001e8c0
+1008d0c0,9,string,KERNEL32,10025c9d
+1008d0cc,23,string,GetProcessAffinityMask,10025c9d
+1008d0e4,18,string,GetCurrentProcess,10025c9d
+1008d0f8,22,string,SetThreadAffinityMask,10025c9d
+1008d110,17,string,GetCurrentThread,10025c9d
+1008d2cd,6,string,null),10026ea0
+1008d2da,12,unicode,null),10026ea0
+1008d4d0,40,string,"R6002
+- floating point not loaded
+",
+1008d4f8,42,string,"R6008
+- not enough space for arguments
+",100280a8;1008d6cc
+1008d524,44,string,"R6009
+- not enough space for environment
+",100280a8;1008d6d4
+1008d550,36,string,"
+abnormal program termination
+",
+1008d574,44,string,"R6016
+- not enough space for thread data
+",
+1008d5a0,48,string,"R6017
+- unexpected multithread lock error
+",
+1008d5d0,36,string,"R6018
+- unexpected heap error
+",
+1008d5f4,44,string,"R6019
+- unable to open console device
+",
+1008d620,52,string,"R6024
+- not enough space for _onexit/atexit table",
+1008d654,40,string,"R6025
+- pure virtual function call
+",
+1008d67c,16,string,"DOMAIN error
+",
+1008d68c,16,string,"SING error
+",
+1008d69c,16,string,"TLOSS error
+",
+1008d6b0,16,string,runtime error ,
+1008dadc,13,string,kernel32.dll,10029d52
+1008daec,15,string,GetStringTypeW,10029d52
+1008db00,15,string,GetStringTypeA,10029d52
+1008db1c,13,string,kernel32.dll,10029fa0
+1008db2c,15,string,GetStringTypeA,10029fa0
+1008db40,15,string,GetStringTypeW,10029fa0
+1008db7c,13,string,kernel32.dll,1002a1b2
+1008db8c,13,string,LCMapStringW,1002a1b2
+1008dba0,13,string,LCMapStringA,1002a1b2
+1008dbbc,13,string,kernel32.dll,1002a467
+1008dbcc,13,string,LCMapStringA,1002a467
+1008dbe0,13,string,LCMapStringW,1002a467
+1008ddec,8,string,floor,
+1008f2a6,25,TerminatedCString,GetPrivateProfileStringA,
+1008f2c2,22,TerminatedCString,GetPrivateProfileIntA,
+1008f2da,27,TerminatedCString,WritePrivateProfileStringA,
+1008f2f8,9,TerminatedCString,lstrcpyA,
+1008f304,9,TerminatedCString,lstrcatA,
+1008f310,9,TerminatedCString,lstrlenA,
+1008f31c,9,TerminatedCString,ReadFile,
+1008f328,10,TerminatedCString,WriteFile,
+1008f334,11,TerminatedCString,GlobalFree,
+1008f342,12,TerminatedCString,GlobalAlloc,
+1008f350,12,TerminatedCString,DeleteFileA,
+1008f35e,12,TerminatedCString,CloseHandle,
+1008f36c,8,TerminatedCString,_llseek,
+1008f376,12,TerminatedCString,CreateFileA,
+1008f382,13,TerminatedCString,KERNEL32.dll,
+1008f392,10,TerminatedCString,wsprintfA,
+1008f39e,12,TerminatedCString,LoadStringA,
+1008f3ac,13,TerminatedCString,SendMessageA,
+1008f3bc,11,TerminatedCString,GetDlgItem,
+1008f3ca,13,TerminatedCString,EnableWindow,
+1008f3da,15,TerminatedCString,CheckDlgButton,
+1008f3ec,10,TerminatedCString,CharNextA,
+1008f3f8,19,TerminatedCString,IsDlgButtonChecked,
+1008f40e,10,TerminatedCString,EndDialog,
+1008f41a,11,TerminatedCString,MoveWindow,
+1008f428,14,TerminatedCString,GetWindowRect,
+1008f438,17,TerminatedCString,GetSystemMetrics,
+1008f44c,15,TerminatedCString,SetWindowTextA,
+1008f45e,13,TerminatedCString,PostMessageA,
+1008f46e,12,TerminatedCString,MessageBoxA,
+1008f47c,16,TerminatedCString,GetActiveWindow,
+1008f48e,11,TerminatedCString,wvsprintfA,
+1008f49c,10,TerminatedCString,GetParent,
+1008f4a6,11,TerminatedCString,USER32.dll,
+1008f4b4,17,TerminatedCString,GetOpenFileNameA,
+1008f4c6,13,TerminatedCString,comdlg32.dll,
+1008f4d6,9,TerminatedCString,mmioRead,
+1008f4e2,9,TerminatedCString,mmioSeek,
+1008f4ee,10,TerminatedCString,mmioClose,
+1008f4fa,11,TerminatedCString,mmioAscend,
+1008f508,12,TerminatedCString,mmioDescend,
+1008f516,10,TerminatedCString,mmioOpenA,
+1008f520,10,TerminatedCString,WINMM.dll,
+1008f52c,21,TerminatedCString,GetCurrentDirectoryA,
+1008f544,17,TerminatedCString,GetFullPathNameA,
+1008f558,17,TerminatedCString,GetLogicalDrives,
+1008f56c,10,TerminatedCString,RtlUnwind,
+1008f578,12,TerminatedCString,ExitProcess,
+1008f586,13,TerminatedCString,GetLastError,
+1008f596,22,TerminatedCString,SetConsoleCtrlHandler,
+1008f5ae,22,TerminatedCString,GetEnvironmentStrings,
+1008f5c6,16,TerminatedCString,GetCommandLineA,
+1008f5d8,11,TerminatedCString,GetVersion,
+1008f5e6,7,TerminatedCString,GetACP,
+1008f5f0,9,TerminatedCString,GetOEMCP,
+1008f5fc,10,TerminatedCString,GetCPInfo,
+1008f608,25,TerminatedCString,UnhandledExceptionFilter,
+1008f624,15,TerminatedCString,GetProcAddress,
+1008f636,13,TerminatedCString,LoadLibraryA,
+1008f646,12,TerminatedCString,VirtualFree,
+1008f654,13,TerminatedCString,VirtualAlloc,
+1008f664,19,TerminatedCString,GetModuleFileNameA,
+1008f67a,13,TerminatedCString,GetStdHandle,
+1008f68a,12,TerminatedCString,GetFileType,
+1008f698,16,TerminatedCString,GetStartupInfoA,
+1008f6aa,20,TerminatedCString,WideCharToMultiByte,
+1008f6c0,15,TerminatedCString,SetFilePointer,
+1008f6d2,17,TerminatedCString,GetModuleHandleA,
+1008f6e6,20,TerminatedCString,MultiByteToWideChar,
+1008f6fc,15,TerminatedCString,RaiseException,
+1008f70e,17,TerminatedCString,FlushFileBuffers,
+1008f722,13,TerminatedCString,SetStdHandle,
+1009005a,13,TerminatedCString,BEEPTOOL.x32,1009000c
+10090067,16,TerminatedCString,DllCanUnloadNow,1009003c
+10090077,16,TerminatedCString,DllGetClassForm,10090040
+10090087,16,TerminatedCString,DllGetClassInfo,10090044
+10090097,18,TerminatedCString,DllGetClassObject,10090048
+100900a9,16,TerminatedCString,DllGetInterface,1009004c
+10091b3c,2,PascalUnicode,,
+10091b3e,44,PascalUnicode,Convert WAV to SWA...,10001fd0
+10091b6a,64,PascalUnicode,.WAV Files  *.wav All Files *.*,10002b20
+10091baa,84,PascalUnicode,Select .WAV files to be converted to .SWA,10002b20
+10091bfe,4,PascalUnicode,\,100021d0
+10091c02,8,PascalUnicode,swa,100021d0
+10091c0a,72,PascalUnicode,Converting .WAV Files to .SWA Files,100020f0
+10091c52,60,PascalUnicode,Converting %s [File %d of %d],100021d0
+10091c8e,30,PascalUnicode,Converting....,100020f0
+10091cac,46,PascalUnicode,%s exists.  Overwrite?,10004aa0
+10091cda,2,PascalUnicode,,
+10091cdc,2,PascalUnicode,,
+10091cde,2,PascalUnicode,,
+10091ce0,2,PascalUnicode,,
+10091ce2,2,PascalUnicode,,
+10091ce4,2,PascalUnicode,,
+10091d4a,30,TerminatedUnicode,StringFileInfo,
+10091d6e,18,TerminatedUnicode,040904b0,
+10091d86,24,TerminatedUnicode,CompanyName,
+10091da0,34,TerminatedUnicode,"Macromedia, Inc.",
+10091dca,32,TerminatedUnicode,FileDescription,
+10091dec,38,TerminatedUnicode,SWA Converter Xtra,
+10091e1a,24,TerminatedUnicode,FileVersion,
+10091e34,8,TerminatedUnicode,6.0,
+10091e42,26,TerminatedUnicode,InternalName,
+10091e5c,66,TerminatedUnicode,Director SWA Converter Tool Xtra,
+10091ea6,30,TerminatedUnicode,LegalCopyright,
+10091ec4,78,TerminatedUnicode,"Copyright © 1996-1997 Macromedia, Inc.",
+10091f1a,32,TerminatedUnicode,LegalTrademarks,
+10091f3c,100,TerminatedUnicode,Director® is a registered trademark of Macromedia,
+10091fa6,34,TerminatedUnicode,OriginalFilename,
+10091fc8,26,TerminatedUnicode,SWACnvrt.x32,
+10091fea,24,TerminatedUnicode,ProductName,
+10092004,18,TerminatedUnicode,SWACnvrt,
+1009201e,30,TerminatedUnicode,ProductVersion,
+1009203c,22,TerminatedUnicode,"6, 0, 0, 0",
+1009205a,24,TerminatedUnicode,VarFileInfo,
+1009207a,24,TerminatedUnicode,Translation,
+1009209c,360,string,PADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADD,

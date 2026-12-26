@@ -1,0 +1,7 @@
+on exitFrame
+  [  0] pushint8 1350 ........................... <1350>
+  [  3] pushcons 0 .............................. <"Klntje02.dir">
+  [  5] pusharglistnoret 2 ...................... <1350, "Klntje02.dir">
+  [  7] extcall 3 ............................... play frame 1350 of movie "Klntje02.dir"
+  [  9] ret
+end

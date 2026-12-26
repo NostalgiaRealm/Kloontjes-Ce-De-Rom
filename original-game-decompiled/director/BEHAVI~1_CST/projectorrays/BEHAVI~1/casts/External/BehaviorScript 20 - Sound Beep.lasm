@@ -1,0 +1,137 @@
+property whichevent
+
+on initBeep me
+  [  0] pusharglistnoret 0 ...................... <>
+  [  2] extcall 95 .............................. beep()
+  [  4] ret
+end
+
+on mouseUp me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 11 ........................... <the whichevent of me>
+  [  4] pushsymb 6 .............................. <#mouseUp>
+  [  6] eq ...................................... <the whichevent of me = #mouseUp>
+  [  7] jmpifz [ 14] ............................ if the whichevent of me = #mouseUp then
+  [ 10] pusharglistnoret 0 ...................... <>
+  [ 12] extcall 95 .............................. beep()
+  [ 14] ret
+end
+
+on mouseDown me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 11 ........................... <the whichevent of me>
+  [  4] pushsymb 78 ............................. <#mouseDown>
+  [  6] eq ...................................... <the whichevent of me = #mouseDown>
+  [  7] jmpifz [ 14] ............................ if the whichevent of me = #mouseDown then
+  [ 10] pusharglistnoret 0 ...................... <>
+  [ 12] extcall 95 .............................. beep()
+  [ 14] ret
+end
+
+on mouseWithin me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 11 ........................... <the whichevent of me>
+  [  4] pushsymb 92 ............................. <#mouseWithin>
+  [  6] eq ...................................... <the whichevent of me = #mouseWithin>
+  [  7] jmpifz [ 14] ............................ if the whichevent of me = #mouseWithin then
+  [ 10] pusharglistnoret 0 ...................... <>
+  [ 12] extcall 95 .............................. beep()
+  [ 14] ret
+end
+
+on prepareFrame me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 11 ........................... <the whichevent of me>
+  [  4] pushsymb 7 .............................. <#prepareFrame>
+  [  6] eq ...................................... <the whichevent of me = #prepareFrame>
+  [  7] jmpifz [ 14] ............................ if the whichevent of me = #prepareFrame then
+  [ 10] pusharglistnoret 0 ...................... <>
+  [ 12] extcall 95 .............................. beep()
+  [ 14] ret
+end
+
+on mouseEnter me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 11 ........................... <the whichevent of me>
+  [  4] pushsymb 93 ............................. <#mouseEnter>
+  [  6] eq ...................................... <the whichevent of me = #mouseEnter>
+  [  7] jmpifz [ 14] ............................ if the whichevent of me = #mouseEnter then
+  [ 10] pusharglistnoret 0 ...................... <>
+  [ 12] extcall 95 .............................. beep()
+  [ 14] ret
+end
+
+on mouseLeave me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 11 ........................... <the whichevent of me>
+  [  4] pushsymb 94 ............................. <#mouseLeave>
+  [  6] eq ...................................... <the whichevent of me = #mouseLeave>
+  [  7] jmpifz [ 14] ............................ if the whichevent of me = #mouseLeave then
+  [ 10] pusharglistnoret 0 ...................... <>
+  [ 12] extcall 95 .............................. beep()
+  [ 14] ret
+end
+
+on enterFrame me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 11 ........................... <the whichevent of me>
+  [  4] pushsymb 79 ............................. <#enterFrame>
+  [  6] eq ...................................... <the whichevent of me = #enterFrame>
+  [  7] jmpifz [ 14] ............................ if the whichevent of me = #enterFrame then
+  [ 10] pusharglistnoret 0 ...................... <>
+  [ 12] extcall 95 .............................. beep()
+  [ 14] ret
+end
+
+on exitFrame me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 11 ........................... <the whichevent of me>
+  [  4] pushsymb 0 .............................. <#exitFrame>
+  [  6] eq ...................................... <the whichevent of me = #exitFrame>
+  [  7] jmpifz [ 14] ............................ if the whichevent of me = #exitFrame then
+  [ 10] pusharglistnoret 0 ...................... <>
+  [ 12] extcall 95 .............................. beep()
+  [ 14] ret
+end
+
+on getPropertyDescriptionList
+  [  0] pushsymb 11 ............................. <#whichevent>
+  [  2] pushsymb 15 ............................. <#comment>
+  [  4] pushcons 0 .............................. <"Initializing Event:">
+  [  6] pushsymb 16 ............................. <#format>
+  [  8] pushsymb 19 ............................. <#symbol>
+  [ 10] pushsymb 20 ............................. <#range>
+  [ 12] pushsymb 6 .............................. <#mouseUp>
+  [ 14] pushsymb 78 ............................. <#mouseDown>
+  [ 16] pushsymb 92 ............................. <#mouseWithin>
+  [ 18] pushsymb 93 ............................. <#mouseEnter>
+  [ 20] pushsymb 94 ............................. <#mouseLeave>
+  [ 22] pushsymb 7 .............................. <#prepareFrame>
+  [ 24] pushsymb 79 ............................. <#enterFrame>
+  [ 26] pushsymb 0 .............................. <#exitFrame>
+  [ 28] pushsymb 91 ............................. <#initBeep>
+  [ 30] pusharglist 9 ........................... <[#mouseUp, #mouseDown, #mouseWithin, #mouseEnter, #mouseLeave, #prepareFrame, #enterFrame, #exitFrame, #initBeep]>
+  [ 32] pushlist ................................ <[#mouseUp, #mouseDown, #mouseWithin, #mouseEnter, #mouseLeave, #prepareFrame, #enterFrame, #exitFrame, #initBeep]>
+  [ 33] pushsymb 18 ............................. <#default>
+  [ 35] pushsymb 6 .............................. <#mouseUp>
+  [ 37] pusharglist 8 ........................... <[#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #mouseDown, #mouseWithin, #mouseEnter, #mouseLeave, #prepareFrame, #enterFrame, #exitFrame, #initBeep], #default: #mouseUp]>
+  [ 39] pushproplist ............................ <[#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #mouseDown, #mouseWithin, #mouseEnter, #mouseLeave, #prepareFrame, #enterFrame, #exitFrame, #initBeep], #default: #mouseUp]>
+  [ 40] pusharglist 2 ........................... <[#whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #mouseDown, #mouseWithin, #mouseEnter, #mouseLeave, #prepareFrame, #enterFrame, #exitFrame, #initBeep], #default: #mouseUp]]>
+  [ 42] pushproplist ............................ <[#whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #mouseDown, #mouseWithin, #mouseEnter, #mouseLeave, #prepareFrame, #enterFrame, #exitFrame, #initBeep], #default: #mouseUp]]>
+  [ 43] setlocal 0 .............................. set p_list to [#whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #mouseDown, #mouseWithin, #mouseEnter, #mouseLeave, #prepareFrame, #enterFrame, #exitFrame, #initBeep], #default: #mouseUp]]
+  [ 45] getlocal 0 .............................. <p_list>
+  [ 47] pusharglistnoret 1 ...................... <p_list>
+  [ 49] extcall 4 ............................... return p_list
+  [ 51] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 8 .............................. <"Plays the system beep sound when the specified event occurs.">
+  [  2] pushcons 16 ............................. <RETURN>
+  [  4] joinstr ................................. <"Plays the system beep sound when the specified event occurs." & RETURN>
+  [  5] pushcons 24 ............................. <"\xA5 Initializing Event - Specify the event that triggers the behavior.">
+  [  7] joinstr ................................. <"Plays the system beep sound when the specified event occurs." & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior.">
+  [  8] pusharglistnoret 1 ...................... <"Plays the system beep sound when the specified event occurs." & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior.">
+  [ 10] extcall 4 ............................... return "Plays the system beep sound when the specified event occurs." & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior."
+  [ 12] ret
+end

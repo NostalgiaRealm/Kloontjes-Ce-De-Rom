@@ -1,0 +1,131 @@
+property WhichFrame, whichevent, playMode
+
+on initGotoFrame me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] localcall 4 ............................. init(me)
+  [  6] ret
+end
+
+on mouseUp me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 6 .............................. <#mouseUp>
+  [  4] eq ...................................... <whichevent = #mouseUp>
+  [  5] jmpifz [ 14] ............................ if whichevent = #mouseUp then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 4 ............................. init(me)
+  [ 14] ret
+end
+
+on prepareFrame me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 7 .............................. <#prepareFrame>
+  [  4] eq ...................................... <whichevent = #prepareFrame>
+  [  5] jmpifz [ 14] ............................ if whichevent = #prepareFrame then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 4 ............................. init(me)
+  [ 14] ret
+end
+
+on exitFrame me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 0 .............................. <#exitFrame>
+  [  4] eq ...................................... <whichevent = #exitFrame>
+  [  5] jmpifz [ 14] ............................ if whichevent = #exitFrame then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 4 ............................. init(me)
+  [ 14] ret
+end
+
+on init me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 12 ........................... <the playMode of me>
+  [  4] pushcons 0 .............................. <"Play and Return">
+  [  6] eq ...................................... <the playMode of me = "Play and Return">
+  [  7] jmpifz [ 21] ............................ if the playMode of me = "Play and Return" then / else
+  [ 10] getparam 0 .............................. <me>
+  [ 12] getobjprop 13 ........................... <the WhichFrame of me>
+  [ 14] pusharglistnoret 1 ...................... <the WhichFrame of me>
+  [ 16] extcall 14 .............................. play frame the WhichFrame of me
+  [ 18] jmp [ 29]
+  [ 21] getparam 0 .............................. <me>
+  [ 23] getobjprop 13 ........................... <the WhichFrame of me>
+  [ 25] pusharglistnoret 1 ...................... <the WhichFrame of me>
+  [ 27] extcall 3 ............................... go(the WhichFrame of me)
+  [ 29] ret
+end
+
+on getPropertyDescriptionList
+  [  0] pushsymb 13 ............................. <#WhichFrame>
+  [  2] pushsymb 15 ............................. <#comment>
+  [  4] pushcons 8 .............................. <"Destination Frame:">
+  [  6] pushsymb 16 ............................. <#format>
+  [  8] pushsymb 17 ............................. <#integer>
+  [ 10] pushsymb 18 ............................. <#default>
+  [ 12] pushint8 1 .............................. <1>
+  [ 14] pusharglist 6 ........................... <[#comment: "Destination Frame:", #format: #integer, #default: 1]>
+  [ 16] pushproplist ............................ <[#comment: "Destination Frame:", #format: #integer, #default: 1]>
+  [ 17] pushsymb 11 ............................. <#whichevent>
+  [ 19] pushsymb 15 ............................. <#comment>
+  [ 21] pushcons 16 ............................. <"Initializing Event:">
+  [ 23] pushsymb 16 ............................. <#format>
+  [ 25] pushsymb 19 ............................. <#symbol>
+  [ 27] pushsymb 20 ............................. <#range>
+  [ 29] pushsymb 6 .............................. <#mouseUp>
+  [ 31] pushsymb 7 .............................. <#prepareFrame>
+  [ 33] pushsymb 0 .............................. <#exitFrame>
+  [ 35] pushsymb 5 .............................. <#initGotoFrame>
+  [ 37] pusharglist 4 ........................... <[#mouseUp, #prepareFrame, #exitFrame, #initGotoFrame]>
+  [ 39] pushlist ................................ <[#mouseUp, #prepareFrame, #exitFrame, #initGotoFrame]>
+  [ 40] pushsymb 18 ............................. <#default>
+  [ 42] pushsymb 6 .............................. <#mouseUp>
+  [ 44] pusharglist 8 ........................... <[#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initGotoFrame], #default: #mouseUp]>
+  [ 46] pushproplist ............................ <[#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initGotoFrame], #default: #mouseUp]>
+  [ 47] pushsymb 12 ............................. <#playMode>
+  [ 49] pushsymb 15 ............................. <#comment>
+  [ 51] pushcons 24 ............................. <"Play Mode:">
+  [ 53] pushsymb 16 ............................. <#format>
+  [ 55] pushsymb 19 ............................. <#symbol>
+  [ 57] pushsymb 20 ............................. <#range>
+  [ 59] pushcons 32 ............................. <"Go to">
+  [ 61] pushcons 40 ............................. <"Play and Return">
+  [ 63] pusharglist 2 ........................... <["Go to", "Play and Return"]>
+  [ 65] pushlist ................................ <["Go to", "Play and Return"]>
+  [ 66] pushsymb 18 ............................. <#default>
+  [ 68] pushcons 48 ............................. <"Go to">
+  [ 70] pusharglist 8 ........................... <[#comment: "Play Mode:", #format: #symbol, #range: ["Go to", "Play and Return"], #default: "Go to"]>
+  [ 72] pushproplist ............................ <[#comment: "Play Mode:", #format: #symbol, #range: ["Go to", "Play and Return"], #default: "Go to"]>
+  [ 73] pusharglist 6 ........................... <[#WhichFrame: [#comment: "Destination Frame:", #format: #integer, #default: 1], #whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initGotoFrame], #default: #mouseUp], #playMode: [#comment: "Play Mode:", #format: #symbol, #range: ["Go to", "Play and Return"], #default: "Go to"]]>
+  [ 75] pushproplist ............................ <[#WhichFrame: [#comment: "Destination Frame:", #format: #integer, #default: 1], #whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initGotoFrame], #default: #mouseUp], #playMode: [#comment: "Play Mode:", #format: #symbol, #range: ["Go to", "Play and Return"], #default: "Go to"]]>
+  [ 76] setlocal 0 .............................. set p_list to [#WhichFrame: [#comment: "Destination Frame:", #format: #integer, #default: 1], #whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initGotoFrame], #default: #mouseUp], #playMode: [#comment: "Play Mode:", #format: #symbol, #range: ["Go to", "Play and Return"], #default: "Go to"]]
+  [ 78] getlocal 0 .............................. <p_list>
+  [ 80] pusharglistnoret 1 ...................... <p_list>
+  [ 82] extcall 4 ............................... return p_list
+  [ 84] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 56 ............................. <"Moves the Playback Head to the designated frame when the specified event occurs.  Drag to a sprite or frame in the script channel.">
+  [  2] pushcons 64 ............................. <RETURN>
+  [  4] joinpadstr .............................. <"Moves the Playback Head to the designated frame when the specified event occurs.  Drag to a sprite or frame in the script channel." && RETURN>
+  [  5] pushcons 72 ............................. <"PARAMETERS:">
+  [  7] joinstr ................................. <"Moves the Playback Head to the designated frame when the specified event occurs.  Drag to a sprite or frame in the script channel." && RETURN & "PARAMETERS:">
+  [  8] pushcons 80 ............................. <RETURN>
+  [ 10] joinpadstr .............................. <"Moves the Playback Head to the designated frame when the specified event occurs.  Drag to a sprite or frame in the script channel." && RETURN & "PARAMETERS:" && RETURN>
+  [ 11] pushcons 88 ............................. <"\xA5 Destination Frame - Enter the number of the desired frame.">
+  [ 13] joinstr ................................. <"Moves the Playback Head to the designated frame when the specified event occurs.  Drag to a sprite or frame in the script channel." && RETURN & "PARAMETERS:" && RETURN & "\xA5 Destination Frame - Enter the number of the desired frame.">
+  [ 14] pushcons 96 ............................. <RETURN>
+  [ 16] joinpadstr .............................. <"Moves the Playback Head to the designated frame when the specified event occurs.  Drag to a sprite or frame in the script channel." && RETURN & "PARAMETERS:" && RETURN & "\xA5 Destination Frame - Enter the number of the desired frame." && RETURN>
+  [ 17] pushcons 104 ............................ <"\xA5 Initializing Event - Choose the event that triggers the behavior.">
+  [ 19] joinstr ................................. <"Moves the Playback Head to the designated frame when the specified event occurs.  Drag to a sprite or frame in the script channel." && RETURN & "PARAMETERS:" && RETURN & "\xA5 Destination Frame - Enter the number of the desired frame." && RETURN & "\xA5 Initializing Event - Choose the event that triggers the behavior.">
+  [ 20] pushcons 112 ............................ <RETURN>
+  [ 22] joinpadstr .............................. <"Moves the Playback Head to the designated frame when the specified event occurs.  Drag to a sprite or frame in the script channel." && RETURN & "PARAMETERS:" && RETURN & "\xA5 Destination Frame - Enter the number of the desired frame." && RETURN & "\xA5 Initializing Event - Choose the event that triggers the behavior." && RETURN>
+  [ 23] pushcons 120 ............................ <"\xA5 Play Mode - Choose Play and Return to make the Playback Head return to the current location when the Play Done behavior is encountered. Choose Go To to make the Playback Head continue from the specified frame until explicitly sent to a new location.">
+  [ 25] joinstr ................................. <"Moves the Playback Head to the designated frame when the specified event occurs.  Drag to a sprite or frame in the script channel." && RETURN & "PARAMETERS:" && RETURN & "\xA5 Destination Frame - Enter the number of the desired frame." && RETURN & "\xA5 Initializing Event - Choose the event that triggers the behavior." && RETURN & "\xA5 Play Mode - Choose Play and Return to make the Playback Head return to the current location when the Play Done behavior is encountered. Choose Go To to make the Playback Head continue from the specified frame until explicitly sent to a new location.">
+  [ 26] pusharglistnoret 1 ...................... <"Moves the Playback Head to the designated frame when the specified event occurs.  Drag to a sprite or frame in the script channel." && RETURN & "PARAMETERS:" && RETURN & "\xA5 Destination Frame - Enter the number of the desired frame." && RETURN & "\xA5 Initializing Event - Choose the event that triggers the behavior." && RETURN & "\xA5 Play Mode - Choose Play and Return to make the Playback Head return to the current location when the Play Done behavior is encountered. Choose Go To to make the Playback Head continue from the specified frame until explicitly sent to a new location.">
+  [ 28] extcall 4 ............................... return "Moves the Playback Head to the designated frame when the specified event occurs.  Drag to a sprite or frame in the script channel." && RETURN & "PARAMETERS:" && RETURN & "\xA5 Destination Frame - Enter the number of the desired frame." && RETURN & "\xA5 Initializing Event - Choose the event that triggers the behavior." && RETURN & "\xA5 Play Mode - Choose Play and Return to make the Playback Head return to the current location when the Play Done behavior is encountered. Choose Go To to make the Playback Head continue from the specified frame until explicitly sent to a new location."
+  [ 30] ret
+end

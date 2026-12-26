@@ -1,0 +1,19 @@
+
+/* ==== FUN_10003690 @ 10003690 ==== 
+ * signature: undefined __stdcall FUN_10003690(void)
+ * body: 10003690-100036c7
+ */
+
+void FUN_10003690(void)
+
+{
+  PTR_FUN_1000e114 = FUN_10003ed0;
+  PTR_FUN_1000e118 = FUN_10003f50;
+  PTR_FUN_1000e11c = FUN_10003e60;
+  PTR_FUN_1000e120 = FUN_10003f30;
+  PTR_FUN_1000e110 = FUN_100042f0;
+  PTR_FUN_1000e124 = FUN_100042f0;
+  return;
+}
+
+

@@ -1,0 +1,2 @@
+region_start,region_end,bytes,parent_function,call_site,noreturn_target
+1001157a,10011581,8,10011530,10011575,"_exit"

@@ -1,0 +1,76 @@
+{
+ "movie": "SAPKO",
+ "file": "SAPKO.DIR",
+ "codec": "MV93",
+ "config": {
+  "length": 84,
+  "fileVersion": 1223,
+  "stage": {
+   "top": 0,
+   "left": 0,
+   "bottom": 480,
+   "right": 640,
+   "width": 640,
+   "height": 480
+  },
+  "minMember": 1,
+  "maxMember": 52,
+  "stageColor": 0,
+  "bitDepth": 16,
+  "directorVersion": 1223,
+  "frameRate": 15,
+  "platform": 2,
+  "protection": 4306,
+  "checksum": 4213658190
+ },
+ "castLists": [
+  {
+   "name": "Internal",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "KLKOS",
+   "filePath": "E:\\KLOONTJE\\KLKOS.cst",
+   "preload": 0
+  }
+ ],
+ "xtraStrings": [
+  "MIX32.X32",
+  "Sound Import Export.x32"
+ ],
+ "chunkCounts": {
+  "BITD": 26,
+  "CAS*": 1,
+  "CASt": 52,
+  "Cinf": 1,
+  "DRCF": 1,
+  "FXmp": 1,
+  "Fmap": 1,
+  "KEY*": 1,
+  "Lctx": 1,
+  "Lnam": 1,
+  "Lscr": 3,
+  "MCsL": 1,
+  "RIFX": 1,
+  "RTE0": 16,
+  "RTE1": 16,
+  "RTE2": 16,
+  "SCRF": 1,
+  "SCVW": 1,
+  "Sord": 1,
+  "THUM": 15,
+  "VWFI": 1,
+  "VWSC": 1,
+  "XTRl": 1,
+  "ccl ": 1,
+  "imap": 1,
+  "mmap": 1,
+  "snd ": 6,
+  "sndH": 6,
+  "sndS": 6
+ },
+ "members": 52,
+ "scripts": 3,
+ "handlers": 3
+}

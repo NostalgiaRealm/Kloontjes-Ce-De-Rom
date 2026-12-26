@@ -1,0 +1,13 @@
+castLib,number,type,name,scriptType,scriptId,width,height,regX,regY,depth,palette,section,castOffset,children
+1,1,sound,Kloon1,,0,,,,,,,67,0x6acc,snd :69@0x28a085e sndH:71@0x6cac sndS:72@0x6e18
+1,2,sound,Kloon5,,0,,,,,,,37,0x6b66,snd :39@0x28a0836 sndH:41@0x2be956 sndS:42@0x2beac2
+1,3,bitmap,1,,0,640,480,320,240,8,-102,68,0x6c00,BITD:16@0x219b062 THUM:13@0x22bbbb4
+1,4,bitmap,2,,0,640,480,320,240,8,-102,18,0x2196af4,BITD:22@0x21e4936 THUM:76@0x22bc470
+1,5,bitmap,3,,0,640,480,320,240,8,-102,81,0x2196b56,BITD:44@0x222eaae THUM:50@0x22bcd2c
+1,6,bitmap,4,,0,640,480,320,240,8,-102,58,0x2196bb8,BITD:34@0x2272bb0 THUM:84@0x22bd5e8
+1,14,sound,Kloon2,,0,,,,,,,19,0x2196c1a,snd :21@0x28a081e sndH:23@0x528042 sndS:24@0x5281ae
+1,15,sound,Kloon6,,0,,,,,,,43,0x2196cb4,snd :45@0x28a083e sndH:47@0x153fb4a sndS:48@0x153fcb6
+1,40,sound,Kloon7,,0,,,,,,,49,0x2196d4e,snd :51@0x28a0846 sndH:53@0x196c814 sndS:54@0x196c980
+1,41,sound,Kloon8,,0,,,,,,,55,0x2196de8,snd :57@0x28a084e sndH:59@0x1dfb04a sndS:60@0x1dfb1b6
+1,66,sound,Kloon3,,0,,,,,,,25,0x2196e82,snd :27@0x28a0826 sndH:29@0x9646c2 sndS:30@0x96482e
+1,67,sound,Kloon4,,0,,,,,,,31,0x2196f1c,snd :33@0x28a082e sndH:35@0xb6f4e6 sndS:36@0xb6f652

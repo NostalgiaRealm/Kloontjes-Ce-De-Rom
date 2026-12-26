@@ -1,0 +1,39 @@
+global loklijst, var2
+
+on enterFrame
+  [  0] getglobal 1 ............................. <loklijst>
+  [  2] pusharglist 1 ........................... <loklijst>
+  [  4] extcall 14 .............................. <count(loklijst)>
+  [  6] pushzero ................................ <0>
+  [  7] eq ...................................... <count(loklijst) = 0>
+  [  8] jmpifz [ 24] ............................ if count(loklijst) = 0 then
+  [ 11] pushint8 20 ............................. <20>
+  [ 13] pushzero ................................ <0>
+  [ 14] pushint8 25 ............................. <25>
+  [ 16] set 6 ................................... set the visible of sprite 20 to 0
+  [ 18] pushcons 0 .............................. <"gefeliciteerd">
+  [ 20] pusharglistnoret 1 ...................... <"gefeliciteerd">
+  [ 22] extcall 15 .............................. go("gefeliciteerd")
+  [ 24] ret
+end
+
+on exitFrame
+  [  0] getglobal 1 ............................. <loklijst>
+  [  2] pusharglist 1 ........................... <loklijst>
+  [  4] extcall 14 .............................. <count(loklijst)>
+  [  6] pusharglist 1 ........................... <count(loklijst)>
+  [  8] extcall 2 ............................... <random(count(loklijst))>
+  [ 10] setglobal 16 ............................ set var2 to random(count(loklijst))
+  [ 12] pushint8 20 ............................. <20>
+  [ 14] getglobal 1 ............................. <loklijst>
+  [ 16] getglobal 16 ............................ <var2>
+  [ 18] pusharglist 2 ........................... <loklijst, var2>
+  [ 20] extcall 4 ............................... <getAt(loklijst, var2)>
+  [ 22] pushint8 35 ............................. <35>
+  [ 24] set 6 ................................... set the memberNum of sprite 20 to getAt(loklijst, var2)
+  [ 26] pushint8 20 ............................. <20>
+  [ 28] pushint8 1 .............................. <1>
+  [ 30] pushint8 25 ............................. <25>
+  [ 32] set 6 ................................... set the visible of sprite 20 to 1
+  [ 34] ret
+end

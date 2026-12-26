@@ -1,0 +1,195 @@
+property whichevent, WhichLabel, playMode
+
+on initGotoMarker me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] localcall 4 ............................. init(me)
+  [  6] ret
+end
+
+on mouseUp me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 6 .............................. <#mouseUp>
+  [  4] eq ...................................... <whichevent = #mouseUp>
+  [  5] jmpifz [ 14] ............................ if whichevent = #mouseUp then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 4 ............................. init(me)
+  [ 14] ret
+end
+
+on prepareFrame me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 7 .............................. <#prepareFrame>
+  [  4] eq ...................................... <whichevent = #prepareFrame>
+  [  5] jmpifz [ 14] ............................ if whichevent = #prepareFrame then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 4 ............................. init(me)
+  [ 14] ret
+end
+
+on exitFrame me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 0 .............................. <#exitFrame>
+  [  4] eq ...................................... <whichevent = #exitFrame>
+  [  5] jmpifz [ 14] ............................ if whichevent = #exitFrame then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 4 ............................. init(me)
+  [ 14] ret
+end
+
+on init me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 12 ........................... <the playMode of me>
+  [  4] pushcons 0 .............................. <"Go to">
+  [  6] eq ...................................... <the playMode of me = "Go to">
+  [  7] jmpifz [ 86] ............................ if the playMode of me = "Go to" then / else
+  [ 10] getprop 23 .............................. <WhichLabel>
+  [ 12] peek 0 .................................. case WhichLabel of
+  [ 14] pushsymb 24 ............................. <#previous>
+  [ 16] eq
+  [ 17] jmpifz [ 34] ............................ (case) #previous:
+  [ 20] pushint8 1 .............................. <1>
+  [ 22] inv ..................................... <-1>
+  [ 23] pusharglist 1 ........................... <-1>
+  [ 25] extcall 25 .............................. <marker(-1)>
+  [ 27] pusharglistnoret 1 ...................... <marker(-1)>
+  [ 29] extcall 3 ............................... go(marker(-1))
+  [ 31] jmp [ 81]
+  [ 34] peek 0
+  [ 36] pushsymb 26 ............................. <#loop>
+  [ 38] eq
+  [ 39] jmpifz [ 54] ............................ (case) #loop:
+  [ 42] pushzero ................................ <0>
+  [ 43] pusharglist 1 ........................... <0>
+  [ 45] extcall 25 .............................. <marker(0)>
+  [ 47] pusharglistnoret 1 ...................... <marker(0)>
+  [ 49] extcall 3 ............................... go(marker(0))
+  [ 51] jmp [ 81]
+  [ 54] peek 0
+  [ 56] pushsymb 27 ............................. <#next>
+  [ 58] eq
+  [ 59] jmpifz [ 75] ............................ (case) #next:
+  [ 62] pushint8 1 .............................. <1>
+  [ 64] pusharglist 1 ........................... <1>
+  [ 66] extcall 25 .............................. <marker(1)>
+  [ 68] pusharglistnoret 1 ...................... <marker(1)>
+  [ 70] extcall 3 ............................... go(marker(1))
+  [ 72] jmp [ 81] ............................... (case) otherwise:
+  [ 75] getprop 23 .............................. <WhichLabel>
+  [ 77] pusharglistnoret 1 ...................... <WhichLabel>
+  [ 79] extcall 3 ............................... go(WhichLabel)
+  [ 81] pop 1 ................................... end case
+  [ 83] jmp [159]
+  [ 86] getprop 23 .............................. <WhichLabel>
+  [ 88] peek 0 .................................. case WhichLabel of
+  [ 90] pushsymb 24 ............................. <#previous>
+  [ 92] eq
+  [ 93] jmpifz [110] ............................ (case) #previous:
+  [ 96] pushint8 1 .............................. <1>
+  [ 98] inv ..................................... <-1>
+  [ 99] pusharglist 1 ........................... <-1>
+  [101] extcall 25 .............................. <marker(-1)>
+  [103] pusharglistnoret 1 ...................... <marker(-1)>
+  [105] extcall 14 .............................. play frame marker(-1)
+  [107] jmp [157]
+  [110] peek 0
+  [112] pushsymb 26 ............................. <#loop>
+  [114] eq
+  [115] jmpifz [130] ............................ (case) #loop:
+  [118] pushzero ................................ <0>
+  [119] pusharglist 1 ........................... <0>
+  [121] extcall 25 .............................. <marker(0)>
+  [123] pusharglistnoret 1 ...................... <marker(0)>
+  [125] extcall 14 .............................. play frame marker(0)
+  [127] jmp [157]
+  [130] peek 0
+  [132] pushsymb 27 ............................. <#next>
+  [134] eq
+  [135] jmpifz [151] ............................ (case) #next:
+  [138] pushint8 1 .............................. <1>
+  [140] pusharglist 1 ........................... <1>
+  [142] extcall 25 .............................. <marker(1)>
+  [144] pusharglistnoret 1 ...................... <marker(1)>
+  [146] extcall 14 .............................. play frame marker(1)
+  [148] jmp [157] ............................... (case) otherwise:
+  [151] getprop 23 .............................. <WhichLabel>
+  [153] pusharglistnoret 1 ...................... <WhichLabel>
+  [155] extcall 14 .............................. play frame WhichLabel
+  [157] pop 1 ................................... end case
+  [159] ret
+end
+
+on getPropertyDescriptionList
+  [  0] pushsymb 23 ............................. <#WhichLabel>
+  [  2] pushsymb 15 ............................. <#comment>
+  [  4] pushcons 8 .............................. <"Destination Marker:">
+  [  6] pushsymb 16 ............................. <#format>
+  [  8] pushsymb 25 ............................. <#marker>
+  [ 10] pushsymb 18 ............................. <#default>
+  [ 12] pushcons 16 ............................. <"#Loop">
+  [ 14] pusharglist 6 ........................... <[#comment: "Destination Marker:", #format: #marker, #default: "#Loop"]>
+  [ 16] pushproplist ............................ <[#comment: "Destination Marker:", #format: #marker, #default: "#Loop"]>
+  [ 17] pushsymb 11 ............................. <#whichevent>
+  [ 19] pushsymb 15 ............................. <#comment>
+  [ 21] pushcons 24 ............................. <"Initializing Event:">
+  [ 23] pushsymb 16 ............................. <#format>
+  [ 25] pushsymb 19 ............................. <#symbol>
+  [ 27] pushsymb 20 ............................. <#range>
+  [ 29] pushsymb 6 .............................. <#mouseUp>
+  [ 31] pushsymb 7 .............................. <#prepareFrame>
+  [ 33] pushsymb 0 .............................. <#exitFrame>
+  [ 35] pushsymb 22 ............................. <#initGotoMarker>
+  [ 37] pusharglist 4 ........................... <[#mouseUp, #prepareFrame, #exitFrame, #initGotoMarker]>
+  [ 39] pushlist ................................ <[#mouseUp, #prepareFrame, #exitFrame, #initGotoMarker]>
+  [ 40] pushsymb 18 ............................. <#default>
+  [ 42] pushsymb 6 .............................. <#mouseUp>
+  [ 44] pusharglist 8 ........................... <[#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initGotoMarker], #default: #mouseUp]>
+  [ 46] pushproplist ............................ <[#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initGotoMarker], #default: #mouseUp]>
+  [ 47] pushsymb 12 ............................. <#playMode>
+  [ 49] pushsymb 15 ............................. <#comment>
+  [ 51] pushcons 32 ............................. <"Play Mode:">
+  [ 53] pushsymb 16 ............................. <#format>
+  [ 55] pushsymb 19 ............................. <#symbol>
+  [ 57] pushsymb 20 ............................. <#range>
+  [ 59] pushcons 40 ............................. <"Go to">
+  [ 61] pushcons 48 ............................. <"Play and Return">
+  [ 63] pusharglist 2 ........................... <["Go to", "Play and Return"]>
+  [ 65] pushlist ................................ <["Go to", "Play and Return"]>
+  [ 66] pushsymb 18 ............................. <#default>
+  [ 68] pushcons 56 ............................. <"Go to">
+  [ 70] pusharglist 8 ........................... <[#comment: "Play Mode:", #format: #symbol, #range: ["Go to", "Play and Return"], #default: "Go to"]>
+  [ 72] pushproplist ............................ <[#comment: "Play Mode:", #format: #symbol, #range: ["Go to", "Play and Return"], #default: "Go to"]>
+  [ 73] pusharglist 6 ........................... <[#WhichLabel: [#comment: "Destination Marker:", #format: #marker, #default: "#Loop"], #whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initGotoMarker], #default: #mouseUp], #playMode: [#comment: "Play Mode:", #format: #symbol, #range: ["Go to", "Play and Return"], #default: "Go to"]]>
+  [ 75] pushproplist ............................ <[#WhichLabel: [#comment: "Destination Marker:", #format: #marker, #default: "#Loop"], #whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initGotoMarker], #default: #mouseUp], #playMode: [#comment: "Play Mode:", #format: #symbol, #range: ["Go to", "Play and Return"], #default: "Go to"]]>
+  [ 76] setlocal 0 .............................. set p_list to [#WhichLabel: [#comment: "Destination Marker:", #format: #marker, #default: "#Loop"], #whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initGotoMarker], #default: #mouseUp], #playMode: [#comment: "Play Mode:", #format: #symbol, #range: ["Go to", "Play and Return"], #default: "Go to"]]
+  [ 78] getlocal 0 .............................. <p_list>
+  [ 80] pusharglistnoret 1 ...................... <p_list>
+  [ 82] extcall 4 ............................... return p_list
+  [ 84] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 64 ............................. <"Moves the Playback Head to a designated marker when the specified event occurs.  Drag to a sprite or a frame in the script channel.">
+  [  2] pushcons 72 ............................. <RETURN>
+  [  4] joinpadstr .............................. <"Moves the Playback Head to a designated marker when the specified event occurs.  Drag to a sprite or a frame in the script channel." && RETURN>
+  [  5] pushcons 80 ............................. <"PARAMETERS:">
+  [  7] joinstr ................................. <"Moves the Playback Head to a designated marker when the specified event occurs.  Drag to a sprite or a frame in the script channel." && RETURN & "PARAMETERS:">
+  [  8] pushcons 88 ............................. <RETURN>
+  [ 10] joinpadstr .............................. <"Moves the Playback Head to a designated marker when the specified event occurs.  Drag to a sprite or a frame in the script channel." && RETURN & "PARAMETERS:" && RETURN>
+  [ 11] pushcons 96 ............................. <"\xA5 Destination Marker - Choose from a list of all marker names in the current movie or choose Previous, Loop (Current), or Next.">
+  [ 13] joinstr ................................. <"Moves the Playback Head to a designated marker when the specified event occurs.  Drag to a sprite or a frame in the script channel." && RETURN & "PARAMETERS:" && RETURN & "\xA5 Destination Marker - Choose from a list of all marker names in the current movie or choose Previous, Loop (Current), or Next.">
+  [ 14] pushcons 104 ............................ <RETURN>
+  [ 16] joinpadstr .............................. <"Moves the Playback Head to a designated marker when the specified event occurs.  Drag to a sprite or a frame in the script channel." && RETURN & "PARAMETERS:" && RETURN & "\xA5 Destination Marker - Choose from a list of all marker names in the current movie or choose Previous, Loop (Current), or Next." && RETURN>
+  [ 17] pushcons 112 ............................ <"\xA5 Initializing Event - Specify the event that triggers the behavior.">
+  [ 19] joinstr ................................. <"Moves the Playback Head to a designated marker when the specified event occurs.  Drag to a sprite or a frame in the script channel." && RETURN & "PARAMETERS:" && RETURN & "\xA5 Destination Marker - Choose from a list of all marker names in the current movie or choose Previous, Loop (Current), or Next." && RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior.">
+  [ 20] pushcons 120 ............................ <RETURN>
+  [ 22] joinstr ................................. <"Moves the Playback Head to a designated marker when the specified event occurs.  Drag to a sprite or a frame in the script channel." && RETURN & "PARAMETERS:" && RETURN & "\xA5 Destination Marker - Choose from a list of all marker names in the current movie or choose Previous, Loop (Current), or Next." && RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior." & RETURN>
+  [ 23] pushcons 128 ............................ <"\xA5 Play Mode - Choose Play and Return to make the Playback Head return to the current location when the Play Done behavior is encountered. Choose Go To to make the Playback Head continue from the specified frame until explicitly sent to a new location.">
+  [ 25] joinstr ................................. <"Moves the Playback Head to a designated marker when the specified event occurs.  Drag to a sprite or a frame in the script channel." && RETURN & "PARAMETERS:" && RETURN & "\xA5 Destination Marker - Choose from a list of all marker names in the current movie or choose Previous, Loop (Current), or Next." && RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior." & RETURN & "\xA5 Play Mode - Choose Play and Return to make the Playback Head return to the current location when the Play Done behavior is encountered. Choose Go To to make the Playback Head continue from the specified frame until explicitly sent to a new location.">
+  [ 26] pusharglistnoret 1 ...................... <"Moves the Playback Head to a designated marker when the specified event occurs.  Drag to a sprite or a frame in the script channel." && RETURN & "PARAMETERS:" && RETURN & "\xA5 Destination Marker - Choose from a list of all marker names in the current movie or choose Previous, Loop (Current), or Next." && RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior." & RETURN & "\xA5 Play Mode - Choose Play and Return to make the Playback Head return to the current location when the Play Done behavior is encountered. Choose Go To to make the Playback Head continue from the specified frame until explicitly sent to a new location.">
+  [ 28] extcall 4 ............................... return "Moves the Playback Head to a designated marker when the specified event occurs.  Drag to a sprite or a frame in the script channel." && RETURN & "PARAMETERS:" && RETURN & "\xA5 Destination Marker - Choose from a list of all marker names in the current movie or choose Previous, Loop (Current), or Next." && RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior." & RETURN & "\xA5 Play Mode - Choose Play and Return to make the Playback Head return to the current location when the Play Done behavior is encountered. Choose Go To to make the Playback Head continue from the specified frame until explicitly sent to a new location."
+  [ 30] ret
+end

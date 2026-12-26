@@ -1,0 +1,65 @@
+{
+ "movie": "KLNTJEST",
+ "file": "KlntjeST.dir",
+ "codec": "MV93",
+ "config": {
+  "length": 84,
+  "fileVersion": 1223,
+  "stage": {
+   "top": 0,
+   "left": 0,
+   "bottom": 480,
+   "right": 640,
+   "width": 640,
+   "height": 480
+  },
+  "minMember": 1,
+  "maxMember": 11,
+  "stageColor": 0,
+  "bitDepth": 16,
+  "directorVersion": 1223,
+  "frameRate": 15,
+  "platform": 2,
+  "protection": 4809,
+  "checksum": 3511637388
+ },
+ "castLists": [
+  {
+   "name": "Internal",
+   "filePath": "",
+   "preload": 0
+  }
+ ],
+ "xtraStrings": [],
+ "chunkCounts": {
+  "BITD": 4,
+  "CAS*": 1,
+  "CASt": 11,
+  "Cinf": 1,
+  "DRCF": 1,
+  "FXmp": 1,
+  "Fmap": 1,
+  "KEY*": 1,
+  "Lctx": 1,
+  "Lnam": 1,
+  "Lscr": 3,
+  "MCsL": 1,
+  "RIFX": 1,
+  "RTE0": 1,
+  "RTE1": 1,
+  "RTE2": 1,
+  "STXT": 1,
+  "Sord": 1,
+  "THUM": 2,
+  "VWFI": 1,
+  "VWSC": 1,
+  "imap": 1,
+  "mmap": 1,
+  "snd ": 1,
+  "sndH": 1,
+  "sndS": 1
+ },
+ "members": 11,
+ "scripts": 3,
+ "handlers": 3
+}

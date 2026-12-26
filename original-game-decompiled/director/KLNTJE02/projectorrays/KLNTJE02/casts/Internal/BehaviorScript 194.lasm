@@ -1,0 +1,14 @@
+on exitFrame
+  [  0] pushcons 0 .............................. <"MEMORY1.DIR">
+  [  2] pusharglistnoret 1 ...................... <"MEMORY1.DIR">
+  [  4] extcall 2 ............................... unloadMovie("MEMORY1.DIR")
+  [  6] pushcons 8 .............................. <"MEM_IVO.DIR">
+  [  8] pusharglistnoret 1 ...................... <"MEM_IVO.DIR">
+  [ 10] extcall 2 ............................... unloadMovie("MEM_IVO.DIR")
+  [ 12] pushcons 16 ............................. <"MEM_IVO2.DIR">
+  [ 14] pusharglistnoret 1 ...................... <"MEM_IVO2.DIR">
+  [ 16] extcall 2 ............................... unloadMovie("MEM_IVO2.DIR")
+  [ 18] pusharglistnoret 0 ...................... <>
+  [ 20] extcall 6 ............................... updateStage()
+  [ 22] ret
+end

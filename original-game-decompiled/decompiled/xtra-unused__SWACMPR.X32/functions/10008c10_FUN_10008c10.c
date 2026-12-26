@@ -1,0 +1,29 @@
+
+/* ==== FUN_10008c10 @ 10008c10 ==== 
+ * signature: float10 __stdcall FUN_10008c10(float * param_1, float * param_2, int param_3, uint param_4, uint param_5)
+ * body: 10008c10-10008c6b
+ */
+
+float10 FUN_10008c10(float *param_1,float *param_2,int param_3,uint param_4,uint param_5)
+
+{
+  float fVar1;
+  float fVar2;
+  undefined4 local_4;
+  
+  local_4 = 0.0;
+  if (0 < param_3) {
+    local_4 = 0.0;
+    do {
+      fVar1 = *param_1;
+      fVar2 = *param_2;
+      param_1 = (float *)((int)param_1 + (param_4 & 0xfffffffc));
+      param_2 = (float *)((int)param_2 + (param_5 & 0xfffffffc));
+      param_3 = param_3 + -1;
+      local_4 = fVar1 * fVar2 + local_4;
+    } while (param_3 != 0);
+  }
+  return (float10)local_4;
+}
+
+

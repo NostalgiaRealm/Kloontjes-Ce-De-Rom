@@ -1,0 +1,91 @@
+property whichevent
+
+on initGotoNextMarker me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] localcall 4 ............................. init(me)
+  [  6] ret
+end
+
+on mouseUp me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 6 .............................. <#mouseUp>
+  [  4] eq ...................................... <whichevent = #mouseUp>
+  [  5] jmpifz [ 14] ............................ if whichevent = #mouseUp then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 4 ............................. init(me)
+  [ 14] ret
+end
+
+on prepareFrame me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 7 .............................. <#prepareFrame>
+  [  4] eq ...................................... <whichevent = #prepareFrame>
+  [  5] jmpifz [ 14] ............................ if whichevent = #prepareFrame then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 4 ............................. init(me)
+  [ 14] ret
+end
+
+on exitFrame me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 0 .............................. <#exitFrame>
+  [  4] eq ...................................... <whichevent = #exitFrame>
+  [  5] jmpifz [ 14] ............................ if whichevent = #exitFrame then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 4 ............................. init(me)
+  [ 14] ret
+end
+
+on init me
+  [  0] pushint8 1 .............................. <1>
+  [  2] pusharglist 1 ........................... <1>
+  [  4] extcall 25 .............................. <marker(1)>
+  [  6] pusharglistnoret 1 ...................... <marker(1)>
+  [  8] extcall 3 ............................... go(marker(1))
+  [ 10] ret
+end
+
+on getPropertyDescriptionList
+  [  0] pushsymb 11 ............................. <#whichevent>
+  [  2] pushsymb 15 ............................. <#comment>
+  [  4] pushcons 0 .............................. <"Initializing Event:">
+  [  6] pushsymb 16 ............................. <#format>
+  [  8] pushsymb 19 ............................. <#symbol>
+  [ 10] pushsymb 20 ............................. <#range>
+  [ 12] pushsymb 6 .............................. <#mouseUp>
+  [ 14] pushsymb 7 .............................. <#prepareFrame>
+  [ 16] pushsymb 0 .............................. <#exitFrame>
+  [ 18] pushsymb 29 ............................. <#initGotoNextMarker>
+  [ 20] pusharglist 4 ........................... <[#mouseUp, #prepareFrame, #exitFrame, #initGotoNextMarker]>
+  [ 22] pushlist ................................ <[#mouseUp, #prepareFrame, #exitFrame, #initGotoNextMarker]>
+  [ 23] pushsymb 18 ............................. <#default>
+  [ 25] pushsymb 6 .............................. <#mouseUp>
+  [ 27] pusharglist 8 ........................... <[#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initGotoNextMarker], #default: #mouseUp]>
+  [ 29] pushproplist ............................ <[#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initGotoNextMarker], #default: #mouseUp]>
+  [ 30] pusharglist 2 ........................... <[#whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initGotoNextMarker], #default: #mouseUp]]>
+  [ 32] pushproplist ............................ <[#whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initGotoNextMarker], #default: #mouseUp]]>
+  [ 33] setlocal 0 .............................. set p_list to [#whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initGotoNextMarker], #default: #mouseUp]]
+  [ 35] getlocal 0 .............................. <p_list>
+  [ 37] pusharglistnoret 1 ...................... <p_list>
+  [ 39] extcall 4 ............................... return p_list
+  [ 41] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 8 .............................. <"Moves the Playback Head to the next marker when the specified event occurs.  Drag to a sprite or a frame in the script channel.">
+  [  2] pushcons 16 ............................. <RETURN>
+  [  4] joinpadstr .............................. <"Moves the Playback Head to the next marker when the specified event occurs.  Drag to a sprite or a frame in the script channel." && RETURN>
+  [  5] pushcons 24 ............................. <"PARAMETERS:">
+  [  7] joinstr ................................. <"Moves the Playback Head to the next marker when the specified event occurs.  Drag to a sprite or a frame in the script channel." && RETURN & "PARAMETERS:">
+  [  8] pushcons 32 ............................. <RETURN>
+  [ 10] joinpadstr .............................. <"Moves the Playback Head to the next marker when the specified event occurs.  Drag to a sprite or a frame in the script channel." && RETURN & "PARAMETERS:" && RETURN>
+  [ 11] pushcons 40 ............................. <"\xA5 Initializing Event - Specify the event that triggers the behavior.">
+  [ 13] joinstr ................................. <"Moves the Playback Head to the next marker when the specified event occurs.  Drag to a sprite or a frame in the script channel." && RETURN & "PARAMETERS:" && RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior.">
+  [ 14] pusharglistnoret 1 ...................... <"Moves the Playback Head to the next marker when the specified event occurs.  Drag to a sprite or a frame in the script channel." && RETURN & "PARAMETERS:" && RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior.">
+  [ 16] extcall 4 ............................... return "Moves the Playback Head to the next marker when the specified event occurs.  Drag to a sprite or a frame in the script channel." && RETURN & "PARAMETERS:" && RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior."
+  [ 18] ret
+end

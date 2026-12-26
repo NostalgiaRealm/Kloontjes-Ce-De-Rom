@@ -1,0 +1,39 @@
+
+/* ==== __lock @ 1002fcb0 ==== 
+ * signature: void __cdecl __lock(int _File)
+ * body: 1002fcb0-1002fd17
+ * note: Library Function - Single Match  __lock  Library: Visual Studio 1998 Release
+ */
+
+/* Library Function - Single Match
+    __lock
+   
+   Library: Visual Studio 1998 Release */
+
+void __cdecl __lock(int _File)
+
+{
+  int *piVar1;
+  LPCRITICAL_SECTION lpCriticalSection;
+  
+  piVar1 = &DAT_10041f50 + _File;
+  if (*piVar1 == 0) {
+    lpCriticalSection = (LPCRITICAL_SECTION)FUN_10030b70(0x18);
+    if (lpCriticalSection == (LPCRITICAL_SECTION)0x0) {
+      __amsg_exit(0x11);
+    }
+    __lock(0x11);
+    if (*piVar1 == 0) {
+      InitializeCriticalSection(lpCriticalSection);
+      *piVar1 = (int)lpCriticalSection;
+    }
+    else {
+      FUN_1002fe20(lpCriticalSection);
+    }
+    FUN_1002fd20(0x11);
+  }
+  EnterCriticalSection((LPCRITICAL_SECTION)*piVar1);
+  return;
+}
+
+

@@ -1,0 +1,23 @@
+{
+ "program": "SCRIPCOL.X32",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "10000000",
+ "ghidra_version": "12.1.4",
+ "functions": 893,
+ "decompiled": 893,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 278,
+ "instructions": 14907,
+ "executable_bytes": 58880,
+ "executable_bytes_without_instructions": 16770,
+ "gap_padding_bytes": 6126,
+ "gap_defined_data_bytes": 16,
+ "gap_ambiguous_bytes": 10117,
+ "instruction_bytes_outside_functions": 24,
+ "unreachable_after_noreturn_regions": 3,
+ "unreachable_after_noreturn_bytes": 10,
+ "error_bookmarks": 3
+}

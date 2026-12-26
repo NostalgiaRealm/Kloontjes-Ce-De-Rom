@@ -1,0 +1,151 @@
+address,length,type,value,referenced_from_functions
+10009418,6,string,IsTNT,10003950
+10009420,13,string,kernel32.dll,10003950
+10009430,16,string,runtime error ,
+10009444,16,string,"TLOSS error
+",
+10009454,16,string,"SING error
+",
+10009464,16,string,"DOMAIN error
+",
+10009474,40,string,"R6028
+- unable to initialize heap
+",
+1000949c,56,string,"R6027
+- not enough space for lowio initialization
+",
+100094d4,56,string,"R6026
+- not enough space for stdio initialization
+",
+1000950c,40,string,"R6025
+- pure virtual function call
+",
+10009534,56,string,"R6024
+- not enough space for _onexit/atexit table
+",
+1000956c,44,string,"R6019
+- unable to open console device
+",
+10009598,36,string,"R6018
+- unexpected heap error
+",
+100095bc,48,string,"R6017
+- unexpected multithread lock error
+",
+100095ec,44,string,"R6016
+- not enough space for thread data
+",
+10009618,36,string,"
+abnormal program termination
+",
+1000963c,44,string,"R6009
+- not enough space for environment
+",10004c90;10004e90;1000b0a4
+10009668,44,string,"R6008
+- not enough space for arguments
+",10004e90;1000b09c
+10009694,40,string,"R6002
+- floating point not loaded
+",
+100096bc,37,string,Microsoft Visual C++ Runtime Library,10004c90
+100096e8,28,string,"Runtime Error!
+
+Program: ",10004c90
+10009708,24,string,<program name unknown>,10004c90
+10009720,19,string,GetLastActivePopup,10005ec0
+10009734,16,string,GetActiveWindow,10005ec0
+10009744,12,string,MessageBoxA,10005ec0
+10009750,11,string,user32.dll,10005ec0
+1000997a,12,TerminatedCString,QDLXTRA.x32,1000992c
+10009986,16,TerminatedCString,DllCanUnloadNow,1000995c
+10009996,16,TerminatedCString,DllGetClassForm,10009960
+100099a6,16,TerminatedCString,DllGetClassInfo,10009964
+100099b6,18,TerminatedCString,DllGetClassObject,10009968
+100099c8,16,TerminatedCString,DllGetInterface,1000996c
+1000aa30,13,string,GenuineIntel,10001390
+1000aa4c,12,string,MOA_DEBUG,10001530
+1000aa60,574,string,"xtra DirMMX
+-- 
+-- Macromedia Director MMX support Xtra
+-- Copyright 1996 Macromedia Inc. and Intel Inc.
+-- 
+* IsDirMMXLoaded                       -- returns TRUE if the DirMMX Xtra loaded successfully
++ cpuidIsGenuineIntel  object xtraRef  -- returns TRUE if the CPU is Genuine Intel
++ cpuidGetCPUType      object xtraRef  -- returns CPU family (3=386, 4=386 etc.)
++ cpuidGetCPUStepping  object xtraRef  -- returns stepping id
++ cpuidGetCPUModel     object xtraRef  -- returns model (first model = 0x1B)
++ cpuidGetCPUFeatureFlags  object xtraRef -- returns feature flags
+",10002130
+1000ad10,9,string,msgTable,10002130
+1000e2c6,12,TerminatedCString,MessageBoxA,
+1000e2d4,16,TerminatedCString,GetActiveWindow,
+1000e2e6,11,TerminatedCString,wvsprintfA,
+1000e2f2,11,TerminatedCString,USER32.dll,
+1000e300,16,TerminatedCString,GetCommandLineA,
+1000e312,15,TerminatedCString,GetProcAddress,
+1000e324,17,TerminatedCString,GetModuleHandleA,
+1000e338,11,TerminatedCString,GetVersion,
+1000e346,12,TerminatedCString,ExitProcess,
+1000e354,17,TerminatedCString,TerminateProcess,
+1000e368,18,TerminatedCString,GetCurrentProcess,
+1000e37c,19,TerminatedCString,GetCurrentThreadId,
+1000e392,12,TerminatedCString,TlsSetValue,
+1000e3a0,9,TerminatedCString,TlsAlloc,
+1000e3ac,8,TerminatedCString,TlsFree,
+1000e3b6,13,TerminatedCString,SetLastError,
+1000e3c6,12,TerminatedCString,TlsGetValue,
+1000e3d4,13,TerminatedCString,GetLastError,
+1000e3e4,17,TerminatedCString,GetCurrentThread,
+1000e3f8,12,TerminatedCString,HeapDestroy,
+1000e406,11,TerminatedCString,HeapCreate,
+1000e414,12,TerminatedCString,VirtualFree,
+1000e422,15,TerminatedCString,SetHandleCount,
+1000e434,12,TerminatedCString,GetFileType,
+1000e442,13,TerminatedCString,GetStdHandle,
+1000e452,16,TerminatedCString,GetStartupInfoA,
+1000e464,22,TerminatedCString,DeleteCriticalSection,
+1000e47c,19,TerminatedCString,GetModuleFileNameA,
+1000e492,10,TerminatedCString,GetCPInfo,
+1000e49e,7,TerminatedCString,GetACP,
+1000e4a8,9,TerminatedCString,GetOEMCP,
+1000e4b4,24,TerminatedCString,FreeEnvironmentStringsA,
+1000e4ce,20,TerminatedCString,MultiByteToWideChar,
+1000e4e4,22,TerminatedCString,GetEnvironmentStrings,
+1000e4fc,24,TerminatedCString,FreeEnvironmentStringsW,
+1000e516,23,TerminatedCString,GetEnvironmentStringsW,
+1000e530,20,TerminatedCString,WideCharToMultiByte,
+1000e546,10,TerminatedCString,WriteFile,
+1000e552,26,TerminatedCString,InitializeCriticalSection,
+1000e56e,21,TerminatedCString,EnterCriticalSection,
+1000e586,21,TerminatedCString,LeaveCriticalSection,
+1000e59e,14,TerminatedCString,FatalAppExitA,
+1000e5ae,10,TerminatedCString,HeapAlloc,
+1000e5ba,25,TerminatedCString,UnhandledExceptionFilter,
+1000e5d6,9,TerminatedCString,HeapFree,
+1000e5e2,13,TerminatedCString,VirtualAlloc,
+1000e5f2,13,TerminatedCString,LoadLibraryA,
+1000e602,17,TerminatedCString,FlushFileBuffers,
+1000e616,12,TerminatedCString,CloseHandle,
+1000e624,13,TerminatedCString,SetStdHandle,
+1000e634,15,TerminatedCString,SetFilePointer,
+1000e644,13,TerminatedCString,KERNEL32.dll,
+1000f1d2,30,TerminatedUnicode,StringFileInfo,
+1000f1f6,18,TerminatedUnicode,040904b0,
+1000f20e,24,TerminatedUnicode,CompanyName,
+1000f228,32,TerminatedUnicode,Macromedia Inc.,
+1000f24e,32,TerminatedUnicode,FileDescription,
+1000f270,74,TerminatedUnicode,Macromedia Director MMX support Xtra,
+1000f2c2,24,TerminatedUnicode,FileVersion,
+1000f2dc,18,TerminatedUnicode,5.0.1.r2,
+1000f2f6,26,TerminatedUnicode,InternalName,
+1000f310,16,TerminatedUnicode,qdlxtra,
+1000f326,30,TerminatedUnicode,LegalCopyright,
+1000f344,64,TerminatedUnicode,Copyright Macromedia Inc © 1996,
+1000f38a,34,TerminatedUnicode,OriginalFilename,
+1000f3ac,22,TerminatedUnicode,dirmmx.x32,
+1000f3ca,24,TerminatedUnicode,ProductName,
+1000f3e4,74,TerminatedUnicode,Macromedia Director MMX support Xtra,
+1000f436,30,TerminatedUnicode,ProductVersion,
+1000f454,12,TerminatedUnicode,5.0.1,
+1000f466,24,TerminatedUnicode,VarFileInfo,
+1000f486,24,TerminatedUnicode,Translation,

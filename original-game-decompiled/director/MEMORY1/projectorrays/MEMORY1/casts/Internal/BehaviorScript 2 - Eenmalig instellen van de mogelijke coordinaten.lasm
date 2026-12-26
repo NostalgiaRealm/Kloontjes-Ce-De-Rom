@@ -1,0 +1,7 @@
+on exitFrame
+  [  0] pushcons 0 .............................. <"define coords">
+  [  2] getglobal 25 ............................ <first_sprite>
+  [  4] pusharglistnoret 2 ...................... <"define coords", first_sprite>
+  [  6] extcall 0 ............................... Set_Memory_Double("define coords", first_sprite)
+  [  8] ret
+end

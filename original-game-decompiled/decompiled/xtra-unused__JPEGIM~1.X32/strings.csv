@@ -1,0 +1,250 @@
+address,length,type,value,referenced_from_functions
+10013af4,6,string,IsTNT,1000ee20
+10013afc,13,string,kernel32.dll,1000ee20
+10013b1c,16,string,runtime error ,
+10013b30,16,string,"TLOSS error
+",
+10013b40,16,string,"SING error
+",
+10013b50,16,string,"DOMAIN error
+",
+10013b60,56,string,"R6027
+- not enough space for lowio initialization
+",
+10013b98,56,string,"R6026
+- not enough space for stdio initialization
+",
+10013bd0,40,string,"R6025
+- pure virtual function call
+",
+10013bf8,56,string,"R6024
+- not enough space for _onexit/atexit table
+",
+10013c30,44,string,"R6019
+- unable to open console device
+",
+10013c5c,36,string,"R6018
+- unexpected heap error
+",
+10013c80,48,string,"R6017
+- unexpected multithread lock error
+",
+10013cb0,44,string,"R6016
+- not enough space for thread data
+",
+10013cdc,36,string,"
+abnormal program termination
+",
+10013d00,44,string,"R6009
+- not enough space for environment
+",1000fde0;100154bc
+10013d2c,44,string,"R6008
+- not enough space for arguments
+",
+10013d58,40,string,"R6002
+- floating point not loaded
+",
+10013d80,37,string,Microsoft Visual C++ Runtime Library,1000fde0
+10013dac,28,string,"Runtime Error!
+
+Program: ",1000fde0
+10013dcc,24,string,<program name unknown>,1000fde0
+10013dff,21,string,?GetCurrentThread,
+10013e14,22,string,SetThreadAffinityMask,10010040
+10013e2c,18,string,GetCurrentProcess,10010040
+10013e40,23,string,GetProcessAffinityMask,10010040
+10013e58,9,string,KERNEL32,10010040
+10013e78,19,string,GetLastActivePopup,100107a0
+10013e8c,16,string,GetActiveWindow,100107a0
+10013e9c,12,string,MessageBoxA,100107a0
+10013ea8,11,string,user32.dll,100107a0
+10013f3a,16,TerminatedCString,JPEG Import.x32,10013eec
+10013f4a,16,TerminatedCString,DllCanUnloadNow,10013f1c
+10013f5a,16,TerminatedCString,DllGetClassForm,10013f20
+10013f6a,16,TerminatedCString,DllGetClassInfo,10013f24
+10013f7a,18,TerminatedCString,DllGetClassObject,10013f28
+10013f8c,16,TerminatedCString,DllGetInterface,10013f2c
+10014020,18,string,kMoaCfFormat_JPEG,10001800;10001f90
+10014034,20,string,UnderstoodReceptors,10001f90
+10014048,7,string,Format,10001f90
+10014050,14,string,MacScrapTypes,10001f90
+10014060,11,string,image/jpeg,10001f90
+1001406c,9,string,MimeType,10001f90
+10014078,10,string,FileTypes,10001f90
+10014084,19,string,*.jpg;*.jpe;*.jpeg,10001f90
+10014098,9,string,FileExts,10001f90
+100140b4,40,string,Please write GetErrorString method...,100020e0
+100140ec,43,string,Application transferred too many scanlines,100135bc
+10014118,43,string,Invalid SOS parameters for sequential JPEG,100135b8
+10014144,56,string,Corrupt JPEG data: found marker 0x%02x instead of RST%d,100135b4
+1001417c,27,string,Premature end of JPEG file,100135b0
+10014198,46,string,Warning: unknown JFIF revision number %d.%02d,100135ac
+100141c8,36,string,Corrupt JPEG data: bad Huffman code,100135a8
+100141ec,49,string,Corrupt JPEG data: premature end of data segment,100135a4
+10014220,60,string,Corrupt JPEG data: %u extraneous bytes before marker 0x%02x,100135a0
+1001425c,66,string,Inconsistent progression sequence for component %d coefficient %d,1001359c
+100142a0,38,string,Unknown Adobe color transform code %d,10013598
+100142c8,23,string,Obtained XMS handle %u,10013594
+100142e0,20,string,Freed XMS handle %u,10013590
+100142f4,52,string,"Unrecognized component IDs %d %d %d, assuming YCbCr",1001358c
+10014328,25,string,Opened temporary file %s,10013588
+10014344,25,string,Closed temporary file %s,10013584
+10014360,29,string,"  Ss=%d, Se=%d, Ah=%d, Al=%d",10013580
+10014380,30,string,    Component %d: dc=%d ac=%d,1001357c
+100143a0,29,string,Start Of Scan: %d components,10013578
+100143c0,15,string,Start of Image,10013574
+100143d0,31,string,    Component %d: %dhx%dv q=%d,10013570
+100143f0,58,string,"Start Of Frame 0x%02x: width=%u, height=%u, components=%d",1001356c
+1001442c,57,string,Smoothing not supported with nonstandard sampling ratios,10013568
+10014468,6,string,RST%d,10013564
+10014470,37,string,"At marker 0x%02x, recovery action %d",10013560
+10014498,36,string,Selected %d colors for quantization,1001355c
+100144bc,24,string,Quantizing to %d colors,10013558
+100144d4,35,string,Quantizing to %d = %d*%d*%d colors,10013554
+100144f8,40,string,        %4u %4u %4u %4u %4u %4u %4u %4u,10013550
+10014520,25,string,Unexpected marker 0x%02x,1001354c
+1001453c,34,string,"Skipping marker 0x%02x, length %u",10013548
+10014560,33,string,    with %d x %d thumbnail image,10013544
+10014584,43,string,Unknown JFIF minor revision number %d.%02d,10013540
+100145b0,60,string,Warning: thumbnail image size does not match data length %u,1001353c
+100145ec,36,string,"JFIF APP0 marker, density %dx%d  %d",10013538
+10014610,40,string,        %3d %3d %3d %3d %3d %3d %3d %3d,10013534
+10014638,13,string,End Of Image,10013530
+10014648,23,string,Obtained EMS handle %u,1001352c
+10014660,20,string,Freed EMS handle %u,10013528
+10014674,27,string,Define Restart Interval %u,10013524
+10014690,43,string,Define Quantization Table %d  precision %d,10013520
+100146bc,28,string,Define Huffman Table 0x%02x,1001351c
+100146d8,39,string,Define Arithmetic Table 0x%02x: 0x%02x,10013518
+10014700,44,string,"Unknown APP14 marker (not Adobe), length %u",10013514
+1001472c,42,string,"Unknown APP0 marker (not JFIF), length %u",10013510
+10014758,66,string,"Adobe APP14 marker: version %d, flags 0x%04x 0x%04x, transform %d",1001350c
+1001479c,62,string,Caution: quantization tables are too coarse for baseline JPEG,10013508
+100147dc,12,string,6  2-Aug-95,10013504
+100147e8,35,string,"Copyright (C) 1995, Thomas G. Lane",10013500
+1001480c,20,string,Write to XMS failed,100134fc
+10014820,21,string,Read from XMS failed,100134f8
+10014838,39,string,Image too wide for this implementation,100134f4
+10014860,35,string,Virtual array controller messed up,100134f0
+10014884,31,string,Unsupported marker type 0x%02x,100134ec
+100148a4,42,string,Application transferred too few scanlines,100134e8
+100148d0,54,string,Write failed on temporary file --- out of disk space?,100134e4
+10014908,30,string,Seek failed on temporary file,100134e0
+10014928,30,string,Read failed on temporary file,100134dc
+10014948,35,string,Failed to create temporary file %s,100134d8
+1001496c,44,string,Invalid JPEG file structure: SOS before SOF,100134d4
+10014998,45,string,Invalid JPEG file structure: two SOI markers,100134d0
+100149c8,42,string,Unsupported JPEG process: SOF type 0x%02x,100134cc
+100149f4,48,string,Invalid JPEG file structure: missing SOS marker,100134c8
+10014a24,45,string,Invalid JPEG file structure: two SOF markers,100134c4
+10014a54,39,string,Cannot quantize to more than %d colors,100134c0
+10014a7c,40,string,Cannot quantize to fewer than %d colors,100134bc
+10014aa4,46,string,Cannot quantize more than %d color components,100134b8
+10014ad4,30,string,Insufficient memory (case %d),100134b4
+10014af4,43,string,Not a JPEG file: starts with 0x%02x 0x%02x,100134b0
+10014b20,42,string,Quantization table 0x%02x was not defined,100134ac
+10014b4c,34,string,JPEG datastream contains no image,100134a8
+10014b70,37,string,Huffman table 0x%02x was not defined,100134a4
+10014b98,28,string,Backing store not supported,100134a0
+10014bb4,46,string,Requested feature was omitted at compile time,1001349c
+10014be4,20,string,Not implemented yet,10013498
+10014bf8,39,string,Invalid color quantization mode change,10013494
+10014c20,39,string,Scan script does not transmit all data,10013490
+10014c48,62,string,Cannot transcode due to multiple use of quantization table %d,1001348c
+10014c88,28,string,Premature end of input file,10013488
+10014ca4,17,string,Empty input file,10013484
+10014cb8,47,string,Maximum supported image dimension is %u pixels,10013480
+10014ce8,33,string,Missing Huffman code table entry,1001347c
+10014d0c,33,string,Huffman code size table overflow,10013478
+10014d30,40,string,Fractional sampling not implemented yet,10013474
+10014d58,47,string,Output file write error --- out of disk space?,10013470
+10014d88,22,string,Input file read error,1001346c
+10014da0,33,string,Didn't expect more than one scan,10013468
+10014dc4,20,string,Write to EMS failed,10013464
+10014dd8,21,string,Read from EMS failed,10013460
+10014df0,37,string,Empty JPEG image (DNL not supported),1001345c
+10014e18,19,string,Bogus DQT index %d,10013458
+10014e2c,19,string,Bogus DHT index %d,10013454
+10014e40,17,string,Bogus DHT counts,10013450
+10014e54,21,string,Bogus DAC value 0x%x,1001344c
+10014e6c,19,string,Bogus DAC index %d,10013448
+10014e80,37,string,Unsupported color conversion request,10013444
+10014ea8,38,string,"Too many color components: %d, max %d",10013440
+10014ed0,37,string,CCIR601 sampling not implemented yet,1001343c
+10014ef8,28,string,Suspension not allowed here,10013438
+10014f14,43,string,Buffer passed to JPEG library is too small,10013434
+10014f40,27,string,Bogus virtual array access,10013430
+10014f5c,42,string,Improper call to JPEG library in state %d,1001342c
+10014f88,32,string,Invalid scan script at entry %d,10013428
+10014fa8,23,string,Bogus sampling factors,10013424
+10014fc0,55,string,Invalid progressive parameters at scan script entry %d,10013420
+10014ff8,55,string,Invalid progressive parameters Ss=%d Se=%d Ah=%d Al=%d,1001341c
+10015030,35,string,Unsupported JPEG data precision %d,10013418
+10015054,28,string,Invalid memory pool code %d,10013414
+10015070,48,string,Sampling factors too large for interleaved scan,10013410
+100150a0,20,string,Bogus marker length,1001340c
+100150b4,22,string,Bogus JPEG colorspace,10013408
+100150cc,23,string,Bogus input colorspace,10013404
+100150e4,40,string,IDCT output block size %d not supported,10013400
+1001510c,31,string,Invalid component ID %d in SOS,100133fc
+1001512c,26,string,Bogus buffer control mode,100133f8
+10015148,37,string,"MAX_ALLOC_CHUNK is wrong, please fix",100133f4
+10015170,32,string,"ALIGN_TYPE is wrong, please fix",100133f0
+10015190,57,string,"Sorry, there are legal restrictions on arithmetic coding",100133ec
+100151cc,22,string,Bogus message code %d,100133e8
+1001614c,11,TerminatedCString,USER32.dll,
+1001615a,9,TerminatedCString,HeapFree,
+10016166,10,TerminatedCString,HeapAlloc,
+10016172,16,TerminatedCString,GetCommandLineA,
+10016184,15,TerminatedCString,GetProcAddress,
+10016196,17,TerminatedCString,GetModuleHandleA,
+100161aa,11,TerminatedCString,GetVersion,
+100161b8,11,TerminatedCString,HeapCreate,
+100161c6,12,TerminatedCString,HeapDestroy,
+100161d4,10,TerminatedCString,RtlUnwind,
+100161e0,12,TerminatedCString,ExitProcess,
+100161ee,17,TerminatedCString,TerminateProcess,
+10016202,18,TerminatedCString,GetCurrentProcess,
+10016216,15,TerminatedCString,SetHandleCount,
+10016228,12,TerminatedCString,GetFileType,
+10016236,13,TerminatedCString,GetStdHandle,
+10016246,16,TerminatedCString,GetStartupInfoA,
+10016258,19,TerminatedCString,GetModuleFileNameA,
+1001626e,10,TerminatedCString,GetCPInfo,
+1001627a,7,TerminatedCString,GetACP,
+10016284,9,TerminatedCString,GetOEMCP,
+10016290,24,TerminatedCString,FreeEnvironmentStringsA,
+100162aa,20,TerminatedCString,MultiByteToWideChar,
+100162c0,22,TerminatedCString,GetEnvironmentStrings,
+100162d8,24,TerminatedCString,FreeEnvironmentStringsW,
+100162f2,23,TerminatedCString,GetEnvironmentStringsW,
+1001630c,20,TerminatedCString,WideCharToMultiByte,
+10016322,10,TerminatedCString,WriteFile,
+1001632e,13,TerminatedCString,LoadLibraryA,
+1001633e,15,TerminatedCString,GetStringTypeA,
+10016350,15,TerminatedCString,GetStringTypeW,
+10016362,13,TerminatedCString,LCMapStringA,
+10016372,13,TerminatedCString,LCMapStringW,
+10016380,13,TerminatedCString,KERNEL32.dll,
+100170c2,30,TerminatedUnicode,StringFileInfo,
+100170e6,18,TerminatedUnicode,040904b0,
+100170fe,24,TerminatedUnicode,CompanyName,
+10017118,34,TerminatedUnicode,"Macromedia, Inc.",
+10017142,32,TerminatedUnicode,FileDescription,
+10017164,56,TerminatedUnicode,Macromedia JPEG Import Xtra,
+100171a2,24,TerminatedUnicode,FileVersion,
+100171bc,12,TerminatedUnicode,1.2r1,
+100171ce,26,TerminatedUnicode,InternalName,
+100171e8,24,TerminatedUnicode,JPEG Import,
+10017206,30,TerminatedUnicode,LegalCopyright,
+10017224,78,TerminatedUnicode,"Copyright © 1995-1997 Macromedia, Inc.",
+1001727a,32,TerminatedUnicode,LegalTrademarks,
+1001729c,100,TerminatedUnicode,Director® is a registered trademark of Macromedia,
+10017306,34,TerminatedUnicode,OriginalFilename,
+10017328,32,TerminatedUnicode,JPEG Import.x32,
+1001734e,24,TerminatedUnicode,ProductName,
+10017368,40,TerminatedUnicode,Macromedia Director,
+10017396,30,TerminatedUnicode,ProductVersion,
+100173b4,8,TerminatedUnicode,6.0,
+100173c2,24,TerminatedUnicode,VarFileInfo,
+100173e2,24,TerminatedUnicode,Translation,

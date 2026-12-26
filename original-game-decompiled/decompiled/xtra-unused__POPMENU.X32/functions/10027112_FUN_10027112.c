@@ -1,0 +1,15 @@
+
+/* ==== FUN_10027112 @ 10027112 ==== 
+ * signature: undefined __cdecl FUN_10027112(EHExceptionRecord * param_1, EHRegistrationNode * param_2, _CONTEXT * param_3, void * param_4)
+ * body: 10027112-1002711b
+ */
+
+void __cdecl
+FUN_10027112(EHExceptionRecord *param_1,EHRegistrationNode *param_2,_CONTEXT *param_3,void *param_4)
+
+{
+  ___CxxFrameHandler(param_1,param_2,param_3,param_4);
+  return;
+}
+
+

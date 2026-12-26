@@ -1,0 +1,17 @@
+on exitFrame
+  [  0] pushcons 0 .............................. <"kloon5z">
+  [  2] pusharglistnoret 1 ...................... <"kloon5z">
+  [  4] extcall 4 ............................... puppetSound("kloon5z")
+  [  6] pushcons 8 .............................. <"SAP.DIR">
+  [  8] pusharglistnoret 1 ...................... <"SAP.DIR">
+  [ 10] extcall 2 ............................... unloadMovie("SAP.DIR")
+  [ 12] pushcons 16 ............................. <"SJIEK.DIR">
+  [ 14] pusharglistnoret 1 ...................... <"SJIEK.DIR">
+  [ 16] extcall 2 ............................... unloadMovie("SJIEK.DIR")
+  [ 18] pushcons 24 ............................. <"RIDDERGR.DIR">
+  [ 20] pusharglistnoret 1 ...................... <"RIDDERGR.DIR">
+  [ 22] extcall 2 ............................... unloadMovie("RIDDERGR.DIR")
+  [ 24] pusharglistnoret 0 ...................... <>
+  [ 26] extcall 6 ............................... updateStage()
+  [ 28] ret
+end

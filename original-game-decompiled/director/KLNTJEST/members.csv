@@ -1,0 +1,12 @@
+castLib,number,type,name,scriptType,scriptId,width,height,regX,regY,depth,palette,section,castOffset,children
+1,1,bitmap,HLvOLb1,,0,640,480,320,240,8,-102,22,0x1e3e,BITD:23@0x5a98 THUM:25@0x2e84
+1,2,bitmap,HLvOLb2,,0,640,480,320,240,8,-102,26,0x1ea6,BITD:27@0x4cc02 THUM:29@0xbd4e0
+1,3,bitmap,HLvOLb3,,0,57,123,320,240,8,-102,30,0x1f0e,BITD:31@0x95338
+1,4,transition,,,0,,,,,,,33,0x1f76,
+1,5,sound,Duurdlng,,0,,,,,,,35,0x1f90,snd :37@0xbe658 sndH:39@0x96f1e sndS:40@0x9708a
+1,6,richText,,,0,,,,,,,41,0x202c,RTE0:42@0x4f40 RTE1:43@0x54a0 RTE2:44@0xc0128
+1,7,script,,score,1,,,,,,,45,0x20c0,
+1,8,script,,score,2,,,,,,,46,0x2260,
+1,9,text,,,0,,,,,,,52,0x2334,STXT:53@0xc4380
+1,10,script,,score,3,,,,,,,54,0x2364,
+1,11,bitmap,,,0,6,3,106,263,16,-102,72,0x2504,BITD:73@0x2c48

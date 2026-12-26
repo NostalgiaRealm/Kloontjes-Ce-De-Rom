@@ -1,0 +1,155 @@
+property UpCM, DownCM, UpNum, DownNum, button_active
+
+on mouseDown me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 120 .......................... <the spriteNum of me>
+  [  4] getparam 0 .............................. <me>
+  [  6] getobjprop 236 .......................... <the DownCM of me>
+  [  8] pusharglist 1 ........................... <the DownCM of me>
+  [ 10] extcall 124 ............................. <member the DownCM of me>
+  [ 12] pushint8 37 ............................. <37>
+  [ 14] set 6 ................................... set the member of sprite the spriteNum of me to member the DownCM of me
+  [ 16] getparam 0 .............................. <me>
+  [ 18] pushint8 1 .............................. <1>
+  [ 20] setobjprop 237 .......................... set the button_active of me to 1
+  [ 22] ret
+end
+
+on mouseUp me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 120 .......................... <the spriteNum of me>
+  [  4] getparam 0 .............................. <me>
+  [  6] getobjprop 238 .......................... <the UpCM of me>
+  [  8] pusharglist 1 ........................... <the UpCM of me>
+  [ 10] extcall 124 ............................. <member the UpCM of me>
+  [ 12] pushint8 37 ............................. <37>
+  [ 14] set 6 ................................... set the member of sprite the spriteNum of me to member the UpCM of me
+  [ 16] getparam 0 .............................. <me>
+  [ 18] pushzero ................................ <0>
+  [ 19] setobjprop 237 .......................... set the button_active of me to 0
+  [ 21] ret
+end
+
+on mouseEnter me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 237 .......................... <the button_active of me>
+  [  4] jmpifz [ 23] ............................ if the button_active of me then
+  [  7] getparam 0 .............................. <me>
+  [  9] getobjprop 120 .......................... <the spriteNum of me>
+  [ 11] getparam 0 .............................. <me>
+  [ 13] getobjprop 236 .......................... <the DownCM of me>
+  [ 15] pusharglist 1 ........................... <the DownCM of me>
+  [ 17] extcall 124 ............................. <member the DownCM of me>
+  [ 19] pushint8 37 ............................. <37>
+  [ 21] set 6 ................................... set the member of sprite the spriteNum of me to member the DownCM of me
+  [ 23] ret
+end
+
+on mouseLeave me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 237 .......................... <the button_active of me>
+  [  4] jmpifz [ 23] ............................ if the button_active of me then
+  [  7] getparam 0 .............................. <me>
+  [  9] getobjprop 120 .......................... <the spriteNum of me>
+  [ 11] getparam 0 .............................. <me>
+  [ 13] getobjprop 238 .......................... <the UpCM of me>
+  [ 15] pusharglist 1 ........................... <the UpCM of me>
+  [ 17] extcall 124 ............................. <member the UpCM of me>
+  [ 19] pushint8 37 ............................. <37>
+  [ 21] set 6 ................................... set the member of sprite the spriteNum of me to member the UpCM of me
+  [ 23] ret
+end
+
+on mouseUpOutSide me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushzero ................................ <0>
+  [  3] setobjprop 237 .......................... set the button_active of me to 0
+  [  5] ret
+end
+
+on beginSprite me
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 0 .............................. <me>
+  [  4] getobjprop 120 .......................... <the spriteNum of me>
+  [  6] pushint8 37 ............................. <37>
+  [  8] get 6 ................................... <the member of sprite the spriteNum of me>
+  [ 10] setobjprop 238 .......................... set the UpCM of me to the member of sprite the spriteNum of me
+  [ 12] getparam 0 .............................. <me>
+  [ 14] getprop 238 ............................. <UpCM>
+  [ 16] pushzero ................................ <0>
+  [ 17] pushint8 10 ............................. <10>
+  [ 19] get 9 ................................... <the number of member UpCM>
+  [ 21] setobjprop 239 .......................... set the UpNum of me to the number of member UpCM
+  [ 23] getparam 0 .............................. <me>
+  [ 25] getprop 236 ............................. <DownCM>
+  [ 27] pushzero ................................ <0>
+  [ 28] pushint8 10 ............................. <10>
+  [ 30] get 9 ................................... <the number of member DownCM>
+  [ 32] setobjprop 240 .......................... set the DownNum of me to the number of member DownCM
+  [ 34] getparam 0 .............................. <me>
+  [ 36] pushzero ................................ <0>
+  [ 37] setobjprop 237 .......................... set the button_active of me to 0
+  [ 39] ret
+end
+
+on endSprite me
+  [  0] ret
+end
+
+on getPropertyDescriptionList
+  [  0] getmovieprop 125 ........................ <the currentSpriteNum>
+  [  2] pushzero ................................ <0>
+  [  3] eq ...................................... <the currentSpriteNum = 0>
+  [  4] jmpifz [ 13] ............................ if the currentSpriteNum = 0 then / else
+  [  7] pushzero ................................ <0>
+  [  8] setlocal 0 .............................. set memdefault to 0
+  [ 10] jmp [ 46]
+  [ 13] getmovieprop 125 ........................ <the currentSpriteNum>
+  [ 15] pushint8 37 ............................. <37>
+  [ 17] get 6 ................................... <the member of sprite the currentSpriteNum>
+  [ 19] setlocal 8 .............................. set memref to the member of sprite the currentSpriteNum
+  [ 21] getlocal 8 .............................. <memref>
+  [ 23] getobjprop 126 .......................... <the castLibNum of memref>
+  [ 25] setlocal 16 ............................. set castLibNum to the castLibNum of memref
+  [ 27] getlocal 8 .............................. <memref>
+  [ 29] pusharglist 1 ........................... <memref>
+  [ 31] extcall 124 ............................. <member memref>
+  [ 33] getobjprop 127 .......................... <the memberNum of member memref>
+  [ 35] pushint8 1 .............................. <1>
+  [ 37] add ..................................... <the memberNum of member memref + 1>
+  [ 38] getlocal 16 ............................. <castLibNum>
+  [ 40] pusharglist 2 ........................... <the memberNum of member memref + 1, castLibNum>
+  [ 42] extcall 124 ............................. <member (the memberNum of member memref + 1) of castLib castLibNum>
+  [ 44] setlocal 0 .............................. set memdefault to member (the memberNum of member memref + 1) of castLib castLibNum
+  [ 46] pushsymb 236 ............................ <#DownCM>
+  [ 48] pushsymb 15 ............................. <#comment>
+  [ 50] pushcons 0 .............................. <"Hilite Image:">
+  [ 52] pushsymb 16 ............................. <#format>
+  [ 54] pushsymb 129 ............................ <#graphic>
+  [ 56] pushsymb 18 ............................. <#default>
+  [ 58] getlocal 0 .............................. <memdefault>
+  [ 60] pusharglist 6 ........................... <[#comment: "Hilite Image:", #format: #graphic, #default: memdefault]>
+  [ 62] pushproplist ............................ <[#comment: "Hilite Image:", #format: #graphic, #default: memdefault]>
+  [ 63] pusharglist 2 ........................... <[#DownCM: [#comment: "Hilite Image:", #format: #graphic, #default: memdefault]]>
+  [ 65] pushproplist ............................ <[#DownCM: [#comment: "Hilite Image:", #format: #graphic, #default: memdefault]]>
+  [ 66] setlocal 24 ............................. set p_list to [#DownCM: [#comment: "Hilite Image:", #format: #graphic, #default: memdefault]]
+  [ 68] getlocal 24 ............................. <p_list>
+  [ 70] pusharglistnoret 1 ...................... <p_list>
+  [ 72] extcall 4 ............................... return p_list
+  [ 74] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 8 .............................. <"Makes a sprite work as a pushbutton with automatic highlighting and mouse tracking. The sprite's initial castmember represents the button's normal state.">
+  [  2] pushcons 16 ............................. <RETURN>
+  [  4] joinstr ................................. <"Makes a sprite work as a pushbutton with automatic highlighting and mouse tracking. The sprite's initial castmember represents the button's normal state." & RETURN>
+  [  5] pushcons 24 ............................. <"PARAMETERS:">
+  [  7] joinstr ................................. <"Makes a sprite work as a pushbutton with automatic highlighting and mouse tracking. The sprite's initial castmember represents the button's normal state." & RETURN & "PARAMETERS:">
+  [  8] pushcons 32 ............................. <RETURN>
+  [ 10] joinstr ................................. <"Makes a sprite work as a pushbutton with automatic highlighting and mouse tracking. The sprite's initial castmember represents the button's normal state." & RETURN & "PARAMETERS:" & RETURN>
+  [ 11] pushcons 40 ............................. <"\xA5 Hilite Image - Choose the cast member to display when the button is pressed. The default value is the cast member immedietly following the sprite's current cast member.">
+  [ 13] joinstr ................................. <"Makes a sprite work as a pushbutton with automatic highlighting and mouse tracking. The sprite's initial castmember represents the button's normal state." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Hilite Image - Choose the cast member to display when the button is pressed. The default value is the cast member immedietly following the sprite's current cast member.">
+  [ 14] pusharglistnoret 1 ...................... <"Makes a sprite work as a pushbutton with automatic highlighting and mouse tracking. The sprite's initial castmember represents the button's normal state." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Hilite Image - Choose the cast member to display when the button is pressed. The default value is the cast member immedietly following the sprite's current cast member.">
+  [ 16] extcall 4 ............................... return "Makes a sprite work as a pushbutton with automatic highlighting and mouse tracking. The sprite's initial castmember represents the button's normal state." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Hilite Image - Choose the cast member to display when the button is pressed. The default value is the cast member immedietly following the sprite's current cast member."
+  [ 18] ret
+end

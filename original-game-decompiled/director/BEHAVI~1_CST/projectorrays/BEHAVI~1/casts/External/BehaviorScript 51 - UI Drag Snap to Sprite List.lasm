@@ -1,0 +1,410 @@
+property spritestring, snapList, snapDistance, xoffset, yoffset, snapboxes, tracking, currentboxsprite, boxindex
+
+on beginSprite me
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] setprop 363 ............................. set snapboxes to []
+  [  6] getparam 0 .............................. <me>
+  [  8] getprop 361 ............................. <spritestring>
+  [ 11] pusharglist 1 ........................... <spritestring>
+  [ 13] localcall 9 ............................. <convertstring(spritestring)>
+  [ 15] setobjprop 362 .......................... set the snapList of me to convertstring(spritestring)
+  [ 18] getprop 362 ............................. <snapList>
+  [ 21] peek 0
+  [ 23] pusharglist 1
+  [ 25] extcall 58
+  [ 27] pushint8 1
+  [ 29] peek 0
+  [ 31] peek 2
+  [ 33] lteq
+  [ 34] jmpifz [124] ............................ repeat with isprite in snapList
+  [ 37] peek 2
+  [ 39] peek 1
+  [ 41] pusharglist 2
+  [ 43] extcall 59
+  [ 45] setlocal 0
+  [ 47] pushsymb 364 ............................ <#top>
+  [ 50] getlocal 0 .............................. <isprite>
+  [ 52] pushint8 14 ............................. <14>
+  [ 54] get 6 ................................... <the locV of sprite isprite>
+  [ 56] getprop 351 ............................. <snapDistance>
+  [ 59] sub ..................................... <the locV of sprite isprite - snapDistance>
+  [ 60] pushsymb 365 ............................ <#bottom>
+  [ 63] getlocal 0 .............................. <isprite>
+  [ 65] pushint8 14 ............................. <14>
+  [ 67] get 6 ................................... <the locV of sprite isprite>
+  [ 69] getprop 351 ............................. <snapDistance>
+  [ 72] add ..................................... <the locV of sprite isprite + snapDistance>
+  [ 73] pushsymb 366 ............................ <#left>
+  [ 76] getlocal 0 .............................. <isprite>
+  [ 78] pushint8 13 ............................. <13>
+  [ 80] get 6 ................................... <the locH of sprite isprite>
+  [ 82] getprop 351 ............................. <snapDistance>
+  [ 85] sub ..................................... <the locH of sprite isprite - snapDistance>
+  [ 86] pushsymb 367 ............................ <#right>
+  [ 89] getlocal 0 .............................. <isprite>
+  [ 91] pushint8 13 ............................. <13>
+  [ 93] get 6 ................................... <the locH of sprite isprite>
+  [ 95] getprop 351 ............................. <snapDistance>
+  [ 98] add ..................................... <the locH of sprite isprite + snapDistance>
+  [ 99] pusharglist 8 ........................... <[#top: the locV of sprite isprite - snapDistance, #bottom: the locV of sprite isprite + snapDistance, #left: the locH of sprite isprite - snapDistance, #right: the locH of sprite isprite + snapDistance]>
+  [101] pushproplist ............................ <[#top: the locV of sprite isprite - snapDistance, #bottom: the locV of sprite isprite + snapDistance, #left: the locH of sprite isprite - snapDistance, #right: the locH of sprite isprite + snapDistance]>
+  [102] setlocal 8 .............................. set boxrecord to [#top: the locV of sprite isprite - snapDistance, #bottom: the locV of sprite isprite + snapDistance, #left: the locH of sprite isprite - snapDistance, #right: the locH of sprite isprite + snapDistance]
+  [104] getprop 363 ............................. <snapboxes>
+  [107] getlocal 0 .............................. <isprite>
+  [109] getlocal 8 .............................. <boxrecord>
+  [111] pusharglist 2 ........................... <[isprite, boxrecord]>
+  [113] pushlist ................................ <[isprite, boxrecord]>
+  [114] pusharglistnoret 2 ...................... <snapboxes, [isprite, boxrecord]>
+  [116] extcall 368 ............................. add(snapboxes, [isprite, boxrecord])
+  [119] pushint8 1
+  [121] add
+  [122] endrepeat [ 29]
+  [124] pop 3
+  [126] ret
+end
+
+on prepareFrame me
+  [  0] getprop 162 ............................. <tracking>
+  [  2] jmpifz [157] ............................ if tracking then
+  [  5] getprop 371 ............................. <currentboxsprite>
+  [  8] pushzero ................................ <0>
+  [  9] eq ...................................... <currentboxsprite = 0>
+  [ 10] jmpifz [ 88] ............................ if currentboxsprite = 0 then
+  [ 13] getparam 0 .............................. <me>
+  [ 15] pusharglist 0 ........................... <>
+  [ 17] thebuiltin 295 .......................... <the mouseH>
+  [ 20] getprop 355 ............................. <xoffset>
+  [ 23] sub ..................................... <the mouseH - xoffset>
+  [ 24] pusharglist 0 ........................... <>
+  [ 26] thebuiltin 296 .......................... <the mouseV>
+  [ 29] getprop 356 ............................. <yoffset>
+  [ 32] sub ..................................... <the mouseV - yoffset>
+  [ 33] pusharglist 3 ........................... <me, the mouseH - xoffset, the mouseV - yoffset>
+  [ 35] localcall 5 ............................. <inanybox(me, the mouseH - xoffset, the mouseV - yoffset)>
+  [ 37] jmpifz [ 53] ............................ if inanybox(me, the mouseH - xoffset, the mouseV - yoffset) then / else
+  [ 40] getparam 0 .............................. <me>
+  [ 42] getprop 371 ............................. <currentboxsprite>
+  [ 45] pusharglistnoret 2 ...................... <me, currentboxsprite>
+  [ 47] localcall 4 ............................. snap(me, currentboxsprite)
+  [ 49] ret ..................................... exit
+  [ 50] jmp [ 88]
+  [ 53] getparam 0 .............................. <me>
+  [ 55] getobjprop 120 .......................... <the spriteNum of me>
+  [ 57] pusharglist 0 ........................... <>
+  [ 59] thebuiltin 295 .......................... <the mouseH>
+  [ 62] getprop 355 ............................. <xoffset>
+  [ 65] sub ..................................... <the mouseH - xoffset>
+  [ 66] pushint8 13 ............................. <13>
+  [ 68] set 6 ................................... set the locH of sprite the spriteNum of me to the mouseH - xoffset
+  [ 70] getparam 0 .............................. <me>
+  [ 72] getobjprop 120 .......................... <the spriteNum of me>
+  [ 74] pusharglist 0 ........................... <>
+  [ 76] thebuiltin 296 .......................... <the mouseV>
+  [ 79] getprop 356 ............................. <yoffset>
+  [ 82] sub ..................................... <the mouseV - yoffset>
+  [ 83] pushint8 14 ............................. <14>
+  [ 85] set 6 ................................... set the locV of sprite the spriteNum of me to the mouseV - yoffset
+  [ 87] ret ..................................... exit
+  [ 88] getparam 0 .............................. <me>
+  [ 90] pusharglist 0 ........................... <>
+  [ 92] thebuiltin 295 .......................... <the mouseH>
+  [ 95] getprop 355 ............................. <xoffset>
+  [ 98] sub ..................................... <the mouseH - xoffset>
+  [ 99] pusharglist 0 ........................... <>
+  [101] thebuiltin 296 .......................... <the mouseV>
+  [104] getprop 356 ............................. <yoffset>
+  [107] sub ..................................... <the mouseV - yoffset>
+  [108] getprop 372 ............................. <boxindex>
+  [111] pusharglist 4 ........................... <me, the mouseH - xoffset, the mouseV - yoffset, boxindex>
+  [113] localcall 6 ............................. <inabox(me, the mouseH - xoffset, the mouseV - yoffset, boxindex)>
+  [115] jmpifz [122] ............................ if inabox(me, the mouseH - xoffset, the mouseV - yoffset, boxindex) then / else
+  [118] ret ..................................... exit
+  [119] jmp [157]
+  [122] getparam 0 .............................. <me>
+  [124] getobjprop 120 .......................... <the spriteNum of me>
+  [126] pusharglist 0 ........................... <>
+  [128] thebuiltin 295 .......................... <the mouseH>
+  [131] getprop 355 ............................. <xoffset>
+  [134] sub ..................................... <the mouseH - xoffset>
+  [135] pushint8 13 ............................. <13>
+  [137] set 6 ................................... set the locH of sprite the spriteNum of me to the mouseH - xoffset
+  [139] getparam 0 .............................. <me>
+  [141] getobjprop 120 .......................... <the spriteNum of me>
+  [143] pusharglist 0 ........................... <>
+  [145] thebuiltin 296 .......................... <the mouseV>
+  [148] getprop 356 ............................. <yoffset>
+  [151] sub ..................................... <the mouseV - yoffset>
+  [152] pushint8 14 ............................. <14>
+  [154] set 6 ................................... set the locV of sprite the spriteNum of me to the mouseV - yoffset
+  [156] ret ..................................... exit
+  [157] ret
+end
+
+on mouseDown me
+  [  0] pushint8 1 .............................. <1>
+  [  2] setprop 162 ............................. set tracking to 1
+  [  4] pusharglist 0 ........................... <>
+  [  6] thebuiltin 295 .......................... <the mouseH>
+  [  9] getparam 0 .............................. <me>
+  [ 11] getobjprop 120 .......................... <the spriteNum of me>
+  [ 13] pushint8 13 ............................. <13>
+  [ 15] get 6 ................................... <the locH of sprite the spriteNum of me>
+  [ 17] sub ..................................... <the mouseH - the locH of sprite the spriteNum of me>
+  [ 18] setprop 355 ............................. set xoffset to the mouseH - the locH of sprite the spriteNum of me
+  [ 21] pusharglist 0 ........................... <>
+  [ 23] thebuiltin 296 .......................... <the mouseV>
+  [ 26] getparam 0 .............................. <me>
+  [ 28] getobjprop 120 .......................... <the spriteNum of me>
+  [ 30] pushint8 14 ............................. <14>
+  [ 32] get 6 ................................... <the locV of sprite the spriteNum of me>
+  [ 34] sub ..................................... <the mouseV - the locV of sprite the spriteNum of me>
+  [ 35] setprop 356 ............................. set yoffset to the mouseV - the locV of sprite the spriteNum of me
+  [ 38] ret
+end
+
+on mouseUp me
+  [  0] pushzero ................................ <0>
+  [  1] setprop 162 ............................. set tracking to 0
+  [  3] ret
+end
+
+on snap me, snapTarget
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 120 .......................... <the spriteNum of me>
+  [  4] getparam 8 .............................. <snapTarget>
+  [  6] pushint8 13 ............................. <13>
+  [  8] get 6 ................................... <the locH of sprite snapTarget>
+  [ 10] pushint8 13 ............................. <13>
+  [ 12] set 6 ................................... set the locH of sprite the spriteNum of me to the locH of sprite snapTarget
+  [ 14] getparam 0 .............................. <me>
+  [ 16] getobjprop 120 .......................... <the spriteNum of me>
+  [ 18] getparam 8 .............................. <snapTarget>
+  [ 20] pushint8 14 ............................. <14>
+  [ 22] get 6 ................................... <the locV of sprite snapTarget>
+  [ 24] pushint8 14 ............................. <14>
+  [ 26] set 6 ................................... set the locV of sprite the spriteNum of me to the locV of sprite snapTarget
+  [ 28] ret
+end
+
+on inanybox me, x, y
+  [  0] pushzero ................................ <0>
+  [  1] setlocal 0 .............................. set index to 0
+  [  3] getprop 363 ............................. <snapboxes>
+  [  6] peek 0
+  [  8] pusharglist 1
+  [ 10] extcall 58
+  [ 12] pushint8 1
+  [ 14] peek 0
+  [ 16] peek 2
+  [ 18] lteq
+  [ 19] jmpifz [134] ............................ repeat with ibox in snapboxes
+  [ 22] peek 2
+  [ 24] peek 1
+  [ 26] pusharglist 2
+  [ 28] extcall 59
+  [ 30] setlocal 8
+  [ 32] getlocal 0 .............................. <index>
+  [ 34] pushint8 1 .............................. <1>
+  [ 36] add ..................................... <index + 1>
+  [ 37] setlocal 0 .............................. set index to index + 1
+  [ 39] getlocal 8 .............................. <ibox>
+  [ 41] pushint8 2 .............................. <2>
+  [ 43] pusharglist 2 ........................... <ibox, 2>
+  [ 45] extcall 59 .............................. <getAt(ibox, 2)>
+  [ 47] setlocal 16 ............................. set boxvals to getAt(ibox, 2)
+  [ 49] getparam 8 .............................. <x>
+  [ 51] getlocal 16 ............................. <boxvals>
+  [ 53] pushsymb 367 ............................ <#right>
+  [ 56] pusharglist 2 ........................... <boxvals, #right>
+  [ 58] extcall 373 ............................. <getProp(boxvals, #right)>
+  [ 61] lt ...................................... <x < getProp(boxvals, #right)>
+  [ 62] getparam 8 .............................. <x>
+  [ 64] getlocal 16 ............................. <boxvals>
+  [ 66] pushsymb 366 ............................ <#left>
+  [ 69] pusharglist 2 ........................... <boxvals, #left>
+  [ 71] extcall 373 ............................. <getProp(boxvals, #left)>
+  [ 74] gt ...................................... <x > getProp(boxvals, #left)>
+  [ 75] and ..................................... <(x < getProp(boxvals, #right)) and (x > getProp(boxvals, #left))>
+  [ 76] getparam 16 ............................. <y>
+  [ 78] getlocal 16 ............................. <boxvals>
+  [ 80] pushsymb 365 ............................ <#bottom>
+  [ 83] pusharglist 2 ........................... <boxvals, #bottom>
+  [ 85] extcall 373 ............................. <getProp(boxvals, #bottom)>
+  [ 88] lt ...................................... <y < getProp(boxvals, #bottom)>
+  [ 89] and ..................................... <(x < getProp(boxvals, #right)) and (x > getProp(boxvals, #left)) and (y < getProp(boxvals, #bottom))>
+  [ 90] getparam 16 ............................. <y>
+  [ 92] getlocal 16 ............................. <boxvals>
+  [ 94] pushsymb 364 ............................ <#top>
+  [ 97] pusharglist 2 ........................... <boxvals, #top>
+  [ 99] extcall 373 ............................. <getProp(boxvals, #top)>
+  [102] gt ...................................... <y > getProp(boxvals, #top)>
+  [103] and ..................................... <(x < getProp(boxvals, #right)) and (x > getProp(boxvals, #left)) and (y < getProp(boxvals, #bottom)) and (y > getProp(boxvals, #top))>
+  [104] jmpifz [129] ............................ if (x < getProp(boxvals, #right)) and (x > getProp(boxvals, #left)) and (y < getProp(boxvals, #bottom)) and (y > getProp(boxvals, #top)) then
+  [107] getlocal 8 .............................. <ibox>
+  [109] pushint8 1 .............................. <1>
+  [111] pusharglist 2 ........................... <ibox, 1>
+  [113] extcall 59 .............................. <getAt(ibox, 1)>
+  [115] setprop 371 ............................. set currentboxsprite to getAt(ibox, 1)
+  [118] getlocal 0 .............................. <index>
+  [120] setprop 372 ............................. set boxindex to index
+  [123] pushint8 1 .............................. <1>
+  [125] pusharglistnoret 1 ...................... <1>
+  [127] extcall 4 ............................... return 1
+  [129] pushint8 1
+  [131] add
+  [132] endrepeat [ 14]
+  [134] pop 3
+  [136] pushzero ................................ <0>
+  [137] setprop 372 ............................. set boxindex to 0
+  [140] pushzero ................................ <0>
+  [141] setprop 371 ............................. set currentboxsprite to 0
+  [144] pushzero ................................ <0>
+  [145] pusharglistnoret 1 ...................... <0>
+  [147] extcall 4 ............................... return 0
+  [149] ret
+end
+
+on inabox me, x, y, boxindex
+  [  0] getprop 363 ............................. <snapboxes>
+  [  3] getprop 372 ............................. <boxindex>
+  [  6] pusharglist 2 ........................... <snapboxes, boxindex>
+  [  8] extcall 59 .............................. <getAt(snapboxes, boxindex)>
+  [ 10] setlocal 0 .............................. set ibox to getAt(snapboxes, boxindex)
+  [ 12] getlocal 0 .............................. <ibox>
+  [ 14] pushint8 2 .............................. <2>
+  [ 16] pusharglist 2 ........................... <ibox, 2>
+  [ 18] extcall 59 .............................. <getAt(ibox, 2)>
+  [ 20] setlocal 8 .............................. set boxvals to getAt(ibox, 2)
+  [ 22] getparam 8 .............................. <x>
+  [ 24] getlocal 8 .............................. <boxvals>
+  [ 26] pushsymb 367 ............................ <#right>
+  [ 29] pusharglist 2 ........................... <boxvals, #right>
+  [ 31] extcall 373 ............................. <getProp(boxvals, #right)>
+  [ 34] lt ...................................... <x < getProp(boxvals, #right)>
+  [ 35] getparam 8 .............................. <x>
+  [ 37] getlocal 8 .............................. <boxvals>
+  [ 39] pushsymb 366 ............................ <#left>
+  [ 42] pusharglist 2 ........................... <boxvals, #left>
+  [ 44] extcall 373 ............................. <getProp(boxvals, #left)>
+  [ 47] gt ...................................... <x > getProp(boxvals, #left)>
+  [ 48] and ..................................... <(x < getProp(boxvals, #right)) and (x > getProp(boxvals, #left))>
+  [ 49] getparam 16 ............................. <y>
+  [ 51] getlocal 8 .............................. <boxvals>
+  [ 53] pushsymb 365 ............................ <#bottom>
+  [ 56] pusharglist 2 ........................... <boxvals, #bottom>
+  [ 58] extcall 373 ............................. <getProp(boxvals, #bottom)>
+  [ 61] lt ...................................... <y < getProp(boxvals, #bottom)>
+  [ 62] and ..................................... <(x < getProp(boxvals, #right)) and (x > getProp(boxvals, #left)) and (y < getProp(boxvals, #bottom))>
+  [ 63] getparam 16 ............................. <y>
+  [ 65] getlocal 8 .............................. <boxvals>
+  [ 67] pushsymb 364 ............................ <#top>
+  [ 70] pusharglist 2 ........................... <boxvals, #top>
+  [ 72] extcall 373 ............................. <getProp(boxvals, #top)>
+  [ 75] gt ...................................... <y > getProp(boxvals, #top)>
+  [ 76] and ..................................... <(x < getProp(boxvals, #right)) and (x > getProp(boxvals, #left)) and (y < getProp(boxvals, #bottom)) and (y > getProp(boxvals, #top))>
+  [ 77] jmpifz [ 86] ............................ if (x < getProp(boxvals, #right)) and (x > getProp(boxvals, #left)) and (y < getProp(boxvals, #bottom)) and (y > getProp(boxvals, #top)) then
+  [ 80] pushint8 1 .............................. <1>
+  [ 82] pusharglistnoret 1 ...................... <1>
+  [ 84] extcall 4 ............................... return 1
+  [ 86] pushzero ................................ <0>
+  [ 87] setprop 372 ............................. set boxindex to 0
+  [ 90] pushzero ................................ <0>
+  [ 91] setprop 371 ............................. set currentboxsprite to 0
+  [ 94] pushzero ................................ <0>
+  [ 95] pusharglistnoret 1 ...................... <0>
+  [ 97] extcall 4 ............................... return 0
+  [ 99] ret
+end
+
+on getPropertyDescriptionList
+  [  0] pushsymb 361 ............................ <#spritestring>
+  [  3] pushsymb 15 ............................. <#comment>
+  [  5] pushcons 0 .............................. <"Sprite List:">
+  [  7] pushsymb 16 ............................. <#format>
+  [  9] pushsymb 35 ............................. <#string>
+  [ 11] pushsymb 18 ............................. <#default>
+  [ 13] pushcons 8 .............................. <"4,5,7,8">
+  [ 15] pusharglist 6 ........................... <[#comment: "Sprite List:", #format: #string, #default: "4,5,7,8"]>
+  [ 17] pushproplist ............................ <[#comment: "Sprite List:", #format: #string, #default: "4,5,7,8"]>
+  [ 18] pushsymb 351 ............................ <#snapDistance>
+  [ 21] pushsymb 15 ............................. <#comment>
+  [ 23] pushcons 16 ............................. <"Snap Distance:">
+  [ 25] pushsymb 16 ............................. <#format>
+  [ 27] pushsymb 17 ............................. <#integer>
+  [ 29] pushsymb 18 ............................. <#default>
+  [ 31] pushint8 8 .............................. <8>
+  [ 33] pusharglist 6 ........................... <[#comment: "Snap Distance:", #format: #integer, #default: 8]>
+  [ 35] pushproplist ............................ <[#comment: "Snap Distance:", #format: #integer, #default: 8]>
+  [ 36] pusharglist 4 ........................... <[#spritestring: [#comment: "Sprite List:", #format: #string, #default: "4,5,7,8"], #snapDistance: [#comment: "Snap Distance:", #format: #integer, #default: 8]]>
+  [ 38] pushproplist ............................ <[#spritestring: [#comment: "Sprite List:", #format: #string, #default: "4,5,7,8"], #snapDistance: [#comment: "Snap Distance:", #format: #integer, #default: 8]]>
+  [ 39] setlocal 0 .............................. set p_list to [#spritestring: [#comment: "Sprite List:", #format: #string, #default: "4,5,7,8"], #snapDistance: [#comment: "Snap Distance:", #format: #integer, #default: 8]]
+  [ 41] getlocal 0 .............................. <p_list>
+  [ 43] pusharglistnoret 1 ...................... <p_list>
+  [ 45] extcall 4 ............................... return p_list
+  [ 47] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 24 ............................. <"Cause a sprite to snap to the position of any of a list of sprites while dragging.">
+  [  2] pushcons 32 ............................. <RETURN>
+  [  4] joinstr ................................. <"Cause a sprite to snap to the position of any of a list of sprites while dragging." & RETURN>
+  [  5] pushcons 40 ............................. <"PARAMETERS:">
+  [  7] joinstr ................................. <"Cause a sprite to snap to the position of any of a list of sprites while dragging." & RETURN & "PARAMETERS:">
+  [  8] pushcons 48 ............................. <RETURN>
+  [ 10] joinstr ................................. <"Cause a sprite to snap to the position of any of a list of sprites while dragging." & RETURN & "PARAMETERS:" & RETURN>
+  [ 11] pushcons 56 ............................. <"\xA5 Sprite List - Enter the channel numbers of sprites to snap to, separated by commas.">
+  [ 13] joinstr ................................. <"Cause a sprite to snap to the position of any of a list of sprites while dragging." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Sprite List - Enter the channel numbers of sprites to snap to, separated by commas.">
+  [ 14] pushcons 64 ............................. <RETURN>
+  [ 16] joinstr ................................. <"Cause a sprite to snap to the position of any of a list of sprites while dragging." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Sprite List - Enter the channel numbers of sprites to snap to, separated by commas." & RETURN>
+  [ 17] pushcons 72 ............................. <"\xA5 Snap Distance - Enter the range in pixels within which snapping will occur.  If set to zero, the sprite being dragged always snaps to the location of the nearest list member.">
+  [ 19] joinstr ................................. <"Cause a sprite to snap to the position of any of a list of sprites while dragging." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Sprite List - Enter the channel numbers of sprites to snap to, separated by commas." & RETURN & "\xA5 Snap Distance - Enter the range in pixels within which snapping will occur.  If set to zero, the sprite being dragged always snaps to the location of the nearest list member.">
+  [ 20] pusharglistnoret 1 ...................... <"Cause a sprite to snap to the position of any of a list of sprites while dragging." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Sprite List - Enter the channel numbers of sprites to snap to, separated by commas." & RETURN & "\xA5 Snap Distance - Enter the range in pixels within which snapping will occur.  If set to zero, the sprite being dragged always snaps to the location of the nearest list member.">
+  [ 22] extcall 4 ............................... return "Cause a sprite to snap to the position of any of a list of sprites while dragging." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Sprite List - Enter the channel numbers of sprites to snap to, separated by commas." & RETURN & "\xA5 Snap Distance - Enter the range in pixels within which snapping will occur.  If set to zero, the sprite being dragged always snaps to the location of the nearest list member."
+  [ 24] ret
+end
+
+on convertstring spritestring
+  [  0] pusharglist 0 ........................... <[]>
+  [  2] pushlist ................................ <[]>
+  [  3] setlocal 0 .............................. set newlist to []
+  [  5] pushint8 1 .............................. <1>
+  [  7] setlocal 8 .............................. set count to 1
+  [  9] pushzero ................................ <0>
+  [ 10] pushzero ................................ <0>
+  [ 11] pushzero ................................ <0>
+  [ 12] pushzero ................................ <0>
+  [ 13] getlocal 8 .............................. <count>
+  [ 15] pushzero ................................ <0>
+  [ 16] pushzero ................................ <0>
+  [ 17] pushzero ................................ <0>
+  [ 18] getprop 361 ............................. <spritestring>
+  [ 21] getchunk ................................ <item count of spritestring>
+  [ 22] pushcons 80 ............................. <EMPTY>
+  [ 24] nteq .................................... <item count of spritestring <> EMPTY>
+  [ 25] jmpifz [ 61] ............................ repeat while item count of spritestring <> EMPTY
+  [ 28] getlocal 0 .............................. <newlist>
+  [ 30] pushzero ................................ <0>
+  [ 31] pushzero ................................ <0>
+  [ 32] pushzero ................................ <0>
+  [ 33] pushzero ................................ <0>
+  [ 34] getlocal 8 .............................. <count>
+  [ 36] pushzero ................................ <0>
+  [ 37] pushzero ................................ <0>
+  [ 38] pushzero ................................ <0>
+  [ 39] getprop 361 ............................. <spritestring>
+  [ 42] getchunk ................................ <item count of spritestring>
+  [ 43] pusharglist 1 ........................... <item count of spritestring>
+  [ 45] extcall 144 ............................. <value(item count of spritestring)>
+  [ 47] pusharglistnoret 2 ...................... <newlist, value(item count of spritestring)>
+  [ 49] extcall 368 ............................. add(newlist, value(item count of spritestring))
+  [ 52] getlocal 8 .............................. <count>
+  [ 54] pushint8 1 .............................. <1>
+  [ 56] add ..................................... <count + 1>
+  [ 57] setlocal 8 .............................. set count to count + 1
+  [ 59] endrepeat [  9]
+  [ 61] getlocal 0 .............................. <newlist>
+  [ 63] pusharglistnoret 1 ...................... <newlist>
+  [ 65] extcall 4 ............................... return newlist
+  [ 67] ret
+end

@@ -1,0 +1,84 @@
+movie,file,bytes,endian,frameRate,members,scripts,handlers,frames,framesInHeader,spriteChannels,labels,bitmaps,sounds,palettes,texts,skipped,castLibs
+EMBEDDED_KLNTJES1,extracted/projector-overlay/KlntjeS1.dir,313160,XFIR,15,3,1,1,14,0,126,0,1,0,0,0,[],Internal
+KLNTJEST,original/disc/KLNTJEST.DIR,831925,XFIR,15,11,3,3,60,0,126,0,4,1,0,0,[],Internal
+5JAAR,original/disc/KLOONTJE/5JAAR.DIR,233554,XFIR,15,11,0,0,160,0,126,0,6,0,0,0,[],Internal
+DANSEN,original/disc/KLOONTJE/DANSEN.DIR,180386,XFIR,15,44,0,0,33,0,126,0,44,0,0,0,[],Internal
+DOOLHK10,original/disc/KLOONTJE/DOOLHK10.DIR,348180,XFIR,15,21,0,0,40,0,126,0,21,0,0,0,[],Internal
+DOOLHK11,original/disc/KLOONTJE/DOOLHK11.DIR,347742,XFIR,15,21,0,0,40,0,126,0,21,0,0,0,[],Internal
+DOOLHK12,original/disc/KLOONTJE/DOOLHK12.DIR,500694,XFIR,15,21,0,0,40,0,126,0,21,0,0,0,[],Internal
+DOOLHKL1,original/disc/KLOONTJE/DOOLHKL1.DIR,156574,XFIR,15,11,0,0,11,0,126,0,11,0,0,0,[],Internal
+DOOLHKL2,original/disc/KLOONTJE/DOOLHKL2.DIR,169690,XFIR,15,11,0,0,11,0,126,0,11,0,0,0,[],Internal
+DOOLHKL3,original/disc/KLOONTJE/DOOLHKL3.DIR,167874,XFIR,15,11,0,0,11,0,126,0,11,0,0,0,[],Internal
+DOOLHKL4,original/disc/KLOONTJE/DOOLHKL4.DIR,168164,XFIR,15,11,0,0,11,0,126,0,11,0,0,0,[],Internal
+DOOLHKL5,original/disc/KLOONTJE/DOOLHKL5.DIR,227376,XFIR,15,21,0,0,40,0,126,0,21,0,0,0,[],Internal
+DOOLHKL6,original/disc/KLOONTJE/DOOLHKL6.DIR,198194,XFIR,15,21,0,0,40,0,126,0,21,0,0,0,[],Internal
+DOOLHKL7,original/disc/KLOONTJE/DOOLHKL7.DIR,175404,XFIR,15,21,0,0,40,0,126,0,21,0,0,0,[],Internal
+DOOLHKL8,original/disc/KLOONTJE/DOOLHKL8.DIR,200598,XFIR,15,21,0,0,40,0,126,0,21,0,0,0,[],Internal
+DOOLHKL9,original/disc/KLOONTJE/DOOLHKL9.DIR,347094,XFIR,15,21,0,0,40,0,126,0,21,0,0,0,[],Internal
+DOOLHOF,original/disc/KLOONTJE/DOOLHOF.DIR,3244737,XFIR,15,64,24,23,1572,0,126,5,9,3,0,0,[],Internal
+DOOLHOF1,original/disc/KLOONTJE/DOOLHOF1.DIR,9027096,XFIR,15,129,30,28,1410,0,126,5,12,50,0,0,"[[4, ""snd format""], [5, ""snd format""]]",Internal;ANIMATIES;GELUID
+DOOLHOF2,original/disc/KLOONTJE/DOOLHOF2.DIR,9431573,XFIR,15,152,45,45,2500,0,126,21,22,50,0,0,"[[52, ""snd format""], [53, ""snd format""]]",Internal;ANIMATIES;GELUID;KLKOS=E:\KLOONTJE\KLKOS.cst
+DOOLHOF3,original/disc/KLOONTJE/DOOLHOF3.DIR,9528479,XFIR,15,180,56,56,3000,0,126,27,24,50,0,0,[],Internal;ANIMATIES;GELUID;KLKOS=D:\KLOONTJE\KLKOS.cst
+DOOLHOF4,original/disc/KLOONTJE/DOOLHOF4.DIR,9307315,XFIR,15,149,35,35,2194,0,126,17,22,50,0,0,"[[70, ""snd format""], [71, ""snd format""]]",Internal;ANIMATIES;GELUID;KLKOS=E:\KLOONTJE\KLKOS.cst
+GEZICHT,original/disc/KLOONTJE/GEZICHT.DIR,245982,XFIR,15,19,1,1,54,0,126,0,18,0,0,0,[],Internal
+GEZICHT2,original/disc/KLOONTJE/GEZICHT2.DIR,229378,XFIR,15,12,1,1,56,0,126,0,11,0,0,0,[],Internal
+KLKOS,original/disc/KLOONTJE/KLKOS.DIR,330456,XFIR,15,39,3,3,125,0,126,0,35,0,0,0,[],Internal
+KLKOS_CST,original/disc/KLOONTJE/KLKOS.cst,1624288,XFIR,0,33,6,6,0,0,0,0,24,2,0,0,[],Internal
+KLKOS1,original/disc/KLOONTJE/KLKOS1.DIR,423168,XFIR,15,13,1,1,125,0,126,0,12,0,0,0,[],Internal
+KLKOS2,original/disc/KLOONTJE/KLKOS2.DIR,384646,XFIR,15,13,1,1,125,0,126,0,12,0,0,0,[],Internal
+KLKOS3,original/disc/KLOONTJE/KLKOS3.DIR,315618,XFIR,15,39,3,3,22,0,126,0,35,0,0,0,[],Internal
+KLKOS4,original/disc/KLOONTJE/KLKOS4.DIR,160242,XFIR,15,13,1,1,22,0,126,0,12,0,0,0,[],Internal
+KLKOS5,original/disc/KLOONTJE/KLKOS5.DIR,159036,XFIR,15,13,1,1,12,0,126,0,12,0,0,0,[],Internal
+KLKOS6,original/disc/KLOONTJE/KLKOS6.DIR,206566,XFIR,15,25,1,1,125,0,126,0,24,0,0,0,[],Internal
+KLKOS7,original/disc/KLOONTJE/KLKOS7.DIR,303724,XFIR,15,25,1,1,113,0,126,0,24,0,0,0,[],Internal
+KLNKL01,original/disc/KLOONTJE/KLNKL01.DIR,63014,XFIR,15,11,0,0,11,0,126,0,11,0,0,0,[],Internal
+KLNKL02,original/disc/KLOONTJE/KLNKL02.DIR,62982,XFIR,15,11,0,0,11,0,126,0,11,0,0,0,[],Internal
+KLNKL03,original/disc/KLOONTJE/KLNKL03.DIR,63328,XFIR,15,11,0,0,11,0,126,0,11,0,0,0,[],Internal
+KLNKL04,original/disc/KLOONTJE/KLNKL04.DIR,63356,XFIR,15,11,0,0,11,0,126,0,11,0,0,0,[],Internal
+KLNKL05,original/disc/KLOONTJE/KLNKL05.DIR,62976,XFIR,15,11,0,0,11,0,126,0,11,0,0,0,[],Internal
+KLNKL06,original/disc/KLOONTJE/KLNKL06.DIR,63712,XFIR,15,11,0,0,11,0,126,0,11,0,0,0,[],Internal
+KLNKL07,original/disc/KLOONTJE/KLNKL07.DIR,64714,XFIR,15,11,0,0,11,0,126,0,11,0,0,0,[],Internal
+KLNKL08,original/disc/KLOONTJE/KLNKL08.DIR,64670,XFIR,15,11,0,0,11,0,126,0,11,0,0,0,[],Internal
+KLNKL09,original/disc/KLOONTJE/KLNKL09.DIR,87774,XFIR,15,11,0,0,11,0,126,0,11,0,0,0,[],Internal
+KLNKL10,original/disc/KLOONTJE/KLNKL10.DIR,157478,XFIR,15,21,0,0,60,0,126,0,21,0,0,0,[],Internal
+KLNKL11,original/disc/KLOONTJE/KLNKL11.DIR,241848,XFIR,15,21,0,0,42,0,126,0,21,0,0,0,[],Internal
+KLNKL12,original/disc/KLOONTJE/KLNKL12.DIR,169844,XFIR,15,11,0,0,11,0,126,0,11,0,0,0,[],Internal
+KLNKL13,original/disc/KLOONTJE/KLNKL13.DIR,326934,XFIR,15,21,0,0,62,0,126,0,21,0,0,0,[],Internal
+KLNKO,original/disc/KLOONTJE/KLNKO.DIR,18306584,XFIR,15,54,3,3,1106,0,126,0,26,5,0,0,[],Internal;KLKOS=E:\KLOONTJE\KLKOS.cst
+KLNTJE00,original/disc/KLOONTJE/KLNTJE00.DIR,10585675,XFIR,15,373,17,15,1273,0,126,2,292,7,0,0,[],Internal;LIJNEN;EXTANIM;KOP;GELUID;KNOPPEN;VIDEO;TOTAAL;KLLOOPANIM
+KLNTJE01,original/disc/KLOONTJE/KLNTJE01.DIR,4616698,XFIR,15,105,28,27,1350,0,126,2,38,3,0,0,"[[5, ""snd format""], [6, ""snd format""], [7, ""snd format""], [8, ""snd format""], [9, ""snd format""], [10, ""snd format""], [11, ""snd format""], [12, ""snd format""], [13, ""snd format""], [14, ""snd format""], [15, ""snd format""], [16, ""snd format""], [17, ""snd format""], [18, ""snd format""], [19, ""snd format""], [20, ""snd format""], [21, ""snd format""], [22, ""snd format""], [23, ""snd format""], [24, ""snd format""], [25, ""snd format""], [26, ""snd format""]]",Internal;LIJNEN;EXTANIM;KOP;GELUID;KNOPPEN;VIDEO
+KLNTJE02,original/disc/KLOONTJE/KLNTJE02.DIR,16981729,XFIR,15,557,135,135,2290,0,126,2,255,21,0,0,"[[3, ""snd format""], [5, ""snd format""], [13, ""snd format""], [14, ""snd format""], [15, ""snd format""], [16, ""snd format""], [17, ""snd format""], [18, ""snd format""], [19, ""snd format""], [20, ""snd format""], [21, ""snd format""], [22, ""snd format""], [23, ""snd format""], [24, ""snd format""], [25, ""snd format""], [26, ""snd format""], [27, ""snd format""], [28, ""snd format""], [29, ""snd format""], [30, ""snd format""], [31, ""snd format""], [32, ""snd format""], [33, ""snd format""], [35, ""snd format""], [36, ""snd format""], [37, ""snd format""], [38, ""snd format""], [40, ""snd format""], [41, ""snd format""], [55, ""snd format""], [56, ""snd format""], [57, ""snd format""], [62, ""snd format""], [63, ""snd format""], [64, ""snd format""], [67, ""snd format""], [68, ""snd format""], [69, ""snd format""], [70, ""snd format""], [71, ""snd format""], [84, ""snd format""], [85, ""snd format""]]",Internal;LIJNEN;EXTANIM;KOP;GELUID;KNOPPEN;VIDEO
+KLNTJE~1,original/disc/KLOONTJE/KLNTJE~1.DIR,3237846,XFIR,15,12,0,0,11,0,126,0,11,1,0,0,[],Internal
+KLONKO,original/disc/KLOONTJE/KLONKO.DIR,6598482,XFIR,15,6,0,0,1000,0,126,0,4,2,0,0,[],Internal
+KLOONKO,original/disc/KLOONTJE/KLOONKO.DIR,42630174,XFIR,15,12,0,0,1000,0,126,0,4,8,0,0,[],Internal
+KLEURPL,original/disc/KLOONTJE/Kleurpl.dir,2857640,RIFX,15,49,9,9,13,0,126,0,2,1,0,0,[],Internal;KLKOS=E:\KLOONTJE\KLKOS.cst
+KLNTJE0X,original/disc/KLOONTJE/Klntje0x.dir,8057036,XFIR,15,368,14,12,1273,0,126,2,291,7,0,0,[],Internal;LIJNEN;EXTANIM;KOP;GELUID;KNOPPEN;VIDEO;TOTAAL;KLLOOPANIM
+KLNTJES1,original/disc/KLOONTJE/KlntjeS1.dir,315522,XFIR,15,3,1,1,14,0,126,0,1,0,0,0,[],Internal
+KLNTJEST,original/disc/KLOONTJE/KlntjeST.dir,831925,XFIR,15,11,3,3,60,0,126,0,4,1,0,0,[],Internal
+KLNTJEXX,original/disc/KLOONTJE/Klntjexx.dir,7833692,XFIR,15,381,16,14,1460,0,126,3,295,6,0,0,"[[2, ""snd format""], [4, ""snd format""]]",Internal;LIJNEN;EXTANIM;KOP;GELUID;KNOPPEN;VIDEO;TOTAAL;KLLOOPANIM
+MEMORY1,original/disc/KLOONTJE/MEMORY1.DIR,5254275,RIFX,15,58,10,10,11,0,126,3,46,1,0,0,[],Internal;KLKOS=E:\KLOONTJE\KLKOS.cst
+MEM_IVO,original/disc/KLOONTJE/MEM_IVO.DIR,3095020,XFIR,15,54,12,16,154,0,126,3,35,2,0,0,"[[28, ""snd format""], [29, ""snd format""]]",Internal;KLKOS=E:\KLOONTJE\KLKOS.cst
+MEM_IVO2,original/disc/KLOONTJE/MEM_IVO2.DIR,3695803,XFIR,15,64,10,14,182,0,126,3,46,1,0,0,"[[30, ""snd format""], [31, ""snd format""], [32, ""snd format""], [16, ""snd format""], [18, ""snd format""]]",Internal;KLKOS=E:\KLOONTJE\KLKOS.cst
+MOEILIJK,original/disc/KLOONTJE/MOEILIJK.DIR,7506388,XFIR,15,122,30,29,214,0,126,0,48,10,0,0,"[[67, ""snd format""]]",Internal;KLKOS=E:\KLOONTJE\KLKOS.cst
+MUIS,original/disc/KLOONTJE/MUIS.DIR,146942,XFIR,15,5,1,1,20,0,126,0,4,0,0,0,[],Internal
+MUIS2,original/disc/KLOONTJE/MUIS2.DIR,460644,XFIR,15,11,0,0,11,0,126,0,11,0,0,0,[],Internal
+MUIS3,original/disc/KLOONTJE/MUIS3.DIR,48438,XFIR,15,29,0,0,36,0,126,0,29,0,0,0,[],Internal
+MUIS4,original/disc/KLOONTJE/MUIS4.DIR,37398,XFIR,15,12,0,0,6,0,126,0,11,0,0,0,[],Internal
+MAK1,original/disc/KLOONTJE/Mak1.dir,4383404,XFIR,15,78,12,12,195,0,126,0,46,7,0,0,"[[25, ""snd format""]]",Internal;KLKOS=E:\KLOONTJE\KLKOS.cst
+MUIS3X,original/disc/KLOONTJE/Muis3x.dir,48438,XFIR,15,29,0,0,36,0,126,0,29,0,0,0,[],Internal
+MUIS4X,original/disc/KLOONTJE/Muis4x.dir,37418,XFIR,15,12,0,0,6,0,126,0,11,0,0,0,[],Internal
+PUZZEL,original/disc/KLOONTJE/Puzzel.dir,8692456,XFIR,15,163,26,34,201,0,126,9,124,5,0,0,[],Internal;Untitled-3;KLKOS=E:\KLOONTJE\KLKOS.cst
+RIDDERGR,original/disc/KLOONTJE/RIDDERGR.DIR,12848557,XFIR,15,66,13,13,216,0,126,1,39,11,0,0,[],Internal
+SAP,original/disc/KLOONTJE/SAP.DIR,11564728,XFIR,15,61,13,13,242,0,126,1,35,10,0,0,[],Internal
+SAPKO,original/disc/KLOONTJE/SAPKO.DIR,11190660,XFIR,15,52,3,3,1727,0,126,0,26,6,0,0,[],Internal;KLKOS=E:\KLOONTJE\KLKOS.cst
+SAPKX,original/disc/KLOONTJE/SAPKX.DIR,15045872,XFIR,15,104,0,0,2650,0,126,4,13,3,0,0,[],Internal
+SJIEK,original/disc/KLOONTJE/SJIEK.DIR,14258739,XFIR,15,61,14,14,259,0,126,1,32,11,0,0,[],Internal
+SJIKO,original/disc/KLOONTJE/SJIKO.DIR,15722995,XFIR,15,87,3,3,2650,0,126,4,35,5,0,0,[],Internal;KLKOS=E:\KLOONTJE\KLKOS.cst
+STRIPB,original/disc/KLOONTJE/STRIPB.dir,9324553,XFIR,15,183,47,47,802,0,126,53,92,15,0,0,[],Internal;OMSLAAN;CIJFERS;beelden;KLKOS=D:\KLOONTJE\KLKOS.cst
+TREKPOP,original/disc/KLOONTJE/TREKPOP.DIR,10531450,XFIR,15,12,1,1,35,0,126,0,11,0,0,0,[],Internal
+ZWAAIEN,original/disc/KLOONTJE/ZWAAIEN.DIR,301840,XFIR,15,10,0,0,10,0,126,0,10,0,0,0,[],Internal
+XX,original/disc/KLOONTJE/xx.dir,315522,XFIR,15,3,1,1,14,0,126,0,1,0,0,0,[],Internal
+BEHAVI~1_CST,original/disc/KLOONTJE/XTRAS/BEHAVI~1.CST,386618,RIFX,0,44,37,273,0,0,0,0,0,0,0,0,[],Internal
+BUTTON~1_CST,original/disc/KLOONTJE/XTRAS/BUTTON~1.CST,635312,RIFX,0,429,0,0,0,0,0,0,366,0,0,0,[],Internal
+BUTTON~2_CST,original/disc/KLOONTJE/XTRAS/BUTTON~2.CST,523530,RIFX,0,429,0,0,0,0,0,0,366,0,0,0,[],Internal
+PALETTES_CST,original/disc/KLOONTJE/XTRAS/PALETTES.CST,24362,XFIR,0,14,0,0,0,0,0,0,0,0,13,0,[],Internal

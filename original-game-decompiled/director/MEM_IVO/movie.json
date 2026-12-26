@@ -1,0 +1,78 @@
+{
+ "movie": "MEM_IVO",
+ "file": "MEM_IVO.DIR",
+ "codec": "MV93",
+ "config": {
+  "length": 84,
+  "fileVersion": 1223,
+  "stage": {
+   "top": 0,
+   "left": 0,
+   "bottom": 480,
+   "right": 640,
+   "width": 640,
+   "height": 480
+  },
+  "minMember": 1,
+  "maxMember": 63,
+  "stageColor": 33,
+  "bitDepth": 16,
+  "directorVersion": 1223,
+  "frameRate": 15,
+  "platform": 2,
+  "protection": 22357,
+  "checksum": 3619378166
+ },
+ "castLists": [
+  {
+   "name": "Internal",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "KLKOS",
+   "filePath": "E:\\KLOONTJE\\KLKOS.cst",
+   "preload": 0
+  }
+ ],
+ "xtraStrings": [
+  "MIX32.X32",
+  "Sound Import Export.x32"
+ ],
+ "chunkCounts": {
+  "BITD": 35,
+  "CAS*": 1,
+  "CASt": 54,
+  "Cinf": 1,
+  "DRCF": 1,
+  "FXmp": 1,
+  "Fmap": 1,
+  "KEY*": 1,
+  "Lctx": 1,
+  "Lnam": 1,
+  "Lscr": 12,
+  "MCsL": 1,
+  "RIFX": 1,
+  "RTE0": 1,
+  "RTE1": 1,
+  "RTE2": 1,
+  "SCRF": 1,
+  "SCVW": 1,
+  "STXT": 3,
+  "Sord": 1,
+  "THUM": 21,
+  "VWFI": 1,
+  "VWLB": 1,
+  "VWSC": 1,
+  "XTRl": 1,
+  "ccl ": 1,
+  "imap": 1,
+  "mmap": 1,
+  "snd ": 4,
+  "sndH": 2,
+  "sndS": 2
+ },
+ "members": 54,
+ "scripts": 12,
+ "handlers": 16
+}

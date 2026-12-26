@@ -1,0 +1,266 @@
+[
+ {
+  "type": "sound",
+  "typeId": 6,
+  "name": "Kloon1",
+  "scriptId": 0,
+  "flags": 16,
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 1,
+  "section": 67,
+  "castOffset": 27340,
+  "children": [
+   "snd :69@0x28a085e",
+   "sndH:71@0x6cac",
+   "sndS:72@0x6e18"
+  ]
+ },
+ {
+  "type": "sound",
+  "typeId": 6,
+  "name": "Kloon5",
+  "scriptId": 0,
+  "flags": 16,
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 2,
+  "section": 37,
+  "castOffset": 27494,
+  "children": [
+   "snd :39@0x28a0836",
+   "sndH:41@0x2be956",
+   "sndS:42@0x2beac2"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "1",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   0,
+   0,
+   640,
+   480
+  ],
+  "width": 640,
+  "height": 480,
+  "regY": 240,
+  "regX": 320,
+  "pitch": 640,
+  "depth": 8,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "82800000000001e0028000000400bbffbfff00f001400008ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 3,
+  "section": 68,
+  "castOffset": 27648,
+  "children": [
+   "BITD:16@0x219b062",
+   "THUM:13@0x22bbbb4"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "2",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   0,
+   0,
+   640,
+   480
+  ],
+  "width": 640,
+  "height": 480,
+  "regY": 240,
+  "regX": 320,
+  "pitch": 640,
+  "depth": 8,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "82800000000001e0028000000400bbffbfff00f001400008ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 4,
+  "section": 18,
+  "castOffset": 35220212,
+  "children": [
+   "BITD:22@0x21e4936",
+   "THUM:76@0x22bc470"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "3",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   0,
+   0,
+   640,
+   480
+  ],
+  "width": 640,
+  "height": 480,
+  "regY": 240,
+  "regX": 320,
+  "pitch": 640,
+  "depth": 8,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "82800000000001e0028000000400bbffbfff00f001400008ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 5,
+  "section": 81,
+  "castOffset": 35220310,
+  "children": [
+   "BITD:44@0x222eaae",
+   "THUM:50@0x22bcd2c"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "4",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   0,
+   0,
+   640,
+   480
+  ],
+  "width": 640,
+  "height": 480,
+  "regY": 240,
+  "regX": 320,
+  "pitch": 640,
+  "depth": 8,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "82800000000001e0028000000400bbffbfff00f001400008ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 6,
+  "section": 58,
+  "castOffset": 35220408,
+  "children": [
+   "BITD:34@0x2272bb0",
+   "THUM:84@0x22bd5e8"
+  ]
+ },
+ {
+  "type": "sound",
+  "typeId": 6,
+  "name": "Kloon2",
+  "scriptId": 0,
+  "flags": 16,
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 14,
+  "section": 19,
+  "castOffset": 35220506,
+  "children": [
+   "snd :21@0x28a081e",
+   "sndH:23@0x528042",
+   "sndS:24@0x5281ae"
+  ]
+ },
+ {
+  "type": "sound",
+  "typeId": 6,
+  "name": "Kloon6",
+  "scriptId": 0,
+  "flags": 16,
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 15,
+  "section": 43,
+  "castOffset": 35220660,
+  "children": [
+   "snd :45@0x28a083e",
+   "sndH:47@0x153fb4a",
+   "sndS:48@0x153fcb6"
+  ]
+ },
+ {
+  "type": "sound",
+  "typeId": 6,
+  "name": "Kloon7",
+  "scriptId": 0,
+  "flags": 16,
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 40,
+  "section": 49,
+  "castOffset": 35220814,
+  "children": [
+   "snd :51@0x28a0846",
+   "sndH:53@0x196c814",
+   "sndS:54@0x196c980"
+  ]
+ },
+ {
+  "type": "sound",
+  "typeId": 6,
+  "name": "Kloon8",
+  "scriptId": 0,
+  "flags": 16,
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 41,
+  "section": 55,
+  "castOffset": 35220968,
+  "children": [
+   "snd :57@0x28a084e",
+   "sndH:59@0x1dfb04a",
+   "sndS:60@0x1dfb1b6"
+  ]
+ },
+ {
+  "type": "sound",
+  "typeId": 6,
+  "name": "Kloon3",
+  "scriptId": 0,
+  "flags": 16,
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 66,
+  "section": 25,
+  "castOffset": 35221122,
+  "children": [
+   "snd :27@0x28a0826",
+   "sndH:29@0x9646c2",
+   "sndS:30@0x96482e"
+  ]
+ },
+ {
+  "type": "sound",
+  "typeId": 6,
+  "name": "Kloon4",
+  "scriptId": 0,
+  "flags": 16,
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 67,
+  "section": 31,
+  "castOffset": 35221276,
+  "children": [
+   "snd :33@0x28a082e",
+   "sndH:35@0xb6f4e6",
+   "sndS:36@0xb6f652"
+  ]
+ }
+]

@@ -1,0 +1,125 @@
+property standardImage, alternateImage, nextCM
+
+on mouseEnter me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 120 .......................... <the spriteNum of me>
+  [  4] getparam 0 .............................. <me>
+  [  6] getobjprop 344 .......................... <the alternateImage of me>
+  [  9] pushint8 37 ............................. <37>
+  [ 11] set 6 ................................... set the member of sprite the spriteNum of me to the alternateImage of me
+  [ 13] ret
+end
+
+on mouseLeave me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 120 .......................... <the spriteNum of me>
+  [  4] getparam 0 .............................. <me>
+  [  6] getobjprop 345 .......................... <the standardImage of me>
+  [  9] pushint8 37 ............................. <37>
+  [ 11] set 6 ................................... set the member of sprite the spriteNum of me to the standardImage of me
+  [ 13] ret
+end
+
+on beginSprite me
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 0 .............................. <me>
+  [  4] getobjprop 120 .......................... <the spriteNum of me>
+  [  6] pushint8 37 ............................. <37>
+  [  8] get 6 ................................... <the member of sprite the spriteNum of me>
+  [ 10] setobjprop 345 .......................... set the standardImage of me to the member of sprite the spriteNum of me
+  [ 13] getprop 346 ............................. <nextCM>
+  [ 16] pushint8 1 .............................. <1>
+  [ 18] eq ...................................... <nextCM = 1>
+  [ 19] jmpifz [ 60] ............................ if nextCM = 1 then
+  [ 22] getmovieprop 125 ........................ <the currentSpriteNum>
+  [ 24] pushint8 37 ............................. <37>
+  [ 26] get 6 ................................... <the member of sprite the currentSpriteNum>
+  [ 28] setlocal 0 .............................. set memref to the member of sprite the currentSpriteNum
+  [ 30] getlocal 0 .............................. <memref>
+  [ 32] getobjprop 126 .......................... <the castLibNum of memref>
+  [ 34] setlocal 8 .............................. set castLibNum to the castLibNum of memref
+  [ 36] getlocal 0 .............................. <memref>
+  [ 38] pusharglist 1 ........................... <memref>
+  [ 40] extcall 124 ............................. <member memref>
+  [ 42] getobjprop 127 .......................... <the memberNum of member memref>
+  [ 44] pushint8 1 .............................. <1>
+  [ 46] add ..................................... <the memberNum of member memref + 1>
+  [ 47] getlocal 8 .............................. <castLibNum>
+  [ 49] pusharglist 2 ........................... <the memberNum of member memref + 1, castLibNum>
+  [ 51] extcall 124 ............................. <member (the memberNum of member memref + 1) of castLib castLibNum>
+  [ 53] setlocal 16 ............................. set memdefault to member (the memberNum of member memref + 1) of castLib castLibNum
+  [ 55] getlocal 16 ............................. <memdefault>
+  [ 57] setprop 344 ............................. set alternateImage to memdefault
+  [ 60] ret
+end
+
+on getPropertyDescriptionList
+  [  0] getmovieprop 125 ........................ <the currentSpriteNum>
+  [  2] pushzero ................................ <0>
+  [  3] eq ...................................... <the currentSpriteNum = 0>
+  [  4] jmpifz [ 13] ............................ if the currentSpriteNum = 0 then / else
+  [  7] pushzero ................................ <0>
+  [  8] setlocal 0 .............................. set memdefault to 0
+  [ 10] jmp [ 46]
+  [ 13] getmovieprop 125 ........................ <the currentSpriteNum>
+  [ 15] pushint8 37 ............................. <37>
+  [ 17] get 6 ................................... <the member of sprite the currentSpriteNum>
+  [ 19] setlocal 8 .............................. set memref to the member of sprite the currentSpriteNum
+  [ 21] getlocal 8 .............................. <memref>
+  [ 23] getobjprop 126 .......................... <the castLibNum of memref>
+  [ 25] setlocal 16 ............................. set castLibNum to the castLibNum of memref
+  [ 27] getlocal 8 .............................. <memref>
+  [ 29] pusharglist 1 ........................... <memref>
+  [ 31] extcall 124 ............................. <member memref>
+  [ 33] getobjprop 127 .......................... <the memberNum of member memref>
+  [ 35] pushint8 1 .............................. <1>
+  [ 37] add ..................................... <the memberNum of member memref + 1>
+  [ 38] getlocal 16 ............................. <castLibNum>
+  [ 40] pusharglist 2 ........................... <the memberNum of member memref + 1, castLibNum>
+  [ 42] extcall 124 ............................. <member (the memberNum of member memref + 1) of castLib castLibNum>
+  [ 44] setlocal 0 .............................. set memdefault to member (the memberNum of member memref + 1) of castLib castLibNum
+  [ 46] pushsymb 346 ............................ <#nextCM>
+  [ 49] pushsymb 15 ............................. <#comment>
+  [ 51] pushcons 0 .............................. <"Use Next Member:">
+  [ 53] pushsymb 16 ............................. <#format>
+  [ 55] pushsymb 72 ............................. <#boolean>
+  [ 57] pushsymb 18 ............................. <#default>
+  [ 59] pushint8 1 .............................. <1>
+  [ 61] pusharglist 6 ........................... <[#comment: "Use Next Member:", #format: #boolean, #default: 1]>
+  [ 63] pushproplist ............................ <[#comment: "Use Next Member:", #format: #boolean, #default: 1]>
+  [ 64] pushsymb 344 ............................ <#alternateImage>
+  [ 67] pushsymb 15 ............................. <#comment>
+  [ 69] pushcons 8 .............................. <"Rollover Cast Member:">
+  [ 71] pushsymb 16 ............................. <#format>
+  [ 73] pushsymb 129 ............................ <#graphic>
+  [ 75] pushsymb 18 ............................. <#default>
+  [ 77] getlocal 0 .............................. <memdefault>
+  [ 79] pusharglist 6 ........................... <[#comment: "Rollover Cast Member:", #format: #graphic, #default: memdefault]>
+  [ 81] pushproplist ............................ <[#comment: "Rollover Cast Member:", #format: #graphic, #default: memdefault]>
+  [ 82] pusharglist 4 ........................... <[#nextCM: [#comment: "Use Next Member:", #format: #boolean, #default: 1], #alternateImage: [#comment: "Rollover Cast Member:", #format: #graphic, #default: memdefault]]>
+  [ 84] pushproplist ............................ <[#nextCM: [#comment: "Use Next Member:", #format: #boolean, #default: 1], #alternateImage: [#comment: "Rollover Cast Member:", #format: #graphic, #default: memdefault]]>
+  [ 85] setlocal 24 ............................. set p_list to [#nextCM: [#comment: "Use Next Member:", #format: #boolean, #default: 1], #alternateImage: [#comment: "Rollover Cast Member:", #format: #graphic, #default: memdefault]]
+  [ 87] getlocal 24 ............................. <p_list>
+  [ 89] pusharglistnoret 1 ...................... <p_list>
+  [ 91] extcall 4 ............................... return p_list
+  [ 93] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 16 ............................. <"Change the sprite's cast member when the mouse rolls over the current sprite.">
+  [  2] pushcons 24 ............................. <RETURN>
+  [  4] joinstr ................................. <"Change the sprite's cast member when the mouse rolls over the current sprite." & RETURN>
+  [  5] pushcons 32 ............................. <"PARAMETERS:">
+  [  7] joinstr ................................. <"Change the sprite's cast member when the mouse rolls over the current sprite." & RETURN & "PARAMETERS:">
+  [  8] pushcons 40 ............................. <RETURN>
+  [ 10] joinstr ................................. <"Change the sprite's cast member when the mouse rolls over the current sprite." & RETURN & "PARAMETERS:" & RETURN>
+  [ 11] pushcons 48 ............................. <"\xA5 Use Next Member - Turn this option on to automatically display the next cast member in the cast when mouse rolls over the sprite.">
+  [ 13] joinstr ................................. <"Change the sprite's cast member when the mouse rolls over the current sprite." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Use Next Member - Turn this option on to automatically display the next cast member in the cast when mouse rolls over the sprite.">
+  [ 14] pushcons 56 ............................. <RETURN>
+  [ 16] joinstr ................................. <"Change the sprite's cast member when the mouse rolls over the current sprite." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Use Next Member - Turn this option on to automatically display the next cast member in the cast when mouse rolls over the sprite." & RETURN>
+  [ 17] pushcons 64 ............................. <"\xA5 Rollover Cast Member - Choose a specific cast member to appear when the mouse rolls over the sprite. This setting is ignored if Use Next Member is on.">
+  [ 19] joinstr ................................. <"Change the sprite's cast member when the mouse rolls over the current sprite." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Use Next Member - Turn this option on to automatically display the next cast member in the cast when mouse rolls over the sprite." & RETURN & "\xA5 Rollover Cast Member - Choose a specific cast member to appear when the mouse rolls over the sprite. This setting is ignored if Use Next Member is on.">
+  [ 20] pusharglistnoret 1 ...................... <"Change the sprite's cast member when the mouse rolls over the current sprite." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Use Next Member - Turn this option on to automatically display the next cast member in the cast when mouse rolls over the sprite." & RETURN & "\xA5 Rollover Cast Member - Choose a specific cast member to appear when the mouse rolls over the sprite. This setting is ignored if Use Next Member is on.">
+  [ 22] extcall 4 ............................... return "Change the sprite's cast member when the mouse rolls over the current sprite." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Use Next Member - Turn this option on to automatically display the next cast member in the cast when mouse rolls over the sprite." & RETURN & "\xA5 Rollover Cast Member - Choose a specific cast member to appear when the mouse rolls over the sprite. This setting is ignored if Use Next Member is on."
+  [ 24] ret
+end

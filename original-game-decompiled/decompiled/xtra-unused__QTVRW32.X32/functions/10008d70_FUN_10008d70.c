@@ -1,0 +1,24 @@
+
+/* ==== FUN_10008d70 @ 10008d70 ==== 
+ * signature: undefined4 __thiscall FUN_10008d70(void * this, undefined4 param_1, undefined4 param_2)
+ * body: 10008d70-10008dbc
+ */
+
+undefined4 __thiscall FUN_10008d70(void *this,undefined4 param_1,undefined4 param_2)
+
+{
+  BOOL BVar1;
+  
+  if ((((*(int *)((int)this + 4) != 0) && (*(int *)((int)this + 0xc) != 0)) &&
+      (*(int *)((int)this + 8) != 0)) && (*(HWND *)((int)this + 0xd4) != (HWND)0x0)) {
+    BVar1 = IsWindow(*(HWND *)((int)this + 0xd4));
+    if (BVar1 != 0) {
+      *(undefined4 *)((int)this + 0xa4) = param_1;
+      *(undefined4 *)((int)this + 0xa8) = param_2;
+      return 1;
+    }
+  }
+  return 0;
+}
+
+

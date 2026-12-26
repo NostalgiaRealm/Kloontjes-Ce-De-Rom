@@ -1,0 +1,149 @@
+property useframes, frameA, frameB, markA, markB, singleframe
+
+on beginSprite me
+  [  0] pushzero ................................ <0>
+  [  1] setprop 184 ............................. set singleframe to 0
+  [  3] getprop 185 ............................. <useframes>
+  [  5] pushsymb 185 ............................ <#useframes>
+  [  7] eq ...................................... <useframes = #useframes>
+  [  8] jmpifz [ 26] ............................ if useframes = #useframes then / else
+  [ 11] getprop 186 ............................. <frameB>
+  [ 13] getprop 187 ............................. <frameA>
+  [ 15] lteq .................................... <frameB <= frameA>
+  [ 16] jmpifz [ 23] ............................ if frameB <= frameA then
+  [ 19] pushint8 1 .............................. <1>
+  [ 21] setprop 184 ............................. set singleframe to 1
+  [ 23] jmp [ 54]
+  [ 26] getprop 188 ............................. <markA>
+  [ 28] pusharglist 1 ........................... <markA>
+  [ 30] extcall 25 .............................. <marker(markA)>
+  [ 32] setprop 187 ............................. set frameA to marker(markA)
+  [ 34] getprop 189 ............................. <markB>
+  [ 36] pusharglist 1 ........................... <markB>
+  [ 38] extcall 25 .............................. <marker(markB)>
+  [ 40] setprop 186 ............................. set frameB to marker(markB)
+  [ 42] getprop 186 ............................. <frameB>
+  [ 44] getprop 187 ............................. <frameA>
+  [ 46] lteq .................................... <frameB <= frameA>
+  [ 47] jmpifz [ 54] ............................ if frameB <= frameA then
+  [ 50] pushint8 1 .............................. <1>
+  [ 52] setprop 184 ............................. set singleframe to 1
+  [ 54] ret
+end
+
+on prepareFrame me
+  [  0] getprop 184 ............................. <singleframe>
+  [  2] jmpifz [ 26] ............................ if singleframe then / else
+  [  5] getprop 187 ............................. <frameA>
+  [  7] pusharglist 1 ........................... <frameA>
+  [  9] extcall 168 ............................. <frameReady(frameA)>
+  [ 11] not ..................................... <not frameReady(frameA)>
+  [ 12] jmpifz [ 23] ............................ if not frameReady(frameA) then
+  [ 15] pusharglist 0 ........................... <>
+  [ 17] thebuiltin 2 ............................ <the frame>
+  [ 19] pusharglistnoret 1 ...................... <the frame>
+  [ 21] extcall 3 ............................... go(the frame)
+  [ 23] jmp [ 46]
+  [ 26] getprop 187 ............................. <frameA>
+  [ 28] getprop 186 ............................. <frameB>
+  [ 30] pusharglist 2 ........................... <frameA, frameB>
+  [ 32] extcall 168 ............................. <frameReady(frameA, frameB)>
+  [ 34] not ..................................... <not frameReady(frameA, frameB)>
+  [ 35] jmpifz [ 46] ............................ if not frameReady(frameA, frameB) then
+  [ 38] pusharglist 0 ........................... <>
+  [ 40] thebuiltin 2 ............................ <the frame>
+  [ 42] pusharglistnoret 1 ...................... <the frame>
+  [ 44] extcall 3 ............................... go(the frame)
+  [ 46] ret
+end
+
+on getPropertyDescriptionList
+  [  0] pushsymb 185 ............................ <#useframes>
+  [  2] pushsymb 15 ............................. <#comment>
+  [  4] pushcons 0 .............................. <"Syntax:">
+  [  6] pushsymb 16 ............................. <#format>
+  [  8] pushsymb 19 ............................. <#symbol>
+  [ 10] pushsymb 20 ............................. <#range>
+  [ 12] pushsymb 185 ............................ <#useframes>
+  [ 14] pushsymb 190 ............................ <#UseMarkers>
+  [ 16] pusharglist 2 ........................... <[#useframes, #UseMarkers]>
+  [ 18] pushlist ................................ <[#useframes, #UseMarkers]>
+  [ 19] pushsymb 18 ............................. <#default>
+  [ 21] pushsymb 185 ............................ <#useframes>
+  [ 23] pusharglist 8 ........................... <[#comment: "Syntax:", #format: #symbol, #range: [#useframes, #UseMarkers], #default: #useframes]>
+  [ 25] pushproplist ............................ <[#comment: "Syntax:", #format: #symbol, #range: [#useframes, #UseMarkers], #default: #useframes]>
+  [ 26] pushsymb 187 ............................ <#frameA>
+  [ 28] pushsymb 15 ............................. <#comment>
+  [ 30] pushcons 8 .............................. <"Begin Frame:">
+  [ 32] pushsymb 16 ............................. <#format>
+  [ 34] pushsymb 17 ............................. <#integer>
+  [ 36] pushsymb 18 ............................. <#default>
+  [ 38] pushint8 1 .............................. <1>
+  [ 40] pusharglist 6 ........................... <[#comment: "Begin Frame:", #format: #integer, #default: 1]>
+  [ 42] pushproplist ............................ <[#comment: "Begin Frame:", #format: #integer, #default: 1]>
+  [ 43] pushsymb 186 ............................ <#frameB>
+  [ 45] pushsymb 15 ............................. <#comment>
+  [ 47] pushcons 16 ............................. <"End Frame:">
+  [ 49] pushsymb 16 ............................. <#format>
+  [ 51] pushsymb 17 ............................. <#integer>
+  [ 53] pushsymb 18 ............................. <#default>
+  [ 55] pushint8 1 .............................. <1>
+  [ 57] pusharglist 6 ........................... <[#comment: "End Frame:", #format: #integer, #default: 1]>
+  [ 59] pushproplist ............................ <[#comment: "End Frame:", #format: #integer, #default: 1]>
+  [ 60] pushsymb 188 ............................ <#markA>
+  [ 62] pushsymb 15 ............................. <#comment>
+  [ 64] pushcons 24 ............................. <"Begin Marker:">
+  [ 66] pushsymb 16 ............................. <#format>
+  [ 68] pushsymb 25 ............................. <#marker>
+  [ 70] pushsymb 18 ............................. <#default>
+  [ 72] pushint8 1 .............................. <1>
+  [ 74] pusharglist 6 ........................... <[#comment: "Begin Marker:", #format: #marker, #default: 1]>
+  [ 76] pushproplist ............................ <[#comment: "Begin Marker:", #format: #marker, #default: 1]>
+  [ 77] pushsymb 189 ............................ <#markB>
+  [ 79] pushsymb 15 ............................. <#comment>
+  [ 81] pushcons 32 ............................. <"End Marker:">
+  [ 83] pushsymb 16 ............................. <#format>
+  [ 85] pushsymb 25 ............................. <#marker>
+  [ 87] pushsymb 18 ............................. <#default>
+  [ 89] pushint8 1 .............................. <1>
+  [ 91] pusharglist 6 ........................... <[#comment: "End Marker:", #format: #marker, #default: 1]>
+  [ 93] pushproplist ............................ <[#comment: "End Marker:", #format: #marker, #default: 1]>
+  [ 94] pusharglist 10 .......................... <[#useframes: [#comment: "Syntax:", #format: #symbol, #range: [#useframes, #UseMarkers], #default: #useframes], #frameA: [#comment: "Begin Frame:", #format: #integer, #default: 1], #frameB: [#comment: "End Frame:", #format: #integer, #default: 1], #markA: [#comment: "Begin Marker:", #format: #marker, #default: 1], #markB: [#comment: "End Marker:", #format: #marker, #default: 1]]>
+  [ 96] pushproplist ............................ <[#useframes: [#comment: "Syntax:", #format: #symbol, #range: [#useframes, #UseMarkers], #default: #useframes], #frameA: [#comment: "Begin Frame:", #format: #integer, #default: 1], #frameB: [#comment: "End Frame:", #format: #integer, #default: 1], #markA: [#comment: "Begin Marker:", #format: #marker, #default: 1], #markB: [#comment: "End Marker:", #format: #marker, #default: 1]]>
+  [ 97] setlocal 0 .............................. set p_list to [#useframes: [#comment: "Syntax:", #format: #symbol, #range: [#useframes, #UseMarkers], #default: #useframes], #frameA: [#comment: "Begin Frame:", #format: #integer, #default: 1], #frameB: [#comment: "End Frame:", #format: #integer, #default: 1], #markA: [#comment: "Begin Marker:", #format: #marker, #default: 1], #markB: [#comment: "End Marker:", #format: #marker, #default: 1]]
+  [ 99] getlocal 0 .............................. <p_list>
+  [101] pusharglistnoret 1 ...................... <p_list>
+  [103] extcall 4 ............................... return p_list
+  [105] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 40 ............................. <"Loops on the current frame until media in the specified frame range is loaded.  Define a range with frame numbers or marker names.">
+  [  2] pushcons 48 ............................. <RETURN>
+  [  4] joinstr ................................. <"Loops on the current frame until media in the specified frame range is loaded.  Define a range with frame numbers or marker names." & RETURN>
+  [  5] pushcons 56 ............................. <"PARAMETERS:">
+  [  7] joinstr ................................. <"Loops on the current frame until media in the specified frame range is loaded.  Define a range with frame numbers or marker names." & RETURN & "PARAMETERS:">
+  [  8] pushcons 64 ............................. <RETURN>
+  [ 10] joinstr ................................. <"Loops on the current frame until media in the specified frame range is loaded.  Define a range with frame numbers or marker names." & RETURN & "PARAMETERS:" & RETURN>
+  [ 11] pushcons 72 ............................. <"\xA5 Syntax - Choose UseFrames or UseMarkers.">
+  [ 13] joinstr ................................. <"Loops on the current frame until media in the specified frame range is loaded.  Define a range with frame numbers or marker names." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Syntax - Choose UseFrames or UseMarkers.">
+  [ 14] pushcons 80 ............................. <RETURN>
+  [ 16] joinstr ................................. <"Loops on the current frame until media in the specified frame range is loaded.  Define a range with frame numbers or marker names." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Syntax - Choose UseFrames or UseMarkers." & RETURN>
+  [ 17] pushcons 88 ............................. <"\xA5 Begin Frame - Enter the number of the first frame in the range.">
+  [ 19] joinstr ................................. <"Loops on the current frame until media in the specified frame range is loaded.  Define a range with frame numbers or marker names." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Syntax - Choose UseFrames or UseMarkers." & RETURN & "\xA5 Begin Frame - Enter the number of the first frame in the range.">
+  [ 20] pushcons 96 ............................. <RETURN>
+  [ 22] joinstr ................................. <"Loops on the current frame until media in the specified frame range is loaded.  Define a range with frame numbers or marker names." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Syntax - Choose UseFrames or UseMarkers." & RETURN & "\xA5 Begin Frame - Enter the number of the first frame in the range." & RETURN>
+  [ 23] pushcons 104 ............................ <"\xA5 End Frame - Enter the number of the last frame in the range.">
+  [ 25] joinstr ................................. <"Loops on the current frame until media in the specified frame range is loaded.  Define a range with frame numbers or marker names." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Syntax - Choose UseFrames or UseMarkers." & RETURN & "\xA5 Begin Frame - Enter the number of the first frame in the range." & RETURN & "\xA5 End Frame - Enter the number of the last frame in the range.">
+  [ 26] pushcons 112 ............................ <RETURN>
+  [ 28] joinstr ................................. <"Loops on the current frame until media in the specified frame range is loaded.  Define a range with frame numbers or marker names." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Syntax - Choose UseFrames or UseMarkers." & RETURN & "\xA5 Begin Frame - Enter the number of the first frame in the range." & RETURN & "\xA5 End Frame - Enter the number of the last frame in the range." & RETURN>
+  [ 29] pushcons 120 ............................ <"\xA5 Begin Marker - Choose the first marker in the range.">
+  [ 31] joinstr ................................. <"Loops on the current frame until media in the specified frame range is loaded.  Define a range with frame numbers or marker names." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Syntax - Choose UseFrames or UseMarkers." & RETURN & "\xA5 Begin Frame - Enter the number of the first frame in the range." & RETURN & "\xA5 End Frame - Enter the number of the last frame in the range." & RETURN & "\xA5 Begin Marker - Choose the first marker in the range.">
+  [ 32] pushcons 128 ............................ <RETURN>
+  [ 34] joinstr ................................. <"Loops on the current frame until media in the specified frame range is loaded.  Define a range with frame numbers or marker names." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Syntax - Choose UseFrames or UseMarkers." & RETURN & "\xA5 Begin Frame - Enter the number of the first frame in the range." & RETURN & "\xA5 End Frame - Enter the number of the last frame in the range." & RETURN & "\xA5 Begin Marker - Choose the first marker in the range." & RETURN>
+  [ 35] pushcons 136 ............................ <"\xA5 End Marker - Choose the last marker in the range.">
+  [ 37] joinstr ................................. <"Loops on the current frame until media in the specified frame range is loaded.  Define a range with frame numbers or marker names." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Syntax - Choose UseFrames or UseMarkers." & RETURN & "\xA5 Begin Frame - Enter the number of the first frame in the range." & RETURN & "\xA5 End Frame - Enter the number of the last frame in the range." & RETURN & "\xA5 Begin Marker - Choose the first marker in the range." & RETURN & "\xA5 End Marker - Choose the last marker in the range.">
+  [ 38] pusharglistnoret 1 ...................... <"Loops on the current frame until media in the specified frame range is loaded.  Define a range with frame numbers or marker names." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Syntax - Choose UseFrames or UseMarkers." & RETURN & "\xA5 Begin Frame - Enter the number of the first frame in the range." & RETURN & "\xA5 End Frame - Enter the number of the last frame in the range." & RETURN & "\xA5 Begin Marker - Choose the first marker in the range." & RETURN & "\xA5 End Marker - Choose the last marker in the range.">
+  [ 40] extcall 4 ............................... return "Loops on the current frame until media in the specified frame range is loaded.  Define a range with frame numbers or marker names." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Syntax - Choose UseFrames or UseMarkers." & RETURN & "\xA5 Begin Frame - Enter the number of the first frame in the range." & RETURN & "\xA5 End Frame - Enter the number of the last frame in the range." & RETURN & "\xA5 Begin Marker - Choose the first marker in the range." & RETURN & "\xA5 End Marker - Choose the last marker in the range."
+  [ 42] ret
+end

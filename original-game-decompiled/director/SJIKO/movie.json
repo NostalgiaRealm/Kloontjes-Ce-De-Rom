@@ -1,0 +1,77 @@
+{
+ "movie": "SJIKO",
+ "file": "SJIKO.DIR",
+ "codec": "MV93",
+ "config": {
+  "length": 84,
+  "fileVersion": 1223,
+  "stage": {
+   "top": 0,
+   "left": 0,
+   "bottom": 480,
+   "right": 640,
+   "width": 640,
+   "height": 480
+  },
+  "minMember": 1,
+  "maxMember": 87,
+  "stageColor": 0,
+  "bitDepth": 16,
+  "directorVersion": 1223,
+  "frameRate": 15,
+  "platform": 2,
+  "protection": 5193,
+  "checksum": 2590519010
+ },
+ "castLists": [
+  {
+   "name": "Internal",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "KLKOS",
+   "filePath": "E:\\KLOONTJE\\KLKOS.cst",
+   "preload": 0
+  }
+ ],
+ "xtraStrings": [
+  "MIX32.X32",
+  "Sound Import Export.x32"
+ ],
+ "chunkCounts": {
+  "BITD": 35,
+  "CAS*": 1,
+  "CASt": 87,
+  "Cinf": 1,
+  "DRCF": 1,
+  "FXmp": 1,
+  "Fmap": 1,
+  "KEY*": 1,
+  "Lctx": 1,
+  "Lnam": 1,
+  "Lscr": 3,
+  "MCsL": 1,
+  "RIFX": 1,
+  "RTE0": 43,
+  "RTE1": 43,
+  "RTE2": 43,
+  "SCRF": 1,
+  "SCVW": 1,
+  "Sord": 1,
+  "THUM": 16,
+  "VWFI": 1,
+  "VWLB": 1,
+  "VWSC": 1,
+  "XTRl": 1,
+  "ccl ": 1,
+  "imap": 1,
+  "mmap": 1,
+  "snd ": 5,
+  "sndH": 5,
+  "sndS": 5
+ },
+ "members": 87,
+ "scripts": 3,
+ "handlers": 3
+}

@@ -1,0 +1,340 @@
+address,length,type,value,referenced_from_functions
+1001080a,13,TerminatedCString,ScripCol.x32,100107bc
+10010817,16,TerminatedCString,DllCanUnloadNow,100107ec
+10010827,16,TerminatedCString,DllGetClassForm,100107f0
+10010837,16,TerminatedCString,DllGetClassInfo,100107f4
+10010847,18,TerminatedCString,DllGetClassObject,100107f8
+10010859,16,TerminatedCString,DllGetInterface,100107fc
+10011a3c,12,string,MOA_DEBUG,10001280
+10011a92,1150,string," 1997 g/matter, inc.
+-- Programmer: Glenn M. Picher, Dirigo Multimedia
+--
+new object me
+-- Note: all handlers are global-level or xtra-level, so there's no reason to
+-- create a new object.
+--
+* scolUseThisMovie
+* scolUseCastLib any castLibNameOrNumber
+* scolUseMember any memberNameOrNumber
+* scolGetScriptStylesAtCharPos integer charPosition
+* scolSetScriptStyles any stylesList
+* scolCommitChanges
+* scolReleaseMember
+* scolReleaseCastLib
+* scolReleaseMovie
+--
+-- Next two methods are for use when the stage is 8-bit or less.
+-- You must have already used scolUseThisMovie() to specify which
+-- movie this applies to. Use 'tell' to specify another window's movie.
+* scolMovieIndexColorToRGB integer paletteIndex
+* scolMovieRGBToIndexColor any rgbList
+--
+-- Next two methods can be used regardless of the stage depth. Supply
+-- a palette member (not a built-in palette). Unrelated to scolUseMember;
+-- no need to use any release methods afterwards.
+* scolPaletteIndexColorToRGB any memberReference, integer paletteIndex
+* scolPaletteRGBToIndexColor any memberReference, any rgbList
+--
++ register object xtraReference, string registrationString
+",
+10012004,9,string,msgTable,10001a40
+10012014,37,string,Error: StScrpSetStyle(): cFrom > cTo,10001ad0
+10012040,49,string,Error: SplitScrpSTElement(): xtraSetHandleSize(),10001e00
+1001207c,54,string,Error: SplitScrpSTElement(): cOffset <= scrpStartChar,10001e00
+100120bc,52,string,Error: SplitScrpSTElement(): nRecord >= scrpNStyles,10001e00
+100120fc,51,string,Error: CombineScrpSTElement(): xtraSetHandleSize(),10001f00
+1001213c,58,string,Error: CombineScrpSTElement(): nRecord >= scrpNStyles - 1,10001f00
+10012194,6,string,plain,100023b0
+1001219c,14,string,characterRuns,100023b0
+100121bc,6,string,color,100023b0
+100121c4,7,string,extend,100023b0
+100121cc,9,string,condense,100023b0
+100121d8,7,string,shadow,100023b0
+100121e0,8,string,outline,100023b0
+100121ec,10,string,underline,100023b0
+100121f8,7,string,italic,100023b0
+10012208,7,string,styles,100023b0
+10012210,11,string,winPalette,100023b0
+10012220,8,string,palette,100023b0
+10012234,12,string,moaTEStyles,100023b0
+10012244,13,string,scriptStyles,100023b0
+10012254,22,string,Error: not registered,100034f0
+10012270,36,string,Error: incorrect registration value,100036a0
+100122a0,24,string,scol2452-7223-3431-3492,100036a0
+100122bc,44,string,Error: couldn't convert registration string,100036a0
+100122f0,43,string,Error: could not preserve the active movie,10003800
+10012324,38,string,Error: could not locate any such cast,10003900
+10012354,54,string,Error: castLibNameOrNumber not a string or an integer,10003900
+10012394,36,string,Error: no active movie has been set,10003900
+100123c0,48,string,OK: but there was no preserved movie to release,10003af0
+100123fc,33,string,OK: released the preserved movie,10003af0
+10012424,50,string,OK: but there was no preserved castLib to release,10003bd0
+10012460,35,string,OK: released the preserved castLib,10003bd0
+1001248c,49,string,OK: but there was no preserved member to release,10003c90
+100124c8,34,string,OK: released the preserved member,10003c90
+100124f0,124,string,Error: unknown error getting media label 'scriptStyles' for this member (only supported by Director 6 & later script texts),10003db0;100060e0
+10012584,96,string,Error: media label 'scriptStyles' not found (only supported by Director 6 & later script texts),10003db0;100060e0
+100125f8,123,string,Error: media data nonexistent for label 'scriptStyles' for this member (only supported by Director 6 & later script texts),10003db0;100060e0
+1001268c,119,string,Error: media data invalid for label 'scriptStyles' for this member (only supported by Director 6 & later script texts),10003db0;100060e0
+1001271c,90,string,Error: media of this member is in use (only supported by Director 6 & later script texts),10003db0;100060e0
+10012788,141,string,Error: media format 'moaTEStyles' for label 'scriptStyles' not supported for this member (only supported by Director 6 & later script texts),10003db0;100060e0
+10012834,116,string,Error: media label 'scriptStyles' not supported for this member (only supported by Director 6 & later script texts),10003db0;100060e0
+100128c0,35,string,Error: couldn't prepare media info,10003db0
+100128ec,39,string,Error: couldn't locate any such member,10003db0
+1001291c,36,string,Error: couldn't convert member name,10003db0
+10012948,37,string,Error: couldn't get member from name,10003db0
+10012974,28,string,Error: no preserved castLib,10003db0;100041b0;10004f50;100060e0
+10012998,33,string,Error: no preserved active movie,10003db0;100041b0;10004f50;100060e0
+100129c0,35,string,Error: couldn't set #size property,100041b0
+100129ec,55,string,Error: couldn't set new size integer for property list,100041b0
+10012a30,35,string,Error: couldn't set #face property,100041b0
+10012a5c,54,string,Error: couldn't set new face string for property list,100041b0
+10012a9c,42,string,Error: couldn't get font name from number,100041b0
+10012ad0,36,string,Error: couldn't set #color property,100041b0
+10012afc,33,string,Error: couldn't set red property,100041b0
+10012b24,52,string,Error: couldn't set new red integer for #color list,100041b0
+10012b64,38,string,Error: couldn't create new color list,100041b0
+10012b94,37,string,Error: couldn't set #styles property,100041b0
+10012bc0,35,string,Error: couldn't set plain property,100041b0
+10012bec,36,string,Error: couldn't set extend property,100041b0
+10012c18,38,string,Error: couldn't set condense property,100041b0
+10012c48,36,string,Error: couldn't set shadow property,100041b0
+10012c74,37,string,Error: couldn't set outline property,100041b0
+10012ca0,39,string,Error: couldn't set underline property,100041b0
+10012cd0,36,string,Error: couldn't set italic property,100041b0
+10012cfc,34,string,Error: couldn't set bold property,100041b0
+10012d24,39,string,Error: couldn't create new styles list,100041b0
+10012d54,41,string,Error: couldn't create new property list,100041b0
+10012d88,37,string,Error: zero or negative charPosition,100041b0
+10012db4,38,string,Error: no preserved styles for member,100041b0;10004f50;100060e0
+10012de4,27,string,Error: no preserved member,100041b0;10004f50;100060e0
+10012e04,75,string,Error: argument 1 #characterRuns element start position after end position,10004f50
+10012e60,64,string,Error: argument 1 #characterRuns element end position value < 1,10004f50
+10012eac,66,string,Error: argument 1 #characterRuns element start position value < 1,10004f50
+10012efc,77,string,Error: error converting argument 1 #characterRuns element end position value,10004f50
+10012f58,75,string,Error: argument 1 #characterRuns element end position value not an integer,10004f50
+10012fb4,82,string,Error: trouble checking argument 1 #characterRuns element end position value type,10004f50
+10013018,76,string,Error: trouble getting argument 1 #characterRuns element end position value,10004f50
+10013074,79,string,Error: error converting argument 1 #characterRuns element start position value,10004f50
+100130d4,77,string,Error: argument 1 #characterRuns element start position value not an integer,10004f50
+10013130,84,string,Error: trouble checking argument 1 #characterRuns element start position value type,10004f50
+10013194,78,string,Error: trouble getting argument 1 #characterRuns element start position value,10004f50
+100131f4,64,string,Error: argument 1 #characterRuns element sublist count is not 2,10004f50
+10013240,72,string,Error: argument 1 #characterRuns element value not a 2-item linear list,10004f50
+10013298,69,string,Error: trouble checking argument 1 #characterRuns element value type,10004f50
+100132ec,63,string,Error: trouble getting argument 1 #characterRuns element value,10004f50
+10013338,47,string,Error: argument 1 #characterRuns list is empty,10004f50
+10013370,70,string,Error: argument 1 #characterRuns not a linear list of 2-integer lists,10004f50
+100133c4,54,string,Error: can't identify argument 1 #characterRuns value,10004f50
+10013404,34,string,Error: no #characterRuns provided,10004f50
+1001342c,62,string,Error: no supported properties provided to apply to text runs,10004f50
+10013478,50,string,Error: error getting integer for argument 1 #size,10004f50
+100134b4,39,string,Error: argument 1 #size not an integer,10004f50
+100134e4,45,string,Error: can't identify argument 1 #size value,10004f50
+1001351c,49,string,Error: error getting string for argument 1 #face,10004f50
+10013558,37,string,Error: argument 1 #face not a string,10004f50
+10013584,45,string,Error: can't identify argument 1 #face value,10004f50
+100135bc,52,string,Error: argument 1 #color components must be 0-65535,10004f50
+100135fc,68,string,Error: trouble converting argument 1 #color component to an integer,10004f50
+10013650,50,string,Error: argument 1 #color component not an integer,10004f50
+1001368c,63,string,Error: trouble identifying type of argument 1 #color component,10004f50
+100136d8,51,string,Error: trouble getting argument 1 #color component,10004f50
+10013718,45,string,"Error: argument 1 #color not an [r,g,b] list",10004f50
+10013750,55,string,Error: argument 1 #color not a linear list of integers,10004f50
+10013794,46,string,Error: can't identify argument 1 #color value,10004f50
+100137cc,53,string,Error: unsupported argument 1 #styles element symbol,10004f50
+1001380c,60,string,Error: trouble converting argument 1 #styles element symbol,10004f50
+10013854,53,string,Error: argument 1 #styles element value not a symbol,10004f50
+10013894,62,string,Error: trouble checking argument 1 #styles element value type,10004f50
+100138e0,56,string,Error: trouble getting argument 1 #styles element value,10004f50
+10013924,55,string,Error: argument 1 #styles not a linear list of symbols,10004f50
+10013968,47,string,Error: can't identify argument 1 #styles value,10004f50
+100139a0,38,string,Error: argument 1 not a property list,10004f50
+100139d0,38,string,Error: can't identify argument 1 type,10004f50;10006490;100077a0
+10013a00,42,string,Error: couldn't prepare media info to set,100060e0
+10013a34,39,string,Error: trouble converting rgb to index,10006490
+10013a64,28,string,Error: blue must be 0-65535,10006490;100077a0
+10013a88,47,string,Error: trouble converting blue integer element,10006490;100077a0
+10013ac0,37,string,Error: trouble fetching blue element,10006490;100077a0
+10013aec,29,string,Error: green must be 0-65535,10006490;100077a0
+10013b10,48,string,Error: trouble converting green integer element,10006490;100077a0
+10013b4c,38,string,Error: trouble fetching green element,10006490;100077a0
+10013b7c,27,string,Error: red must be 0-65535,10006490;100077a0
+10013b9c,46,string,Error: trouble converting red integer element,10006490;100077a0
+10013bd4,36,string,Error: trouble fetching red element,10006490;100077a0
+10013c00,44,string,"Error: not a 3-element [r,g,b] integer list",10006490;100077a0
+10013c34,38,string,"Error: argument 1 not an [r,g,b] list",10006490;100077a0
+10013c64,71,string,Error: the preserved movie is not using a palette (the colorDepth > 8),10006490
+10013cbc,41,string,Error: can't identify stage window depth,10006490
+10013cf0,35,string,Error: can't identify stage window,10006490;10006a70
+10013d1c,64,string,Error: no preserved active movie (needed to verify color depth),10006490;10006a70
+10013d68,41,string,Error: trouble adding blue value to list,10006a70;10006fe0
+10013d9c,37,string,Error: trouble converting blue value,10006a70;10006fe0
+10013dc8,42,string,Error: trouble adding green value to list,10006a70;10006fe0
+10013dfc,38,string,Error: trouble converting green value,10006a70;10006fe0
+10013e2c,40,string,Error: trouble adding red value to list,10006a70;10006fe0
+10013e5c,36,string,Error: trouble converting red value,10006a70;10006fe0
+10013e88,29,string,Error: trouble creating list,10006a70;10006fe0
+10013eac,39,string,Error: trouble converting index to RGB,10006a70
+10013edc,78,string,"Error: index must be 0-1 (1-bit), 0-3 (2-bit), 0-15 (4-bit), or 0-255 (8-bit)",10006a70
+10013f3c,51,string,Error: trouble converting argument 1 to an integer,10006a70
+10013f7c,40,string,Error: the stage is not using a palette,10006a70
+10013fac,45,string,Error: can't identify the stage's colorDepth,10006a70
+10013fe4,92,string,Error: trouble converting index to RGB (index color out of range? 0-255 for 8-bit palettes),10006fe0;100077a0
+10014054,84,string,"Error: trouble getting palette media (use a custom palette, not a built-in palette)",10006fe0;100077a0
+100140b8,43,string,Error: couldn't prepare palette media info,10006fe0;100077a0
+100140ec,37,string,Error: this is not a #palette member,10006fe0;100077a0
+10014118,47,string,Error: could not convert the member type value,10006fe0;100077a0
+10014150,42,string,Error: could not identify the member type,10006fe0;100077a0
+10014184,37,string,Error: could not identify the member,10006fe0;100077a0
+100141b0,38,string,Error: could not identify the castLib,10006fe0;100077a0
+100141e0,43,string,Error: could not identify the active movie,10006fe0;100077a0
+10014214,51,string,Error: trouble converting argument 2 to an integer,10006fe0
+10014254,49,string,Error: argument 1 is not a cast member reference,10006fe0;100077a0
+100142a8,6,string,IsTNT,100082a0
+100142b0,13,string,kernel32.dll,100082a0
+10014858,16,string,runtime error ,
+1001486c,16,string,"TLOSS error
+",
+1001487c,16,string,"SING error
+",
+1001488c,16,string,"DOMAIN error
+",
+1001489c,56,string,"R6027
+- not enough space for lowio initialization
+",
+100148d4,56,string,"R6026
+- not enough space for stdio initialization
+",
+1001490c,40,string,"R6025
+- pure virtual function call
+",
+10014934,56,string,"R6024
+- not enough space for _onexit/atexit table
+",
+1001496c,44,string,"R6019
+- unable to open console device
+",
+10014998,36,string,"R6018
+- unexpected heap error
+",
+100149bc,48,string,"R6017
+- unexpected multithread lock error
+",
+100149ec,44,string,"R6016
+- not enough space for thread data
+",
+10014a18,36,string,"
+abnormal program termination
+",
+10014a3c,44,string,"R6009
+- not enough space for environment
+",10009cf0;10009ee0;10014ad4
+10014a68,44,string,"R6008
+- not enough space for arguments
+",10009ee0;10014acc
+10014a94,40,string,"R6002
+- floating point not loaded
+",
+10014b4c,37,string,Microsoft Visual C++ Runtime Library,10009cf0;1000a981
+10014b78,28,string,"Runtime Error!
+
+Program: ",10009cf0
+10014b98,24,string,<program name unknown>,10009cf0;1000a981
+10014ed4,19,string,GetLastActivePopup,1000a5d0
+10014ee8,16,string,GetActiveWindow,1000a5d0
+10014ef8,12,string,MessageBoxA,1000a5d0
+10014f04,11,string,user32.dll,1000a5d0
+10014f14,12,string,new_p == 0,1000a6b0
+10014f20,12,string,handler.cpp,1000a6b0
+10014f30,40,string,"Assertion failed: %s, file %s, line %d
+",1000a981
+10014f64,64,string,(Press Retry to debug the application - JIT must be enabled),1000a981
+10014fa4,112,string,"For information on how your program can cause an assertion
+failure, see the Visual C++ documentation on asserts",1000a981
+10015014,16,string,Expression: ,1000a981
+10015024,8,string,Line: ,1000a981
+1001502c,8,string,File: ,1000a981
+10015034,12,string,Program: ,1000a981
+10015040,20,string,Assertion failed!,1000a981
+100151da,12,unicode,null),1000c21a
+100151e9,6,string,null),1000c21a
+1001734a,12,TerminatedCString,MessageBoxA,
+10017358,16,TerminatedCString,GetActiveWindow,
+1001736a,11,TerminatedCString,wvsprintfA,
+10017376,11,TerminatedCString,USER32.dll,
+10017384,13,TerminatedCString,DeleteObject,
+10017394,18,TerminatedCString,GetPaletteEntries,
+100173a6,10,TerminatedCString,GDI32.dll,
+100173b2,16,TerminatedCString,GetCommandLineA,
+100173c4,15,TerminatedCString,GetProcAddress,
+100173d6,17,TerminatedCString,GetModuleHandleA,
+100173ea,11,TerminatedCString,GetVersion,
+100173f8,26,TerminatedCString,InitializeCriticalSection,
+10017414,22,TerminatedCString,DeleteCriticalSection,
+1001742c,21,TerminatedCString,EnterCriticalSection,
+10017444,21,TerminatedCString,LeaveCriticalSection,
+1001745c,12,TerminatedCString,ExitProcess,
+1001746a,14,TerminatedCString,FatalAppExitA,
+1001747a,20,TerminatedCString,MultiByteToWideChar,
+10017490,13,TerminatedCString,LCMapStringA,
+100174a0,20,TerminatedCString,WideCharToMultiByte,
+100174b6,13,TerminatedCString,LCMapStringW,
+100174c6,19,TerminatedCString,GetCurrentThreadId,
+100174dc,12,TerminatedCString,TlsSetValue,
+100174ea,9,TerminatedCString,TlsAlloc,
+100174f6,8,TerminatedCString,TlsFree,
+10017500,13,TerminatedCString,SetLastError,
+10017510,12,TerminatedCString,TlsGetValue,
+1001751e,13,TerminatedCString,GetLastError,
+1001752e,17,TerminatedCString,GetCurrentThread,
+10017542,11,TerminatedCString,HeapCreate,
+10017550,12,TerminatedCString,HeapDestroy,
+1001755e,15,TerminatedCString,SetHandleCount,
+10017570,12,TerminatedCString,GetFileType,
+1001757e,13,TerminatedCString,GetStdHandle,
+1001758e,16,TerminatedCString,GetStartupInfoA,
+100175a0,19,TerminatedCString,GetModuleFileNameA,
+100175b6,10,TerminatedCString,GetCPInfo,
+100175c2,7,TerminatedCString,GetACP,
+100175cc,9,TerminatedCString,GetOEMCP,
+100175d8,24,TerminatedCString,FreeEnvironmentStringsA,
+100175f2,22,TerminatedCString,GetEnvironmentStrings,
+1001760a,24,TerminatedCString,FreeEnvironmentStringsW,
+10017624,23,TerminatedCString,GetEnvironmentStringsW,
+1001763e,10,TerminatedCString,WriteFile,
+1001764a,9,TerminatedCString,HeapFree,
+10017656,10,TerminatedCString,HeapAlloc,
+10017662,15,TerminatedCString,GetStringTypeA,
+10017674,15,TerminatedCString,GetStringTypeW,
+10017686,25,TerminatedCString,UnhandledExceptionFilter,
+100176a2,13,TerminatedCString,LoadLibraryA,
+100176b2,17,TerminatedCString,FlushFileBuffers,
+100176c6,22,TerminatedCString,SetConsoleCtrlHandler,
+100176de,12,TerminatedCString,CloseHandle,
+100176ec,13,TerminatedCString,SetStdHandle,
+100176fc,15,TerminatedCString,SetFilePointer,
+1001770c,13,TerminatedCString,KERNEL32.dll,
+1001771c,23,TerminatedCString,GetNearestPaletteIndex,
+100181d2,30,TerminatedUnicode,StringFileInfo,
+100181f6,18,TerminatedUnicode,040904b0,
+1001820e,18,TerminatedUnicode,Comments,
+10018220,218,TerminatedUnicode,"Release v1.01, 2/18/1997.  For use with Macromedia Director 6 and later, 32-bit authoring environment only. ",
+10018302,24,TerminatedUnicode,CompanyName,
+1001831c,126,TerminatedUnicode,"g/matter, inc. Developed by Glenn M. Picher, Dirigo Multimedia",
+100183a2,32,TerminatedUnicode,FileDescription,
+100183c4,132,TerminatedUnicode,"ScriptColor Xtra, used to set script styles and colors from Lingo",
+1001844e,24,TerminatedUnicode,FileVersion,
+10018468,24,TerminatedUnicode,"1, 0, 1, 15",
+10018486,26,TerminatedUnicode,InternalName,
+100184a0,18,TerminatedUnicode,ScripCol,
+100184ba,30,TerminatedUnicode,LegalCopyright,
+100184d8,64,TerminatedUnicode,"Copyright © 1997 g/matter, inc.",
+1001851e,34,TerminatedUnicode,OriginalFilename,
+10018540,26,TerminatedUnicode,ScripCol.x32,
+10018562,24,TerminatedUnicode,ProductName,
+1001857c,44,TerminatedUnicode,g/matter ScriptOMatic,
+100185ae,30,TerminatedUnicode,ProductVersion,
+100185cc,24,TerminatedUnicode,"1, 0, 1, 15",
+100185ea,24,TerminatedUnicode,VarFileInfo,
+1001860a,24,TerminatedUnicode,Translation,

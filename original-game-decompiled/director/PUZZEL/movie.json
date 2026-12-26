@@ -1,0 +1,83 @@
+{
+ "movie": "PUZZEL",
+ "file": "Puzzel.dir",
+ "codec": "MV93",
+ "config": {
+  "length": 84,
+  "fileVersion": 1223,
+  "stage": {
+   "top": 0,
+   "left": 0,
+   "bottom": 480,
+   "right": 640,
+   "width": 640,
+   "height": 480
+  },
+  "minMember": 1,
+  "maxMember": 62,
+  "stageColor": 33,
+  "bitDepth": 16,
+  "directorVersion": 1223,
+  "frameRate": 15,
+  "platform": 2,
+  "protection": 17379,
+  "checksum": 4201351570
+ },
+ "castLists": [
+  {
+   "name": "Internal",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "Untitled-3",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "KLKOS",
+   "filePath": "E:\\KLOONTJE\\KLKOS.cst",
+   "preload": 0
+  }
+ ],
+ "xtraStrings": [
+  "MIX32.X32",
+  "Sound Import Export.x32"
+ ],
+ "chunkCounts": {
+  "BITD": 124,
+  "CAS*": 2,
+  "CASt": 163,
+  "Cinf": 2,
+  "DRCF": 1,
+  "FXmp": 1,
+  "Fmap": 1,
+  "KEY*": 1,
+  "Lctx": 1,
+  "Lnam": 1,
+  "Lscr": 26,
+  "MCsL": 1,
+  "RIFX": 1,
+  "RTE0": 4,
+  "RTE1": 4,
+  "RTE2": 4,
+  "SCRF": 1,
+  "SCVW": 1,
+  "STXT": 8,
+  "Sord": 1,
+  "THUM": 102,
+  "VWFI": 1,
+  "VWLB": 1,
+  "VWSC": 1,
+  "XTRl": 1,
+  "ccl ": 1,
+  "imap": 1,
+  "mmap": 1,
+  "snd ": 5,
+  "sndH": 5,
+  "sndS": 5
+ },
+ "members": 163,
+ "scripts": 26,
+ "handlers": 34
+}

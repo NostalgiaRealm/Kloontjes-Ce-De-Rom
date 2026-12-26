@@ -1,0 +1,17 @@
+
+/* ==== FUN_1000ceb7 @ 1000ceb7 ==== 
+ * signature: undefined FUN_1000ceb7(void)
+ * body: 1000ceb7-1000ceb7
+ */
+
+void FUN_1000ceb7(void)
+
+{
+  code *pcVar1;
+  
+  pcVar1 = (code *)swi(3);
+  (*pcVar1)();
+  return;
+}
+
+

@@ -1,0 +1,572 @@
+address,length,type,value,referenced_from_functions
+10020520,15,string,TIFFClientOpen,10006450
+10020530,24,string,TIFFAdvanceDirectory,
+10020548,20,string,TIFFUnlinkDirectory,
+10020560,20,string,TIFFReadRawStrip,
+10020578,14,string,TIFFFillStrip,100082b0
+10020588,16,string,TIFFReadRawTile,
+10020598,13,string,TIFFFillTile,10008680
+100205a8,20,string,TIFFReadBufferSetup,100087e0
+100205c0,18,string,TIFFWriteScanline,10008ff0
+100205d8,24,string,TIFFWriteEncodedStrip,
+100205f0,20,string,TIFFWriteRawStrip,
+10020608,24,string,TIFFWriteEncodedTile,
+10020620,20,string,TIFFWriteRawTile,
+10020638,21,string,TIFFWriteBufferSetup,10009470
+10020650,18,string,TIFFAppendToStrip,10009610
+10020668,12,string,TIFFOpen,
+10020ee0,18,string,TIFFLinkDirectory,1000d8b0
+1002d628,13,string,Fax3Decode1D,1000dcec
+1002d638,13,string,Fax3Decode2D,1000e385
+1002d9b8,11,string,Fax4Decode,10010b35
+1002d9c8,14,string,Fax3DecodeRLE,1001172e
+1002da2c,6,string,IsTNT,100148a0
+1002da34,13,string,kernel32.dll,100148a0
+1002da97,21,string,?GetCurrentThread,
+1002daac,22,string,SetThreadAffinityMask,10015230
+1002dac4,18,string,GetCurrentProcess,10015230
+1002dad8,23,string,GetProcessAffinityMask,10015230
+1002daf0,9,string,KERNEL32,10015230
+1002db54,16,string,runtime error ,
+1002db68,16,string,"TLOSS error
+",
+1002db78,16,string,"SING error
+",
+1002db88,16,string,"DOMAIN error
+",
+1002db98,56,string,"R6027
+- not enough space for lowio initialization
+",
+1002dbd0,56,string,"R6026
+- not enough space for stdio initialization
+",
+1002dc08,40,string,"R6025
+- pure virtual function call
+",
+1002dc30,56,string,"R6024
+- not enough space for _onexit/atexit table
+",
+1002dc68,44,string,"R6019
+- unable to open console device
+",
+1002dc94,36,string,"R6018
+- unexpected heap error
+",
+1002dcb8,48,string,"R6017
+- unexpected multithread lock error
+",
+1002dce8,44,string,"R6016
+- not enough space for thread data
+",
+1002dd14,36,string,"
+abnormal program termination
+",
+1002dd38,44,string,"R6009
+- not enough space for environment
+",10017a10;100311f4
+1002dd64,44,string,"R6008
+- not enough space for arguments
+",
+1002dd90,40,string,"R6002
+- floating point not loaded
+",
+1002ddb8,37,string,Microsoft Visual C++ Runtime Library,10017a10
+1002dde4,28,string,"Runtime Error!
+
+Program: ",10017a10
+1002de04,24,string,<program name unknown>,10017a10
+1002de1e,12,unicode,null),10017ce0
+1002de2d,6,string,null),10017ce0
+1002dee0,19,string,GetLastActivePopup,1001b6e0
+1002def4,16,string,GetActiveWindow,1001b6e0
+1002df04,12,string,MessageBoxA,1001b6e0
+1002df10,11,string,user32.dll,1001b6e0
+1002df7c,8,string,floor,
+1002e000,8,string,LC_TIME,10031b24
+1002e008,11,string,LC_NUMERIC,10031b18
+1002e014,12,string,LC_MONETARY,10031b0c
+1002e020,9,string,LC_CTYPE,10031b00
+1002e02c,11,string,LC_COLLATE,10031af4
+1002e038,8,string,LC_ALL,
+1002e078,16,string,united-states,
+1002e088,16,string,united-kingdom,
+1002e098,16,string,united states,
+1002e0a8,16,string,united kingdom,
+1002e0bc,8,string,turkey,
+1002e0d0,12,string,switzerland,
+1002e0dc,8,string,sweden,
+1002e0ec,8,string,spain,
+1002e0f4,12,string,south-korea,
+1002e100,12,string,south korea,
+1002e110,12,string,singapore,
+1002e11c,8,string,russia,
+1002e128,12,string,pr-china,
+1002e134,12,string,pr china,
+1002e140,12,string,portugal,
+1002e14c,8,string,poland,
+1002e160,8,string,norway,
+1002e168,12,string,new-zealand,
+1002e174,12,string,new zealand,
+1002e180,12,string,netherlands,
+1002e18c,8,string,mexico,
+1002e198,8,string,korea,
+1002e1a0,8,string,japan,
+1002e1a8,8,string,italy,
+1002e1b4,8,string,ireland,
+1002e1bc,8,string,iceland,
+1002e1c4,8,string,hungary,
+1002e1cc,12,string,hong-kong,
+1002e1d8,12,string,hong kong,
+1002e1e4,8,string,holland,
+1002e1f0,8,string,greece,
+1002e1f8,16,string,great britain,
+1002e20c,8,string,germany,
+1002e218,8,string,france,
+1002e220,8,string,finland,
+1002e228,8,string,england,
+1002e234,8,string,denmark,
+1002e244,8,string,china,
+1002e250,8,string,canada,
+1002e25c,8,string,britain,
+1002e270,8,string,belgium,
+1002e280,8,string,austria,
+1002e288,12,string,australia,
+1002e298,8,string,america,
+1002e2ac,8,string,turkish,
+1002e2b8,8,string,swiss,
+1002e2c0,8,string,swedish,
+1002e2cc,16,string,spanish-modern,
+1002e2dc,16,string,spanish-mexican,
+1002e2ec,8,string,spanish,
+1002e300,8,string,russian,
+1002e314,24,string,portuguese-brazilian,
+1002e32c,12,string,portuguese,
+1002e338,8,string,polish,
+1002e344,20,string,norwegian-nynorsk,
+1002e358,20,string,norwegian-bokmal,
+1002e36c,12,string,norwegian,
+1002e388,8,string,korean,
+1002e398,12,string,japanese,
+1002e3a8,16,string,italian-swiss,
+1002e3b8,8,string,italian,
+1002e3c8,16,string,irish-english,
+1002e3d8,12,string,icelandic,
+1002e3e4,12,string,hungarian,
+1002e3f4,8,string,greek,
+1002e3fc,16,string,german-swiss,
+1002e40c,16,string,german-austrian,
+1002e41c,8,string,german,
+1002e428,16,string,french-swiss,
+1002e438,16,string,french-canadian,
+1002e448,16,string,french-belgian,
+1002e458,8,string,french,
+1002e46c,8,string,finnish,
+1002e490,12,string,english-usa,
+1002e49c,12,string,english-us,
+1002e4a8,12,string,english-uk,
+1002e4b4,12,string,english-nz,
+1002e4c0,12,string,english-ire,
+1002e4cc,12,string,english-can,
+1002e4d8,12,string,english-aus,
+1002e4e4,20,string,english-american,
+1002e4f8,8,string,english,
+1002e510,16,string,dutch-belgian,
+1002e520,8,string,dutch,
+1002e534,8,string,danish,
+1002e554,20,string,chinese-traditional,
+1002e568,20,string,chinese-singapore,
+1002e57c,20,string,chinese-simplified,
+1002e590,20,string,chinese-hongkong,
+1002e5a4,8,string,chinese,
+1002e5b4,12,string,canadian,
+1002e5c0,8,string,belgian,
+1002e5c8,12,string,australian,
+1002e5d4,20,string,american-english,
+1002e5e8,20,string,american english,
+1002e5fc,12,string,american,
+1002e608,8,string,H:mm:ss,10032548
+1002e610,20,string,"dddd, MMMM dd, yyyy",10032544
+1002e624,7,string,M/d/yy,10032540
+1002e634,9,string,December,10032534
+1002e640,9,string,November,10032530
+1002e64c,8,string,October,1003252c
+1002e654,10,string,September,10032528
+1002e660,7,string,August,10032524
+1002e678,6,string,April,10032514
+1002e680,6,string,March,10032510
+1002e688,9,string,February,1003250c
+1002e694,8,string,January,10032508
+1002e6cc,9,string,Saturday,100324d4
+1002e6d8,7,string,Friday,100324d0
+1002e6e0,9,string,Thursday,100324cc
+1002e6ec,10,string,Wednesday,100324c8
+1002e6f8,8,string,Tuesday,100324c4
+1002e700,7,string,Monday,100324c0
+1002e708,7,string,Sunday,100324bc
+1002e730,24,string,SunMonTueWedThuFriSat,
+1002e748,40,string,JanFebMarAprMayJunJulAugSepOctNovDec,
+1002e86a,12,TerminatedCString,MIXTIFF.x32,1002e81c
+1002e876,16,TerminatedCString,DllCanUnloadNow,1002e84c
+1002e886,16,TerminatedCString,DllGetClassForm,1002e850
+1002e896,16,TerminatedCString,DllGetClassInfo,1002e854
+1002e8a6,18,TerminatedCString,DllGetClassObject,1002e858
+1002e8b8,16,TerminatedCString,DllGetInterface,1002e85c
+1002f0d4,6,string,HasUI,100047b0
+1002f0dc,18,string,ProvidedReceptors,100047b0
+1002f0f0,20,string,UnderstoodReceptors,100047b0
+1002f104,9,string,FileExts,100047b0
+1002f110,13,string,*.tif;*.tiff,100047b0
+1002f120,14,string,MacScrapTypes,100047b0
+1002f130,10,string,FileTypes,100047b0
+1002f13c,12,string,FileCreator,100047b0
+1002f150,7,string,Format,100047b0
+1002f158,18,string,kMoaCfFormat_TIFF,100047b0;100052d0
+1002f17c,25,string,PixelFormat_BitsPerPixel,10005670;10005840;10005920
+1002f19c,15,string,"""%s"": Bad mode",100063f0
+1002f1ac,46,string,"Not a TIFF file, bad version number %d (0x%x)",10006450
+1002f1dc,44,string,"Not a TIFF file, bad magic number %d (0x%x)",10006450
+1002f208,26,string,Error writing TIFF header,10006450;1000d8b0
+1002f224,24,string,Cannot read TIFF header,10006450
+1002f23c,35,string,%s: Out of memory (TIFF structure),10006450
+1002f264,24,string,"%ld: Bad value for ""%s""",10006a40
+1002f27c,23,string,"%d: Bad value for ""%s""",10006a40
+1002f294,13,string,TIFFSetField,10006a40;10007410
+1002f2a4,48,string,"%s: Invalid %stag ""%s"" (not supported by codec)",10006a40;100074f0
+1002f2d8,8,string,pseduo-,10006a40
+1002f2e0,27,string,"Sorry, cannot nest SubIFDs",10006a40
+1002f2fc,41,string,"Nonstandard tile length %d, convert file",10006a40
+1002f328,40,string,"Nonstandard tile width %d, convert file",10006a40
+1002f350,35,string,"Bad value %ld for ""%s"" tag ignored",10006a40
+1002f374,41,string,"%s: Cannot modify tag ""%s"" while writing",10007410
+1002f3a0,21,string,%s: Unknown %stag %u,10007410
+1002f3b8,8,string,pseudo-,10007410;100074f0
+1002f3c0,13,string,TIFFGetField,100074f0
+1002f3d0,29,string,Error writing directory link,1000c330;1000d8b0
+1002f3f0,33,string,"%ld: Strip out of range, max %ld",100080e0
+1002f414,31,string,%s: Read error at scanline %lu,100081b0
+1002f434,42,string,"%s: Seek error at scanline %lu, strip %lu",100081b0
+1002f460,41,string,"%lu: Invalid strip byte count, strip %lu",100082b0
+1002f48c,44,string,%s: Data buffer too small to hold strip %lu,100082b0
+1002f4b8,28,string,%s: Read error on strip %lu,100082b0
+1002f4d4,32,string,"%ld: Tile out of range, max %ld",100084a0
+1002f4f4,35,string,"%s: Read error at row %ld, col %ld",10008570
+1002f518,45,string,"%s: Seek error at row %ld, col %ld, tile %ld",10008570
+1002f548,43,string,%s: Data buffer too small to hold tile %ld,10008680
+1002f574,39,string,"%lu: Invalid tile byte count, tile %lu",10008680
+1002f59c,45,string,%s: No space for data buffer at scanline %ld,100087e0
+1002f5cc,42,string,Can not read scanlines from a tiled image,100089c0
+1002f5f8,41,string,Can not read tiles from a stripped image,100089c0
+1002f624,26,string,File not open for reading,100089c0
+1002f640,32,string,"%u: Sample out of range, max %u",10008a90
+1002f660,31,string,"Sample %d out of range, max %u",10008d60
+1002f680,32,string,"Depth %ld out of range, max %lu",10008d60
+1002f6a0,30,string,"Row %ld out of range, max %lu",10008d60
+1002f6c0,30,string,"Col %ld out of range, max %lu",10008d60
+1002f6e0,32,string,"%d: Sample out of range, max %d",10008ff0
+1002f700,56,string,"Can not change ""ImageLength"" when using separate planes",10008ff0
+1002f738,27,string,%s: No space for %s arrays,10009360
+1002f754,6,string,strip,10009360;1000c0c0;1000c180
+1002f764,55,string,"%s: Must set ""PlanarConfiguration"" before writing data",10009360
+1002f79c,46,string,"%s: Must set ""ImageWidth"" before writing data",10009360
+1002f7cc,41,string,Can not write scanlines to a tiled image,10009360
+1002f7f8,40,string,Can not write tiles to a stripped image,10009360
+1002f820,30,string,%s: File not open for writing,10009360
+1002f840,31,string,%s: No space for output buffer,10009470
+1002f860,36,string,%s: No space to expand strip arrays,10009540
+1002f884,32,string,%s: Write error at scanline %lu,10009610
+1002f8a4,31,string,%s: Seek error at scanline %lu,10009610
+1002f8cc,8,string,TIFFLIB,100098b0;10009940
+1002f8d4,11,string,%s Warning,100098b0
+1002f8e0,9,string,%s Error,10009940
+1002f8f0,19,string,to fetch tag value,1000b1d0
+1002f908,32,string,"for ""ReferenceBlackWhite"" array",1000b9d0
+1002f928,12,string,No space %s,10009a50
+1002f934,60,string,"Bogus ""%s"" field, ignoring and calculating from imagelength",10009a90
+1002f970,76,string,"TIFF directory is missing required ""%s"" field, calculating from imagelength",10009a90
+1002f9bc,16,string,StripByteCounts,10009a90
+1002f9cc,9,string,Colormap,10009a90
+1002f9d8,31,string,"to read ""TransferFunction"" tag",10009a90
+1002f9f8,13,string,StripOffsets,10009a90
+1002fa08,12,string,TileOffsets,10009a90
+1002fa14,20,string,PlanarConfiguration,10009a90
+1002fa28,12,string,ImageLength,10009a90
+1002fa34,41,string,"wrong data type %d for ""%s""; tag ignored",10009a90
+1002fa60,41,string,unknown field with tag %d (0x%x) ignored,10009a90
+1002fa8c,63,string,invalid TIFF directory; tags are not sorted in ascending order,10009a90
+1002facc,28,string,Can not read TIFF directory,10009a90
+1002fae8,23,string,to read TIFF directory,10009a90
+1002fb00,34,string,Can not read TIFF directory count,10009a90
+1002fb24,36,string,Seek error accessing TIFF directory,10009a90
+1002fb48,28,string,"for ""StripByteCounts"" array",1000a620
+1002fb64,46,string,"TIFF directory is missing required ""%s"" field",1000a790
+1002fb94,65,string,"incorrect count for field ""%s"" (%lu, expecting %lu); tag ignored",1000a7b0
+1002fbd8,35,string,"Error fetching data for field ""%s""",1000a800
+1002fbfc,47,string,%s: Rational with zero denominator (num = %lu),1000a9b0
+1002fc2c,28,string,to fetch array of rationals,1000adc0
+1002fc48,44,string,"Cannot read TIFF_ANY type %d for field ""%s""",1000aec0
+1002fc74,57,string,"Cannot handle different per-sample values for field ""%s""",1000b6c0;1000b790
+1002fcb0,19,string,to fetch strip tag,1000b860
+1002fcc4,16,string,for strip array,1000b860
+1002fcd4,33,string,"for chopped ""StripOffsets"" array",1000bac0
+1002fcf8,36,string,"for chopped ""StripByteCounts"" array",1000bac0
+1002fd20,12,string,TileDepth,
+1002fd2c,12,string,ImageDepth,
+1002fd38,12,string,DataType,
+1002fd44,12,string,Matteing,
+1002fd50,20,string,ReferenceBlackWhite,
+1002fd64,20,string,YCbCrPositioning,
+1002fd78,20,string,YCbCrSubsampling,
+1002fd8c,20,string,YCbCrCoefficients,
+1002fda0,16,string,SMaxSampleValue,
+1002fdb0,16,string,SMinSampleValue,
+1002fdc0,16,string,SampleFormat,
+1002fdd0,16,string,ExtraSamples,
+1002fde0,16,string,TargetPrinter,
+1002fdf0,12,string,DotRange,
+1002fdfc,12,string,InkNames,
+1002fe08,8,string,InkSet,
+1002fe18,16,string,TileByteCounts,
+1002fe28,12,string,TileLength,
+1002fe34,12,string,TileWidth,
+1002fe40,16,string,HalftoneHints,
+1002fe50,12,string,ColorMap,
+1002fe5c,24,string,PrimaryChromaticities,
+1002fe74,12,string,WhitePoint,
+1002fe80,16,string,HostComputer,
+1002fe90,8,string,Artist,
+1002fe98,12,string,DateTime,
+1002fea4,12,string,Software,
+1002feb0,20,string,TransferFunction,
+1002fec4,20,string,ColorResponseUnit,
+1002fed8,12,string,PageNumber,
+1002fee4,16,string,ResolutionUnit,
+1002fef4,20,string,GrayResponseCurve,
+1002ff08,20,string,GrayResponseUnit,
+1002ff1c,16,string,FreeByteCounts,
+1002ff2c,12,string,FreeOffsets,
+1002ff38,12,string,YPosition,
+1002ff44,12,string,XPosition,
+1002ff50,12,string,PageName,
+1002ff5c,12,string,YResolution,
+1002ff68,12,string,XResolution,
+1002ff74,16,string,MaxSampleValue,
+1002ff84,16,string,MinSampleValue,
+1002ff94,16,string,RowsPerStrip,
+1002ffa4,16,string,SamplesPerPixel,
+1002ffb4,12,string,Orientation,
+1002ffc0,8,string,Model,
+1002ffd0,20,string,ImageDescription,
+1002ffe4,16,string,DocumentName,
+1002fff4,12,string,FillOrder,
+10030000,12,string,CellLength,
+1003000c,12,string,CellWidth,
+10030018,16,string,Threshholding,
+10030028,28,string,PhotometricInterpretation,
+10030044,12,string,Compression,
+10030050,16,string,BitsPerSample,
+10030060,12,string,ImageWidth,
+1003006c,16,string,OldSubfileType,
+1003007c,12,string,SubfileType,
+10030088,17,string,TIFFFieldWithTag,1000c000
+1003009c,33,string,"Internal error, unknown tag 0x%x",1000c000
+100300c4,53,string,Compression scheme %u %s encoding is not implemented,1000c040
+100300fc,34,string,%s %s encoding is not implemented,1000c040
+10030120,9,string,scanline,1000c0a0;1000c160
+1003012c,53,string,Compression scheme %u %s decoding is not implemented,1000c100
+10030164,34,string,%s %s decoding is not implemented,1000c100
+10030188,53,string,Compression algorithm does not support random access,1000c1c0
+100301c0,33,string,Error writing directory contents,1000c330
+100301e4,30,string,Error writing directory count,1000c330
+10030204,37,string,"Cannot write directory, out of space",1000c330
+1003022c,43,string,Error flushing data before directory write,1000c330
+10030258,43,string,Error post-encoding before directory write,1000c330
+10030284,65,string,"""%s"": Information lost writing value (%g) as (unsigned) RATIONAL",1000d230
+100302c8,34,string,"Error writing data for field ""%s""",1000d780
+100302ec,30,string,Error fetching directory link,1000d8b0
+1003030c,31,string,Error fetching directory count,1000d8b0
+1003032c,40,string,%s: Error writing SubIFD directory link,1000d8b0
+1003040c,12,string,PixarLog,
+10030418,8,string,Deflate,
+1003042c,16,string,CCITT Group 4,
+1003043c,16,string,CCITT Group 3,
+1003044c,12,string,CCITT RLE/W,
+10030458,12,string,CCITT RLE,
+10030464,16,string,Old-style JPEG,
+10030484,12,string,ThunderScan,
+10030490,9,string,PackBits,10030370
+100304a8,44,string,%s compression support is not configured,1000db20
+100304d4,16,string,Group4Options,
+100304e4,16,string,Group3Options,
+100304f4,12,string,FaxRecvTime,
+10030500,16,string,FaxSubAddress,
+10030510,16,string,FaxRecvParams,
+10030520,24,string,ConsecutiveBadFaxLines,
+10030538,16,string,CleanFaxData,
+10030548,12,string,BadFaxLines,
+10030554,12,string,FaxFillFunc,
+10030560,8,string,FaxMode,
+10030568,41,string,%s: Bad code word at scanline %d (x %lu),1000dbc0
+10030594,61,string,%s: Uncompressed data (not supported) at scanline %d (x %lu),1000dbf0
+100305d4,46,string,"%s: %s at scanline %d (got %lu, expected %lu)",1000dc20
+10030604,21,string,Line length mismatch,1000dc20
+1003061c,14,string,Premature EOL,1000dc20
+1003062c,41,string,%s: Premature EOF at scanline %d (x %lu),1000dc60
+10030658,44,string,%s: No space for Group 3/4 reference line,1000f670
+10030684,16,string,Fax3SetupState,1000f670
+10030694,40,string,%s: No space for Group 3/4 run arrays,1000f670
+100306bc,56,string,Bits/sample must be 1 for Group 3/4 encoding/decoding,1000f670
+100306f4,30,string,"  Fax Receive Time: %lu secs
+",100107c0
+10030714,22,string,"  Fax SubAddress: %s
+",100107c0
+1003072c,33,string,"  Fax Receive Parameters: %08lx
+",100107c0
+10030750,34,string,"  Consecutive Bad Fax Lines: %lu
+",100107c0
+10030774,22,string,"  Bad Fax Lines: %lu
+",100107c0
+1003078c,14,string," (%u = 0x%x)
+",100107c0
+1003079c,20,string, uncorrected errors,100107c0
+100307b0,22,string, receiver regenerated,100107c0
+100307c8,7,string, clean,100107c0
+100307d0,12,string,  Fax Data:,100107c0
+100307dc,16,string," (%lu = 0x%lx)
+",100107c0
+100307ec,14,string,%sEOL padding,100107c0
+10030800,15,string,%s2-d encoding,100107c0
+10030810,19,string,  Group 3 Options:,100107c0
+10030824,20,string,%suncompressed data,100107c0
+10030838,19,string,  Group 4 Options:,100107c0
+10030850,20,string,TIFFInitCCITTFax3,10010960
+10030864,32,string,%s: No space for state block,10010960
+10030884,45,string,NeXTDecode: Not enough data for scanline %ld,10011d3d
+100308b4,52,string,ThunderDecode: %s data at scanline %ld (%lu != %lu),10011eff
+100308e8,9,string,Too much,10011eff
+100308f4,11,string,Not enough,10011eff
+10030900,52,string,PackBitsDecode: Not enough data for scanline %ld,10012550
+10030938,16,string, LZWSetupDecode,10012660
+10030948,16,string,LZWSetupEncode,10012f10
+10030958,28,string,No space for LZW code table,10012660
+10030974,34,string,"Old-style LZW codes, convert file",100126e0
+10030998,63,string,"LZWDecode: Bogus encoding, loop in the code table; scanline %d",100127b0
+100309d8,59,string,LZWDecode: Not enough data at scanline %d (short %d bytes),100127d0
+10030a14,49,string,LZWDecode: Strip %d not terminated with EOI code,100127d0;10012ba0
+10030a48,65,string,LZWDecodeCompat: Not enough data at scanline %d (short %d bytes),10012ba0
+10030a8c,28,string,No space for LZW hash table,10012f10
+10030aa8,12,string,TIFFInitLZW,10013589
+10030ab4,32,string,No space for LZW state block,10013589
+10030ad4,48,string,DumpModeDecode: Not enough data for scanline %d,100136d0
+10030b04,12,string,Predictor,
+10030b10,72,string,"Horizontal differencing ""Predictor"" not supported with %d-bit samples",100137b0
+10030b58,36,string,"""Predictor"" value %d not supported",100137b0
+10030b7c,12,string,"%u (0x%x)
+",10014000
+10030b88,28,string,horizontal differencing ,10014000
+10030ba4,8,string,none ,10014000
+10030bac,16,string,  Predictor: ,10014000
+100342ea,9,TerminatedCString,ReadFile,
+100342f6,10,TerminatedCString,WriteFile,
+10034302,15,TerminatedCString,SetFilePointer,
+10034314,12,TerminatedCString,CloseHandle,
+10034322,12,TerminatedCString,CreateFileA,
+10034330,12,TerminatedCString,GlobalAlloc,
+1003433e,11,TerminatedCString,GlobalFree,
+1003434c,14,TerminatedCString,GlobalReAlloc,
+1003435c,10,TerminatedCString,LocalFree,
+10034368,11,TerminatedCString,LocalAlloc,
+10034376,9,TerminatedCString,lstrlenA,
+10034380,13,TerminatedCString,KERNEL32.dll,
+10034390,10,TerminatedCString,EndDialog,
+1003439c,19,TerminatedCString,IsDlgButtonChecked,
+100343b2,10,TerminatedCString,GetWindow,
+100343be,17,TerminatedCString,CheckRadioButton,
+100343d2,13,TerminatedCString,SetWindowPos,
+100343e2,10,TerminatedCString,ReleaseDC,
+100343ee,6,TerminatedCString,GetDC,
+100343f6,14,TerminatedCString,GetWindowRect,
+10034406,12,TerminatedCString,MessageBoxA,
+10034414,11,TerminatedCString,wvsprintfA,
+10034422,16,TerminatedCString,DialogBoxParamA,
+10034434,9,TerminatedCString,GetFocus,
+10034440,10,TerminatedCString,wsprintfA,
+1003444a,11,TerminatedCString,USER32.dll,
+10034458,14,TerminatedCString,GetDeviceCaps,
+10034466,10,TerminatedCString,GDI32.dll,
+10034472,10,TerminatedCString,RtlUnwind,
+1003447e,13,TerminatedCString,GetLastError,
+1003448e,12,TerminatedCString,DeleteFileA,
+1003449c,16,TerminatedCString,GetCommandLineA,
+100344ae,15,TerminatedCString,GetProcAddress,
+100344c0,17,TerminatedCString,GetModuleHandleA,
+100344d4,11,TerminatedCString,GetVersion,
+100344e2,26,TerminatedCString,InitializeCriticalSection,
+100344fe,22,TerminatedCString,DeleteCriticalSection,
+10034516,21,TerminatedCString,EnterCriticalSection,
+1003452e,21,TerminatedCString,LeaveCriticalSection,
+10034546,12,TerminatedCString,ExitProcess,
+10034554,19,TerminatedCString,GetCurrentThreadId,
+1003456a,12,TerminatedCString,TlsSetValue,
+10034578,9,TerminatedCString,TlsAlloc,
+10034584,8,TerminatedCString,TlsFree,
+1003458e,13,TerminatedCString,SetLastError,
+1003459e,12,TerminatedCString,TlsGetValue,
+100345ac,9,TerminatedCString,HeapFree,
+100345b8,17,TerminatedCString,TerminateProcess,
+100345cc,18,TerminatedCString,GetCurrentProcess,
+100345e0,11,TerminatedCString,HeapCreate,
+100345ee,12,TerminatedCString,HeapDestroy,
+100345fc,15,TerminatedCString,SetHandleCount,
+1003460e,12,TerminatedCString,GetFileType,
+1003461c,13,TerminatedCString,GetStdHandle,
+1003462c,16,TerminatedCString,GetStartupInfoA,
+1003463e,19,TerminatedCString,GetModuleFileNameA,
+10034654,10,TerminatedCString,GetCPInfo,
+10034660,7,TerminatedCString,GetACP,
+1003466a,9,TerminatedCString,GetOEMCP,
+10034676,24,TerminatedCString,FreeEnvironmentStringsA,
+10034690,20,TerminatedCString,MultiByteToWideChar,
+100346a6,22,TerminatedCString,GetEnvironmentStrings,
+100346be,24,TerminatedCString,FreeEnvironmentStringsW,
+100346d8,23,TerminatedCString,GetEnvironmentStringsW,
+100346f2,20,TerminatedCString,WideCharToMultiByte,
+10034708,10,TerminatedCString,HeapAlloc,
+10034714,28,TerminatedCString,SetUnhandledExceptionFilter,
+10034732,13,TerminatedCString,IsBadReadPtr,
+10034742,14,TerminatedCString,IsBadWritePtr,
+10034752,13,TerminatedCString,IsBadCodePtr,
+10034762,13,TerminatedCString,SetStdHandle,
+10034772,17,TerminatedCString,FlushFileBuffers,
+10034786,13,TerminatedCString,LoadLibraryA,
+10034796,15,TerminatedCString,RaiseException,
+100347a8,15,TerminatedCString,GetStringTypeA,
+100347ba,15,TerminatedCString,GetStringTypeW,
+100347cc,13,TerminatedCString,LCMapStringA,
+100347dc,13,TerminatedCString,LCMapStringW,
+100347ec,13,TerminatedCString,SetEndOfFile,
+100347fc,12,TerminatedCString,HeapReAlloc,
+1003480a,9,TerminatedCString,HeapSize,
+10034816,15,TerminatedCString,GetLocaleInfoA,
+10034828,15,TerminatedCString,GetLocaleInfoW,
+100352a6,30,TerminatedUnicode,StringFileInfo,
+100352ca,18,TerminatedUnicode,040904b0,
+100352e2,24,TerminatedUnicode,CompanyName,
+100352fc,34,TerminatedUnicode,"Macromedia, Inc.",
+10035326,32,TerminatedUnicode,FileDescription,
+10035348,38,TerminatedUnicode,TIFF Import Export,
+10035376,24,TerminatedUnicode,FileVersion,
+10035390,14,TerminatedUnicode,1.0.20,
+100353a6,26,TerminatedUnicode,InternalName,
+100353c0,38,TerminatedUnicode,TIFF Import Export,
+100353ee,30,TerminatedUnicode,LegalCopyright,
+1003540c,110,TerminatedUnicode,"Copyright © 1996 Macromedia, Inc. All rights reserved.",
+10035482,32,TerminatedUnicode,LegalTrademarks,
+100354a4,110,TerminatedUnicode,"Copyright © 1996, Macromedia Inc. All rights reserved.",
+1003551a,34,TerminatedUnicode,OriginalFilename,
+1003553c,46,TerminatedUnicode,TIFF Import Export.x32,
+10035572,24,TerminatedUnicode,ProductName,
+1003558c,38,TerminatedUnicode,Macromedia Studios,
+100355ba,30,TerminatedUnicode,ProductVersion,
+100355d8,14,TerminatedUnicode,1.0.20,
+100355ee,24,TerminatedUnicode,VarFileInfo,
+1003560e,24,TerminatedUnicode,Translation,

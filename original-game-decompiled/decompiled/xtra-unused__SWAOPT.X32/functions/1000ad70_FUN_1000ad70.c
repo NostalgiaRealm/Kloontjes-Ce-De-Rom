@@ -1,0 +1,33 @@
+
+/* ==== FUN_1000ad70 @ 1000ad70 ==== 
+ * signature: undefined __fastcall FUN_1000ad70(undefined4 * param_1)
+ * body: 1000ad70-1000adda
+ */
+
+void __fastcall FUN_1000ad70(undefined4 *param_1)
+
+{
+  int *piVar1;
+  undefined4 *unaff_FS_OFFSET;
+  undefined4 local_10;
+  code *pcStack_c;
+  undefined4 local_8;
+  
+  local_10 = *unaff_FS_OFFSET;
+  pcStack_c = FUN_1000ade1;
+  *unaff_FS_OFFSET = &local_10;
+  *param_1 = &PTR_FUN_1001527c;
+  local_8 = 0;
+  piVar1 = (int *)FUN_10005780();
+  if (piVar1 != (int *)0x0) {
+    (**(code **)(*piVar1 + 0x18))(piVar1,param_1[4],param_1[2]);
+  }
+  piVar1 = (int *)param_1[3];
+  if (piVar1 != (int *)0x0) {
+    (**(code **)(*piVar1 + 8))(piVar1);
+  }
+  *unaff_FS_OFFSET = local_10;
+  return;
+}
+
+

@@ -1,0 +1,135 @@
+address,length,type,value,referenced_from_functions
+1000438c,6,string,IsTNT,10001e00
+10004394,13,string,kernel32.dll,10001e00
+100043a4,16,string,runtime error ,
+100043b8,16,string,"TLOSS error
+",
+100043c8,16,string,"SING error
+",
+100043d8,16,string,"DOMAIN error
+",
+100043e8,56,string,"R6027
+- not enough space for lowio initialization
+",
+10004420,56,string,"R6026
+- not enough space for stdio initialization
+",
+10004458,40,string,"R6025
+- pure virtual function call
+",
+10004480,56,string,"R6024
+- not enough space for _onexit/atexit table
+",
+100044b8,44,string,"R6019
+- unable to open console device
+",
+100044e4,36,string,"R6018
+- unexpected heap error
+",
+10004508,48,string,"R6017
+- unexpected multithread lock error
+",
+10004538,44,string,"R6016
+- not enough space for thread data
+",
+10004564,36,string,"
+abnormal program termination
+",
+10004588,44,string,"R6009
+- not enough space for environment
+",10003070;10005464
+100045b4,44,string,"R6008
+- not enough space for arguments
+",
+100045e0,40,string,"R6002
+- floating point not loaded
+",
+10004608,37,string,Microsoft Visual C++ Runtime Library,10003070
+10004634,28,string,"Runtime Error!
+
+Program: ",10003070
+10004654,24,string,<program name unknown>,10003070
+1000466c,19,string,GetLastActivePopup,10003450
+10004680,16,string,GetActiveWindow,10003450
+10004690,12,string,MessageBoxA,10003450
+1000469c,11,string,user32.dll,10003450
+1000470a,20,TerminatedCString,MacPaint Import.x32,100046bc
+1000471e,16,TerminatedCString,DllCanUnloadNow,100046ec
+1000472e,16,TerminatedCString,DllGetClassForm,100046f0
+1000473e,16,TerminatedCString,DllGetClassInfo,100046f4
+1000474e,18,TerminatedCString,DllGetClassObject,100046f8
+10004760,16,TerminatedCString,DllGetInterface,100046fc
+10005038,20,string,UnderstoodReceptors,10001453
+1000504c,9,string,FileExts,10001453
+10005058,18,string,*.mpt;*.mac;*.pnt,10001453
+1000506c,14,string,MacScrapTypes,10001453
+1000507c,10,string,FileTypes,10001453
+10005090,12,string,FileCreator,10001453
+100050a4,7,string,Format,10001453
+100050ac,18,string,kMoaCfFormat_PNTG,10001453;10001c0c
+100050c8,9,string,MacPaint,10001453
+10007194,11,TerminatedCString,USER32.dll,
+100071a2,16,TerminatedCString,GetCommandLineA,
+100071b4,15,TerminatedCString,GetProcAddress,
+100071c6,17,TerminatedCString,GetModuleHandleA,
+100071da,11,TerminatedCString,GetVersion,
+100071e8,26,TerminatedCString,InitializeCriticalSection,
+10007204,22,TerminatedCString,DeleteCriticalSection,
+1000721c,21,TerminatedCString,EnterCriticalSection,
+10007234,21,TerminatedCString,LeaveCriticalSection,
+1000724c,12,TerminatedCString,ExitProcess,
+1000725a,17,TerminatedCString,TerminateProcess,
+1000726e,18,TerminatedCString,GetCurrentProcess,
+10007282,19,TerminatedCString,GetCurrentThreadId,
+10007298,12,TerminatedCString,TlsSetValue,
+100072a6,9,TerminatedCString,TlsAlloc,
+100072b2,8,TerminatedCString,TlsFree,
+100072bc,13,TerminatedCString,SetLastError,
+100072cc,12,TerminatedCString,TlsGetValue,
+100072da,13,TerminatedCString,GetLastError,
+100072ea,11,TerminatedCString,HeapCreate,
+100072f8,12,TerminatedCString,HeapDestroy,
+10007306,15,TerminatedCString,SetHandleCount,
+10007318,12,TerminatedCString,GetFileType,
+10007326,13,TerminatedCString,GetStdHandle,
+10007336,16,TerminatedCString,GetStartupInfoA,
+10007348,19,TerminatedCString,GetModuleFileNameA,
+1000735e,10,TerminatedCString,GetCPInfo,
+1000736a,7,TerminatedCString,GetACP,
+10007374,9,TerminatedCString,GetOEMCP,
+10007380,24,TerminatedCString,FreeEnvironmentStringsA,
+1000739a,22,TerminatedCString,GetEnvironmentStrings,
+100073b2,24,TerminatedCString,FreeEnvironmentStringsW,
+100073cc,23,TerminatedCString,GetEnvironmentStringsW,
+100073e6,20,TerminatedCString,WideCharToMultiByte,
+100073fc,10,TerminatedCString,WriteFile,
+10007408,9,TerminatedCString,HeapFree,
+10007414,10,TerminatedCString,HeapAlloc,
+10007420,13,TerminatedCString,LoadLibraryA,
+10007430,17,TerminatedCString,FlushFileBuffers,
+10007444,12,TerminatedCString,CloseHandle,
+10007452,13,TerminatedCString,SetStdHandle,
+10007462,15,TerminatedCString,SetFilePointer,
+10007472,13,TerminatedCString,KERNEL32.dll,
+100080c2,30,TerminatedUnicode,StringFileInfo,
+100080e6,18,TerminatedUnicode,040904b0,
+100080fe,24,TerminatedUnicode,CompanyName,
+10008118,34,TerminatedUnicode,"Macromedia, Inc.",
+10008142,32,TerminatedUnicode,FileDescription,
+10008164,32,TerminatedUnicode,MacPaint Import,
+1000818a,24,TerminatedUnicode,FileVersion,
+100081a4,12,TerminatedUnicode,1.0.1,
+100081b6,26,TerminatedUnicode,InternalName,
+100081d0,32,TerminatedUnicode,MacPaint Import,
+100081f6,30,TerminatedUnicode,LegalCopyright,
+10008214,110,TerminatedUnicode,"Copyright © 1996 Macromedia, Inc. All rights reserved.",
+1000828a,32,TerminatedUnicode,LegalTrademarks,
+100082ac,110,TerminatedUnicode,"Copyright © 1996, Macromedia Inc. All rights reserved.",
+10008322,34,TerminatedUnicode,OriginalFilename,
+10008344,40,TerminatedUnicode,MacPaint Import.x32,
+10008372,24,TerminatedUnicode,ProductName,
+1000838c,38,TerminatedUnicode,Macromedia Studios,
+100083ba,30,TerminatedUnicode,ProductVersion,
+100083d8,12,TerminatedUnicode,1.0.1,
+100083ea,24,TerminatedUnicode,VarFileInfo,
+1000840a,24,TerminatedUnicode,Translation,

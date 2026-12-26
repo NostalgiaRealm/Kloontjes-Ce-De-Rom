@@ -1,0 +1,44 @@
+property videoSprite
+
+on mouseUp me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 267 .......................... <the videoSprite of me>
+  [  5] pushzero ................................ <0>
+  [  6] pushint8 15 ............................. <15>
+  [  8] set 6 ................................... set the movieRate of sprite the videoSprite of me to 0
+  [ 10] ret
+end
+
+on getPropertyDescriptionList
+  [  0] pushsymb 267 ............................ <#videoSprite>
+  [  3] pushsymb 15 ............................. <#comment>
+  [  5] pushcons 0 .............................. <"Video Sprite Channel:">
+  [  7] pushsymb 16 ............................. <#format>
+  [  9] pushsymb 17 ............................. <#integer>
+  [ 11] pushsymb 18 ............................. <#default>
+  [ 13] pushint8 1 .............................. <1>
+  [ 15] pusharglist 6 ........................... <[#comment: "Video Sprite Channel:", #format: #integer, #default: 1]>
+  [ 17] pushproplist ............................ <[#comment: "Video Sprite Channel:", #format: #integer, #default: 1]>
+  [ 18] pusharglist 2 ........................... <[#videoSprite: [#comment: "Video Sprite Channel:", #format: #integer, #default: 1]]>
+  [ 20] pushproplist ............................ <[#videoSprite: [#comment: "Video Sprite Channel:", #format: #integer, #default: 1]]>
+  [ 21] setlocal 0 .............................. set p_list to [#videoSprite: [#comment: "Video Sprite Channel:", #format: #integer, #default: 1]]
+  [ 23] getlocal 0 .............................. <p_list>
+  [ 25] pusharglistnoret 1 ...................... <p_list>
+  [ 27] extcall 4 ............................... return p_list
+  [ 29] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 8 .............................. <"Stops a digital video playing in the current frame. Attach to a button with the appropriate label.">
+  [  2] pushcons 16 ............................. <RETURN>
+  [  4] joinstr ................................. <"Stops a digital video playing in the current frame. Attach to a button with the appropriate label." & RETURN>
+  [  5] pushcons 24 ............................. <"PARAMETERS:">
+  [  7] joinstr ................................. <"Stops a digital video playing in the current frame. Attach to a button with the appropriate label." & RETURN & "PARAMETERS:">
+  [  8] pushcons 32 ............................. <RETURN>
+  [ 10] joinstr ................................. <"Stops a digital video playing in the current frame. Attach to a button with the appropriate label." & RETURN & "PARAMETERS:" & RETURN>
+  [ 11] pushcons 40 ............................. <"\xA5 Video Sprite - Enter number of the sprite channel in which the video is displayed.">
+  [ 13] joinstr ................................. <"Stops a digital video playing in the current frame. Attach to a button with the appropriate label." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Video Sprite - Enter number of the sprite channel in which the video is displayed.">
+  [ 14] pusharglistnoret 1 ...................... <"Stops a digital video playing in the current frame. Attach to a button with the appropriate label." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Video Sprite - Enter number of the sprite channel in which the video is displayed.">
+  [ 16] extcall 4 ............................... return "Stops a digital video playing in the current frame. Attach to a button with the appropriate label." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Video Sprite - Enter number of the sprite channel in which the video is displayed."
+  [ 18] ret
+end

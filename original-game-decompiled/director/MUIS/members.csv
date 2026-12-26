@@ -1,0 +1,6 @@
+castLib,number,type,name,scriptType,scriptId,width,height,regX,regY,depth,palette,section,castOffset,children
+1,1,bitmap,muis1,,0,315,171,320,240,8,-102,21,0x1d5a,BITD:22@0x3dfe THUM:24@0x1c7a2
+1,2,bitmap,muis2,,0,315,171,320,240,8,-102,25,0x1dc0,BITD:26@0xa122 THUM:28@0x1ce10
+1,3,bitmap,muis3,,0,315,171,320,240,8,-102,29,0x1e26,BITD:30@0x10276 THUM:32@0x1d47e
+1,4,bitmap,muis4,,0,315,171,320,240,8,-102,33,0x1e8c,BITD:34@0x164fa THUM:36@0x1daec
+1,5,script,,score,1,,,,,,,37,0x1ef2,

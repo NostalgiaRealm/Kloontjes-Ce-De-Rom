@@ -1,0 +1,48 @@
+
+/* ==== FUN_0045106d @ 0045106d ==== 
+ * signature: undefined * __stdcall FUN_0045106d(void)
+ * body: 0045106d-004511b2
+ */
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined * FUN_0045106d(void)
+
+{
+  if (DAT_0052801c == '\0') {
+    DAT_0052801c = '\x01';
+    _DAT_00532868 = FUN_00450fb2;
+    _DAT_0053286c = FUN_00450fc9;
+    _DAT_00532870 = FUN_00450fe2;
+    _DAT_00532874 = FUN_00451845;
+    _DAT_00532878 = FUN_00451860;
+    _DAT_0053287c = FUN_0045187b;
+    _DAT_00532880 = FUN_00451892;
+    _DAT_00532884 = FUN_004518a9;
+    _DAT_00532888 = FUN_00451822;
+    _DAT_0053288c = FUN_004512d9;
+    _DAT_00532890 = FUN_0045136f;
+    _DAT_00532894 = FUN_004513a2;
+    _DAT_00532898 = FUN_004513d5;
+    _DAT_0053289c = FUN_00451410;
+    _DAT_005328a0 = FUN_00451430;
+    _DAT_005328a4 = FUN_00451450;
+    _DAT_005328a8 = FUN_00451467;
+    _DAT_005328ac = FUN_00451501;
+    _DAT_005328b8 = FUN_00451534;
+    _DAT_005328bc = FUN_00451697;
+    _DAT_005328c0 = FUN_004516dc;
+    _DAT_005328c4 = FUN_00451721;
+    _DAT_005328c8 = FUN_0045173c;
+    _DAT_005328cc = FUN_0045175c;
+    _DAT_005328d0 = FUN_004517be;
+    _DAT_005328d4 = FUN_004517d0;
+    _DAT_005328d8 = FUN_004517eb;
+    _DAT_005328b0 = FUN_00451593;
+    _DAT_005328b4 = FUN_004515ae;
+    _DAT_005328dc = FUN_004515c9;
+  }
+  return &DAT_00532868;
+}
+
+

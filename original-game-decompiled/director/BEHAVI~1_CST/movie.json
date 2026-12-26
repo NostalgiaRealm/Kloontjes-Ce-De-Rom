@@ -1,0 +1,53 @@
+{
+ "movie": "BEHAVI~1_CST",
+ "file": "BEHAVI~1.CST",
+ "codec": "MC95",
+ "config": {
+  "length": 84,
+  "fileVersion": 1223,
+  "stage": {
+   "top": 0,
+   "left": 0,
+   "bottom": 0,
+   "right": 0,
+   "width": 0,
+   "height": 0
+  },
+  "minMember": 1,
+  "maxMember": 51,
+  "stageColor": 0,
+  "bitDepth": 0,
+  "directorVersion": 1223,
+  "frameRate": 0,
+  "platform": 1,
+  "protection": 11030,
+  "checksum": 2465013910
+ },
+ "castLists": [
+  {
+   "name": "Internal",
+   "minMember": 1
+  }
+ ],
+ "xtraStrings": [],
+ "chunkCounts": {
+  "CAS*": 1,
+  "CASt": 44,
+  "Cinf": 1,
+  "DRCF": 1,
+  "Fmap": 1,
+  "KEY*": 1,
+  "Lctx": 1,
+  "Lnam": 1,
+  "Lscr": 37,
+  "RIFX": 1,
+  "RTE0": 7,
+  "RTE1": 7,
+  "RTE2": 7,
+  "imap": 1,
+  "mmap": 1
+ },
+ "members": 44,
+ "scripts": 37,
+ "handlers": 273
+}

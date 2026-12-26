@@ -1,0 +1,62 @@
+{
+ "movie": "SJIEK",
+ "file": "SJIEK.DIR",
+ "codec": "MV93",
+ "config": {
+  "length": 84,
+  "fileVersion": 1223,
+  "stage": {
+   "top": 0,
+   "left": 0,
+   "bottom": 480,
+   "right": 640,
+   "width": 640,
+   "height": 480
+  },
+  "minMember": 4,
+  "maxMember": 64,
+  "stageColor": 23,
+  "bitDepth": 16,
+  "directorVersion": 1223,
+  "frameRate": 15,
+  "platform": 2,
+  "protection": 21694,
+  "checksum": 2739895254
+ },
+ "castLists": [
+  {
+   "name": "Internal",
+   "filePath": "",
+   "preload": 0
+  }
+ ],
+ "xtraStrings": [],
+ "chunkCounts": {
+  "BITD": 32,
+  "CAS*": 1,
+  "CASt": 61,
+  "Cinf": 1,
+  "DRCF": 1,
+  "FXmp": 1,
+  "KEY*": 1,
+  "Lctx": 1,
+  "Lnam": 1,
+  "Lscr": 14,
+  "MCsL": 1,
+  "RIFX": 1,
+  "SCVW": 1,
+  "Sord": 1,
+  "THUM": 19,
+  "VWFI": 1,
+  "VWLB": 1,
+  "VWSC": 1,
+  "imap": 1,
+  "mmap": 1,
+  "snd ": 11,
+  "sndH": 11,
+  "sndS": 11
+ },
+ "members": 61,
+ "scripts": 14,
+ "handlers": 14
+}

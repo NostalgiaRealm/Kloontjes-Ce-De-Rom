@@ -1,0 +1,14 @@
+castLib,script,member,memberName,scriptType,handler,args,locals,bytecodeOffsetInLscr,bytecodeFileOffset,bytecodeLength
+1,1,6,,score,mouseUp,,,92,0x58abe,7
+1,2,9,,score,exitFrame,,,92,0x58b5a,10
+1,3,13,,score,exitFrame,,,92,0x58c14,25
+1,4,16,,score,exitFrame,,,92,0x58cde,25
+1,5,19,,score,exitFrame,,,92,0x58da8,25
+1,6,23,,score,exitFrame,,,92,0x58e72,25
+1,7,26,,score,exitFrame,,,92,0x58f3c,25
+1,8,29,,score,exitFrame,,,92,0x5fe6c,25
+1,9,32,,score,exitFrame,,,92,0x5ff36,25
+1,10,33,,score,exitFrame,,,92,0x602c2,7
+1,11,35,,score,exitFrame,,,92,0x59006,10
+1,12,38,,score,exitFrame,,,92,0x6038e,10
+1,13,51,,score,exitFrame,,,92,0x60000,9

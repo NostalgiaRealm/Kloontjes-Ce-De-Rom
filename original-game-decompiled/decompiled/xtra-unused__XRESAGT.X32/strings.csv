@@ -1,0 +1,154 @@
+address,length,type,value,referenced_from_functions
+100053ea,12,TerminatedCString,xresagt.x32,1000539c
+100053f6,16,TerminatedCString,DllCanUnloadNow,100053cc
+10005406,16,TerminatedCString,DllGetClassForm,100053d0
+10005416,16,TerminatedCString,DllGetClassInfo,100053d4
+10005426,18,TerminatedCString,DllGetClassObject,100053d8
+10005438,16,TerminatedCString,DllGetInterface,100053dc
+10006038,23,string,kRegKey_LegPipeClassID,10001470;100018e0
+10006050,9,string,MimeType,10001470
+1000605c,9,string,FileExts,10001470
+10006068,14,string,MacScrapTypes,10001470
+10006078,10,string,FileTypes,10001470
+10006084,12,string,FileCreator,10001470;100018e0
+10006090,7,string,Format,10001470
+100060a0,10,string,xRes TIFF,10001e20
+100060ac,18,string,kMoaCfFormat_TIFF,10001e20
+100060c8,13,string,*.tiff;*.tif,10001e20
+100060d8,11,string,image/tiff,10001e20
+100060e4,9,string,xRes LRG,10001e20
+100060f0,17,string,kMoaCfFormat_LRG,10001e20
+10006114,6,string,*.lrg,10001e20
+1000611c,10,string,image/lrg,10001e20
+10006128,14,string,LocalServer32,10001eb0
+10006139,6,string,LSID\,10001eb0
+10006154,20,string,\shell\open\command,10002000
+10006188,6,string,IsTNT,10002380
+10006190,13,string,kernel32.dll,10002380
+10006270,40,string,"Assertion failed: %s, file %s, line %d
+",
+100062a4,37,string,Microsoft Visual C++ Runtime Library,100035d0
+100062cc,24,string,<program name unknown>,100035d0
+10006578,16,string,runtime error ,
+1000658c,16,string,"TLOSS error
+",
+1000659c,16,string,"SING error
+",
+100065ac,16,string,"DOMAIN error
+",
+100065bc,56,string,"R6027
+- not enough space for lowio initialization
+",
+100065f4,56,string,"R6026
+- not enough space for stdio initialization
+",
+1000662c,40,string,"R6025
+- pure virtual function call
+",
+10006654,56,string,"R6024
+- not enough space for _onexit/atexit table
+",
+1000668c,44,string,"R6019
+- unable to open console device
+",
+100066b8,36,string,"R6018
+- unexpected heap error
+",
+100066dc,48,string,"R6017
+- unexpected multithread lock error
+",
+1000670c,44,string,"R6016
+- not enough space for thread data
+",
+10006738,36,string,"
+abnormal program termination
+",
+1000675c,44,string,"R6009
+- not enough space for environment
+",100035d0;100067f4
+10006788,44,string,"R6008
+- not enough space for arguments
+",
+100067b4,40,string,"R6002
+- floating point not loaded
+",
+1000686c,28,string,"Runtime Error!
+
+Program: ",100035d0
+10006b2c,19,string,GetLastActivePopup,10003ad0
+10006b40,16,string,GetActiveWindow,10003ad0
+10006b50,12,string,MessageBoxA,10003ad0
+10006b5c,11,string,user32.dll,10003ad0
+10006c18,14,unicode,(null),10006c34
+10006c28,7,string,(null),10006c30
+100091e6,20,TerminatedCString,WideCharToMultiByte,
+100091fa,13,TerminatedCString,KERNEL32.dll,
+10009208,11,TerminatedCString,USER32.dll,
+10009216,12,TerminatedCString,RegCloseKey,
+10009224,13,TerminatedCString,RegSetValueA,
+10009234,14,TerminatedCString,RegCreateKeyA,
+10009244,15,TerminatedCString,RegQueryValueA,
+10009254,13,TerminatedCString,ADVAPI32.dll,
+10009264,16,TerminatedCString,StringFromGUID2,
+10009274,10,TerminatedCString,ole32.dll,
+10009280,16,TerminatedCString,GetCommandLineA,
+10009292,15,TerminatedCString,GetProcAddress,
+100092a4,17,TerminatedCString,GetModuleHandleA,
+100092b8,11,TerminatedCString,GetVersion,
+100092c6,26,TerminatedCString,InitializeCriticalSection,
+100092e2,22,TerminatedCString,DeleteCriticalSection,
+100092fa,21,TerminatedCString,EnterCriticalSection,
+10009312,21,TerminatedCString,LeaveCriticalSection,
+1000932a,12,TerminatedCString,ExitProcess,
+10009338,19,TerminatedCString,GetModuleFileNameA,
+1000934e,19,TerminatedCString,GetCurrentThreadId,
+10009364,12,TerminatedCString,TlsSetValue,
+10009372,9,TerminatedCString,TlsAlloc,
+1000937e,8,TerminatedCString,TlsFree,
+10009388,13,TerminatedCString,SetLastError,
+10009398,12,TerminatedCString,TlsGetValue,
+100093a6,13,TerminatedCString,GetLastError,
+100093b6,11,TerminatedCString,HeapCreate,
+100093c4,12,TerminatedCString,HeapDestroy,
+100093d2,15,TerminatedCString,SetHandleCount,
+100093e4,12,TerminatedCString,GetFileType,
+100093f2,13,TerminatedCString,GetStdHandle,
+10009402,16,TerminatedCString,GetStartupInfoA,
+10009414,10,TerminatedCString,GetCPInfo,
+10009420,7,TerminatedCString,GetACP,
+1000942a,9,TerminatedCString,GetOEMCP,
+10009436,24,TerminatedCString,FreeEnvironmentStringsA,
+10009450,22,TerminatedCString,GetEnvironmentStrings,
+10009468,24,TerminatedCString,FreeEnvironmentStringsW,
+10009482,23,TerminatedCString,GetEnvironmentStringsW,
+1000949c,10,TerminatedCString,WriteFile,
+100094a8,9,TerminatedCString,HeapFree,
+100094b4,10,TerminatedCString,HeapAlloc,
+100094c0,13,TerminatedCString,LoadLibraryA,
+100094d0,17,TerminatedCString,FlushFileBuffers,
+100094e4,13,TerminatedCString,SetStdHandle,
+100094f4,15,TerminatedCString,SetFilePointer,
+10009506,12,TerminatedCString,CloseHandle,
+1000a0ba,30,TerminatedUnicode,StringFileInfo,
+1000a0de,18,TerminatedUnicode,040904b0,
+1000a0f6,24,TerminatedUnicode,CompanyName,
+1000a110,34,TerminatedUnicode,"Macromedia, Inc.",
+1000a13a,32,TerminatedUnicode,FileDescription,
+1000a15c,56,TerminatedUnicode,Macromedia Xres Import Xtra,
+1000a19a,24,TerminatedUnicode,FileVersion,
+1000a1b4,8,TerminatedUnicode,1.0,
+1000a1c2,26,TerminatedUnicode,InternalName,
+1000a1dc,22,TerminatedUnicode,Xres Agent,
+1000a1fa,30,TerminatedUnicode,LegalCopyright,
+1000a218,78,TerminatedUnicode,"Copyright © 1995-1997 Macromedia, Inc.",
+1000a26e,32,TerminatedUnicode,LegalTrademarks,
+1000a290,100,TerminatedUnicode,Director® is a registered trademark of Macromedia,
+1000a2fa,34,TerminatedUnicode,OriginalFilename,
+1000a31c,24,TerminatedUnicode,Xresagt.x32,
+1000a33a,24,TerminatedUnicode,ProductName,
+1000a354,40,TerminatedUnicode,Macromedia Director,
+1000a382,30,TerminatedUnicode,ProductVersion,
+1000a3a0,8,TerminatedUnicode,6.0,
+1000a3ae,24,TerminatedUnicode,VarFileInfo,
+1000a3ce,24,TerminatedUnicode,Translation,
+1000a3ec,24,string,PADDINGXXPADDINGPADD,

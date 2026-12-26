@@ -1,0 +1,21 @@
+
+/* ==== FUN_100032fa @ 100032fa ==== 
+ * signature: int __stdcall FUN_100032fa(int * param_1, undefined4 param_2)
+ * body: 100032fa-10003316
+ */
+
+int FUN_100032fa(int *param_1,undefined4 param_2)
+
+{
+  int iVar1;
+  int iVar2;
+  
+  iVar1 = (**(code **)(*param_1 + 0x20))(param_1,param_2);
+  iVar2 = 0;
+  if (iVar1 != 0) {
+    iVar2 = iVar1;
+  }
+  return iVar2;
+}
+
+

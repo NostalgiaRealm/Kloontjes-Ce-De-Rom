@@ -1,0 +1,26 @@
+on exitFrame
+  [  0] pushcons 0 .............................. <"kloon5z">
+  [  2] pusharglistnoret 1 ...................... <"kloon5z">
+  [  4] extcall 50 .............................. puppetSound("kloon5z")
+  [  6] pushcons 8 .............................. <"color list">
+  [  8] pushzero ................................ <0>
+  [  9] pushint8 2 .............................. <2>
+  [ 11] get 11 .................................. <the text of field "color list">
+  [ 13] pusharglist 1 ........................... <the text of field "color list">
+  [ 15] extcall 51 .............................. <value(the text of field "color list")>
+  [ 17] setglobal 2 ............................. set color_list to value(the text of field "color list")
+  [ 19] pushint8 51 ............................. <51>
+  [ 21] setglobal 3 ............................. set first_pencil to 51
+  [ 23] pushzero ................................ <0>
+  [ 24] setglobal 13 ............................ set what_pencil to 0
+  [ 26] pushint8 390 ............................ <390>
+  [ 29] pushint8 170 ............................ <170>
+  [ 32] pusharglist 2 ........................... <390, 170>
+  [ 34] extcall 37 .............................. <point(390, 170)>
+  [ 36] setglobal 14 ............................ set start_point to point(390, 170)
+  [ 38] pushint8 90 ............................. <90>
+  [ 40] setglobal 36 ............................ set pencil_speed to 90
+  [ 42] pushcons 16 ............................. <"no">
+  [ 44] setglobal 18 ............................ set move_pencil to "no"
+  [ 46] ret
+end

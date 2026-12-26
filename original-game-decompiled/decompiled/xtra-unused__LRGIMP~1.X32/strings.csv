@@ -1,0 +1,165 @@
+address,length,type,value,referenced_from_functions
+1000b3ec,6,string,IsTNT,100055e0
+1000b3f4,13,string,kernel32.dll,100055e0
+1000b44c,16,string,runtime error ,
+1000b460,16,string,"TLOSS error
+",
+1000b470,16,string,"SING error
+",
+1000b480,16,string,"DOMAIN error
+",
+1000b490,40,string,"R6028
+- unable to initialize heap
+",
+1000b4b8,56,string,"R6027
+- not enough space for lowio initialization
+",
+1000b4f0,56,string,"R6026
+- not enough space for stdio initialization
+",
+1000b528,40,string,"R6025
+- pure virtual function call
+",
+1000b550,56,string,"R6024
+- not enough space for _onexit/atexit table
+",
+1000b588,44,string,"R6019
+- unable to open console device
+",
+1000b5b4,36,string,"R6018
+- unexpected heap error
+",
+1000b5d8,48,string,"R6017
+- unexpected multithread lock error
+",
+1000b608,44,string,"R6016
+- not enough space for thread data
+",
+1000b634,36,string,"
+abnormal program termination
+",
+1000b658,44,string,"R6009
+- not enough space for environment
+",10007b10;1000c624
+1000b684,44,string,"R6008
+- not enough space for arguments
+",
+1000b6b0,40,string,"R6002
+- floating point not loaded
+",
+1000b6d8,37,string,Microsoft Visual C++ Runtime Library,10007b10
+1000b704,28,string,"Runtime Error!
+
+Program: ",10007b10
+1000b724,24,string,<program name unknown>,10007b10
+1000b770,19,string,GetLastActivePopup,10009620
+1000b784,16,string,GetActiveWindow,10009620
+1000b794,12,string,MessageBoxA,10009620
+1000b7a0,11,string,user32.dll,10009620
+1000b85a,13,TerminatedCString,lrgagent.x32,1000b80c
+1000b867,16,TerminatedCString,DllCanUnloadNow,1000b83c
+1000b877,16,TerminatedCString,DllGetClassForm,1000b840
+1000b887,16,TerminatedCString,DllGetClassInfo,1000b844
+1000b897,18,TerminatedCString,DllGetClassObject,1000b848
+1000b8a9,16,TerminatedCString,DllGetInterface,1000b84c
+1000c050,6,string,HasUI,10002b70
+1000c058,18,string,ProvidedReceptors,10002b70
+1000c06c,20,string,UnderstoodReceptors,10002b70
+1000c080,9,string,FileExts,10002b70
+1000c08c,6,string,*.lrg,10002b70
+1000c094,14,string,MacScrapTypes,10002b70
+1000c0a4,10,string,FileTypes,10002b70
+1000c0b8,12,string,FileCreator,10002b70
+1000c0cc,7,string,Format,10002b70
+1000c0d4,17,string,kMoaCfFormat_LRG,10002b70;100034a0
+1000c0f0,9,string,xRes LRG,10002b70
+1000c0fc,25,string,PixelFormat_BitsPerPixel,10003750;10003920;100039f0
+1000f26a,10,TerminatedCString,EndDialog,
+1000f276,19,TerminatedCString,IsDlgButtonChecked,
+1000f28c,10,TerminatedCString,GetWindow,
+1000f298,17,TerminatedCString,CheckRadioButton,
+1000f2ac,13,TerminatedCString,SetWindowPos,
+1000f2bc,10,TerminatedCString,ReleaseDC,
+1000f2c8,6,TerminatedCString,GetDC,
+1000f2d0,14,TerminatedCString,GetWindowRect,
+1000f2e0,16,TerminatedCString,DialogBoxParamA,
+1000f2f0,11,TerminatedCString,USER32.dll,
+1000f2fe,14,TerminatedCString,GetDeviceCaps,
+1000f30c,10,TerminatedCString,GDI32.dll,
+1000f318,10,TerminatedCString,RtlUnwind,
+1000f324,13,TerminatedCString,GetLastError,
+1000f334,12,TerminatedCString,DeleteFileA,
+1000f342,16,TerminatedCString,GetCommandLineA,
+1000f354,15,TerminatedCString,GetProcAddress,
+1000f366,17,TerminatedCString,GetModuleHandleA,
+1000f37a,11,TerminatedCString,GetVersion,
+1000f388,26,TerminatedCString,InitializeCriticalSection,
+1000f3a4,22,TerminatedCString,DeleteCriticalSection,
+1000f3bc,21,TerminatedCString,EnterCriticalSection,
+1000f3d4,21,TerminatedCString,LeaveCriticalSection,
+1000f3ec,12,TerminatedCString,ExitProcess,
+1000f3fa,9,TerminatedCString,HeapFree,
+1000f406,19,TerminatedCString,GetCurrentThreadId,
+1000f41c,12,TerminatedCString,TlsSetValue,
+1000f42a,9,TerminatedCString,TlsAlloc,
+1000f436,8,TerminatedCString,TlsFree,
+1000f440,13,TerminatedCString,SetLastError,
+1000f450,12,TerminatedCString,TlsGetValue,
+1000f45e,10,TerminatedCString,HeapAlloc,
+1000f46a,12,TerminatedCString,CloseHandle,
+1000f478,17,TerminatedCString,TerminateProcess,
+1000f48c,18,TerminatedCString,GetCurrentProcess,
+1000f4a0,12,TerminatedCString,HeapDestroy,
+1000f4ae,11,TerminatedCString,HeapCreate,
+1000f4bc,12,TerminatedCString,VirtualFree,
+1000f4ca,15,TerminatedCString,SetHandleCount,
+1000f4dc,12,TerminatedCString,GetFileType,
+1000f4ea,13,TerminatedCString,GetStdHandle,
+1000f4fa,16,TerminatedCString,GetStartupInfoA,
+1000f50c,19,TerminatedCString,GetModuleFileNameA,
+1000f522,10,TerminatedCString,GetCPInfo,
+1000f52e,7,TerminatedCString,GetACP,
+1000f538,9,TerminatedCString,GetOEMCP,
+1000f544,24,TerminatedCString,FreeEnvironmentStringsA,
+1000f55e,22,TerminatedCString,GetEnvironmentStrings,
+1000f576,24,TerminatedCString,FreeEnvironmentStringsW,
+1000f590,23,TerminatedCString,GetEnvironmentStringsW,
+1000f5aa,20,TerminatedCString,WideCharToMultiByte,
+1000f5c0,10,TerminatedCString,WriteFile,
+1000f5cc,13,TerminatedCString,VirtualAlloc,
+1000f5dc,28,TerminatedCString,SetUnhandledExceptionFilter,
+1000f5fa,13,TerminatedCString,IsBadReadPtr,
+1000f60a,14,TerminatedCString,IsBadWritePtr,
+1000f61a,13,TerminatedCString,IsBadCodePtr,
+1000f62a,13,TerminatedCString,SetStdHandle,
+1000f63a,17,TerminatedCString,FlushFileBuffers,
+1000f64e,12,TerminatedCString,CreateFileA,
+1000f65c,13,TerminatedCString,LoadLibraryA,
+1000f66c,15,TerminatedCString,SetFilePointer,
+1000f67e,13,TerminatedCString,SetEndOfFile,
+1000f68e,9,TerminatedCString,ReadFile,
+1000f69a,12,TerminatedCString,HeapReAlloc,
+1000f6a8,9,TerminatedCString,HeapSize,
+1000f6b2,13,TerminatedCString,KERNEL32.dll,
+1001027e,30,TerminatedUnicode,StringFileInfo,
+100102a2,18,TerminatedUnicode,040904b0,
+100102ba,24,TerminatedUnicode,CompanyName,
+100102d4,34,TerminatedUnicode,"Macromedia, Inc.",
+100102fe,32,TerminatedUnicode,FileDescription,
+10010320,48,TerminatedUnicode,xResª LRG Import Export,
+10010356,24,TerminatedUnicode,FileVersion,
+10010370,12,TerminatedUnicode,1.0.7,
+10010382,26,TerminatedUnicode,InternalName,
+1001039c,36,TerminatedUnicode,LRG Import Export,
+100103c6,30,TerminatedUnicode,LegalCopyright,
+100103e4,110,TerminatedUnicode,"Copyright © 1996 Macromedia, Inc. All rights reserved.",
+1001045a,32,TerminatedUnicode,LegalTrademarks,
+1001047c,110,TerminatedUnicode,"Copyright © 1996, Macromedia Inc. All rights reserved.",
+100104f2,34,TerminatedUnicode,OriginalFilename,
+10010514,44,TerminatedUnicode,LRG Import Export.x32,
+10010546,24,TerminatedUnicode,ProductName,
+10010560,38,TerminatedUnicode,Macromedia Studios,
+1001058e,30,TerminatedUnicode,ProductVersion,
+100105ac,12,TerminatedUnicode,1.0.7,
+100105be,24,TerminatedUnicode,VarFileInfo,
+100105de,24,TerminatedUnicode,Translation,

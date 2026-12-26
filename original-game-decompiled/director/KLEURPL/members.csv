@@ -1,0 +1,50 @@
+castLib,number,type,name,scriptType,scriptId,width,height,regX,regY,depth,palette,section,castOffset,children
+1,1,script,Colorize,movie,1,,,,,,,134,0x2142,
+1,2,script,Make_Path,movie,2,,,,,,,120,0x2a92,
+1,3,script,,score,3,,,,,,,116,0x30da,
+1,4,script,,score,4,,,,,,,15,0x3314,
+1,5,script,,score,5,,,,,,,11,0x3636,
+1,6,script,,score,6,,,,,,,38,0x3796,
+1,7,script,Dit script ,score,7,,,,,,,119,0x3896,
+1,8,script,Dit script moet op de krijtjes komen,score,8,,,,,,,133,0x3a68,
+1,9,text,color list,,0,,,,,,,118,0x3c22,STXT:121@0x46a18
+1,10,shape,,,0,,,,,,,101,0x3cb8,
+1,11,text,color list (origineel),,0,,,,,,,36,0x3cde,STXT:37@0x37a98
+1,12,script,,score,9,,,,,,,18,0x3d80,
+1,17,bitmap,,,0,74,74,45,35,32,-1,21,0x3e60,BITD:22@0x3449e THUM:24@0x433b6
+1,21,xtra,gezicht,,0,,,,,,,29,0x3eb6,XMED:39@0xde0a
+1,22,xtra,ogen,,0,,,,,,,43,0x40a6,XMED:45@0xf710
+1,23,xtra,mond,,0,,,,,,,46,0x4292,XMED:52@0xff38
+1,24,xtra,li strikjes 2,,0,,,,,,,54,0x447e,XMED:57@0x10a90
+1,25,xtra,li strikjes,,0,,,,,,,59,0x4674,XMED:62@0x117d6
+1,26,xtra,haar,,0,,,,,,,63,0x4868,XMED:64@0x12568
+1,27,xtra,re strikjes 2,,0,,,,,,,65,0x4a54,XMED:66@0x15480
+1,28,xtra,re strikjes,,0,,,,,,,67,0x4c4a,XMED:68@0x15e20
+1,29,xtra,re hand,,0,,,,,,,69,0x4e3e,XMED:70@0x16b4e
+1,30,xtra,re arm,,0,,,,,,,71,0x502e,XMED:72@0x16ffe
+1,31,xtra,kos 2,,0,,,,,,,73,0x521c,XMED:74@0x17d62
+1,32,xtra,kos 1,,0,,,,,,,75,0x540a,XMED:76@0x1c112
+1,33,xtra,boompje,,0,,,,,,,77,0x55f8,XMED:78@0x1ce10
+1,34,xtra,li arm,,0,,,,,,,79,0x57e8,XMED:80@0x1e60a
+1,35,xtra,li hand,,0,,,,,,,81,0x59d6,XMED:82@0x1f38c
+1,36,xtra,mauw 2,,0,,,,,,,83,0x5bc6,XMED:84@0x1fff4
+1,37,xtra,mauw li,,0,,,,,,,85,0x5db4,XMED:86@0x20708
+1,38,xtra,strook,,0,,,,,,,87,0x5fa4,XMED:88@0x20ece
+1,39,xtra,gulp 3,,0,,,,,,,89,0x6192,XMED:90@0x2195a
+1,40,xtra,gulp 2,,0,,,,,,,91,0x6380,XMED:92@0x21b38
+1,41,xtra,gulp 1,,0,,,,,,,93,0x656e,XMED:94@0x21d1c
+1,42,xtra,boord 1,,0,,,,,,,95,0x675c,XMED:96@0x21ef0
+1,43,xtra,boord 2,,0,,,,,,,97,0x694c,XMED:98@0x22920
+1,44,xtra,trui,,0,,,,,,,99,0x6b3c,XMED:100@0x23bb2
+1,45,xtra,broekspijp ,,0,,,,,,,102,0x6d28,XMED:103@0x267da
+1,46,xtra,re been,,0,,,,,,,104,0x6f1c,XMED:42@0x27006
+1,47,xtra,li been,,0,,,,,,,105,0x710c,XMED:31@0x2855c
+1,48,xtra,re sok ,,0,,,,,,,32,0x72fc,XMED:106@0x29802
+1,49,xtra,li sok,,0,,,,,,,107,0x74ec,XMED:108@0x2a02e
+1,50,xtra,re schoen,,0,,,,,,,109,0x76da,XMED:110@0x2a6d6
+1,51,xtra,li schoen,,0,,,,,,,111,0x78cc,XMED:112@0x2b83e
+1,52,xtra,strepen,,0,,,,,,,115,0x7abe,XMED:151@0x2c780
+1,54,xtra,Background copy,,0,,,,,,,60,0x7cae,XMED:51@0x33330
+1,55,xtra,Background,,0,,,,,,,58,0x7ea6,XMED:166@0x334f4
+1,56,sound,kloon5z,,0,,,,,,,163,0x8098,snd :167@0x914e sndH:179@0x8fe2 sndS:40@0x4cdba
+1,73,bitmap,KLKOS0006,,0,165,113,160,120,8,-102,13,0x8132,BITD:48@0x2b633a THUM:33@0x437cc

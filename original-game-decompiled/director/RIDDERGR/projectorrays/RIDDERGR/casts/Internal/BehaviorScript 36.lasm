@@ -1,0 +1,7 @@
+on exitFrame
+  [  0] pushint8 2215 ........................... <2215>
+  [  3] pushcons 0 .............................. <"Klntje02.DIR">
+  [  5] pusharglistnoret 2 ...................... <2215, "Klntje02.DIR">
+  [  7] extcall 1 ............................... go(2215, "Klntje02.DIR")
+  [  9] ret
+end

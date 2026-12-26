@@ -1,0 +1,6 @@
+on exitFrame
+  [  0] pushzero ................................ <0>
+  [  1] pusharglistnoret 1 ...................... <0>
+  [  3] extcall 4 ............................... puppetSound(0)
+  [  5] ret
+end

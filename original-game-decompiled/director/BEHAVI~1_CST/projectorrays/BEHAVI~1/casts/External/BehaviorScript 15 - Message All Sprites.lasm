@@ -1,0 +1,143 @@
+property whichevent, EventToSend, params
+
+on initSendAllSprites me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] localcall 6 ............................. init(me)
+  [  6] ret
+end
+
+on mouseUp me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 6 .............................. <#mouseUp>
+  [  4] eq ...................................... <whichevent = #mouseUp>
+  [  5] jmpifz [ 14] ............................ if whichevent = #mouseUp then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 6 ............................. init(me)
+  [ 14] ret
+end
+
+on mouseDown me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 78 ............................. <#mouseDown>
+  [  4] eq ...................................... <whichevent = #mouseDown>
+  [  5] jmpifz [ 14] ............................ if whichevent = #mouseDown then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 6 ............................. init(me)
+  [ 14] ret
+end
+
+on prepareFrame me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 7 .............................. <#prepareFrame>
+  [  4] eq ...................................... <whichevent = #prepareFrame>
+  [  5] jmpifz [ 14] ............................ if whichevent = #prepareFrame then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 6 ............................. init(me)
+  [ 14] ret
+end
+
+on enterFrame me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 79 ............................. <#enterFrame>
+  [  4] eq ...................................... <whichevent = #enterFrame>
+  [  5] jmpifz [ 14] ............................ if whichevent = #enterFrame then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 6 ............................. init(me)
+  [ 14] ret
+end
+
+on exitFrame me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 0 .............................. <#exitFrame>
+  [  4] eq ...................................... <whichevent = #exitFrame>
+  [  5] jmpifz [ 14] ............................ if whichevent = #exitFrame then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 6 ............................. init(me)
+  [ 14] ret
+end
+
+on init me
+  [  0] pushcons 0 .............................. <"sendAllSprites the EventToSend of me,">
+  [  2] getprop 80 .............................. <params>
+  [  4] joinpadstr .............................. <"sendAllSprites the EventToSend of me," && params>
+  [  5] setlocal 0 .............................. set doit to "sendAllSprites the EventToSend of me," && params
+  [  7] getlocal 0 .............................. <doit>
+  [  9] pusharglistnoret 1 ...................... <doit>
+  [ 11] extcall 81 .............................. do(doit)
+  [ 13] ret
+end
+
+on getPropertyDescriptionList
+  [  0] pushsymb 83 ............................. <#EventToSend>
+  [  2] pushsymb 15 ............................. <#comment>
+  [  4] pushcons 8 .............................. <"Message:">
+  [  6] pushsymb 16 ............................. <#format>
+  [  8] pushsymb 19 ............................. <#symbol>
+  [ 10] pushsymb 18 ............................. <#default>
+  [ 12] pushsymb 84 ............................. <#generic_event>
+  [ 14] pusharglist 6 ........................... <[#comment: "Message:", #format: #symbol, #default: #generic_event]>
+  [ 16] pushproplist ............................ <[#comment: "Message:", #format: #symbol, #default: #generic_event]>
+  [ 17] pushsymb 80 ............................. <#params>
+  [ 19] pushsymb 15 ............................. <#comment>
+  [ 21] pushcons 16 ............................. <"Param1, param2, ...">
+  [ 23] pushsymb 16 ............................. <#format>
+  [ 25] pushsymb 35 ............................. <#string>
+  [ 27] pushsymb 18 ............................. <#default>
+  [ 29] pushcons 24 ............................. <EMPTY>
+  [ 31] pusharglist 6 ........................... <[#comment: "Param1, param2, ...", #format: #string, #default: EMPTY]>
+  [ 33] pushproplist ............................ <[#comment: "Param1, param2, ...", #format: #string, #default: EMPTY]>
+  [ 34] pushsymb 11 ............................. <#whichevent>
+  [ 36] pushsymb 15 ............................. <#comment>
+  [ 38] pushcons 32 ............................. <"Initializing Event:">
+  [ 40] pushsymb 16 ............................. <#format>
+  [ 42] pushsymb 19 ............................. <#symbol>
+  [ 44] pushsymb 20 ............................. <#range>
+  [ 46] pushsymb 6 .............................. <#mouseUp>
+  [ 48] pushsymb 78 ............................. <#mouseDown>
+  [ 50] pushsymb 7 .............................. <#prepareFrame>
+  [ 52] pushsymb 79 ............................. <#enterFrame>
+  [ 54] pushsymb 0 .............................. <#exitFrame>
+  [ 56] pushsymb 86 ............................. <#initSendAllSprites>
+  [ 58] pusharglist 6 ........................... <[#mouseUp, #mouseDown, #prepareFrame, #enterFrame, #exitFrame, #initSendAllSprites]>
+  [ 60] pushlist ................................ <[#mouseUp, #mouseDown, #prepareFrame, #enterFrame, #exitFrame, #initSendAllSprites]>
+  [ 61] pushsymb 18 ............................. <#default>
+  [ 63] pushsymb 6 .............................. <#mouseUp>
+  [ 65] pusharglist 8 ........................... <[#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #mouseDown, #prepareFrame, #enterFrame, #exitFrame, #initSendAllSprites], #default: #mouseUp]>
+  [ 67] pushproplist ............................ <[#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #mouseDown, #prepareFrame, #enterFrame, #exitFrame, #initSendAllSprites], #default: #mouseUp]>
+  [ 68] pusharglist 6 ........................... <[#EventToSend: [#comment: "Message:", #format: #symbol, #default: #generic_event], #params: [#comment: "Param1, param2, ...", #format: #string, #default: EMPTY], #whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #mouseDown, #prepareFrame, #enterFrame, #exitFrame, #initSendAllSprites], #default: #mouseUp]]>
+  [ 70] pushproplist ............................ <[#EventToSend: [#comment: "Message:", #format: #symbol, #default: #generic_event], #params: [#comment: "Param1, param2, ...", #format: #string, #default: EMPTY], #whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #mouseDown, #prepareFrame, #enterFrame, #exitFrame, #initSendAllSprites], #default: #mouseUp]]>
+  [ 71] setlocal 0 .............................. set p_list to [#EventToSend: [#comment: "Message:", #format: #symbol, #default: #generic_event], #params: [#comment: "Param1, param2, ...", #format: #string, #default: EMPTY], #whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #mouseDown, #prepareFrame, #enterFrame, #exitFrame, #initSendAllSprites], #default: #mouseUp]]
+  [ 73] getlocal 0 .............................. <p_list>
+  [ 75] pusharglistnoret 1 ...................... <p_list>
+  [ 77] extcall 4 ............................... return p_list
+  [ 79] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 40 ............................. <"Sends a message to every sprite in the current frame when the specified event occurs. Any behaviors that are triggered by the message will be executed.">
+  [  2] pushcons 48 ............................. <RETURN>
+  [  4] joinstr ................................. <"Sends a message to every sprite in the current frame when the specified event occurs. Any behaviors that are triggered by the message will be executed." & RETURN>
+  [  5] pushcons 56 ............................. <"PARAMETERS:">
+  [  7] joinstr ................................. <"Sends a message to every sprite in the current frame when the specified event occurs. Any behaviors that are triggered by the message will be executed." & RETURN & "PARAMETERS:">
+  [  8] pushcons 64 ............................. <RETURN>
+  [ 10] joinstr ................................. <"Sends a message to every sprite in the current frame when the specified event occurs. Any behaviors that are triggered by the message will be executed." & RETURN & "PARAMETERS:" & RETURN>
+  [ 11] pushcons 72 ............................. <"\xA5 Message - Enter the message to send.">
+  [ 13] joinstr ................................. <"Sends a message to every sprite in the current frame when the specified event occurs. Any behaviors that are triggered by the message will be executed." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Message - Enter the message to send.">
+  [ 14] pushcons 80 ............................. <RETURN>
+  [ 16] joinstr ................................. <"Sends a message to every sprite in the current frame when the specified event occurs. Any behaviors that are triggered by the message will be executed." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Message - Enter the message to send." & RETURN>
+  [ 17] pushcons 88 ............................. <"\xA5 Params  - Enter the parameters to be sent with the message, seperated by commas.">
+  [ 19] joinstr ................................. <"Sends a message to every sprite in the current frame when the specified event occurs. Any behaviors that are triggered by the message will be executed." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Message - Enter the message to send." & RETURN & "\xA5 Params  - Enter the parameters to be sent with the message, seperated by commas.">
+  [ 20] pushcons 96 ............................. <RETURN>
+  [ 22] joinstr ................................. <"Sends a message to every sprite in the current frame when the specified event occurs. Any behaviors that are triggered by the message will be executed." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Message - Enter the message to send." & RETURN & "\xA5 Params  - Enter the parameters to be sent with the message, seperated by commas." & RETURN>
+  [ 23] pushcons 104 ............................ <"\xA5 Initializing Event - Specify the event that triggers the behavior.">
+  [ 25] joinstr ................................. <"Sends a message to every sprite in the current frame when the specified event occurs. Any behaviors that are triggered by the message will be executed." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Message - Enter the message to send." & RETURN & "\xA5 Params  - Enter the parameters to be sent with the message, seperated by commas." & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior.">
+  [ 26] pusharglistnoret 1 ...................... <"Sends a message to every sprite in the current frame when the specified event occurs. Any behaviors that are triggered by the message will be executed." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Message - Enter the message to send." & RETURN & "\xA5 Params  - Enter the parameters to be sent with the message, seperated by commas." & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior.">
+  [ 28] extcall 4 ............................... return "Sends a message to every sprite in the current frame when the specified event occurs. Any behaviors that are triggered by the message will be executed." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Message - Enter the message to send." & RETURN & "\xA5 Params  - Enter the parameters to be sent with the message, seperated by commas." & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior."
+  [ 30] ret
+end

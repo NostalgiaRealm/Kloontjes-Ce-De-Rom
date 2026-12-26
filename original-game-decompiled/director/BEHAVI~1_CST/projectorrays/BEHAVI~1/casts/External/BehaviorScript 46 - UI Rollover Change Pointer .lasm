@@ -1,0 +1,131 @@
+property outcurs, incurs, incursSet, customImage, customMask, oldcursor, useCustom
+
+on translate_cursor me, setting, image, mask, Custom
+  [  0] getparam 32 ............................. <Custom>
+  [  2] jmpifz [ 28] ............................ if Custom then
+  [  5] getparam 16 ............................. <image>
+  [  7] pusharglist 1 ........................... <image>
+  [  9] extcall 124 ............................. <member image>
+  [ 11] getparam 24 ............................. <mask>
+  [ 13] pusharglist 1 ........................... <mask>
+  [ 15] extcall 124 ............................. <member mask>
+  [ 17] pusharglist 2 ........................... <[member image, member mask]>
+  [ 19] pushlist ................................ <[member image, member mask]>
+  [ 20] setlocal 0 .............................. set val to [member image, member mask]
+  [ 22] getlocal 0 .............................. <val>
+  [ 24] pusharglistnoret 1 ...................... <val>
+  [ 26] extcall 4 ............................... return val
+  [ 28] getparam 8 .............................. <setting>
+  [ 30] pusharglistnoret 1 ...................... <setting>
+  [ 32] extcall 4 ............................... return setting
+  [ 34] ret
+end
+
+on beginSprite me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 120 .......................... <the spriteNum of me>
+  [  4] pushint8 6 .............................. <6>
+  [  6] get 6 ................................... <the cursor of sprite the spriteNum of me>
+  [  8] setprop 336 ............................. set oldcursor to the cursor of sprite the spriteNum of me
+  [ 11] getparam 0 .............................. <me>
+  [ 13] getparam 0 .............................. <me>
+  [ 15] getobjprop 337 .......................... <the incursSet of me>
+  [ 18] getprop 310 ............................. <customImage>
+  [ 21] getprop 311 ............................. <customMask>
+  [ 24] getprop 379 ............................. <useCustom>
+  [ 27] pusharglist 5 ........................... <me, the incursSet of me, customImage, customMask, useCustom>
+  [ 29] localcall 0 ............................. <translate_cursor(me, the incursSet of me, customImage, customMask, useCustom)>
+  [ 31] setlocal 0 .............................. set val to translate_cursor(me, the incursSet of me, customImage, customMask, useCustom)
+  [ 33] getparam 0 .............................. <me>
+  [ 35] getobjprop 120 .......................... <the spriteNum of me>
+  [ 37] getlocal 0 .............................. <val>
+  [ 39] pushint8 6 .............................. <6>
+  [ 41] set 6 ................................... set the cursor of sprite the spriteNum of me to val
+  [ 43] ret
+end
+
+on endSprite me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 120 .......................... <the spriteNum of me>
+  [  4] getprop 336 ............................. <oldcursor>
+  [  7] pushint8 6 .............................. <6>
+  [  9] set 6 ................................... set the cursor of sprite the spriteNum of me to oldcursor
+  [ 11] ret
+end
+
+on getPropertyDescriptionList
+  [  0] pushsymb 337 ............................ <#incursSet>
+  [  3] pushsymb 15 ............................. <#comment>
+  [  5] pushcons 0 .............................. <"Pointer Image:">
+  [  7] pushsymb 16 ............................. <#format>
+  [  9] pushsymb 196 ............................ <#cursor>
+  [ 11] pushsymb 18 ............................. <#default>
+  [ 13] pushint8 1 .............................. <1>
+  [ 15] pusharglist 6 ........................... <[#comment: "Pointer Image:", #format: #cursor, #default: 1]>
+  [ 17] pushproplist ............................ <[#comment: "Pointer Image:", #format: #cursor, #default: 1]>
+  [ 18] pushsymb 379 ............................ <#useCustom>
+  [ 21] pushsymb 15 ............................. <#comment>
+  [ 23] pushcons 8 .............................. <"Use Custom Pointer:">
+  [ 25] pushsymb 16 ............................. <#format>
+  [ 27] pushsymb 72 ............................. <#boolean>
+  [ 29] pushsymb 18 ............................. <#default>
+  [ 31] pushzero ................................ <0>
+  [ 32] pusharglist 6 ........................... <[#comment: "Use Custom Pointer:", #format: #boolean, #default: 0]>
+  [ 34] pushproplist ............................ <[#comment: "Use Custom Pointer:", #format: #boolean, #default: 0]>
+  [ 35] pushsymb 310 ............................ <#customImage>
+  [ 38] pushsymb 15 ............................. <#comment>
+  [ 40] pushcons 16 ............................. <"Custom Image:">
+  [ 42] pushsymb 16 ............................. <#format>
+  [ 44] pushsymb 324 ............................ <#bitmap>
+  [ 47] pushsymb 18 ............................. <#default>
+  [ 49] pushint8 1 .............................. <1>
+  [ 51] pusharglist 1 ........................... <1>
+  [ 53] extcall 124 ............................. <member 1>
+  [ 55] pusharglist 6 ........................... <[#comment: "Custom Image:", #format: #bitmap, #default: member 1]>
+  [ 57] pushproplist ............................ <[#comment: "Custom Image:", #format: #bitmap, #default: member 1]>
+  [ 58] pushsymb 311 ............................ <#customMask>
+  [ 61] pushsymb 15 ............................. <#comment>
+  [ 63] pushcons 24 ............................. <"Custom Mask:">
+  [ 65] pushsymb 16 ............................. <#format>
+  [ 67] pushsymb 324 ............................ <#bitmap>
+  [ 70] pushsymb 18 ............................. <#default>
+  [ 72] pushint8 1 .............................. <1>
+  [ 74] pusharglist 1 ........................... <1>
+  [ 76] extcall 124 ............................. <member 1>
+  [ 78] pusharglist 6 ........................... <[#comment: "Custom Mask:", #format: #bitmap, #default: member 1]>
+  [ 80] pushproplist ............................ <[#comment: "Custom Mask:", #format: #bitmap, #default: member 1]>
+  [ 81] pusharglist 8 ........................... <[#incursSet: [#comment: "Pointer Image:", #format: #cursor, #default: 1], #useCustom: [#comment: "Use Custom Pointer:", #format: #boolean, #default: 0], #customImage: [#comment: "Custom Image:", #format: #bitmap, #default: member 1], #customMask: [#comment: "Custom Mask:", #format: #bitmap, #default: member 1]]>
+  [ 83] pushproplist ............................ <[#incursSet: [#comment: "Pointer Image:", #format: #cursor, #default: 1], #useCustom: [#comment: "Use Custom Pointer:", #format: #boolean, #default: 0], #customImage: [#comment: "Custom Image:", #format: #bitmap, #default: member 1], #customMask: [#comment: "Custom Mask:", #format: #bitmap, #default: member 1]]>
+  [ 84] setlocal 0 .............................. set p_list to [#incursSet: [#comment: "Pointer Image:", #format: #cursor, #default: 1], #useCustom: [#comment: "Use Custom Pointer:", #format: #boolean, #default: 0], #customImage: [#comment: "Custom Image:", #format: #bitmap, #default: member 1], #customMask: [#comment: "Custom Mask:", #format: #bitmap, #default: member 1]]
+  [ 86] getlocal 0 .............................. <p_list>
+  [ 88] pusharglistnoret 1 ...................... <p_list>
+  [ 90] extcall 4 ............................... return p_list
+  [ 92] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 32 ............................. <"Changes the pointer image when the pointer rolls over the current sprite. Choose one of the pointers included with Director, or specify a 1-bit bitmapped cast member.">
+  [  2] pushcons 40 ............................. <RETURN>
+  [  4] joinstr ................................. <"Changes the pointer image when the pointer rolls over the current sprite. Choose one of the pointers included with Director, or specify a 1-bit bitmapped cast member." & RETURN>
+  [  5] pushcons 48 ............................. <"PARAMETERS:">
+  [  7] joinstr ................................. <"Changes the pointer image when the pointer rolls over the current sprite. Choose one of the pointers included with Director, or specify a 1-bit bitmapped cast member." & RETURN & "PARAMETERS:">
+  [  8] pushcons 56 ............................. <RETURN>
+  [ 10] joinstr ................................. <"Changes the pointer image when the pointer rolls over the current sprite. Choose one of the pointers included with Director, or specify a 1-bit bitmapped cast member." & RETURN & "PARAMETERS:" & RETURN>
+  [ 11] pushcons 64 ............................. <"\xA5 Pointer Image - Choose one of Director's included pointers.">
+  [ 13] joinstr ................................. <"Changes the pointer image when the pointer rolls over the current sprite. Choose one of the pointers included with Director, or specify a 1-bit bitmapped cast member." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Pointer Image - Choose one of Director's included pointers.">
+  [ 14] pushcons 72 ............................. <RETURN>
+  [ 16] joinstr ................................. <"Changes the pointer image when the pointer rolls over the current sprite. Choose one of the pointers included with Director, or specify a 1-bit bitmapped cast member." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Pointer Image - Choose one of Director's included pointers." & RETURN>
+  [ 17] pushcons 80 ............................. <"\xA5 Use Custom Pointer - Turn this option on to specify a cast member instead of an included pointer.">
+  [ 19] joinstr ................................. <"Changes the pointer image when the pointer rolls over the current sprite. Choose one of the pointers included with Director, or specify a 1-bit bitmapped cast member." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Pointer Image - Choose one of Director's included pointers." & RETURN & "\xA5 Use Custom Pointer - Turn this option on to specify a cast member instead of an included pointer.">
+  [ 20] pushcons 88 ............................. <RETURN>
+  [ 22] joinstr ................................. <"Changes the pointer image when the pointer rolls over the current sprite. Choose one of the pointers included with Director, or specify a 1-bit bitmapped cast member." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Pointer Image - Choose one of Director's included pointers." & RETURN & "\xA5 Use Custom Pointer - Turn this option on to specify a cast member instead of an included pointer." & RETURN>
+  [ 23] pushcons 96 ............................. <"\xA5 Custom Image  - ( optional ) Choose a cast member to use as the pointer image.  This choice is ignored unless Use Custom Pointer is on.">
+  [ 25] joinstr ................................. <"Changes the pointer image when the pointer rolls over the current sprite. Choose one of the pointers included with Director, or specify a 1-bit bitmapped cast member." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Pointer Image - Choose one of Director's included pointers." & RETURN & "\xA5 Use Custom Pointer - Turn this option on to specify a cast member instead of an included pointer." & RETURN & "\xA5 Custom Image  - ( optional ) Choose a cast member to use as the pointer image.  This choice is ignored unless Use Custom Pointer is on.">
+  [ 26] pushcons 104 ............................ <RETURN>
+  [ 28] joinstr ................................. <"Changes the pointer image when the pointer rolls over the current sprite. Choose one of the pointers included with Director, or specify a 1-bit bitmapped cast member." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Pointer Image - Choose one of Director's included pointers." & RETURN & "\xA5 Use Custom Pointer - Turn this option on to specify a cast member instead of an included pointer." & RETURN & "\xA5 Custom Image  - ( optional ) Choose a cast member to use as the pointer image.  This choice is ignored unless Use Custom Pointer is on." & RETURN>
+  [ 29] pushcons 112 ............................ <"\xA5 Custom Mask - ( optional ) Choose a cast member to use as mask image.">
+  [ 31] joinstr ................................. <"Changes the pointer image when the pointer rolls over the current sprite. Choose one of the pointers included with Director, or specify a 1-bit bitmapped cast member." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Pointer Image - Choose one of Director's included pointers." & RETURN & "\xA5 Use Custom Pointer - Turn this option on to specify a cast member instead of an included pointer." & RETURN & "\xA5 Custom Image  - ( optional ) Choose a cast member to use as the pointer image.  This choice is ignored unless Use Custom Pointer is on." & RETURN & "\xA5 Custom Mask - ( optional ) Choose a cast member to use as mask image.">
+  [ 32] pusharglistnoret 1 ...................... <"Changes the pointer image when the pointer rolls over the current sprite. Choose one of the pointers included with Director, or specify a 1-bit bitmapped cast member." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Pointer Image - Choose one of Director's included pointers." & RETURN & "\xA5 Use Custom Pointer - Turn this option on to specify a cast member instead of an included pointer." & RETURN & "\xA5 Custom Image  - ( optional ) Choose a cast member to use as the pointer image.  This choice is ignored unless Use Custom Pointer is on." & RETURN & "\xA5 Custom Mask - ( optional ) Choose a cast member to use as mask image.">
+  [ 34] extcall 4 ............................... return "Changes the pointer image when the pointer rolls over the current sprite. Choose one of the pointers included with Director, or specify a 1-bit bitmapped cast member." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Pointer Image - Choose one of Director's included pointers." & RETURN & "\xA5 Use Custom Pointer - Turn this option on to specify a cast member instead of an included pointer." & RETURN & "\xA5 Custom Image  - ( optional ) Choose a cast member to use as the pointer image.  This choice is ignored unless Use Custom Pointer is on." & RETURN & "\xA5 Custom Mask - ( optional ) Choose a cast member to use as mask image."
+  [ 36] ret
+end

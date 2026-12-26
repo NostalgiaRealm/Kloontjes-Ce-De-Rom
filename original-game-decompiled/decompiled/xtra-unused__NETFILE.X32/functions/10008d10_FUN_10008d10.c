@@ -1,0 +1,31 @@
+
+/* ==== FUN_10008d10 @ 10008d10 ==== 
+ * signature: undefined4 __stdcall FUN_10008d10(int param_1, undefined4 param_2, int param_3)
+ * body: 10008d10-10008da7
+ */
+
+undefined4 FUN_10008d10(int param_1,undefined4 param_2,int param_3)
+
+{
+  int *piVar1;
+  undefined4 uVar2;
+  int *local_4;
+  
+  uVar2 = 0;
+  local_4 = (int *)0x0;
+  EnterCriticalSection((LPCRITICAL_SECTION)&DAT_1001ac14);
+  thunk_FUN_10005ee0(*(int **)(*(int *)(param_1 + 4) + 0x3c),param_3,&local_4);
+  if (local_4 != (int *)0x0) {
+    piVar1 = *(int **)(*local_4 + 0x1004);
+    if (piVar1 != (int *)0x0) {
+      uVar2 = (**(code **)(*piVar1 + 0xc))(piVar1,param_2,param_3);
+    }
+    *(undefined4 *)(*local_4 + 0x100c) = 1;
+    *(undefined4 *)(*local_4 + 0x1010) = param_2;
+    *(undefined1 *)(*local_4 + 0x101c) = 1;
+  }
+  LeaveCriticalSection((LPCRITICAL_SECTION)&DAT_1001ac14);
+  return uVar2;
+}
+
+

@@ -1,0 +1,110 @@
+property proxy, heromember
+
+on beginSprite me
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 0 .............................. <me>
+  [  4] getobjprop 120 .......................... <the spriteNum of me>
+  [  6] pushint8 37 ............................. <37>
+  [  8] get 6 ................................... <the member of sprite the spriteNum of me>
+  [ 10] setobjprop 180 .......................... set the heromember of me to the member of sprite the spriteNum of me
+  [ 12] getparam 0 .............................. <me>
+  [ 14] getobjprop 120 .......................... <the spriteNum of me>
+  [ 16] getprop 181 ............................. <proxy>
+  [ 18] pusharglist 1 ........................... <proxy>
+  [ 20] extcall 124 ............................. <member proxy>
+  [ 22] pushint8 37 ............................. <37>
+  [ 24] set 6 ................................... set the member of sprite the spriteNum of me to member proxy
+  [ 26] getparam 0 .............................. <me>
+  [ 28] getobjprop 120 .......................... <the spriteNum of me>
+  [ 30] getprop 181 ............................. <proxy>
+  [ 32] pushzero ................................ <0>
+  [ 33] pushint8 17 ............................. <17>
+  [ 35] get 9 ................................... <the foreColor of member proxy>
+  [ 37] pushint8 7 .............................. <7>
+  [ 39] set 6 ................................... set the foreColor of sprite the spriteNum of me to the foreColor of member proxy
+  [ 41] getparam 0 .............................. <me>
+  [ 43] getobjprop 120 .......................... <the spriteNum of me>
+  [ 45] getprop 181 ............................. <proxy>
+  [ 47] pusharglist 1 ........................... <proxy>
+  [ 49] extcall 124 ............................. <member proxy>
+  [ 51] getobjprop 182 .......................... <the backcolor of member proxy>
+  [ 53] pushint8 2 .............................. <2>
+  [ 55] set 6 ................................... set the backColor of sprite the spriteNum of me to the backcolor of member proxy
+  [ 57] ret
+end
+
+on prepareFrame me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 180 .......................... <the heromember of me>
+  [  4] pusharglist 1 ........................... <the heromember of me>
+  [  6] extcall 124 ............................. <member the heromember of me>
+  [  8] getobjprop 172 .......................... <the mediaReady of member the heromember of me>
+  [ 10] jmpifz [ 29] ............................ if the mediaReady of member the heromember of me then
+  [ 13] getparam 0 .............................. <me>
+  [ 15] getobjprop 120 .......................... <the spriteNum of me>
+  [ 17] getparam 0 .............................. <me>
+  [ 19] getobjprop 180 .......................... <the heromember of me>
+  [ 21] pusharglist 1 ........................... <the heromember of me>
+  [ 23] extcall 124 ............................. <member the heromember of me>
+  [ 25] pushint8 37 ............................. <37>
+  [ 27] set 6 ................................... set the member of sprite the spriteNum of me to member the heromember of me
+  [ 29] ret
+end
+
+on getPropertyDescriptionList
+  [  0] getmovieprop 125 ........................ <the currentSpriteNum>
+  [  2] pushzero ................................ <0>
+  [  3] eq ...................................... <the currentSpriteNum = 0>
+  [  4] jmpifz [ 13] ............................ if the currentSpriteNum = 0 then / else
+  [  7] pushzero ................................ <0>
+  [  8] setlocal 0 .............................. set memdefault to 0
+  [ 10] jmp [ 46]
+  [ 13] getmovieprop 125 ........................ <the currentSpriteNum>
+  [ 15] pushint8 37 ............................. <37>
+  [ 17] get 6 ................................... <the member of sprite the currentSpriteNum>
+  [ 19] setlocal 8 .............................. set memref to the member of sprite the currentSpriteNum
+  [ 21] getlocal 8 .............................. <memref>
+  [ 23] getobjprop 126 .......................... <the castLibNum of memref>
+  [ 25] setlocal 16 ............................. set castLibNum to the castLibNum of memref
+  [ 27] getlocal 8 .............................. <memref>
+  [ 29] pusharglist 1 ........................... <memref>
+  [ 31] extcall 124 ............................. <member memref>
+  [ 33] getobjprop 127 .......................... <the memberNum of member memref>
+  [ 35] pushint8 1 .............................. <1>
+  [ 37] add ..................................... <the memberNum of member memref + 1>
+  [ 38] getlocal 16 ............................. <castLibNum>
+  [ 40] pusharglist 2 ........................... <the memberNum of member memref + 1, castLibNum>
+  [ 42] extcall 124 ............................. <member (the memberNum of member memref + 1) of castLib castLibNum>
+  [ 44] setlocal 0 .............................. set memdefault to member (the memberNum of member memref + 1) of castLib castLibNum
+  [ 46] pushsymb 181 ............................ <#proxy>
+  [ 48] pushsymb 15 ............................. <#comment>
+  [ 50] pushcons 0 .............................. <"Proxy Castmember:">
+  [ 52] pushsymb 16 ............................. <#format>
+  [ 54] pushsymb 183 ............................ <#shape>
+  [ 56] pushsymb 18 ............................. <#default>
+  [ 58] getlocal 0 .............................. <memdefault>
+  [ 60] pusharglist 6 ........................... <[#comment: "Proxy Castmember:", #format: #shape, #default: memdefault]>
+  [ 62] pushproplist ............................ <[#comment: "Proxy Castmember:", #format: #shape, #default: memdefault]>
+  [ 63] pusharglist 2 ........................... <[#proxy: [#comment: "Proxy Castmember:", #format: #shape, #default: memdefault]]>
+  [ 65] pushproplist ............................ <[#proxy: [#comment: "Proxy Castmember:", #format: #shape, #default: memdefault]]>
+  [ 66] setlocal 24 ............................. set p_list to [#proxy: [#comment: "Proxy Castmember:", #format: #shape, #default: memdefault]]
+  [ 68] getlocal 24 ............................. <p_list>
+  [ 70] pusharglistnoret 1 ...................... <p_list>
+  [ 72] extcall 4 ............................... return p_list
+  [ 74] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 8 .............................. <"Displays a designated placeholder image while media is being retrieved from the network.  Allows  a simple graphic (usually a shape) to be displayed while larger cast members load.  Automatically replaces the proxy with actual media when the media finishes downloading. Drag this behavior to a sprite that displays a large cast member that may download slowly.">
+  [  2] pushcons 16 ............................. <RETURN>
+  [  4] joinstr ................................. <"Displays a designated placeholder image while media is being retrieved from the network.  Allows  a simple graphic (usually a shape) to be displayed while larger cast members load.  Automatically replaces the proxy with actual media when the media finishes downloading. Drag this behavior to a sprite that displays a large cast member that may download slowly." & RETURN>
+  [  5] pushcons 24 ............................. <"PARAMETERS:">
+  [  7] joinstr ................................. <"Displays a designated placeholder image while media is being retrieved from the network.  Allows  a simple graphic (usually a shape) to be displayed while larger cast members load.  Automatically replaces the proxy with actual media when the media finishes downloading. Drag this behavior to a sprite that displays a large cast member that may download slowly." & RETURN & "PARAMETERS:">
+  [  8] pushcons 32 ............................. <RETURN>
+  [ 10] joinstr ................................. <"Displays a designated placeholder image while media is being retrieved from the network.  Allows  a simple graphic (usually a shape) to be displayed while larger cast members load.  Automatically replaces the proxy with actual media when the media finishes downloading. Drag this behavior to a sprite that displays a large cast member that may download slowly." & RETURN & "PARAMETERS:" & RETURN>
+  [ 11] pushcons 40 ............................. <"\xA5 Proxy Castmember - Enter the name of the internal cast member that should serve as a placeholder.">
+  [ 13] joinstr ................................. <"Displays a designated placeholder image while media is being retrieved from the network.  Allows  a simple graphic (usually a shape) to be displayed while larger cast members load.  Automatically replaces the proxy with actual media when the media finishes downloading. Drag this behavior to a sprite that displays a large cast member that may download slowly." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Proxy Castmember - Enter the name of the internal cast member that should serve as a placeholder.">
+  [ 14] pusharglistnoret 1 ...................... <"Displays a designated placeholder image while media is being retrieved from the network.  Allows  a simple graphic (usually a shape) to be displayed while larger cast members load.  Automatically replaces the proxy with actual media when the media finishes downloading. Drag this behavior to a sprite that displays a large cast member that may download slowly." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Proxy Castmember - Enter the name of the internal cast member that should serve as a placeholder.">
+  [ 16] extcall 4 ............................... return "Displays a designated placeholder image while media is being retrieved from the network.  Allows  a simple graphic (usually a shape) to be displayed while larger cast members load.  Automatically replaces the proxy with actual media when the media finishes downloading. Drag this behavior to a sprite that displays a large cast member that may download slowly." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Proxy Castmember - Enter the name of the internal cast member that should serve as a placeholder."
+  [ 18] ret
+end

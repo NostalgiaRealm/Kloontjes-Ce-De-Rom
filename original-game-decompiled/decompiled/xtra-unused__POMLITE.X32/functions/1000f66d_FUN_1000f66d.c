@@ -1,0 +1,52 @@
+
+/* ==== FUN_1000f66d @ 1000f66d ==== 
+ * signature: undefined __cdecl FUN_1000f66d(uint * param_1, int param_2)
+ * body: 1000f66d-1000f717
+ */
+
+void __cdecl FUN_1000f66d(uint *param_1,int param_2)
+
+{
+  uint uVar1;
+  byte bVar2;
+  int iVar3;
+  uint *puVar4;
+  uint uVar5;
+  int iVar6;
+  uint *puVar7;
+  uint uVar8;
+  
+  iVar3 = (int)(param_2 + (param_2 >> 0x1f & 0x1fU)) >> 5;
+  bVar2 = (byte)(param_2 >> 0x1f);
+  uVar5 = 0;
+  bVar2 = (((byte)param_2 ^ bVar2) - bVar2 & 0x1f ^ bVar2) - bVar2;
+  iVar6 = 3;
+  puVar4 = param_1;
+  do {
+    uVar1 = *puVar4;
+    uVar8 = uVar1 >> (bVar2 & 0x1f);
+    *puVar4 = uVar8;
+    uVar8 = uVar8 | uVar5;
+    uVar5 = (uVar1 & ~(-1 << (bVar2 & 0x1f))) << (0x20 - bVar2 & 0x1f);
+    *puVar4 = uVar8;
+    puVar4 = puVar4 + 1;
+    iVar6 = iVar6 + -1;
+  } while (iVar6 != 0);
+  iVar6 = 2;
+  puVar7 = param_1 + 2;
+  puVar4 = param_1 + (2 - iVar3);
+  do {
+    if (iVar6 < iVar3) {
+      *puVar7 = 0;
+    }
+    else {
+      *puVar7 = *puVar4;
+    }
+    puVar4 = puVar4 + -1;
+    puVar7 = puVar7 + -1;
+    iVar6 = iVar6 + -1;
+  } while (-1 < iVar6);
+  return;
+}
+
+

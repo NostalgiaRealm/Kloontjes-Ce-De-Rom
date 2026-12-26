@@ -1,0 +1,22 @@
+on exitFrame
+  [  0] pushcons 0 .............................. <"place cards">
+  [  2] getglobal 25 ............................ <first_sprite>
+  [  4] pusharglist 2 ........................... <"place cards", first_sprite>
+  [  6] extcall 0 ............................... <Set_Memory_Double("place cards", first_sprite)>
+  [  8] pushcons 8 .............................. <"done">
+  [ 10] eq ...................................... <Set_Memory_Double("place cards", first_sprite) = "done">
+  [ 11] jmpifz [ 27] ............................ if Set_Memory_Double("place cards", first_sprite) = "done" then / else
+  [ 14] pushint8 1 .............................. <1>
+  [ 16] pusharglist 1 ........................... <1>
+  [ 18] extcall 39 .............................. <marker(1)>
+  [ 20] pusharglistnoret 1 ...................... <marker(1)>
+  [ 22] extcall 40 .............................. go(marker(1))
+  [ 24] jmp [ 39]
+  [ 27] pusharglistnoret 0 ...................... <>
+  [ 29] extcall 41 .............................. updateStage()
+  [ 31] pusharglist 0 ........................... <>
+  [ 33] thebuiltin 42 ........................... <the frame>
+  [ 35] pusharglistnoret 1 ...................... <the frame>
+  [ 37] extcall 40 .............................. go(the frame)
+  [ 39] ret
+end

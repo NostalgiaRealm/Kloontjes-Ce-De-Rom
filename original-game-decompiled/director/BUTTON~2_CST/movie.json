@@ -1,0 +1,51 @@
+{
+ "movie": "BUTTON~2_CST",
+ "file": "BUTTON~2.CST",
+ "codec": "MC95",
+ "config": {
+  "length": 84,
+  "fileVersion": 1223,
+  "stage": {
+   "top": 0,
+   "left": 0,
+   "bottom": 0,
+   "right": 0,
+   "width": 0,
+   "height": 0
+  },
+  "minMember": 1,
+  "maxMember": 655,
+  "stageColor": 0,
+  "bitDepth": 0,
+  "directorVersion": 1223,
+  "frameRate": 0,
+  "platform": 2,
+  "protection": 2958,
+  "checksum": 1067773338
+ },
+ "castLists": [
+  {
+   "name": "Internal",
+   "minMember": 1
+  }
+ ],
+ "xtraStrings": [],
+ "chunkCounts": {
+  "BITD": 366,
+  "CAS*": 1,
+  "CASt": 429,
+  "Cinf": 1,
+  "DRCF": 1,
+  "Fmap": 1,
+  "KEY*": 1,
+  "RIFX": 1,
+  "STXT": 36,
+  "THUM": 1,
+  "XMED": 15,
+  "imap": 1,
+  "mmap": 1
+ },
+ "members": 429,
+ "scripts": 0,
+ "handlers": 0
+}

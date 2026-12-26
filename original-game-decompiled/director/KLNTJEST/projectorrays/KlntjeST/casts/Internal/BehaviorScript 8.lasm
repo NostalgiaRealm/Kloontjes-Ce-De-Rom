@@ -1,0 +1,6 @@
+on exitFrame
+  [  0] pushcons 0 .............................. <"KLNTJE00.DIR">
+  [  2] pusharglistnoret 1 ...................... <"KLNTJE00.DIR">
+  [  4] extcall 3 ............................... preLoadMovie("KLNTJE00.DIR")
+  [  6] ret
+end

@@ -1,0 +1,112 @@
+{
+ "movie": "KLNTJEXX",
+ "file": "Klntjexx.dir",
+ "codec": "MV93",
+ "config": {
+  "length": 84,
+  "fileVersion": 1223,
+  "stage": {
+   "top": 7,
+   "left": 0,
+   "bottom": 487,
+   "right": 640,
+   "width": 640,
+   "height": 480
+  },
+  "minMember": 1,
+  "maxMember": 150,
+  "stageColor": 117,
+  "bitDepth": 16,
+  "directorVersion": 1223,
+  "frameRate": 15,
+  "platform": 2,
+  "protection": 4809,
+  "checksum": 763115288
+ },
+ "castLists": [
+  {
+   "name": "Internal",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "LIJNEN",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "EXTANIM",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "KOP",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "GELUID",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "KNOPPEN",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "VIDEO",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "TOTAAL",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "KLLOOPANIM",
+   "filePath": "",
+   "preload": 0
+  }
+ ],
+ "xtraStrings": [
+  "BMP Import Export.x32",
+  "MIX32.X32",
+  "Sound Import Export.x32"
+ ],
+ "chunkCounts": {
+  "BITD": 295,
+  "CAS*": 6,
+  "CASt": 381,
+  "Cinf": 9,
+  "DRCF": 1,
+  "FXmp": 1,
+  "Fmap": 2,
+  "KEY*": 1,
+  "Lctx": 3,
+  "Lnam": 3,
+  "Lscr": 16,
+  "MCsL": 1,
+  "RIFX": 1,
+  "RTE0": 8,
+  "RTE1": 8,
+  "RTE2": 8,
+  "SCVW": 10,
+  "STXT": 38,
+  "Sord": 1,
+  "THUM": 197,
+  "VWFI": 1,
+  "VWLB": 1,
+  "VWSC": 1,
+  "XTRl": 1,
+  "imap": 1,
+  "mmap": 1,
+  "snd ": 8,
+  "sndH": 6,
+  "sndS": 6
+ },
+ "members": 381,
+ "scripts": 16,
+ "handlers": 14
+}

@@ -1,0 +1,7 @@
+on mouseUp
+  [  0] pushint8 1 .............................. <1>
+  [  2] pushcons 0 .............................. <"Kleurpl.dir">
+  [  4] pusharglistnoret 2 ...................... <1, "Kleurpl.dir">
+  [  6] extcall 2 ............................... go(1, "Kleurpl.dir")
+  [  8] ret
+end

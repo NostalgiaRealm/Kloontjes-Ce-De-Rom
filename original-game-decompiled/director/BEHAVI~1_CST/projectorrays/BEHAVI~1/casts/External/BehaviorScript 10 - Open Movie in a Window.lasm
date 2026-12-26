@@ -1,0 +1,418 @@
+property windowLeft, windowTop, windowWidth, windowHeight, windowMovie, windowName, windowType, scrollable, sizable, zoomable, invisible, whichevent
+
+on initOpenMIAW me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] localcall 4 ............................. init(me)
+  [  6] ret
+end
+
+on mouseUp me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 6 .............................. <#mouseUp>
+  [  4] eq ...................................... <whichevent = #mouseUp>
+  [  5] jmpifz [ 14] ............................ if whichevent = #mouseUp then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 4 ............................. init(me)
+  [ 14] ret
+end
+
+on prepareFrame me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 7 .............................. <#prepareFrame>
+  [  4] eq ...................................... <whichevent = #prepareFrame>
+  [  5] jmpifz [ 14] ............................ if whichevent = #prepareFrame then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 4 ............................. init(me)
+  [ 14] ret
+end
+
+on exitFrame me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 0 .............................. <#exitFrame>
+  [  4] eq ...................................... <whichevent = #exitFrame>
+  [  5] jmpifz [ 14] ............................ if whichevent = #exitFrame then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 4 ............................. init(me)
+  [ 14] ret
+end
+
+on init me
+  [  0] getmovieprop 42 ......................... <the windowList>
+  [  2] getparam 0 .............................. <me>
+  [  4] getobjprop 43 ........................... <the windowName of me>
+  [  6] pusharglist 2 ........................... <the windowList, the windowName of me>
+  [  8] localcall 5 ............................. <get_previous_instance(the windowList, the windowName of me)>
+  [ 10] setlocal 0 .............................. set w to get_previous_instance(the windowList, the windowName of me)
+  [ 12] getlocal 0 .............................. <w>
+  [ 14] pusharglist 1 ........................... <w>
+  [ 16] extcall 44 .............................. <objectp(w)>
+  [ 18] jmpifz [ 27] ............................ if objectp(w) then
+  [ 21] getlocal 0 .............................. <w>
+  [ 23] pusharglistnoret 1 ...................... <w>
+  [ 25] extcall 45 .............................. forget(w)
+  [ 27] getparam 0 .............................. <me>
+  [ 29] getobjprop 43 ........................... <the windowName of me>
+  [ 31] pushcons 0 .............................. <EMPTY>
+  [ 33] nteq .................................... <the windowName of me <> EMPTY>
+  [ 34] jmpifz [ 56] ............................ if the windowName of me <> EMPTY then / else
+  [ 37] getparam 0 .............................. <me>
+  [ 39] getobjprop 43 ........................... <the windowName of me>
+  [ 41] pusharglist 1 ........................... <the windowName of me>
+  [ 43] extcall 46 .............................. <window the windowName of me>
+  [ 45] setlocal 0 .............................. set w to window the windowName of me
+  [ 47] getlocal 0 .............................. <w>
+  [ 49] pushint8 1 .............................. <1>
+  [ 51] setobjprop 47 ........................... set the titleVisible of w to 1
+  [ 53] jmp [ 69]
+  [ 56] pushcons 8 .............................. <"temp">
+  [ 58] pusharglist 1 ........................... <"temp">
+  [ 60] extcall 46 .............................. <window "temp">
+  [ 62] setlocal 0 .............................. set w to window "temp"
+  [ 64] getlocal 0 .............................. <w>
+  [ 66] pushzero ................................ <0>
+  [ 67] setobjprop 47 ........................... set the titleVisible of w to 0
+  [ 69] getlocal 0 .............................. <w>
+  [ 71] getparam 0 .............................. <me>
+  [ 73] getobjprop 48 ........................... <the windowMovie of me>
+  [ 75] pusharglist 1 ........................... <the windowMovie of me>
+  [ 77] localcall 7 ............................. <get_filename(the windowMovie of me)>
+  [ 79] setobjprop 49 ........................... set the fileName of w to get_filename(the windowMovie of me)
+  [ 81] getlocal 0 .............................. <w>
+  [ 83] getparam 0 .............................. <me>
+  [ 85] pusharglist 1 ........................... <me>
+  [ 87] localcall 6 ............................. <get_window_style(me)>
+  [ 89] setobjprop 50 ........................... set the windowType of w to get_window_style(me)
+  [ 91] getlocal 0 .............................. <w>
+  [ 93] getparam 0 .............................. <me>
+  [ 95] getobjprop 52 ........................... <the windowLeft of me>
+  [ 97] getparam 0 .............................. <me>
+  [ 99] getobjprop 53 ........................... <the windowTop of me>
+  [101] getparam 0 .............................. <me>
+  [103] getobjprop 52 ........................... <the windowLeft of me>
+  [105] getparam 0 .............................. <me>
+  [107] getobjprop 54 ........................... <the windowWidth of me>
+  [109] add ..................................... <the windowLeft of me + the windowWidth of me>
+  [110] getparam 0 .............................. <me>
+  [112] getobjprop 53 ........................... <the windowTop of me>
+  [114] getparam 0 .............................. <me>
+  [116] getobjprop 55 ........................... <the windowHeight of me>
+  [118] add ..................................... <the windowTop of me + the windowHeight of me>
+  [119] pusharglist 4 ........................... <the windowLeft of me, the windowTop of me, the windowLeft of me + the windowWidth of me, the windowTop of me + the windowHeight of me>
+  [121] extcall 51 .............................. <rect(the windowLeft of me, the windowTop of me, the windowLeft of me + the windowWidth of me, the windowTop of me + the windowHeight of me)>
+  [123] setobjprop 51 ........................... set the rect of w to rect(the windowLeft of me, the windowTop of me, the windowLeft of me + the windowWidth of me, the windowTop of me + the windowHeight of me)
+  [125] getlocal 0 .............................. <w>
+  [127] pusharglistnoret 1 ...................... <w>
+  [129] extcall 56 .............................. open(w)
+  [131] ret
+end
+
+on get_previous_instance w_list, w_name
+  [  0] getparam 0 .............................. <w_list>
+  [  2] pusharglist 1 ........................... <w_list>
+  [  4] extcall 58 .............................. <count(w_list)>
+  [  6] setlocal 0
+  [  8] getlocal 0
+  [ 10] pushint8 1 .............................. <1>
+  [ 12] gteq
+  [ 13] jmpifz [ 51] ............................ repeat with i = count(w_list) down to 1
+  [ 16] getparam 0 .............................. <w_list>
+  [ 18] getlocal 0 .............................. <i>
+  [ 20] pusharglist 2 ........................... <w_list, i>
+  [ 22] extcall 59 .............................. <getAt(w_list, i)>
+  [ 24] setlocal 8 .............................. set w to getAt(w_list, i)
+  [ 26] getlocal 8 .............................. <w>
+  [ 28] getobjprop 60 ........................... <the name of w>
+  [ 30] getparam 8 .............................. <w_name>
+  [ 32] eq ...................................... <the name of w = w_name>
+  [ 33] jmpifz [ 42] ............................ if the name of w = w_name then
+  [ 36] getlocal 8 .............................. <w>
+  [ 38] pusharglistnoret 1 ...................... <w>
+  [ 40] extcall 4 ............................... return w
+  [ 42] pushint8 -1
+  [ 44] getlocal 0
+  [ 46] add
+  [ 47] setlocal 0
+  [ 49] endrepeat [  8]
+  [ 51] pushint8 1 .............................. <1>
+  [ 53] inv ..................................... <-1>
+  [ 54] pusharglistnoret 1 ...................... <-1>
+  [ 56] extcall 4 ............................... return -1
+  [ 58] ret
+end
+
+on get_window_style me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 50 ........................... <the windowType of me>
+  [  4] peek 0 .................................. case the windowType of me of
+  [  6] pushsymb 64 ............................. <#Document>
+  [  8] eq
+  [  9] jmpifz [ 60] ............................ (case) #Document:
+  [ 12] getparam 0 .............................. <me>
+  [ 14] getobjprop 65 ........................... <the zoomable of me>
+  [ 16] jmpifz [ 40] ............................ if the zoomable of me then / else
+  [ 19] getparam 0 .............................. <me>
+  [ 21] getobjprop 66 ........................... <the sizable of me>
+  [ 23] jmpifz [ 33] ............................ if the sizable of me then / else
+  [ 26] pushint8 8 .............................. <8>
+  [ 28] setlocal 0 .............................. set t to 8
+  [ 30] jmp [ 37]
+  [ 33] pushint8 12 ............................. <12>
+  [ 35] setlocal 0 .............................. set t to 12
+  [ 37] jmp [ 57]
+  [ 40] getparam 0 .............................. <me>
+  [ 42] getobjprop 66 ........................... <the sizable of me>
+  [ 44] jmpifz [ 53] ............................ if the sizable of me then / else
+  [ 47] pushzero ................................ <0>
+  [ 48] setlocal 0 .............................. set t to 0
+  [ 50] jmp [ 57]
+  [ 53] pushint8 4 .............................. <4>
+  [ 55] setlocal 0 .............................. set t to 4
+  [ 57] jmp [154]
+  [ 60] peek 0
+  [ 62] pushsymb 67 ............................. <#palette>
+  [ 64] eq
+  [ 65] jmpifz [ 75] ............................ (case) #palette:
+  [ 68] pushint8 49 ............................. <49>
+  [ 70] setlocal 0 .............................. set t to 49
+  [ 72] jmp [154]
+  [ 75] peek 0
+  [ 77] pushsymb 68 ............................. <#Rounded>
+  [ 79] eq
+  [ 80] jmpifz [ 90] ............................ (case) #Rounded:
+  [ 83] pushint8 16 ............................. <16>
+  [ 85] setlocal 0 .............................. set t to 16
+  [ 87] jmp [154]
+  [ 90] peek 0
+  [ 92] pushsymb 69 ............................. <#plain>
+  [ 94] eq
+  [ 95] jmpifz [105] ............................ (case) #plain:
+  [ 98] pushint8 2 .............................. <2>
+  [100] setlocal 0 .............................. set t to 2
+  [102] jmp [154]
+  [105] peek 0
+  [107] pushsymb 70 ............................. <#shadow>
+  [109] eq
+  [110] jmpifz [120] ............................ (case) #shadow:
+  [113] pushint8 3 .............................. <3>
+  [115] setlocal 0 .............................. set t to 3
+  [117] jmp [154]
+  [120] peek 0
+  [122] pushcons 16 ............................. <"Modal Dialog">
+  [124] eq
+  [125] jmpifz [135] ............................ (case) "Modal Dialog":
+  [128] pushint8 1 .............................. <1>
+  [130] setlocal 0 .............................. set t to 1
+  [132] jmp [154]
+  [135] peek 0
+  [137] pushcons 24 ............................. <"Movable Modal Dialog">
+  [139] eq
+  [140] jmpifz [150] ............................ (case) "Movable Modal Dialog":
+  [143] pushint8 5 .............................. <5>
+  [145] setlocal 0 .............................. set t to 5
+  [147] jmp [154] ............................... (case) otherwise:
+  [150] pushint8 4 .............................. <4>
+  [152] setlocal 0 .............................. set t to 4
+  [154] pop 1 ................................... end case
+  [156] getlocal 0 .............................. <t>
+  [158] pusharglistnoret 1 ...................... <t>
+  [160] extcall 4 ............................... return t
+  [162] ret
+end
+
+on get_filename f_name
+  [  0] getparam 0 .............................. <f_name>
+  [  2] pushcons 32 ............................. <".dir">
+  [  4] containsstr ............................. <f_name contains ".dir">
+  [  5] not ..................................... <not (f_name contains ".dir")>
+  [  6] jmpifz [ 16] ............................ if not (f_name contains ".dir") then
+  [  9] getparam 0 .............................. <f_name>
+  [ 11] pushcons 40 ............................. <".dir">
+  [ 13] joinstr ................................. <f_name & ".dir">
+  [ 14] setparam 0 .............................. set f_name to f_name & ".dir"
+  [ 16] getparam 0 .............................. <f_name>
+  [ 18] pushcons 48 ............................. <"/">
+  [ 20] containsstr ............................. <f_name contains "/">
+  [ 21] getparam 0 .............................. <f_name>
+  [ 23] pushcons 56 ............................. <"\\">
+  [ 25] containsstr ............................. <f_name contains "\\">
+  [ 26] or ...................................... <(f_name contains "/") or (f_name contains "\\")>
+  [ 27] jmpifz [ 48] ............................ if (f_name contains "/") or (f_name contains "\\") then
+  [ 30] getparam 0 .............................. <f_name>
+  [ 32] not ..................................... <not f_name>
+  [ 33] pushcons 64 ............................. <":">
+  [ 35] containsstr ............................. <not f_name contains ":">
+  [ 36] jmpifz [ 48] ............................ if not f_name contains ":" then
+  [ 39] pusharglist 0 ........................... <>
+  [ 41] thebuiltin 33 ........................... <the pathName>
+  [ 43] getparam 0 .............................. <f_name>
+  [ 45] joinstr ................................. <the pathName & f_name>
+  [ 46] setparam 0 .............................. set f_name to the pathName & f_name
+  [ 48] getparam 0 .............................. <f_name>
+  [ 50] pusharglistnoret 1 ...................... <f_name>
+  [ 52] extcall 4 ............................... return f_name
+  [ 54] ret
+end
+
+on getPropertyDescriptionList
+  [  0] pushsymb 48 ............................. <#windowMovie>
+  [  2] pushsymb 15 ............................. <#comment>
+  [  4] pushcons 72 ............................. <"Movie Name:">
+  [  6] pushsymb 16 ............................. <#format>
+  [  8] pushsymb 35 ............................. <#string>
+  [ 10] pushsymb 18 ............................. <#default>
+  [ 12] pushcons 80 ............................. <EMPTY>
+  [ 14] pusharglist 6 ........................... <[#comment: "Movie Name:", #format: #string, #default: EMPTY]>
+  [ 16] pushproplist ............................ <[#comment: "Movie Name:", #format: #string, #default: EMPTY]>
+  [ 17] pushsymb 43 ............................. <#windowName>
+  [ 19] pushsymb 15 ............................. <#comment>
+  [ 21] pushcons 88 ............................. <"Window Name:">
+  [ 23] pushsymb 16 ............................. <#format>
+  [ 25] pushsymb 35 ............................. <#string>
+  [ 27] pushsymb 18 ............................. <#default>
+  [ 29] pushcons 96 ............................. <EMPTY>
+  [ 31] pusharglist 6 ........................... <[#comment: "Window Name:", #format: #string, #default: EMPTY]>
+  [ 33] pushproplist ............................ <[#comment: "Window Name:", #format: #string, #default: EMPTY]>
+  [ 34] pushsymb 50 ............................. <#windowType>
+  [ 36] pushsymb 15 ............................. <#comment>
+  [ 38] pushcons 104 ............................ <"Window Style:">
+  [ 40] pushsymb 16 ............................. <#format>
+  [ 42] pushsymb 19 ............................. <#symbol>
+  [ 44] pushsymb 20 ............................. <#range>
+  [ 46] pushsymb 64 ............................. <#Document>
+  [ 48] pushsymb 67 ............................. <#palette>
+  [ 50] pushsymb 68 ............................. <#Rounded>
+  [ 52] pushsymb 69 ............................. <#plain>
+  [ 54] pushsymb 70 ............................. <#shadow>
+  [ 56] pushcons 112 ............................ <"Modal Dialog">
+  [ 58] pushcons 120 ............................ <"Movable Modal Dialog">
+  [ 60] pusharglist 7 ........................... <[#Document, #palette, #Rounded, #plain, #shadow, "Modal Dialog", "Movable Modal Dialog"]>
+  [ 62] pushlist ................................ <[#Document, #palette, #Rounded, #plain, #shadow, "Modal Dialog", "Movable Modal Dialog"]>
+  [ 63] pushsymb 18 ............................. <#default>
+  [ 65] pushsymb 64 ............................. <#Document>
+  [ 67] pusharglist 8 ........................... <[#comment: "Window Style:", #format: #symbol, #range: [#Document, #palette, #Rounded, #plain, #shadow, "Modal Dialog", "Movable Modal Dialog"], #default: #Document]>
+  [ 69] pushproplist ............................ <[#comment: "Window Style:", #format: #symbol, #range: [#Document, #palette, #Rounded, #plain, #shadow, "Modal Dialog", "Movable Modal Dialog"], #default: #Document]>
+  [ 70] pushsymb 66 ............................. <#sizable>
+  [ 72] pushsymb 15 ............................. <#comment>
+  [ 74] pushcons 128 ............................ <"Resize Box:">
+  [ 76] pushsymb 16 ............................. <#format>
+  [ 78] pushsymb 72 ............................. <#boolean>
+  [ 80] pushsymb 18 ............................. <#default>
+  [ 82] pushzero ................................ <0>
+  [ 83] pusharglist 6 ........................... <[#comment: "Resize Box:", #format: #boolean, #default: 0]>
+  [ 85] pushproplist ............................ <[#comment: "Resize Box:", #format: #boolean, #default: 0]>
+  [ 86] pushsymb 52 ............................. <#windowLeft>
+  [ 88] pushsymb 15 ............................. <#comment>
+  [ 90] pushcons 136 ............................ <"Left:">
+  [ 92] pushsymb 16 ............................. <#format>
+  [ 94] pushsymb 17 ............................. <#integer>
+  [ 96] pushsymb 18 ............................. <#default>
+  [ 98] pushint8 100 ............................ <100>
+  [100] pusharglist 6 ........................... <[#comment: "Left:", #format: #integer, #default: 100]>
+  [102] pushproplist ............................ <[#comment: "Left:", #format: #integer, #default: 100]>
+  [103] pushsymb 53 ............................. <#windowTop>
+  [105] pushsymb 15 ............................. <#comment>
+  [107] pushcons 144 ............................ <"Top:">
+  [109] pushsymb 16 ............................. <#format>
+  [111] pushsymb 17 ............................. <#integer>
+  [113] pushsymb 18 ............................. <#default>
+  [115] pushint8 100 ............................ <100>
+  [117] pusharglist 6 ........................... <[#comment: "Top:", #format: #integer, #default: 100]>
+  [119] pushproplist ............................ <[#comment: "Top:", #format: #integer, #default: 100]>
+  [120] pushsymb 54 ............................. <#windowWidth>
+  [122] pushsymb 15 ............................. <#comment>
+  [124] pushcons 152 ............................ <"Width:">
+  [126] pushsymb 16 ............................. <#format>
+  [128] pushsymb 17 ............................. <#integer>
+  [130] pushsymb 18 ............................. <#default>
+  [132] pushzero ................................ <0>
+  [133] pusharglist 6 ........................... <[#comment: "Width:", #format: #integer, #default: 0]>
+  [135] pushproplist ............................ <[#comment: "Width:", #format: #integer, #default: 0]>
+  [136] pushsymb 55 ............................. <#windowHeight>
+  [138] pushsymb 15 ............................. <#comment>
+  [140] pushcons 160 ............................ <"Height:">
+  [142] pushsymb 16 ............................. <#format>
+  [144] pushsymb 17 ............................. <#integer>
+  [146] pushsymb 18 ............................. <#default>
+  [148] pushzero ................................ <0>
+  [149] pusharglist 6 ........................... <[#comment: "Height:", #format: #integer, #default: 0]>
+  [151] pushproplist ............................ <[#comment: "Height:", #format: #integer, #default: 0]>
+  [152] pushsymb 65 ............................. <#zoomable>
+  [154] pushsymb 15 ............................. <#comment>
+  [156] pushcons 168 ............................ <"Zoom Box:">
+  [158] pushsymb 16 ............................. <#format>
+  [160] pushsymb 72 ............................. <#boolean>
+  [162] pushsymb 18 ............................. <#default>
+  [164] pushzero ................................ <0>
+  [165] pusharglist 6 ........................... <[#comment: "Zoom Box:", #format: #boolean, #default: 0]>
+  [167] pushproplist ............................ <[#comment: "Zoom Box:", #format: #boolean, #default: 0]>
+  [168] pushsymb 11 ............................. <#whichevent>
+  [170] pushsymb 15 ............................. <#comment>
+  [172] pushcons 176 ............................ <"Initializing Event:">
+  [174] pushsymb 16 ............................. <#format>
+  [176] pushsymb 19 ............................. <#symbol>
+  [178] pushsymb 20 ............................. <#range>
+  [180] pushsymb 6 .............................. <#mouseUp>
+  [182] pushsymb 7 .............................. <#prepareFrame>
+  [184] pushsymb 0 .............................. <#exitFrame>
+  [186] pushsymb 39 ............................. <#initOpenMIAW>
+  [188] pusharglist 4 ........................... <[#mouseUp, #prepareFrame, #exitFrame, #initOpenMIAW]>
+  [190] pushlist ................................ <[#mouseUp, #prepareFrame, #exitFrame, #initOpenMIAW]>
+  [191] pushsymb 18 ............................. <#default>
+  [193] pushsymb 6 .............................. <#mouseUp>
+  [195] pusharglist 8 ........................... <[#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initOpenMIAW], #default: #mouseUp]>
+  [197] pushproplist ............................ <[#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initOpenMIAW], #default: #mouseUp]>
+  [198] pusharglist 20 .......................... <[#windowMovie: [#comment: "Movie Name:", #format: #string, #default: EMPTY], #windowName: [#comment: "Window Name:", #format: #string, #default: EMPTY], #windowType: [#comment: "Window Style:", #format: #symbol, #range: [#Document, #palette, #Rounded, #plain, #shadow, "Modal Dialog", "Movable Modal Dialog"], #default: #Document], #sizable: [#comment: "Resize Box:", #format: #boolean, #default: 0], #windowLeft: [#comment: "Left:", #format: #integer, #default: 100], #windowTop: [#comment: "Top:", #format: #integer, #default: 100], #windowWidth: [#comment: "Width:", #format: #integer, #default: 0], #windowHeight: [#comment: "Height:", #format: #integer, #default: 0], #zoomable: [#comment: "Zoom Box:", #format: #boolean, #default: 0], #whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initOpenMIAW], #default: #mouseUp]]>
+  [200] pushproplist ............................ <[#windowMovie: [#comment: "Movie Name:", #format: #string, #default: EMPTY], #windowName: [#comment: "Window Name:", #format: #string, #default: EMPTY], #windowType: [#comment: "Window Style:", #format: #symbol, #range: [#Document, #palette, #Rounded, #plain, #shadow, "Modal Dialog", "Movable Modal Dialog"], #default: #Document], #sizable: [#comment: "Resize Box:", #format: #boolean, #default: 0], #windowLeft: [#comment: "Left:", #format: #integer, #default: 100], #windowTop: [#comment: "Top:", #format: #integer, #default: 100], #windowWidth: [#comment: "Width:", #format: #integer, #default: 0], #windowHeight: [#comment: "Height:", #format: #integer, #default: 0], #zoomable: [#comment: "Zoom Box:", #format: #boolean, #default: 0], #whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initOpenMIAW], #default: #mouseUp]]>
+  [201] setlocal 0 .............................. set p_list to [#windowMovie: [#comment: "Movie Name:", #format: #string, #default: EMPTY], #windowName: [#comment: "Window Name:", #format: #string, #default: EMPTY], #windowType: [#comment: "Window Style:", #format: #symbol, #range: [#Document, #palette, #Rounded, #plain, #shadow, "Modal Dialog", "Movable Modal Dialog"], #default: #Document], #sizable: [#comment: "Resize Box:", #format: #boolean, #default: 0], #windowLeft: [#comment: "Left:", #format: #integer, #default: 100], #windowTop: [#comment: "Top:", #format: #integer, #default: 100], #windowWidth: [#comment: "Width:", #format: #integer, #default: 0], #windowHeight: [#comment: "Height:", #format: #integer, #default: 0], #zoomable: [#comment: "Zoom Box:", #format: #boolean, #default: 0], #whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initOpenMIAW], #default: #mouseUp]]
+  [203] getlocal 0 .............................. <p_list>
+  [205] pusharglistnoret 1 ...................... <p_list>
+  [207] extcall 4 ............................... return p_list
+  [209] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 184 ............................ <"Opens a Director movie in a window of the designated type. This behavior can be triggered by a specified event or by receiving the initOpenMIAW message. If width and height parameters are set to 0 (the default), the movie opens at it's original size.">
+  [  2] pushcons 192 ............................ <RETURN>
+  [  4] joinstr ................................. <"Opens a Director movie in a window of the designated type. This behavior can be triggered by a specified event or by receiving the initOpenMIAW message. If width and height parameters are set to 0 (the default), the movie opens at it's original size." & RETURN>
+  [  5] pushcons 200 ............................ <"PARAMETERS:">
+  [  7] joinstr ................................. <"Opens a Director movie in a window of the designated type. This behavior can be triggered by a specified event or by receiving the initOpenMIAW message. If width and height parameters are set to 0 (the default), the movie opens at it's original size." & RETURN & "PARAMETERS:">
+  [  8] pushcons 208 ............................ <RETURN>
+  [ 10] joinstr ................................. <"Opens a Director movie in a window of the designated type. This behavior can be triggered by a specified event or by receiving the initOpenMIAW message. If width and height parameters are set to 0 (the default), the movie opens at it's original size." & RETURN & "PARAMETERS:" & RETURN>
+  [ 11] pushcons 216 ............................ <"\xA5 Movie Name - Enter the file name of the movie to be opened.">
+  [ 13] joinstr ................................. <"Opens a Director movie in a window of the designated type. This behavior can be triggered by a specified event or by receiving the initOpenMIAW message. If width and height parameters are set to 0 (the default), the movie opens at it's original size." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Movie Name - Enter the file name of the movie to be opened.">
+  [ 14] pushcons 224 ............................ <RETURN>
+  [ 16] joinstr ................................. <"Opens a Director movie in a window of the designated type. This behavior can be triggered by a specified event or by receiving the initOpenMIAW message. If width and height parameters are set to 0 (the default), the movie opens at it's original size." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Movie Name - Enter the file name of the movie to be opened." & RETURN>
+  [ 17] pushcons 232 ............................ <"\xA5 Window Name - ( optional ) Enter the label to be displayed in window header, when visible.">
+  [ 19] joinstr ................................. <"Opens a Director movie in a window of the designated type. This behavior can be triggered by a specified event or by receiving the initOpenMIAW message. If width and height parameters are set to 0 (the default), the movie opens at it's original size." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Movie Name - Enter the file name of the movie to be opened." & RETURN & "\xA5 Window Name - ( optional ) Enter the label to be displayed in window header, when visible.">
+  [ 20] pushcons 240 ............................ <RETURN>
+  [ 22] joinstr ................................. <"Opens a Director movie in a window of the designated type. This behavior can be triggered by a specified event or by receiving the initOpenMIAW message. If width and height parameters are set to 0 (the default), the movie opens at it's original size." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Movie Name - Enter the file name of the movie to be opened." & RETURN & "\xA5 Window Name - ( optional ) Enter the label to be displayed in window header, when visible." & RETURN>
+  [ 23] pushcons 248 ............................ <"\xA5 Window Style - Choose a border style and interactivity options. The choices are: Document (moveable, sizeable window without a zoom box), Palette (floating palette), Rounded (rounded corners), Plain (plain box, no title bar), Shadowed (plain box with shadow, no title bar), Modal Dialog, and Moveable Modal Dialog ">
+  [ 25] joinstr ................................. <"Opens a Director movie in a window of the designated type. This behavior can be triggered by a specified event or by receiving the initOpenMIAW message. If width and height parameters are set to 0 (the default), the movie opens at it's original size." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Movie Name - Enter the file name of the movie to be opened." & RETURN & "\xA5 Window Name - ( optional ) Enter the label to be displayed in window header, when visible." & RETURN & "\xA5 Window Style - Choose a border style and interactivity options. The choices are: Document (moveable, sizeable window without a zoom box), Palette (floating palette), Rounded (rounded corners), Plain (plain box, no title bar), Shadowed (plain box with shadow, no title bar), Modal Dialog, and Moveable Modal Dialog ">
+  [ 26] pushcons 256 ............................ <RETURN>
+  [ 29] joinstr ................................. <"Opens a Director movie in a window of the designated type. This behavior can be triggered by a specified event or by receiving the initOpenMIAW message. If width and height parameters are set to 0 (the default), the movie opens at it's original size." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Movie Name - Enter the file name of the movie to be opened." & RETURN & "\xA5 Window Name - ( optional ) Enter the label to be displayed in window header, when visible." & RETURN & "\xA5 Window Style - Choose a border style and interactivity options. The choices are: Document (moveable, sizeable window without a zoom box), Palette (floating palette), Rounded (rounded corners), Plain (plain box, no title bar), Shadowed (plain box with shadow, no title bar), Modal Dialog, and Moveable Modal Dialog " & RETURN>
+  [ 30] pushcons 264 ............................ <"\xA5 Resize Box - Turn this option on to make the window resizable when appropriate.">
+  [ 33] joinstr ................................. <"Opens a Director movie in a window of the designated type. This behavior can be triggered by a specified event or by receiving the initOpenMIAW message. If width and height parameters are set to 0 (the default), the movie opens at it's original size." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Movie Name - Enter the file name of the movie to be opened." & RETURN & "\xA5 Window Name - ( optional ) Enter the label to be displayed in window header, when visible." & RETURN & "\xA5 Window Style - Choose a border style and interactivity options. The choices are: Document (moveable, sizeable window without a zoom box), Palette (floating palette), Rounded (rounded corners), Plain (plain box, no title bar), Shadowed (plain box with shadow, no title bar), Modal Dialog, and Moveable Modal Dialog " & RETURN & "\xA5 Resize Box - Turn this option on to make the window resizable when appropriate.">
+  [ 34] pushcons 272 ............................ <RETURN>
+  [ 37] joinstr ................................. <"Opens a Director movie in a window of the designated type. This behavior can be triggered by a specified event or by receiving the initOpenMIAW message. If width and height parameters are set to 0 (the default), the movie opens at it's original size." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Movie Name - Enter the file name of the movie to be opened." & RETURN & "\xA5 Window Name - ( optional ) Enter the label to be displayed in window header, when visible." & RETURN & "\xA5 Window Style - Choose a border style and interactivity options. The choices are: Document (moveable, sizeable window without a zoom box), Palette (floating palette), Rounded (rounded corners), Plain (plain box, no title bar), Shadowed (plain box with shadow, no title bar), Modal Dialog, and Moveable Modal Dialog " & RETURN & "\xA5 Resize Box - Turn this option on to make the window resizable when appropriate." & RETURN>
+  [ 38] pushcons 280 ............................ <"\xA5 Left, Top - Enter the initial offset ( in pixels ) of the window from the upper left corner of the display.">
+  [ 41] joinstr ................................. <"Opens a Director movie in a window of the designated type. This behavior can be triggered by a specified event or by receiving the initOpenMIAW message. If width and height parameters are set to 0 (the default), the movie opens at it's original size." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Movie Name - Enter the file name of the movie to be opened." & RETURN & "\xA5 Window Name - ( optional ) Enter the label to be displayed in window header, when visible." & RETURN & "\xA5 Window Style - Choose a border style and interactivity options. The choices are: Document (moveable, sizeable window without a zoom box), Palette (floating palette), Rounded (rounded corners), Plain (plain box, no title bar), Shadowed (plain box with shadow, no title bar), Modal Dialog, and Moveable Modal Dialog " & RETURN & "\xA5 Resize Box - Turn this option on to make the window resizable when appropriate." & RETURN & "\xA5 Left, Top - Enter the initial offset ( in pixels ) of the window from the upper left corner of the display.">
+  [ 42] pushcons 288 ............................ <RETURN>
+  [ 45] joinstr ................................. <"Opens a Director movie in a window of the designated type. This behavior can be triggered by a specified event or by receiving the initOpenMIAW message. If width and height parameters are set to 0 (the default), the movie opens at it's original size." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Movie Name - Enter the file name of the movie to be opened." & RETURN & "\xA5 Window Name - ( optional ) Enter the label to be displayed in window header, when visible." & RETURN & "\xA5 Window Style - Choose a border style and interactivity options. The choices are: Document (moveable, sizeable window without a zoom box), Palette (floating palette), Rounded (rounded corners), Plain (plain box, no title bar), Shadowed (plain box with shadow, no title bar), Modal Dialog, and Moveable Modal Dialog " & RETURN & "\xA5 Resize Box - Turn this option on to make the window resizable when appropriate." & RETURN & "\xA5 Left, Top - Enter the initial offset ( in pixels ) of the window from the upper left corner of the display." & RETURN>
+  [ 46] pushcons 296 ............................ <"\xA5 Width, Height - ( optional ) Enter the initial dimensions ( in pixels ) of the window.">
+  [ 49] joinstr ................................. <"Opens a Director movie in a window of the designated type. This behavior can be triggered by a specified event or by receiving the initOpenMIAW message. If width and height parameters are set to 0 (the default), the movie opens at it's original size." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Movie Name - Enter the file name of the movie to be opened." & RETURN & "\xA5 Window Name - ( optional ) Enter the label to be displayed in window header, when visible." & RETURN & "\xA5 Window Style - Choose a border style and interactivity options. The choices are: Document (moveable, sizeable window without a zoom box), Palette (floating palette), Rounded (rounded corners), Plain (plain box, no title bar), Shadowed (plain box with shadow, no title bar), Modal Dialog, and Moveable Modal Dialog " & RETURN & "\xA5 Resize Box - Turn this option on to make the window resizable when appropriate." & RETURN & "\xA5 Left, Top - Enter the initial offset ( in pixels ) of the window from the upper left corner of the display." & RETURN & "\xA5 Width, Height - ( optional ) Enter the initial dimensions ( in pixels ) of the window.">
+  [ 50] pushcons 304 ............................ <RETURN>
+  [ 53] joinstr ................................. <"Opens a Director movie in a window of the designated type. This behavior can be triggered by a specified event or by receiving the initOpenMIAW message. If width and height parameters are set to 0 (the default), the movie opens at it's original size." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Movie Name - Enter the file name of the movie to be opened." & RETURN & "\xA5 Window Name - ( optional ) Enter the label to be displayed in window header, when visible." & RETURN & "\xA5 Window Style - Choose a border style and interactivity options. The choices are: Document (moveable, sizeable window without a zoom box), Palette (floating palette), Rounded (rounded corners), Plain (plain box, no title bar), Shadowed (plain box with shadow, no title bar), Modal Dialog, and Moveable Modal Dialog " & RETURN & "\xA5 Resize Box - Turn this option on to make the window resizable when appropriate." & RETURN & "\xA5 Left, Top - Enter the initial offset ( in pixels ) of the window from the upper left corner of the display." & RETURN & "\xA5 Width, Height - ( optional ) Enter the initial dimensions ( in pixels ) of the window." & RETURN>
+  [ 54] pushcons 312 ............................ <"\xA5 Zoom Box - Turn this option on to add a minimize/maximize button to the title bar when appropriate.">
+  [ 57] joinstr ................................. <"Opens a Director movie in a window of the designated type. This behavior can be triggered by a specified event or by receiving the initOpenMIAW message. If width and height parameters are set to 0 (the default), the movie opens at it's original size." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Movie Name - Enter the file name of the movie to be opened." & RETURN & "\xA5 Window Name - ( optional ) Enter the label to be displayed in window header, when visible." & RETURN & "\xA5 Window Style - Choose a border style and interactivity options. The choices are: Document (moveable, sizeable window without a zoom box), Palette (floating palette), Rounded (rounded corners), Plain (plain box, no title bar), Shadowed (plain box with shadow, no title bar), Modal Dialog, and Moveable Modal Dialog " & RETURN & "\xA5 Resize Box - Turn this option on to make the window resizable when appropriate." & RETURN & "\xA5 Left, Top - Enter the initial offset ( in pixels ) of the window from the upper left corner of the display." & RETURN & "\xA5 Width, Height - ( optional ) Enter the initial dimensions ( in pixels ) of the window." & RETURN & "\xA5 Zoom Box - Turn this option on to add a minimize/maximize button to the title bar when appropriate.">
+  [ 58] pushcons 320 ............................ <RETURN>
+  [ 61] joinstr ................................. <"Opens a Director movie in a window of the designated type. This behavior can be triggered by a specified event or by receiving the initOpenMIAW message. If width and height parameters are set to 0 (the default), the movie opens at it's original size." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Movie Name - Enter the file name of the movie to be opened." & RETURN & "\xA5 Window Name - ( optional ) Enter the label to be displayed in window header, when visible." & RETURN & "\xA5 Window Style - Choose a border style and interactivity options. The choices are: Document (moveable, sizeable window without a zoom box), Palette (floating palette), Rounded (rounded corners), Plain (plain box, no title bar), Shadowed (plain box with shadow, no title bar), Modal Dialog, and Moveable Modal Dialog " & RETURN & "\xA5 Resize Box - Turn this option on to make the window resizable when appropriate." & RETURN & "\xA5 Left, Top - Enter the initial offset ( in pixels ) of the window from the upper left corner of the display." & RETURN & "\xA5 Width, Height - ( optional ) Enter the initial dimensions ( in pixels ) of the window." & RETURN & "\xA5 Zoom Box - Turn this option on to add a minimize/maximize button to the title bar when appropriate." & RETURN>
+  [ 62] pushcons 328 ............................ <"\xA5 Initializing Event - Choose the event that triggers the behavior. Choose initOpenMIAW to make the behavior run when it receives this message.">
+  [ 65] joinstr ................................. <"Opens a Director movie in a window of the designated type. This behavior can be triggered by a specified event or by receiving the initOpenMIAW message. If width and height parameters are set to 0 (the default), the movie opens at it's original size." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Movie Name - Enter the file name of the movie to be opened." & RETURN & "\xA5 Window Name - ( optional ) Enter the label to be displayed in window header, when visible." & RETURN & "\xA5 Window Style - Choose a border style and interactivity options. The choices are: Document (moveable, sizeable window without a zoom box), Palette (floating palette), Rounded (rounded corners), Plain (plain box, no title bar), Shadowed (plain box with shadow, no title bar), Modal Dialog, and Moveable Modal Dialog " & RETURN & "\xA5 Resize Box - Turn this option on to make the window resizable when appropriate." & RETURN & "\xA5 Left, Top - Enter the initial offset ( in pixels ) of the window from the upper left corner of the display." & RETURN & "\xA5 Width, Height - ( optional ) Enter the initial dimensions ( in pixels ) of the window." & RETURN & "\xA5 Zoom Box - Turn this option on to add a minimize/maximize button to the title bar when appropriate." & RETURN & "\xA5 Initializing Event - Choose the event that triggers the behavior. Choose initOpenMIAW to make the behavior run when it receives this message.">
+  [ 66] pusharglistnoret 1 ...................... <"Opens a Director movie in a window of the designated type. This behavior can be triggered by a specified event or by receiving the initOpenMIAW message. If width and height parameters are set to 0 (the default), the movie opens at it's original size." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Movie Name - Enter the file name of the movie to be opened." & RETURN & "\xA5 Window Name - ( optional ) Enter the label to be displayed in window header, when visible." & RETURN & "\xA5 Window Style - Choose a border style and interactivity options. The choices are: Document (moveable, sizeable window without a zoom box), Palette (floating palette), Rounded (rounded corners), Plain (plain box, no title bar), Shadowed (plain box with shadow, no title bar), Modal Dialog, and Moveable Modal Dialog " & RETURN & "\xA5 Resize Box - Turn this option on to make the window resizable when appropriate." & RETURN & "\xA5 Left, Top - Enter the initial offset ( in pixels ) of the window from the upper left corner of the display." & RETURN & "\xA5 Width, Height - ( optional ) Enter the initial dimensions ( in pixels ) of the window." & RETURN & "\xA5 Zoom Box - Turn this option on to add a minimize/maximize button to the title bar when appropriate." & RETURN & "\xA5 Initializing Event - Choose the event that triggers the behavior. Choose initOpenMIAW to make the behavior run when it receives this message.">
+  [ 68] extcall 4 ............................... return "Opens a Director movie in a window of the designated type. This behavior can be triggered by a specified event or by receiving the initOpenMIAW message. If width and height parameters are set to 0 (the default), the movie opens at it's original size." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Movie Name - Enter the file name of the movie to be opened." & RETURN & "\xA5 Window Name - ( optional ) Enter the label to be displayed in window header, when visible." & RETURN & "\xA5 Window Style - Choose a border style and interactivity options. The choices are: Document (moveable, sizeable window without a zoom box), Palette (floating palette), Rounded (rounded corners), Plain (plain box, no title bar), Shadowed (plain box with shadow, no title bar), Modal Dialog, and Moveable Modal Dialog " & RETURN & "\xA5 Resize Box - Turn this option on to make the window resizable when appropriate." & RETURN & "\xA5 Left, Top - Enter the initial offset ( in pixels ) of the window from the upper left corner of the display." & RETURN & "\xA5 Width, Height - ( optional ) Enter the initial dimensions ( in pixels ) of the window." & RETURN & "\xA5 Zoom Box - Turn this option on to add a minimize/maximize button to the title bar when appropriate." & RETURN & "\xA5 Initializing Event - Choose the event that triggers the behavior. Choose initOpenMIAW to make the behavior run when it receives this message."
+  [ 70] ret
+end

@@ -1,0 +1,23 @@
+{
+ "program": "SWASTRM.X32",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "10000000",
+ "ghidra_version": "12.1.4",
+ "functions": 415,
+ "decompiled": 415,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 315,
+ "instructions": 16701,
+ "executable_bytes": 49152,
+ "executable_bytes_without_instructions": 2662,
+ "gap_padding_bytes": 1163,
+ "gap_defined_data_bytes": 136,
+ "gap_ambiguous_bytes": 733,
+ "instruction_bytes_outside_functions": 12,
+ "unreachable_after_noreturn_regions": 2,
+ "unreachable_after_noreturn_bytes": 8,
+ "error_bookmarks": 2
+}

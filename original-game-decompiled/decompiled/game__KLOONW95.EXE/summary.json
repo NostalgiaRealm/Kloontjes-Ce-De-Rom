@@ -1,0 +1,23 @@
+{
+ "program": "KLOONW95.exe",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "00400000",
+ "ghidra_version": "12.1.4",
+ "functions": 9313,
+ "decompiled": 9313,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 1250,
+ "instructions": 386853,
+ "executable_bytes": 1186816,
+ "executable_bytes_without_instructions": 16523,
+ "gap_padding_bytes": 4921,
+ "gap_defined_data_bytes": 7049,
+ "gap_ambiguous_bytes": 2732,
+ "instruction_bytes_outside_functions": 54,
+ "unreachable_after_noreturn_regions": 9,
+ "unreachable_after_noreturn_bytes": 50,
+ "error_bookmarks": 7
+}

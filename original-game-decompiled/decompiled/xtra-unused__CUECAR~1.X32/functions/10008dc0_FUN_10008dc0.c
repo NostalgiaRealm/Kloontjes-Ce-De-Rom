@@ -1,0 +1,43 @@
+
+/* ==== FUN_10008dc0 @ 10008dc0 ==== 
+ * signature: undefined __cdecl FUN_10008dc0(char * param_1)
+ * body: 10008dc0-10008e02
+ */
+
+void __cdecl FUN_10008dc0(char *param_1)
+
+{
+  char *pcVar1;
+  char cVar2;
+  char *pcVar3;
+  
+  cVar2 = *param_1;
+  do {
+    if (cVar2 == '\0') {
+      return;
+    }
+    while( true ) {
+      while ((cVar2 = *param_1, '/' < cVar2 && (cVar2 < ':'))) {
+        *param_1 = cVar2 + -0x30;
+        param_1 = param_1 + 1;
+        if (*param_1 == '\0') {
+          return;
+        }
+      }
+      pcVar3 = param_1;
+      if (cVar2 != ';') break;
+      do {
+        pcVar1 = pcVar3 + 1;
+        *pcVar3 = *pcVar1;
+        pcVar3 = pcVar1;
+      } while (*pcVar1 != '\0');
+      if (*param_1 == '\0') {
+        return;
+      }
+    }
+    param_1 = param_1 + 1;
+    cVar2 = *param_1;
+  } while( true );
+}
+
+

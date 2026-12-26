@@ -1,0 +1,19 @@
+
+/* ==== FUN_10010f6f @ 10010f6f ==== 
+ * signature: undefined __thiscall FUN_10010f6f(void * this, char * param_1)
+ * body: 10010f6f-10010fa9
+ */
+
+void __thiscall FUN_10010f6f(void *this,char *param_1)
+
+{
+  char local_104 [260];
+  
+  if (*(int *)((int)this + 0xa0) != 0) {
+    AfxFullPath(local_104,param_1);
+    (**(code **)(**(int **)((int)this + 0xa0) + 4))(param_1);
+  }
+  return;
+}
+
+

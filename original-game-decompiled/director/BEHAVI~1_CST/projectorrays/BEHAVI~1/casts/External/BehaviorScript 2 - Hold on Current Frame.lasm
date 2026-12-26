@@ -1,0 +1,14 @@
+on exitFrame
+  [  0] pusharglist 0 ........................... <>
+  [  2] thebuiltin 2 ............................ <the frame>
+  [  4] pusharglistnoret 1 ...................... <the frame>
+  [  6] extcall 3 ............................... go(the frame)
+  [  8] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 0 .............................. <"Loops the Playback Head on the current frame to pause the movie. All interactive elements in the frame continue to function.  Drag to a sprite or frame in the script channel.  No parameters.">
+  [  2] pusharglistnoret 1 ...................... <"Loops the Playback Head on the current frame to pause the movie. All interactive elements in the frame continue to function.  Drag to a sprite or frame in the script channel.  No parameters.">
+  [  4] extcall 4 ............................... return "Loops the Playback Head on the current frame to pause the movie. All interactive elements in the frame continue to function.  Drag to a sprite or frame in the script channel.  No parameters."
+  [  6] ret
+end

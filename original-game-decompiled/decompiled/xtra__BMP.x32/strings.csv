@@ -1,0 +1,145 @@
+address,length,type,value,referenced_from_functions
+1000a3e0,6,string,IsTNT,100074d0
+1000a3e8,13,string,kernel32.dll,100074d0
+1000a470,16,string,runtime error ,
+1000a484,16,string,"TLOSS error
+",
+1000a494,16,string,"SING error
+",
+1000a4a4,16,string,"DOMAIN error
+",
+1000a4b4,56,string,"R6027
+- not enough space for lowio initialization
+",
+1000a4ec,56,string,"R6026
+- not enough space for stdio initialization
+",
+1000a524,40,string,"R6025
+- pure virtual function call
+",
+1000a54c,56,string,"R6024
+- not enough space for _onexit/atexit table
+",
+1000a584,44,string,"R6019
+- unable to open console device
+",
+1000a5b0,36,string,"R6018
+- unexpected heap error
+",
+1000a5d4,48,string,"R6017
+- unexpected multithread lock error
+",
+1000a604,44,string,"R6016
+- not enough space for thread data
+",
+1000a630,36,string,"
+abnormal program termination
+",
+1000a654,44,string,"R6009
+- not enough space for environment
+",10008ee0;1000b49c
+1000a680,44,string,"R6008
+- not enough space for arguments
+",
+1000a6ac,40,string,"R6002
+- floating point not loaded
+",
+1000a6d4,37,string,Microsoft Visual C++ Runtime Library,10008ee0
+1000a700,28,string,"Runtime Error!
+
+Program: ",10008ee0
+1000a720,24,string,<program name unknown>,10008ee0
+1000a738,19,string,GetLastActivePopup,10009420
+1000a74c,16,string,GetActiveWindow,10009420
+1000a75c,12,string,MessageBoxA,10009420
+1000a768,11,string,user32.dll,10009420
+1000a780,56,string,"Macromedia BMP Xtra Library (c) Macromedia, Inc. 1996",
+1000a91a,8,TerminatedCString,BMP.x32,1000a8cc
+1000a922,16,TerminatedCString,DllCanUnloadNow,1000a8fc
+1000a932,16,TerminatedCString,DllGetClassForm,1000a900
+1000a942,16,TerminatedCString,DllGetClassInfo,1000a904
+1000a952,18,TerminatedCString,DllGetClassObject,1000a908
+1000a964,16,TerminatedCString,DllGetInterface,1000a90c
+1000b0bc,24,string,PixelFormat_Compression,10004500;100045d0;10004700;10004a50
+1000b0d4,25,string,PixelFormat_BitsPerPixel,10004500;100045d0;10004700;10004a50
+1000b0f0,17,string,kMoaCfFormat_BMP,10005c90;10006e80
+1000b104,20,string,UnderstoodReceptors,10006e80
+1000b118,6,string,HasUI,10006e80
+1000b120,18,string,ProvidedReceptors,10006e80
+1000b134,7,string,Format,10006e80
+1000b13c,14,string,MacScrapTypes,10006e80
+1000b14c,10,string,image/bmp,10006e80
+1000b158,9,string,MimeType,10006e80
+1000b16c,10,string,FileTypes,10006e80
+1000b178,20,string,*.bmp; *.dib; *.rle,10006e80
+1000b18c,9,string,FileExts,10006e80
+1000b1a4,40,string,Please write GetErrorString method...,10007060
+1000c1c2,13,TerminatedCString,SetWindowPos,
+1000c1d2,10,TerminatedCString,ReleaseDC,
+1000c1de,6,TerminatedCString,GetDC,
+1000c1e6,14,TerminatedCString,GetWindowRect,
+1000c1f6,10,TerminatedCString,EndDialog,
+1000c202,19,TerminatedCString,IsDlgButtonChecked,
+1000c218,10,TerminatedCString,GetWindow,
+1000c224,17,TerminatedCString,CheckRadioButton,
+1000c238,16,TerminatedCString,DialogBoxParamA,
+1000c248,11,TerminatedCString,USER32.dll,
+1000c256,14,TerminatedCString,GetDeviceCaps,
+1000c264,10,TerminatedCString,GDI32.dll,
+1000c270,10,TerminatedCString,RtlUnwind,
+1000c27c,16,TerminatedCString,GetCommandLineA,
+1000c28e,15,TerminatedCString,GetProcAddress,
+1000c2a0,17,TerminatedCString,GetModuleHandleA,
+1000c2b4,11,TerminatedCString,GetVersion,
+1000c2c2,9,TerminatedCString,HeapFree,
+1000c2ce,10,TerminatedCString,HeapAlloc,
+1000c2da,12,TerminatedCString,ExitProcess,
+1000c2e8,17,TerminatedCString,TerminateProcess,
+1000c2fc,18,TerminatedCString,GetCurrentProcess,
+1000c310,11,TerminatedCString,HeapCreate,
+1000c31e,12,TerminatedCString,HeapDestroy,
+1000c32c,15,TerminatedCString,SetHandleCount,
+1000c33e,12,TerminatedCString,GetFileType,
+1000c34c,13,TerminatedCString,GetStdHandle,
+1000c35c,16,TerminatedCString,GetStartupInfoA,
+1000c36e,19,TerminatedCString,GetModuleFileNameA,
+1000c384,10,TerminatedCString,GetCPInfo,
+1000c390,7,TerminatedCString,GetACP,
+1000c39a,9,TerminatedCString,GetOEMCP,
+1000c3a6,24,TerminatedCString,FreeEnvironmentStringsA,
+1000c3c0,22,TerminatedCString,GetEnvironmentStrings,
+1000c3d8,24,TerminatedCString,FreeEnvironmentStringsW,
+1000c3f2,23,TerminatedCString,GetEnvironmentStringsW,
+1000c40c,20,TerminatedCString,WideCharToMultiByte,
+1000c422,10,TerminatedCString,WriteFile,
+1000c42e,28,TerminatedCString,SetUnhandledExceptionFilter,
+1000c44c,13,TerminatedCString,IsBadReadPtr,
+1000c45c,14,TerminatedCString,IsBadWritePtr,
+1000c46c,13,TerminatedCString,IsBadCodePtr,
+1000c47c,13,TerminatedCString,LoadLibraryA,
+1000c48c,12,TerminatedCString,HeapReAlloc,
+1000c49a,9,TerminatedCString,HeapSize,
+1000c4a4,13,TerminatedCString,KERNEL32.dll,
+1000d2d2,30,TerminatedUnicode,StringFileInfo,
+1000d2f6,18,TerminatedUnicode,040904e4,
+1000d30e,24,TerminatedUnicode,CompanyName,
+1000d328,34,TerminatedUnicode,"Macromedia, Inc.",
+1000d352,32,TerminatedUnicode,FileDescription,
+1000d374,46,TerminatedUnicode,BMP Import Export Xtra,
+1000d3aa,24,TerminatedUnicode,FileVersion,
+1000d3c4,12,TerminatedUnicode,1.1.1,
+1000d3d6,26,TerminatedUnicode,InternalName,
+1000d3f0,46,TerminatedUnicode,BMP Import Export Xtra,
+1000d426,30,TerminatedUnicode,LegalCopyright,
+1000d444,114,TerminatedUnicode,"Copyright (c) 1996 Macromedia, Inc. All rights reserved.",
+1000d4be,32,TerminatedUnicode,LegalTrademarks,
+1000d4e0,100,TerminatedUnicode,Director® is a registered trademark of Macromedia,
+1000d54a,34,TerminatedUnicode,OriginalFilename,
+1000d56c,44,TerminatedUnicode,BMP Import Export.x32,
+1000d59e,24,TerminatedUnicode,ProductName,
+1000d5b8,40,TerminatedUnicode,Macromedia Director,
+1000d5e6,30,TerminatedUnicode,ProductVersion,
+1000d604,8,TerminatedUnicode,6.0,
+1000d612,24,TerminatedUnicode,VarFileInfo,
+1000d632,24,TerminatedUnicode,Translation,
+1000d650,436,string,PADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDING,

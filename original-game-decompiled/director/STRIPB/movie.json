@@ -1,0 +1,92 @@
+{
+ "movie": "STRIPB",
+ "file": "STRIPB.dir",
+ "codec": "MV93",
+ "config": {
+  "length": 84,
+  "fileVersion": 1223,
+  "stage": {
+   "top": 0,
+   "left": 0,
+   "bottom": 480,
+   "right": 640,
+   "width": 640,
+   "height": 480
+  },
+  "minMember": 1,
+  "maxMember": 46,
+  "stageColor": 208,
+  "bitDepth": 16,
+  "directorVersion": 1223,
+  "frameRate": 15,
+  "platform": 2,
+  "protection": 5555,
+  "checksum": 2503779132
+ },
+ "castLists": [
+  {
+   "name": "Internal",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "OMSLAAN",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "CIJFERS",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "beelden",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "KLKOS",
+   "filePath": "D:\\KLOONTJE\\KLKOS.cst",
+   "preload": 0
+  }
+ ],
+ "xtraStrings": [
+  "MIX32.X32",
+  "Sound Import Export.x32"
+ ],
+ "chunkCounts": {
+  "BITD": 92,
+  "CAS*": 4,
+  "CASt": 183,
+  "Cinf": 4,
+  "DRCF": 1,
+  "FXmp": 1,
+  "Fmap": 2,
+  "KEY*": 1,
+  "Lctx": 3,
+  "Lnam": 3,
+  "Lscr": 47,
+  "MCsL": 1,
+  "RIFX": 1,
+  "RTE0": 28,
+  "RTE1": 28,
+  "RTE2": 28,
+  "SCRF": 1,
+  "SCVW": 1,
+  "Sord": 1,
+  "THUM": 76,
+  "VWFI": 1,
+  "VWLB": 1,
+  "VWSC": 1,
+  "XTRl": 1,
+  "ccl ": 1,
+  "imap": 1,
+  "mmap": 1,
+  "snd ": 15,
+  "sndH": 15,
+  "sndS": 15
+ },
+ "members": 183,
+ "scripts": 47,
+ "handlers": 47
+}

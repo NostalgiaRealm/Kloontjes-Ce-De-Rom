@@ -1,0 +1,566 @@
+address,length,type,value,referenced_from_functions
+10000291,63,string, Copyright 1988-1996 Apple Computer Inc. All Rights Reserved.,
+100152f8,6,string,IsTNT,1000c1e0
+10015300,13,string,kernel32.dll,1000c1e0
+10015356,12,unicode,null),1000d450
+10015365,6,string,null),1000d450
+100153e7,29,string,?IsProcessorFeaturePresent,
+10015404,9,string,KERNEL32,1000e100
+10015420,16,string,runtime error ,
+10015434,16,string,"TLOSS error
+",
+10015444,16,string,"SING error
+",
+10015454,16,string,"DOMAIN error
+",
+10015464,40,string,"R6028
+- unable to initialize heap
+",
+1001548c,56,string,"R6027
+- not enough space for lowio initialization
+",
+100154c4,56,string,"R6026
+- not enough space for stdio initialization
+",
+100154fc,40,string,"R6025
+- pure virtual function call
+",
+10015524,56,string,"R6024
+- not enough space for _onexit/atexit table
+",
+1001555c,44,string,"R6019
+- unable to open console device
+",
+10015588,36,string,"R6018
+- unexpected heap error
+",
+100155ac,48,string,"R6017
+- unexpected multithread lock error
+",
+100155dc,44,string,"R6016
+- not enough space for thread data
+",
+10015608,36,string,"
+abnormal program termination
+",
+1001562c,44,string,"R6009
+- not enough space for environment
+",1000f4f0;10019b0c
+10015658,44,string,"R6008
+- not enough space for arguments
+",
+10015684,40,string,"R6002
+- floating point not loaded
+",
+100156ac,37,string,Microsoft Visual C++ Runtime Library,1000f4f0
+100156d8,28,string,"Runtime Error!
+
+Program: ",1000f4f0
+100156f8,24,string,<program name unknown>,1000f4f0
+10015748,19,string,GetLastActivePopup,10011e50
+1001575c,16,string,GetActiveWindow,10011e50
+1001576c,12,string,MessageBoxA,10011e50
+10015778,11,string,user32.dll,10011e50
+10015784,8,string,LC_TIME,1001a8e4
+1001578c,11,string,LC_NUMERIC,1001a8d8
+10015798,12,string,LC_MONETARY,1001a8cc
+100157a4,9,string,LC_CTYPE,1001a8c0
+100157b0,11,string,LC_COLLATE,1001a8b4
+100157bc,8,string,LC_ALL,
+100157e4,16,string,united-states,
+100157f4,16,string,united-kingdom,
+10015804,16,string,united states,
+10015814,16,string,united kingdom,
+10015828,8,string,turkey,
+1001583c,12,string,switzerland,
+10015848,8,string,sweden,
+10015858,8,string,spain,
+10015860,12,string,south-korea,
+1001586c,12,string,south korea,
+1001587c,12,string,singapore,
+10015888,8,string,russia,
+10015894,12,string,pr-china,
+100158a0,12,string,pr china,
+100158ac,12,string,portugal,
+100158b8,8,string,poland,
+100158cc,8,string,norway,
+100158d4,12,string,new-zealand,
+100158e0,12,string,new zealand,
+100158ec,12,string,netherlands,
+100158f8,8,string,mexico,
+10015904,8,string,korea,
+1001590c,8,string,japan,
+10015914,8,string,italy,
+10015920,8,string,ireland,
+10015928,8,string,iceland,
+10015930,8,string,hungary,
+10015938,12,string,hong-kong,
+10015944,12,string,hong kong,
+10015950,8,string,holland,
+1001595c,8,string,greece,
+10015964,16,string,great britain,
+10015978,8,string,germany,
+10015984,8,string,france,
+1001598c,8,string,finland,
+10015994,8,string,england,
+100159a0,8,string,denmark,
+100159b0,8,string,china,
+100159bc,8,string,canada,
+100159c8,8,string,britain,
+100159dc,8,string,belgium,
+100159ec,8,string,austria,
+100159f4,12,string,australia,
+10015a04,8,string,america,
+10015a18,8,string,turkish,
+10015a24,8,string,swiss,
+10015a2c,8,string,swedish,
+10015a38,16,string,spanish-modern,
+10015a48,16,string,spanish-mexican,
+10015a58,8,string,spanish,
+10015a6c,8,string,russian,
+10015a80,24,string,portuguese-brazilian,
+10015a98,12,string,portuguese,
+10015aa4,8,string,polish,
+10015ab0,20,string,norwegian-nynorsk,
+10015ac4,20,string,norwegian-bokmal,
+10015ad8,12,string,norwegian,
+10015af4,8,string,korean,
+10015b04,12,string,japanese,
+10015b14,16,string,italian-swiss,
+10015b24,8,string,italian,
+10015b34,16,string,irish-english,
+10015b44,12,string,icelandic,
+10015b50,12,string,hungarian,
+10015b60,8,string,greek,
+10015b68,16,string,german-swiss,
+10015b78,16,string,german-austrian,
+10015b88,8,string,german,
+10015b94,16,string,french-swiss,
+10015ba4,16,string,french-canadian,
+10015bb4,16,string,french-belgian,
+10015bc4,8,string,french,
+10015bd8,8,string,finnish,
+10015bfc,12,string,english-usa,
+10015c08,12,string,english-us,
+10015c14,12,string,english-uk,
+10015c20,12,string,english-nz,
+10015c2c,12,string,english-ire,
+10015c38,12,string,english-can,
+10015c44,12,string,english-aus,
+10015c50,20,string,english-american,
+10015c64,8,string,english,
+10015c7c,16,string,dutch-belgian,
+10015c8c,8,string,dutch,
+10015ca0,8,string,danish,
+10015cc0,20,string,chinese-traditional,
+10015cd4,20,string,chinese-singapore,
+10015ce8,20,string,chinese-simplified,
+10015cfc,20,string,chinese-hongkong,
+10015d10,8,string,chinese,
+10015d20,12,string,canadian,
+10015d2c,8,string,belgian,
+10015d34,12,string,australian,
+10015d40,20,string,american-english,
+10015d54,20,string,american english,
+10015d68,12,string,american,
+10015d74,8,string,H:mm:ss,1001b5d8
+10015d7c,20,string,"dddd, MMMM dd, yyyy",1001b5d4
+10015d90,7,string,M/d/yy,1001b5d0
+10015da0,9,string,December,1001b5c4
+10015dac,9,string,November,1001b5c0
+10015db8,8,string,October,1001b5bc
+10015dc0,10,string,September,1001b5b8
+10015dcc,7,string,August,1001b5b4
+10015de4,6,string,April,1001b5a4
+10015dec,6,string,March,1001b5a0
+10015df4,9,string,February,1001b59c
+10015e00,8,string,January,1001b598
+10015e38,9,string,Saturday,1001b564
+10015e44,7,string,Friday,1001b560
+10015e4c,9,string,Thursday,1001b55c
+10015e58,10,string,Wednesday,1001b558
+10015e64,8,string,Tuesday,1001b554
+10015e6c,7,string,Monday,1001b550
+10015e74,7,string,Sunday,1001b54c
+10015e98,24,string,SunMonTueWedThuFriSat,
+10015eb0,40,string,JanFebMarAprMayJunJulAugSepOctNovDec,
+10015ee0,68,string,"(c) Copyright 1988-1997 Apple Computer, Inc. All Rights Reserved.",
+1001602a,16,TerminatedCString,QTVRW32XTRA.x32,10015fdc
+1001603a,16,TerminatedCString,DllCanUnloadNow,1001600c
+1001604a,16,TerminatedCString,DllGetClassForm,10016010
+1001605a,16,TerminatedCString,DllGetClassInfo,10016014
+1001606a,18,TerminatedCString,DllGetClassObject,10016018
+1001607c,16,TerminatedCString,DllGetInterface,1001601c
+10017030,6,string,Error,100050c0;10017554
+10017038,18,string,QTVRPassMouseDown,100046d0;10017550
+1001704c,18,string,QTVRExitMouseOver,10004650;1001754c
+10017060,30,string,QTVRSetRolloverHotSpotHandler,10004520;10017548
+10017080,30,string,QTVRGetRolloverHotSpotHandler,10004480;10017544
+100170a0,27,string,QTVRSetPanZoomStartHandler,10004350;10017540
+100170bc,27,string,QTVRGetPanZoomStartHandler,100042b0;1001753c
+100170d8,24,string,QTVRSetNodeLeaveHandler,10004180;10017538
+100170f0,24,string,QTVRGetNodeLeaveHandler,100040e0;10017534
+10017108,29,string,QTVRSetMouseStillDownHandler,10003fb0;10017530
+10017128,29,string,QTVRGetMouseStillDownHandler,10003f10;1001752c
+10017148,24,string,QTVRSetMouseOverHandler,10003de0;10017528
+10017160,24,string,QTVRGetMouseOverHandler,10003d40;10017524
+10017178,24,string,QTVRSetMouseDownHandler,10003c10;10017520
+10017190,24,string,QTVRGetMouseDownHandler,10003b70;1001751c
+100171a8,10,string,QTVRNudge,10003a00;10017518
+100171b4,11,string,QTVRSetRow,100038a0;10017514
+100171c0,11,string,QTVRGetRow,10003810;10017510
+100171cc,14,string,QTVRSetColumn,100036b0;1001750c
+100171dc,14,string,QTVRGetColumn,10003620;10017508
+100171ec,16,string,QTVRSetWarpMode,10003470;10017504
+100171fc,16,string,QTVRGetWarpMode,100033a0;10017500
+1001720c,15,string,QTVRSetVisible,10003270;100174fc
+1001721c,18,string,QTVRGetUpdateMode,10003160;100174f8
+10017230,23,string,QTVRSetTransitionSpeed,10003000;100174f4
+10017248,23,string,QTVRGetTransitionSpeed,10002f40;100174f0
+10017260,22,string,QTVRSetTransitionMode,10002e10;100174ec
+10017278,22,string,QTVRGetTransitionMode,10002d60;100174e8
+10017290,15,string,QTVRSetQuality,10002be0;100174e4
+100172a0,15,string,QTVRGetQuality,10002b10;100174e0
+100172b0,16,string,QTVRGetNodeName,10002a50;100174dc
+100172c0,14,string,QTVRSetNodeID,100028f0;100174d8
+100172d0,14,string,QTVRGetNodeID,10002860;100174d4
+100172e0,22,string,QTVRGetObjectZoomRect,10002670;100174d0
+100172f8,24,string,QTVRGetObjectViewAngles,100024f0;100174cc
+10017310,25,string,QTVRGetHotSpotViewAngles,10002380;100174c8
+1001732c,19,string,QTVRGetHotSpotType,100022b0;100174c4
+10017340,19,string,QTVRGetHotSpotName,100021d0;100174c0
+10017354,17,string,QTVRSetHotSpotID,10002090;100174bc
+10017368,17,string,QTVRGetHotSpotID,10002000;100174b8
+1001737c,19,string,QTVRGetClickPanLoc,10001ee0;100174b4
+10017390,22,string,QTVRGetClickPanAngles,10001dc0;100174b0
+100173a8,16,string,QTVRSetClickLoc,10001c90;100174ac
+100173b8,16,string,QTVRGetClickLoc,10001b60;100174a8
+100173c8,11,string,QTVRSetFOV,10001a30;100174a4
+100173d4,11,string,QTVRGetFOV,10001970;100174a0
+100173e0,17,string,QTVRSetTiltAngle,10001880;1001749c
+100173f4,17,string,QTVRGetTiltAngle,100017f0;10017498
+10017408,16,string,QTVRSetPanAngle,10001700;10017494
+10017418,16,string,QTVRGetPanAngle,10001670;10017490
+10017428,14,string,QTVRMouseOver,100015f0;1001748c
+10017438,14,string,QTVRMouseDown,10001570;10017488
+10017448,9,string,QTVRIdle,10001510;10017484
+10017454,11,string,QTVRUpdate,10001480;10017480
+10017460,10,string,QTVRClose,10001410;1001747c
+1001746c,10,string,QTVREnter,10001000;10017478
+10017558,111,string,"Error initializing QuickTime VR.
+-- QTVRXtra requires installation of QuickTime for Windows w/ QTVR component.",10001000
+100175cc,34,string,File is not a QuickTime VR movie.,10001070
+100175f0,15,string,Out of memory.,10001070
+10017600,16,string,Internal error.,10001070
+10017610,10,string,invisible,10001070
+1001761c,43,string,Movie width must be evenly divisible by 4.,10001070
+10017648,41,string,"String must be ""visible"" or ""invisible"".",10001070
+10017674,47,string,Couldn't convert string to point or rectangle.,10001070
+100176a4,20,string,Couldn't find file.,10001070
+100176b8,15,string,Movie invalid.,10001410;10001480;10001510;10001570;100015f0;10001670;10001700;100017f0;10001880;10001970;10001a30;10001b60;10001c90;10001dc0;10001ee0;10002000;10002090;100021d0;100022b0;10002380;100024f0;10002670;10002860;100028f0;10002a50;10002b10;10002be0;10002d60;10002e10;10002f40;10003000;10003160;10003210;10003270;100033a0;10003470;10003620;100036b0;10003810;100038a0;10003a00;10003b70;10003c10;10003d40;10003de0;10003f10;10003fb0;100040e0;10004180;100042b0;10004350;10004480;10004520;10004650;100046d0
+100176c8,45,string,Couldn't convert string to integer or float.,10001700;10001880;10001a30;10002be0;10003000
+100176f8,26,string,Not a QTVR panorama movie,10001970;10001a30;10001b60;10001c90;10001dc0;10002000;10002090;100021d0;100022b0;10002380;100024f0;10002670;10002860;100028f0;10002a50;10002b10;10002be0;10002d60;10002e10;10002f40;10003000;10003160;100033a0;10003470;10003b70;10003c10;10003d40;10003de0;10003f10;10003fb0;100040e0;10004180;100042b0;10004350;10004480;10004520;10004650;100046d0
+10017718,34,string,Couldn't convert string to point.,10001c90
+1001773c,38,string,Hot spot ID must be between 0 and 255,10002090
+10017764,18,string,Operation failed.,100021d0
+10017778,35,string,Node ID must be a positive integer,100028f0
+1001779c,36,string,Couldn't convert string to integer.,100028f0;10003470;100036b0;100038a0
+100177c0,46,string,"Quality must be ""0.0"", ""1.0"", ""2.0"" or ""4.0"".",10002be0
+100177f0,7,string,normal,10002d60;10002e10;10003160
+100177f8,6,string,swing,10002d60;10002e10
+10017800,45,string,"Transition mode must be ""normal"" or ""swing"".",10002e10
+10017830,44,string,Transition speed must be a positive number.,10003000
+1001785c,18,string,QTVRSetUpdateMode,100031f0
+10017870,24,string,Unsupported on Windows.,100031f0;100035e0;10003600
+10017888,15,string,QTVRGetVisible,10003210
+10017898,49,string,Visible must be true (non-zero) or false (zero).,10003270
+100178d0,30,string,"Warp mode must be 0, 1, or 2.",10003470
+100178f0,25,string,QTVRCollapseToHotSpotRgn,100035e0
+1001790c,18,string,QTVRZoomOutEffect,10003600
+10017920,24,string,Not a QTVR object movie,10003620;100036b0;10003810;100038a0;10003a00
+10017938,27,string,Column cannot be negative.,100036b0
+10017954,24,string,Row cannot be negative.,100038a0
+10017978,6,string,right,10003a00
+10017988,58,string,"Nudge direction must be ""up"", ""down"", ""left"", or ""right"".",10003a00
+100179c4,34,string,Couldn't convert value to string.,10003c10;10003de0;10003fb0;10004180;10004350;10004520
+100179e8,13,string,NotAQTVRType,10004750
+100179f8,11,string,QTVRObject,10004750
+10017a04,13,string,QTVRPanorama,10004750
+10017a24,11,string,"-- %s: %s
+",100050c0
+10017a30,9,string,QTVROpen,10005100
+10017a3c,33,string,Error: QTVROpen - Out of memory.,10005100
+10017a60,21,string,Error: QTVROpen - %s,10005100
+10017a78,6,string,"%d,%d",10005190;10005250
+10017a90,6472,string,"xtra QTVRXtra -- v. 1.0.1, Copyright 1997 Apple Computer, Inc. All Rights Reserved.
+-- Methods listed as returning |<void> return <void> on error.
+-----------------------------------
+-- Initialization & Finalization --
+-----------------------------------
+new object me
+forget object me -- for Director use only. Invoke by calling me = 0 
++ QTVREnter object xt --> integer (zero on success)  -- Initialize QTVR
++ QTVRExit  object xt                                -- Release QTVR
+-----------------------------------
+-- Methods for any QTVR movie    --
+-----------------------------------
+QTVROpen object me, string filename, string rectStrLTRB, string visibleStr --> string emptyOrError
+  -- visibleStr is (""visible""|""invisible"")
+  -- Opens QTVR movie, e.g.: QTVROpen(vrInst, ""qtvrtest.mov"", ""0,0,320,200"", ""visible"")
+  --  (If the movie couldn't be opened, the result is ""Error: <message>"")
+QTVRClose object me  -- Closes QTVR movie
+QTVRUpdate object me  -- Redraws QTVR movie with latest parameter settings
+QTVRGetQTVRType object me --> string (""QTVRPanorama""|""QTVRObject""|""NotAQTVRType"")
+QTVRIdle object me -- Provides idle time to QTVR controller
+QTVRMouseDown object me --> string mouseDownResult|<void>
+QTVRMouseOver object me --> string mouseDownResultOrZero|<void>
+  -- mouseDownResult is a two-token string:
+  -- ""pan ,0""             if panning or zooming
+  -- ""jump,<newNodeID>""   if the user moved between nodes
+  -- ""navg,<hotSpotID>""   if the user selected a 'navg' hot spot
+  -- ""stil,<hotSpotID>""   if the user selected a 'stil' hot spot
+  -- ""misc,<hotSpotID>""   if the user selected a 'misc' hot spot
+  -- ""<type>,<hotSpotID>"" if the user selected a custom hot spot
+  -- ""undf,<hotSpotID>""   if the user selected an undefined hot spot
+  -- QTVRMouseOver returns ""0"" if the user did not mouse down, if the cursor
+  -- moved outside the panoramic movie, or if QTVRExitMouseOver was called.
+QTVRGetPanAngle object me --> string floatStr|<void>
+QTVRSetPanAngle object me, string floatOrIntStr
+QTVRGetTiltAngle object me --> string floatStr|<void>
+QTVRSetTiltAngle object me, string floatOrIntStr
+-----------------------------------
+-- Methods for QTVR Panoramas    --
+-----------------------------------
+QTVRGetFOV object me --> string floatStr|<void>
+QTVRSetFOV object me, string floatOrIntStr
+QTVRGetClickLoc object me --> string pointStr|<void>
+QTVRSetClickLoc object me, string pointStr
+  -- clickLoc is the click location in window coordinates
+QTVRGetClickPanAngles object me --> string anglePair|<void>
+  -- returns ""<pan>,<tilt>"" angle pair
+QTVRGetClickPanLoc object me --> string pointStr|<void>
+  -- clickPanLoc is the click location in panoramic image coordinates
+QTVRGetHotSpotID object me --> integer hotSpotID|<void> -- (0-255)
+QTVRSetHotSpotID object me, integer hotSpotID -- (1-255 sets, 0 resets hotSpotID)
+QTVRGetHotSpotName object me --> string hotSpotName|<void>
+QTVRGetHotSpotType object me --> string hotSpotType|<void>
+QTVRGetHotSpotViewAngles object me --> string angleTriple|<void>
+  -- returns ""<pan>,<tilt>,<FOV>"" angle triple
+QTVRGetObjectViewAngles object me --> string anglePairOrEmpty|<void>
+  -- returns ""<pan>,<tilt>"" angle pair; empty if no hot spot of type 'navg' selected
+QTVRGetObjectZoomRect object me --> string rectStr|<void>
+QTVRGetNodeID object me --> integer nodeID|<void>
+QTVRSetNodeID object me, integer nodeID
+QTVRGetNodeName object me --> string nodeName|<void>
+QTVRGetQuality object me --> string floatStr|<void>
+QTVRSetQuality object me, string floatOrIntStr -- (0|1|2|4)
+QTVRGetTransitionMode object me --> string transitionMode|<void>
+QTVRSetTransitionMode object me, string transitionMode
+  -- transitionMode is (""normal""|""swing"")
+QTVRGetTransitionSpeed object me --> string floatStr|<void>
+QTVRSetTransitionSpeed object me, string floatOrIntStr
+  -- minimum transition speed is 1.0, 4.0 is typical.
+QTVRGetUpdateMode object me --> string updateMode|<void>
+QTVRSetUpdateMode object me, string updateMode
+  -- updateMode is (""normal""|""updateBoth""|""offscreenOnly""|""fromOffscreen""|""directToScreen"")
+  -- NOTE: QTVRGet/SetUpdateMode are functional only on MacOS.
+QTVRGetVisible object me --> integer (non-zero if visible)
+QTVRSetVisible object me, integer booleanInt -- false (0) or true (non-zero)
+  -- NOTE: QTVRGet/SetVisible both work for QTVR Objects as well.
+QTVRGetWarpMode object me --> string warpMode|<void>
+QTVRSetWarpMode object me, string warpMode
+  -- warpMode is (""2""|""1""|""0"") for 2-d, 1-d or no warping;
+  -- equivalent to full, partial and no correction in QTVRPlayer
+QTVRCollapseToHotSpotRgn object me
+  -- NOTE: QTVRCollapseToHotSpotRgn is functional only on MacOS.
+-----------------------------------
+-- Methods for QTVR Objects      --
+-----------------------------------
+QTVRZoomOutEffect object me, string startRectStr, string skipFirstFrameBoolean, string clipRectStr
+  -- Rect strings are ""<left>,<top>,<bottom>,<right>"". Boolean string is (""true""|""false"").
+  -- NOTE: QTVRZoomOutEffect is functional only on MacOS.
+QTVRGetColumn object me --> string columnStr
+QTVRSetColumn object me, integer column -- (column >= 0)
+QTVRGetRow object me --> string rowStr|<void>
+QTVRSetRow object me, integer row -- (row >= 0)
+QTVRNudge object me, string direction -- (""up""|""down""|""left""|""right"")
+-----------------------------------
+-- Callbacks for QTVR Panoramas  --
+-----------------------------------
+QTVRGetMouseDownHandler object me --> string handlerName|<void>
+QTVRSetMouseDownHandler object me, string handlerName
+QTVRGetMouseOverHandler object me --> string handlerName|<void>
+QTVRSetMouseOverHandler object me, string handlerName
+QTVRGetMouseStillDownHandler object me --> string handlerName|<void>
+QTVRSetMouseStillDownHandler object me, string handlerName
+QTVRGetNodeLeaveHandler object me --> string handlerName|<void>
+QTVRSetNodeLeaveHandler object me, string handlerName
+QTVRGetPanZoomStartHandler object me --> string handlerName|<void>
+QTVRSetPanZoomStartHandler object me, string handlerName
+QTVRGetRolloverHotSpotHandler object me --> string handlerName|<void>
+QTVRSetRolloverHotSpotHandler object me, string handlerName
+QTVRExitMouseOver object me -- returns control to Director from a QTVRMouseOver handler
+QTVRPassMouseDown object me -- passes a MouseDown event to the QTVR controller
+-----------------------------------
+-- Testing for a QTVR movie      --
+-----------------------------------
+IsQTVRMovie object me --> integer (non-zero if the movie is a valid, open QTVR movie)
+",100064a0
+100193d8,9,string,msgTable,100064a0
+100193e4,12,string,cqtvrobject,10006670;10006800;10006970;10007c00;100193fc
+10019408,21,string,QuickTime Idle Event,10006670
+10019420,12,string,QTVRW32.QTC,10006670
+1001942c,12,string,QTVRW Movie,10007c00
+1001945c,12,string,_EntryPoint,1000b260;1000b2d0
+10019468,11,string,QTIM32.DLL,1000b260
+10019474,16,string,_CMgrInitialize,1000b2d0
+10019484,11,string,CMGR32.DLL,1000b2d0
+10019494,15,string,VerQueryValueA,1000b380
+100194a4,20,string,GetFileVersionInfoA,1000b380
+100194b8,24,string,GetFileVersionInfoSizeA,1000b380
+100194d0,12,string,version.dll,1000b380
+100194dc,38,string,"Library not freed ... call microsoft
+",1000b490
+10019504,15,string,_CMgrTerminate,1000b500
+1001d432,17,TerminatedCString,BringWindowToTop,
+1001d446,9,TerminatedCString,IsWindow,
+1001d452,10,TerminatedCString,wsprintfA,
+1001d45e,15,TerminatedCString,ScreenToClient,
+1001d470,13,TerminatedCString,GetCursorPos,
+1001d47e,11,TerminatedCString,USER32.dll,
+1001d48c,19,TerminatedCString,GetModuleFileNameA,
+1001d4a2,11,TerminatedCString,GlobalFree,
+1001d4b0,11,TerminatedCString,GlobalLock,
+1001d4be,12,TerminatedCString,GlobalAlloc,
+1001d4cc,13,TerminatedCString,SetErrorMode,
+1001d4dc,15,TerminatedCString,GetProcAddress,
+1001d4ee,13,TerminatedCString,LoadLibraryA,
+1001d4fe,12,TerminatedCString,FreeLibrary,
+1001d50c,19,TerminatedCString,OutputDebugStringA,
+1001d522,14,TerminatedCString,GetVersionExA,
+1001d532,10,TerminatedCString,RtlUnwind,
+1001d53e,16,TerminatedCString,GetCommandLineA,
+1001d550,17,TerminatedCString,GetModuleHandleA,
+1001d564,11,TerminatedCString,GetVersion,
+1001d572,9,TerminatedCString,HeapFree,
+1001d57e,19,TerminatedCString,GetCurrentThreadId,
+1001d594,12,TerminatedCString,TlsSetValue,
+1001d5a2,9,TerminatedCString,TlsAlloc,
+1001d5ae,8,TerminatedCString,TlsFree,
+1001d5b8,13,TerminatedCString,SetLastError,
+1001d5c8,12,TerminatedCString,TlsGetValue,
+1001d5d6,13,TerminatedCString,GetLastError,
+1001d5e6,10,TerminatedCString,HeapAlloc,
+1001d5f2,26,TerminatedCString,InitializeCriticalSection,
+1001d60e,22,TerminatedCString,DeleteCriticalSection,
+1001d626,21,TerminatedCString,EnterCriticalSection,
+1001d63e,21,TerminatedCString,LeaveCriticalSection,
+1001d656,12,TerminatedCString,ExitProcess,
+1001d664,17,TerminatedCString,TerminateProcess,
+1001d678,18,TerminatedCString,GetCurrentProcess,
+1001d68c,12,TerminatedCString,HeapDestroy,
+1001d69a,11,TerminatedCString,HeapCreate,
+1001d6a8,12,TerminatedCString,VirtualFree,
+1001d6b6,15,TerminatedCString,SetHandleCount,
+1001d6c8,12,TerminatedCString,GetFileType,
+1001d6d6,13,TerminatedCString,GetStdHandle,
+1001d6e6,16,TerminatedCString,GetStartupInfoA,
+1001d6f8,10,TerminatedCString,GetCPInfo,
+1001d704,7,TerminatedCString,GetACP,
+1001d70e,9,TerminatedCString,GetOEMCP,
+1001d71a,24,TerminatedCString,FreeEnvironmentStringsA,
+1001d734,20,TerminatedCString,MultiByteToWideChar,
+1001d74a,22,TerminatedCString,GetEnvironmentStrings,
+1001d762,24,TerminatedCString,FreeEnvironmentStringsW,
+1001d77c,23,TerminatedCString,GetEnvironmentStringsW,
+1001d796,20,TerminatedCString,WideCharToMultiByte,
+1001d7ac,10,TerminatedCString,WriteFile,
+1001d7b8,13,TerminatedCString,VirtualAlloc,
+1001d7c8,28,TerminatedCString,SetUnhandledExceptionFilter,
+1001d7e6,13,TerminatedCString,IsBadReadPtr,
+1001d7f6,14,TerminatedCString,IsBadWritePtr,
+1001d806,13,TerminatedCString,IsBadCodePtr,
+1001d816,15,TerminatedCString,SetFilePointer,
+1001d828,15,TerminatedCString,GetStringTypeA,
+1001d83a,15,TerminatedCString,GetStringTypeW,
+1001d84c,13,TerminatedCString,SetStdHandle,
+1001d85c,13,TerminatedCString,LCMapStringA,
+1001d86c,13,TerminatedCString,LCMapStringW,
+1001d87c,12,TerminatedCString,HeapReAlloc,
+1001d88a,9,TerminatedCString,HeapSize,
+1001d896,17,TerminatedCString,FlushFileBuffers,
+1001d8aa,12,TerminatedCString,CloseHandle,
+1001d8b8,15,TerminatedCString,GetLocaleInfoA,
+1001d8ca,15,TerminatedCString,GetLocaleInfoW,
+1001d8da,13,TerminatedCString,KERNEL32.dll,
+1001d8ea,13,TerminatedCString,SetRectEmpty,
+1001d8fa,18,TerminatedCString,SetWindowsHookExA,
+1001d90e,15,TerminatedCString,RegisterClassA,
+1001d920,23,TerminatedCString,RegisterWindowMessageA,
+1001d93a,17,TerminatedCString,UnregisterClassA,
+1001d94e,20,TerminatedCString,UnhookWindowsHookEx,
+1001d964,16,TerminatedCString,MapWindowPoints,
+1001d976,11,TerminatedCString,GetCapture,
+1001d984,16,TerminatedCString,IsWindowVisible,
+1001d996,16,TerminatedCString,IsWindowEnabled,
+1001d9a8,14,TerminatedCString,DestroyWindow,
+1001d9b8,15,TerminatedCString,SetWindowLongA,
+1001d9ca,14,TerminatedCString,GetWindowRect,
+1001d9da,13,TerminatedCString,SetWindowPos,
+1001d9ea,17,TerminatedCString,GetSystemMetrics,
+1001d9fe,12,TerminatedCString,IsRectEmpty,
+1001da0c,11,TerminatedCString,OffsetRect,
+1001da1a,16,TerminatedCString,CreateWindowExA,
+1001da2c,11,TerminatedCString,GetDlgItem,
+1001da3a,9,TerminatedCString,EndPaint,
+1001da46,11,TerminatedCString,BeginPaint,
+1001da54,13,TerminatedCString,UpdateWindow,
+1001da64,11,TerminatedCString,ShowWindow,
+1001da72,13,TerminatedCString,EnableWindow,
+1001da82,10,TerminatedCString,EqualRect,
+1001da8e,13,TerminatedCString,SendMessageA,
+1001da9e,17,TerminatedCString,DispatchMessageA,
+1001dab2,17,TerminatedCString,TranslateMessage,
+1001dac6,13,TerminatedCString,PeekMessageA,
+1001dad6,9,TerminatedCString,GetFocus,
+1001dae2,9,TerminatedCString,SetFocus,
+1001daee,12,TerminatedCString,WaitMessage,
+1001dafc,17,TerminatedCString,GetAsyncKeyState,
+1001db10,15,TerminatedCString,DefWindowProcA,
+1001db22,15,TerminatedCString,GetWindowLongA,
+1001db34,17,TerminatedCString,EnumChildWindows,
+1001db48,15,TerminatedCString,CallNextHookEx,
+1001db5a,15,TerminatedCString,InvalidateRect,
+1001db6c,13,TerminatedCString,ValidateRect,
+1001db7c,10,TerminatedCString,GetWindow,
+1001db88,14,TerminatedCString,IntersectRect,
+1001db98,10,TerminatedCString,ReleaseDC,
+1001dba4,12,TerminatedCString,GetWindowDC,
+1001dbb2,14,TerminatedCString,GetClassLongA,
+1001dbc2,14,TerminatedCString,GetUpdateRect,
+1001dbd2,14,TerminatedCString,GetClassNameA,
+1001dbe2,14,TerminatedCString,GetClientRect,
+1001dbf2,9,TerminatedCString,PtInRect,
+1001dbfe,10,TerminatedCString,GetParent,
+1001dc0a,14,TerminatedCString,GetInputState,
+1001dc1a,7,TerminatedCString,LPtoDP,
+1001dc24,11,TerminatedCString,GetMapMode,
+1001dc30,10,TerminatedCString,GDI32.dll,
+1001f0c2,30,TerminatedUnicode,StringFileInfo,
+1001f0e6,18,TerminatedUnicode,040904E4,
+1001f0fe,24,TerminatedUnicode,CompanyName,
+1001f118,42,TerminatedUnicode,"Apple Computer, Inc.",
+1001f14a,26,TerminatedUnicode,InternalName,
+1001f164,26,TerminatedUnicode,QuickTime VR,
+1001f186,30,TerminatedUnicode,LegalCopyright,
+1001f1a4,132,TerminatedUnicode,"(c) Copyright Apple Computer, Inc. 1988-97.  All rights reserved.",
+1001f22e,24,TerminatedUnicode,ProductName,
+1001f248,72,TerminatedUnicode,QuickTime VR for Windows Lingo Xtra,
+1001f296,30,TerminatedUnicode,ProductVersion,
+1001f2b4,12,TerminatedUnicode,1.0.1,
+1001f2c6,24,TerminatedUnicode,FileVersion,
+1001f2e0,12,TerminatedUnicode,1.0.1,
+1001f2f2,32,TerminatedUnicode,FileDescription,
+1001f314,96,TerminatedUnicode,32-bit QTVRW Lingo Xtra for Macromedia Director,
+1001f37a,24,TerminatedUnicode,VarFileInfo,
+1001f39a,24,TerminatedUnicode,Translation,

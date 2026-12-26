@@ -1,0 +1,7 @@
+on prepareFrame
+  [  0] pushcons 0 .............................. <"set pencils">
+  [  2] pushzero ................................ <0>
+  [  3] pusharglistnoret 2 ...................... <"set pencils", 0>
+  [  5] extcall 0 ............................... Colorize("set pencils", 0)
+  [  7] ret
+end

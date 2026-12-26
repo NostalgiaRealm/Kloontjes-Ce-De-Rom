@@ -1,0 +1,66 @@
+
+/* ==== FUN_004de30f @ 004de30f ==== 
+ * signature: undefined __stdcall FUN_004de30f(uint * param_1)
+ * body: 004de30f-004de4be
+ */
+
+void FUN_004de30f(uint *param_1)
+
+{
+  undefined2 *puVar1;
+  byte *pbVar2;
+  uint uVar3;
+  int local_10;
+  uint local_c;
+  undefined2 uStack_8;
+  
+  if ((*DAT_0052adb4 & 2) == 0) {
+    FUN_004dbf5c(*(uint *)(&DAT_00525830 +
+                          (uint)(ushort)(((*param_1 & 0x80000000) == 0) - 1 & 2 |
+                                         (ushort)((param_1[1] & 0x8000) != 0) |
+                                        ((*param_1 & 0x8000) == 0) - 1 & 4) * 4));
+  }
+  else {
+    if (*(int *)(DAT_005365d0 + 0x5c) != 0) {
+      FUN_004d505c(0x1b,param_1);
+    }
+    if (((*(short *)(DAT_005365d0 + 0x2a) != (short)*param_1) ||
+        (*(short *)((int)param_1 + 2) != *(short *)(DAT_005365d0 + 0x2c))) ||
+       ((short)param_1[1] != *(short *)(DAT_005365d0 + 0x2e))) {
+      if (((*DAT_00537210 == 0) || ((DAT_0052ac74 == 0 && (DAT_0052ad9c == 0)))) ||
+         (8 < DAT_0052adc8)) {
+        local_c = *param_1;
+        uStack_8 = (undefined2)param_1[1];
+      }
+      else {
+        local_10 = FUN_0042a5c6((ushort *)param_1);
+        *(int *)(DAT_005365d0 + 0x54) = local_10;
+        FUN_004cd0f2((int *)0x0,(undefined4 *)0x0);
+        FUN_0042a63f((ushort)local_10,&local_c);
+      }
+      puVar1 = (undefined2 *)(DAT_005365d0 + 0x2e);
+      *(uint *)(DAT_005365d0 + 0x2a) = local_c;
+      *puVar1 = uStack_8;
+      if (DAT_0052adb4[0x12e] == 1) {
+        FUN_004dbe9c(&local_c);
+      }
+      pbVar2 = DAT_0052adb4 + 0xfc;
+      *(uint *)(DAT_0052adb4 + 0xf8) = local_c;
+      *(undefined2 *)pbVar2 = uStack_8;
+      if (((DAT_0052ac74 == 0) && (DAT_0052ad9c == 0)) || (8 < DAT_0052adc8)) {
+        uVar3 = FUN_004dbe2b((ushort *)&local_c);
+      }
+      else {
+        uVar3 = FUN_004de2e3((short)local_10);
+      }
+      *(uint *)(DAT_0052adb4 + 0x11e) = uVar3;
+      if ((*(int **)(DAT_005365d0 + 0x3a) != (int *)0x0) &&
+         ((DAT_0052a358 == DAT_0052adb8 || (DAT_0053672c != 0)))) {
+        FUN_004c617e(**(int **)(DAT_005365d0 + 0x3a));
+      }
+    }
+  }
+  return;
+}
+
+

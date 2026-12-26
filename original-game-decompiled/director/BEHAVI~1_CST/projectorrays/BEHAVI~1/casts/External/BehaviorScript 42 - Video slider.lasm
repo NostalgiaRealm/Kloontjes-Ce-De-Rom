@@ -1,0 +1,601 @@
+property pDuration, pMovieTime, videoSprite, horizontal, extentSprite, hiliteMember, tracking, newLocH, newLocV, sending, dynamic, style, Addressee, name, notify_list, min, max, valrange, minScreen, maxScreen, currentScreenVal, extentlength, CurrentVal
+
+on getPropertyDescriptionList
+  [  0] getmovieprop 125 ........................ <the currentSpriteNum>
+  [  2] pushzero ................................ <0>
+  [  3] eq ...................................... <the currentSpriteNum = 0>
+  [  4] jmpifz [ 13] ............................ if the currentSpriteNum = 0 then / else
+  [  7] pushzero ................................ <0>
+  [  8] setlocal 0 .............................. set memdefault to 0
+  [ 10] jmp [ 46]
+  [ 13] getmovieprop 125 ........................ <the currentSpriteNum>
+  [ 15] pushint8 37 ............................. <37>
+  [ 17] get 6 ................................... <the member of sprite the currentSpriteNum>
+  [ 19] setlocal 8 .............................. set memref to the member of sprite the currentSpriteNum
+  [ 21] getlocal 8 .............................. <memref>
+  [ 23] getobjprop 126 .......................... <the castLibNum of memref>
+  [ 25] setlocal 16 ............................. set castLibNum to the castLibNum of memref
+  [ 27] getlocal 8 .............................. <memref>
+  [ 29] pusharglist 1 ........................... <memref>
+  [ 31] extcall 124 ............................. <member memref>
+  [ 33] getobjprop 127 .......................... <the memberNum of member memref>
+  [ 35] pushint8 1 .............................. <1>
+  [ 37] add ..................................... <the memberNum of member memref + 1>
+  [ 38] getlocal 16 ............................. <castLibNum>
+  [ 40] pusharglist 2 ........................... <the memberNum of member memref + 1, castLibNum>
+  [ 42] extcall 124 ............................. <member (the memberNum of member memref + 1) of castLib castLibNum>
+  [ 44] setlocal 0 .............................. set memdefault to member (the memberNum of member memref + 1) of castLib castLibNum
+  [ 46] pusharglist 0 ........................... <[:]>
+  [ 48] pushproplist ............................ <[:]>
+  [ 49] setlocal 24 ............................. set description to [:]
+  [ 51] getlocal 24 ............................. <description>
+  [ 53] pushsymb 267 ............................ <#videoSprite>
+  [ 56] pushsymb 18 ............................. <#default>
+  [ 58] pushint8 1 .............................. <1>
+  [ 60] pushsymb 16 ............................. <#format>
+  [ 62] pushsymb 17 ............................. <#integer>
+  [ 64] pushsymb 15 ............................. <#comment>
+  [ 66] pushcons 0 .............................. <"Video Sprite:">
+  [ 68] pusharglist 6 ........................... <[#default: 1, #format: #integer, #comment: "Video Sprite:"]>
+  [ 70] pushproplist ............................ <[#default: 1, #format: #integer, #comment: "Video Sprite:"]>
+  [ 71] pusharglistnoret 3 ...................... <description, #videoSprite, [#default: 1, #format: #integer, #comment: "Video Sprite:"]>
+  [ 73] extcall 211 ............................. addProp(description, #videoSprite, [#default: 1, #format: #integer, #comment: "Video Sprite:"])
+  [ 75] getlocal 24 ............................. <description>
+  [ 77] pushsymb 275 ............................ <#extentSprite>
+  [ 80] pushsymb 18 ............................. <#default>
+  [ 82] pushint8 1 .............................. <1>
+  [ 84] pushsymb 16 ............................. <#format>
+  [ 86] pushsymb 17 ............................. <#integer>
+  [ 88] pushsymb 15 ............................. <#comment>
+  [ 90] pushcons 8 .............................. <"Extent Sprite:">
+  [ 92] pusharglist 6 ........................... <[#default: 1, #format: #integer, #comment: "Extent Sprite:"]>
+  [ 94] pushproplist ............................ <[#default: 1, #format: #integer, #comment: "Extent Sprite:"]>
+  [ 95] pusharglistnoret 3 ...................... <description, #extentSprite, [#default: 1, #format: #integer, #comment: "Extent Sprite:"]>
+  [ 97] extcall 211 ............................. addProp(description, #extentSprite, [#default: 1, #format: #integer, #comment: "Extent Sprite:"])
+  [ 99] getlocal 24 ............................. <description>
+  [101] pushsymb 276 ............................ <#hiliteMember>
+  [104] pushsymb 18 ............................. <#default>
+  [106] getlocal 0 .............................. <memdefault>
+  [108] pushsymb 16 ............................. <#format>
+  [110] pushsymb 129 ............................ <#graphic>
+  [112] pushsymb 15 ............................. <#comment>
+  [114] pushcons 16 ............................. <"Hilite Member:">
+  [116] pusharglist 6 ........................... <[#default: memdefault, #format: #graphic, #comment: "Hilite Member:"]>
+  [118] pushproplist ............................ <[#default: memdefault, #format: #graphic, #comment: "Hilite Member:"]>
+  [119] pusharglistnoret 3 ...................... <description, #hiliteMember, [#default: memdefault, #format: #graphic, #comment: "Hilite Member:"]>
+  [121] extcall 211 ............................. addProp(description, #hiliteMember, [#default: memdefault, #format: #graphic, #comment: "Hilite Member:"])
+  [123] getlocal 24 ............................. <description>
+  [125] pushsymb 277 ............................ <#horizontal>
+  [128] pushsymb 18 ............................. <#default>
+  [130] pushint8 1 .............................. <1>
+  [132] pushsymb 16 ............................. <#format>
+  [134] pushsymb 72 ............................. <#boolean>
+  [136] pushsymb 15 ............................. <#comment>
+  [138] pushcons 24 ............................. <"Horizontal (if not vertical):">
+  [140] pusharglist 6 ........................... <[#default: 1, #format: #boolean, #comment: "Horizontal (if not vertical):"]>
+  [142] pushproplist ............................ <[#default: 1, #format: #boolean, #comment: "Horizontal (if not vertical):"]>
+  [143] pusharglistnoret 3 ...................... <description, #horizontal, [#default: 1, #format: #boolean, #comment: "Horizontal (if not vertical):"]>
+  [145] extcall 211 ............................. addProp(description, #horizontal, [#default: 1, #format: #boolean, #comment: "Horizontal (if not vertical):"])
+  [147] getlocal 24 ............................. <description>
+  [149] pushsymb 278 ............................ <#dynamic>
+  [152] pushsymb 18 ............................. <#default>
+  [154] pushint8 1 .............................. <1>
+  [156] pushsymb 16 ............................. <#format>
+  [158] pushsymb 72 ............................. <#boolean>
+  [160] pushsymb 15 ............................. <#comment>
+  [162] pushcons 32 ............................. <"Dynamic:">
+  [164] pusharglist 6 ........................... <[#default: 1, #format: #boolean, #comment: "Dynamic:"]>
+  [166] pushproplist ............................ <[#default: 1, #format: #boolean, #comment: "Dynamic:"]>
+  [167] pusharglistnoret 3 ...................... <description, #dynamic, [#default: 1, #format: #boolean, #comment: "Dynamic:"]>
+  [169] extcall 211 ............................. addProp(description, #dynamic, [#default: 1, #format: #boolean, #comment: "Dynamic:"])
+  [171] getlocal 24 ............................. <description>
+  [173] pusharglistnoret 1 ...................... <description>
+  [175] extcall 4 ............................... return description
+  [177] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 40 ............................. <"Video Control Slider">
+  [  2] pusharglistnoret 1 ...................... <"Video Control Slider">
+  [  4] extcall 4 ............................... return "Video Control Slider"
+  [  6] ret
+end
+
+on compute_val me
+  [  0] pushcons 48 ............................. <0.0>
+  [  2] setlocal 0 .............................. set val to 0.0
+  [  4] getparam 0 .............................. <me>
+  [  6] getobjprop 280 .......................... <the currentScreenVal of me>
+  [  9] pusharglist 1 ........................... <the currentScreenVal of me>
+  [ 11] extcall 279 ............................. <float(the currentScreenVal of me)>
+  [ 14] getparam 0 .............................. <me>
+  [ 16] getobjprop 281 .......................... <the extentlength of me>
+  [ 19] pusharglist 1 ........................... <the extentlength of me>
+  [ 21] extcall 279 ............................. <float(the extentlength of me)>
+  [ 24] div ..................................... <float(the currentScreenVal of me) / float(the extentlength of me)>
+  [ 25] setlocal 0 .............................. set val to float(the currentScreenVal of me) / float(the extentlength of me)
+  [ 27] getlocal 0 .............................. <val>
+  [ 29] getparam 0 .............................. <me>
+  [ 31] getobjprop 282 .......................... <the valrange of me>
+  [ 34] mul ..................................... <val * the valrange of me>
+  [ 35] setlocal 0 .............................. set val to val * the valrange of me
+  [ 37] getlocal 0 .............................. <val>
+  [ 39] getparam 0 .............................. <me>
+  [ 41] getobjprop 227 .......................... <the min of me>
+  [ 43] add ..................................... <val + the min of me>
+  [ 44] setlocal 0 .............................. set val to val + the min of me
+  [ 46] getlocal 0 .............................. <val>
+  [ 48] pusharglistnoret 1 ...................... <val>
+  [ 50] extcall 4 ............................... return val
+  [ 52] ret
+end
+
+on send_the_val me, val
+  [  0] getparam 8 .............................. <val>
+  [  2] getprop 284 ............................. <pDuration>
+  [  5] mul ..................................... <val * pDuration>
+  [  6] setprop 283 ............................. set pMovieTime to val * pDuration
+  [  9] getprop 267 ............................. <videoSprite>
+  [ 12] getprop 283 ............................. <pMovieTime>
+  [ 15] pushint8 16 ............................. <16>
+  [ 17] set 6 ................................... set the movieTime of sprite videoSprite to pMovieTime
+  [ 19] ret
+end
+
+on beginSprite me
+  [  0] getprop 267 ............................. <videoSprite>
+  [  3] pusharglist 1 ........................... <videoSprite>
+  [  5] extcall 285 ............................. <sprite(videoSprite)>
+  [  8] getobjprop 286 .......................... <the duration of sprite(videoSprite)>
+  [ 11] setprop 284 ............................. set pDuration to the duration of sprite(videoSprite)
+  [ 14] getparam 0 .............................. <me>
+  [ 16] pushcons 56 ............................. <0.0>
+  [ 18] setobjprop 227 .......................... set the min of me to 0.0
+  [ 20] getparam 0 .............................. <me>
+  [ 22] pushcons 64 ............................. <1.0>
+  [ 24] setobjprop 287 .......................... set the max of me to 1.0
+  [ 27] getparam 0 .............................. <me>
+  [ 29] pushint8 1 .............................. <1>
+  [ 31] setobjprop 288 .......................... set the sending of me to 1
+  [ 34] getparam 0 .............................. <me>
+  [ 36] getobjprop 120 .......................... <the spriteNum of me>
+  [ 38] setlocal 0 .............................. set handle to the spriteNum of me
+  [ 40] getparam 0 .............................. <me>
+  [ 42] pushzero ................................ <0>
+  [ 43] setobjprop 162 .......................... set the tracking of me to 0
+  [ 45] getparam 0 .............................. <me>
+  [ 47] getlocal 0 .............................. <handle>
+  [ 49] pushint8 13 ............................. <13>
+  [ 51] get 6 ................................... <the locH of sprite handle>
+  [ 53] setobjprop 289 .......................... set the newLocH of me to the locH of sprite handle
+  [ 56] getparam 0 .............................. <me>
+  [ 58] getlocal 0 .............................. <handle>
+  [ 60] pushint8 14 ............................. <14>
+  [ 62] get 6 ................................... <the locV of sprite handle>
+  [ 64] setobjprop 290 .......................... set the newLocV of me to the locV of sprite handle
+  [ 67] getparam 0 .............................. <me>
+  [ 69] getobjprop 277 .......................... <the horizontal of me>
+  [ 72] jmpifz [120] ............................ if the horizontal of me then / else
+  [ 75] getparam 0 .............................. <me>
+  [ 77] getparam 0 .............................. <me>
+  [ 79] getobjprop 275 .......................... <the extentSprite of me>
+  [ 82] pushint8 14 ............................. <14>
+  [ 84] get 6 ................................... <the locV of sprite the extentSprite of me>
+  [ 86] setobjprop 290 .......................... set the newLocV of me to the locV of sprite the extentSprite of me
+  [ 89] getparam 0 .............................. <me>
+  [ 91] getparam 0 .............................. <me>
+  [ 93] getobjprop 275 .......................... <the extentSprite of me>
+  [ 96] pushint8 11 ............................. <11>
+  [ 98] get 6 ................................... <the left of sprite the extentSprite of me>
+  [100] setobjprop 291 .......................... set the minScreen of me to the left of sprite the extentSprite of me
+  [103] getparam 0 .............................. <me>
+  [105] getparam 0 .............................. <me>
+  [107] getobjprop 275 .......................... <the extentSprite of me>
+  [110] pushint8 19 ............................. <19>
+  [112] get 6 ................................... <the right of sprite the extentSprite of me>
+  [114] setobjprop 292 .......................... set the maxScreen of me to the right of sprite the extentSprite of me
+  [117] jmp [162]
+  [120] getparam 0 .............................. <me>
+  [122] getparam 0 .............................. <me>
+  [124] getobjprop 275 .......................... <the extentSprite of me>
+  [127] pushint8 13 ............................. <13>
+  [129] get 6 ................................... <the locH of sprite the extentSprite of me>
+  [131] setobjprop 289 .......................... set the newLocH of me to the locH of sprite the extentSprite of me
+  [134] getparam 0 .............................. <me>
+  [136] getparam 0 .............................. <me>
+  [138] getobjprop 275 .......................... <the extentSprite of me>
+  [141] pushint8 11 ............................. <11>
+  [143] get 6 ................................... <the left of sprite the extentSprite of me>
+  [145] setobjprop 291 .......................... set the minScreen of me to the left of sprite the extentSprite of me
+  [148] getparam 0 .............................. <me>
+  [150] getparam 0 .............................. <me>
+  [152] getobjprop 275 .......................... <the extentSprite of me>
+  [155] pushint8 19 ............................. <19>
+  [157] get 6 ................................... <the right of sprite the extentSprite of me>
+  [159] setobjprop 292 .......................... set the maxScreen of me to the right of sprite the extentSprite of me
+  [162] getlocal 0 .............................. <handle>
+  [164] pushint8 1 .............................. <1>
+  [166] pusharglistnoret 2 ...................... <handle, 1>
+  [168] extcall 293 ............................. puppetSprite(handle, 1)
+  [171] getlocal 0 .............................. <handle>
+  [173] getparam 0 .............................. <me>
+  [175] getobjprop 289 .......................... <the newLocH of me>
+  [178] pushint8 13 ............................. <13>
+  [180] set 6 ................................... set the locH of sprite handle to the newLocH of me
+  [182] getlocal 0 .............................. <handle>
+  [184] getparam 0 .............................. <me>
+  [186] getobjprop 290 .......................... <the newLocV of me>
+  [189] pushint8 14 ............................. <14>
+  [191] set 6 ................................... set the locV of sprite handle to the newLocV of me
+  [193] getparam 0 .............................. <me>
+  [195] getparam 0 .............................. <me>
+  [197] getobjprop 287 .......................... <the max of me>
+  [200] getparam 0 .............................. <me>
+  [202] getobjprop 227 .......................... <the min of me>
+  [204] sub ..................................... <the max of me - the min of me>
+  [205] setobjprop 282 .......................... set the valrange of me to the max of me - the min of me
+  [208] getparam 0 .............................. <me>
+  [210] getparam 0 .............................. <me>
+  [212] getobjprop 292 .......................... <the maxScreen of me>
+  [215] getparam 0 .............................. <me>
+  [217] getobjprop 291 .......................... <the minScreen of me>
+  [220] sub ..................................... <the maxScreen of me - the minScreen of me>
+  [221] setobjprop 281 .......................... set the extentlength of me to the maxScreen of me - the minScreen of me
+  [224] getparam 0 .............................. <me>
+  [226] getobjprop 288 .......................... <the sending of me>
+  [229] pushzero ................................ <0>
+  [230] eq ...................................... <the sending of me = 0>
+  [231] jmpifz [240] ............................ if the sending of me = 0 then
+  [234] getparam 0 .............................. <me>
+  [236] pushzero ................................ <0>
+  [237] setobjprop 278 .......................... set the dynamic of me to 0
+  [240] ret
+end
+
+on prepareFrame me
+  [  0] getprop 162 ............................. <tracking>
+  [  2] jmpifz [252] ............................ if tracking then / else
+  [  5] getparam 0 .............................. <me>
+  [  7] getobjprop 120 .......................... <the spriteNum of me>
+  [  9] setlocal 0 .............................. set handle to the spriteNum of me
+  [ 11] getparam 0 .............................. <me>
+  [ 13] getobjprop 275 .......................... <the extentSprite of me>
+  [ 16] setlocal 8 .............................. set extent to the extentSprite of me
+  [ 18] getparam 0 .............................. <me>
+  [ 20] getobjprop 277 .......................... <the horizontal of me>
+  [ 23] jmpifz [118] ............................ if the horizontal of me then / else
+  [ 26] getparam 0 .............................. <me>
+  [ 28] pusharglist 0 ........................... <>
+  [ 30] thebuiltin 295 .......................... <the mouseH>
+  [ 33] setobjprop 289 .......................... set the newLocH of me to the mouseH
+  [ 36] getparam 0 .............................. <me>
+  [ 38] getlocal 8 .............................. <extent>
+  [ 40] pushint8 14 ............................. <14>
+  [ 42] get 6 ................................... <the locV of sprite extent>
+  [ 44] setobjprop 290 .......................... set the newLocV of me to the locV of sprite extent
+  [ 47] getparam 0 .............................. <me>
+  [ 49] getobjprop 289 .......................... <the newLocH of me>
+  [ 52] getlocal 8 .............................. <extent>
+  [ 54] pushint8 11 ............................. <11>
+  [ 56] get 6 ................................... <the left of sprite extent>
+  [ 58] lt ...................................... <the newLocH of me < the left of sprite extent>
+  [ 59] jmpifz [ 73] ............................ if the newLocH of me < the left of sprite extent then
+  [ 62] getparam 0 .............................. <me>
+  [ 64] getlocal 8 .............................. <extent>
+  [ 66] pushint8 11 ............................. <11>
+  [ 68] get 6 ................................... <the left of sprite extent>
+  [ 70] setobjprop 289 .......................... set the newLocH of me to the left of sprite extent
+  [ 73] getparam 0 .............................. <me>
+  [ 75] getobjprop 289 .......................... <the newLocH of me>
+  [ 78] getlocal 8 .............................. <extent>
+  [ 80] pushint8 19 ............................. <19>
+  [ 82] get 6 ................................... <the right of sprite extent>
+  [ 84] gt ...................................... <the newLocH of me > the right of sprite extent>
+  [ 85] jmpifz [ 99] ............................ if the newLocH of me > the right of sprite extent then
+  [ 88] getparam 0 .............................. <me>
+  [ 90] getlocal 8 .............................. <extent>
+  [ 92] pushint8 19 ............................. <19>
+  [ 94] get 6 ................................... <the right of sprite extent>
+  [ 96] setobjprop 289 .......................... set the newLocH of me to the right of sprite extent
+  [ 99] getparam 0 .............................. <me>
+  [101] getparam 0 .............................. <me>
+  [103] getobjprop 289 .......................... <the newLocH of me>
+  [106] getparam 0 .............................. <me>
+  [108] getobjprop 291 .......................... <the minScreen of me>
+  [111] sub ..................................... <the newLocH of me - the minScreen of me>
+  [112] setobjprop 280 .......................... set the currentScreenVal of me to the newLocH of me - the minScreen of me
+  [115] jmp [207]
+  [118] getparam 0 .............................. <me>
+  [120] getlocal 8 .............................. <extent>
+  [122] pushint8 13 ............................. <13>
+  [124] get 6 ................................... <the locH of sprite extent>
+  [126] setobjprop 289 .......................... set the newLocH of me to the locH of sprite extent
+  [129] getparam 0 .............................. <me>
+  [131] pusharglist 0 ........................... <>
+  [133] thebuiltin 296 .......................... <the mouseV>
+  [136] setobjprop 290 .......................... set the newLocV of me to the mouseV
+  [139] getparam 0 .............................. <me>
+  [141] getobjprop 290 .......................... <the newLocV of me>
+  [144] getlocal 8 .............................. <extent>
+  [146] pushint8 23 ............................. <23>
+  [148] get 6 ................................... <the top of sprite extent>
+  [150] lt ...................................... <the newLocV of me < the top of sprite extent>
+  [151] jmpifz [165] ............................ if the newLocV of me < the top of sprite extent then
+  [154] getparam 0 .............................. <me>
+  [156] getlocal 8 .............................. <extent>
+  [158] pushint8 23 ............................. <23>
+  [160] get 6 ................................... <the top of sprite extent>
+  [162] setobjprop 290 .......................... set the newLocV of me to the top of sprite extent
+  [165] getparam 0 .............................. <me>
+  [167] getobjprop 290 .......................... <the newLocV of me>
+  [170] getlocal 8 .............................. <extent>
+  [172] pushint8 3 .............................. <3>
+  [174] get 6 ................................... <the bottom of sprite extent>
+  [176] gt ...................................... <the newLocV of me > the bottom of sprite extent>
+  [177] jmpifz [191] ............................ if the newLocV of me > the bottom of sprite extent then
+  [180] getparam 0 .............................. <me>
+  [182] getlocal 8 .............................. <extent>
+  [184] pushint8 3 .............................. <3>
+  [186] get 6 ................................... <the bottom of sprite extent>
+  [188] setobjprop 290 .......................... set the newLocV of me to the bottom of sprite extent
+  [191] getparam 0 .............................. <me>
+  [193] getparam 0 .............................. <me>
+  [195] getobjprop 290 .......................... <the newLocV of me>
+  [198] getparam 0 .............................. <me>
+  [200] getobjprop 291 .......................... <the minScreen of me>
+  [203] sub ..................................... <the newLocV of me - the minScreen of me>
+  [204] setobjprop 280 .......................... set the currentScreenVal of me to the newLocV of me - the minScreen of me
+  [207] getlocal 0 .............................. <handle>
+  [209] getparam 0 .............................. <me>
+  [211] getobjprop 289 .......................... <the newLocH of me>
+  [214] pushint8 13 ............................. <13>
+  [216] set 6 ................................... set the locH of sprite handle to the newLocH of me
+  [218] getlocal 0 .............................. <handle>
+  [220] getparam 0 .............................. <me>
+  [222] getobjprop 290 .......................... <the newLocV of me>
+  [225] pushint8 14 ............................. <14>
+  [227] set 6 ................................... set the locV of sprite handle to the newLocV of me
+  [229] getparam 0 .............................. <me>
+  [231] getobjprop 278 .......................... <the dynamic of me>
+  [234] jmpifz [249] ............................ if the dynamic of me then
+  [237] getparam 0 .............................. <me>
+  [239] getparam 0 .............................. <me>
+  [241] pusharglist 1 ........................... <me>
+  [243] localcall 2 ............................. <compute_val(me)>
+  [245] pusharglistnoret 2 ...................... <me, compute_val(me)>
+  [247] localcall 3 ............................. send_the_val(me, compute_val(me))
+  [249] jmp [543]
+  [252] getprop 267 ............................. <videoSprite>
+  [255] pushint8 16 ............................. <16>
+  [257] get 6 ................................... <the movieTime of sprite videoSprite>
+  [259] pusharglist 1 ........................... <the movieTime of sprite videoSprite>
+  [261] extcall 279 ............................. <float(the movieTime of sprite videoSprite)>
+  [264] getprop 284 ............................. <pDuration>
+  [267] pusharglist 1 ........................... <pDuration>
+  [269] extcall 279 ............................. <float(pDuration)>
+  [272] div ..................................... <float(the movieTime of sprite videoSprite) / float(pDuration)>
+  [273] setlocal 16 ............................. set x to float(the movieTime of sprite videoSprite) / float(pDuration)
+  [275] getparam 0 .............................. <me>
+  [277] getobjprop 120 .......................... <the spriteNum of me>
+  [279] setlocal 0 .............................. set handle to the spriteNum of me
+  [281] getparam 0 .............................. <me>
+  [283] getobjprop 275 .......................... <the extentSprite of me>
+  [286] setlocal 8 .............................. set extent to the extentSprite of me
+  [288] getparam 0 .............................. <me>
+  [290] getobjprop 277 .......................... <the horizontal of me>
+  [293] jmpifz [410] ............................ if the horizontal of me then / else
+  [296] getlocal 8 .............................. <extent>
+  [298] pushint8 11 ............................. <11>
+  [300] get 6 ................................... <the left of sprite extent>
+  [302] getlocal 16 ............................. <x>
+  [304] getlocal 8 .............................. <extent>
+  [306] pushint8 19 ............................. <19>
+  [308] get 6 ................................... <the right of sprite extent>
+  [310] getlocal 8 .............................. <extent>
+  [312] pushint8 11 ............................. <11>
+  [314] get 6 ................................... <the left of sprite extent>
+  [316] sub ..................................... <the right of sprite extent - the left of sprite extent>
+  [317] mul ..................................... <x * (the right of sprite extent - the left of sprite extent)>
+  [318] add ..................................... <the left of sprite extent + (x * (the right of sprite extent - the left of sprite extent))>
+  [319] setlocal 24 ............................. set ScreenX to the left of sprite extent + (x * (the right of sprite extent - the left of sprite extent))
+  [321] getparam 0 .............................. <me>
+  [323] getlocal 24 ............................. <ScreenX>
+  [325] setobjprop 289 .......................... set the newLocH of me to ScreenX
+  [328] getparam 0 .............................. <me>
+  [330] getlocal 8 .............................. <extent>
+  [332] pushint8 14 ............................. <14>
+  [334] get 6 ................................... <the locV of sprite extent>
+  [336] setobjprop 290 .......................... set the newLocV of me to the locV of sprite extent
+  [339] getparam 0 .............................. <me>
+  [341] getobjprop 289 .......................... <the newLocH of me>
+  [344] getlocal 8 .............................. <extent>
+  [346] pushint8 11 ............................. <11>
+  [348] get 6 ................................... <the left of sprite extent>
+  [350] lt ...................................... <the newLocH of me < the left of sprite extent>
+  [351] jmpifz [365] ............................ if the newLocH of me < the left of sprite extent then
+  [354] getparam 0 .............................. <me>
+  [356] getlocal 8 .............................. <extent>
+  [358] pushint8 11 ............................. <11>
+  [360] get 6 ................................... <the left of sprite extent>
+  [362] setobjprop 289 .......................... set the newLocH of me to the left of sprite extent
+  [365] getparam 0 .............................. <me>
+  [367] getobjprop 289 .......................... <the newLocH of me>
+  [370] getlocal 8 .............................. <extent>
+  [372] pushint8 19 ............................. <19>
+  [374] get 6 ................................... <the right of sprite extent>
+  [376] gt ...................................... <the newLocH of me > the right of sprite extent>
+  [377] jmpifz [391] ............................ if the newLocH of me > the right of sprite extent then
+  [380] getparam 0 .............................. <me>
+  [382] getlocal 8 .............................. <extent>
+  [384] pushint8 19 ............................. <19>
+  [386] get 6 ................................... <the right of sprite extent>
+  [388] setobjprop 289 .......................... set the newLocH of me to the right of sprite extent
+  [391] getparam 0 .............................. <me>
+  [393] getparam 0 .............................. <me>
+  [395] getobjprop 289 .......................... <the newLocH of me>
+  [398] getparam 0 .............................. <me>
+  [400] getobjprop 291 .......................... <the minScreen of me>
+  [403] sub ..................................... <the newLocH of me - the minScreen of me>
+  [404] setobjprop 280 .......................... set the currentScreenVal of me to the newLocH of me - the minScreen of me
+  [407] jmp [521]
+  [410] getlocal 8 .............................. <extent>
+  [412] pushint8 23 ............................. <23>
+  [414] get 6 ................................... <the top of sprite extent>
+  [416] getlocal 16 ............................. <x>
+  [418] getlocal 8 .............................. <extent>
+  [420] pushint8 3 .............................. <3>
+  [422] get 6 ................................... <the bottom of sprite extent>
+  [424] getlocal 8 .............................. <extent>
+  [426] pushint8 23 ............................. <23>
+  [428] get 6 ................................... <the top of sprite extent>
+  [430] sub ..................................... <the bottom of sprite extent - the top of sprite extent>
+  [431] mul ..................................... <x * (the bottom of sprite extent - the top of sprite extent)>
+  [432] add ..................................... <the top of sprite extent + (x * (the bottom of sprite extent - the top of sprite extent))>
+  [433] setlocal 32 ............................. set ScreenY to the top of sprite extent + (x * (the bottom of sprite extent - the top of sprite extent))
+  [435] getparam 0 .............................. <me>
+  [437] getlocal 8 .............................. <extent>
+  [439] pushint8 13 ............................. <13>
+  [441] get 6 ................................... <the locH of sprite extent>
+  [443] setobjprop 289 .......................... set the newLocH of me to the locH of sprite extent
+  [446] getparam 0 .............................. <me>
+  [448] getlocal 32 ............................. <ScreenY>
+  [450] setobjprop 290 .......................... set the newLocV of me to ScreenY
+  [453] getparam 0 .............................. <me>
+  [455] getobjprop 290 .......................... <the newLocV of me>
+  [458] getlocal 8 .............................. <extent>
+  [460] pushint8 23 ............................. <23>
+  [462] get 6 ................................... <the top of sprite extent>
+  [464] lt ...................................... <the newLocV of me < the top of sprite extent>
+  [465] jmpifz [479] ............................ if the newLocV of me < the top of sprite extent then
+  [468] getparam 0 .............................. <me>
+  [470] getlocal 8 .............................. <extent>
+  [472] pushint8 23 ............................. <23>
+  [474] get 6 ................................... <the top of sprite extent>
+  [476] setobjprop 290 .......................... set the newLocV of me to the top of sprite extent
+  [479] getparam 0 .............................. <me>
+  [481] getobjprop 290 .......................... <the newLocV of me>
+  [484] getlocal 8 .............................. <extent>
+  [486] pushint8 3 .............................. <3>
+  [488] get 6 ................................... <the bottom of sprite extent>
+  [490] gt ...................................... <the newLocV of me > the bottom of sprite extent>
+  [491] jmpifz [505] ............................ if the newLocV of me > the bottom of sprite extent then
+  [494] getparam 0 .............................. <me>
+  [496] getlocal 8 .............................. <extent>
+  [498] pushint8 3 .............................. <3>
+  [500] get 6 ................................... <the bottom of sprite extent>
+  [502] setobjprop 290 .......................... set the newLocV of me to the bottom of sprite extent
+  [505] getparam 0 .............................. <me>
+  [507] getparam 0 .............................. <me>
+  [509] getobjprop 290 .......................... <the newLocV of me>
+  [512] getparam 0 .............................. <me>
+  [514] getobjprop 291 .......................... <the minScreen of me>
+  [517] sub ..................................... <the newLocV of me - the minScreen of me>
+  [518] setobjprop 280 .......................... set the currentScreenVal of me to the newLocV of me - the minScreen of me
+  [521] getlocal 0 .............................. <handle>
+  [523] getparam 0 .............................. <me>
+  [525] getobjprop 289 .......................... <the newLocH of me>
+  [528] pushint8 13 ............................. <13>
+  [530] set 6 ................................... set the locH of sprite handle to the newLocH of me
+  [532] getlocal 0 .............................. <handle>
+  [534] getparam 0 .............................. <me>
+  [536] getobjprop 290 .......................... <the newLocV of me>
+  [539] pushint8 14 ............................. <14>
+  [541] set 6 ................................... set the locV of sprite handle to the newLocV of me
+  [543] ret
+end
+
+on mouseDown me
+  [  0] pushint8 1 .............................. <1>
+  [  2] setprop 162 ............................. set tracking to 1
+  [  4] getparam 0 .............................. <me>
+  [  6] getobjprop 120 .......................... <the spriteNum of me>
+  [  8] pushint8 37 ............................. <37>
+  [ 10] get 6 ................................... <the member of sprite the spriteNum of me>
+  [ 12] setlocal 0 .............................. set temp to the member of sprite the spriteNum of me
+  [ 14] getparam 0 .............................. <me>
+  [ 16] getobjprop 120 .......................... <the spriteNum of me>
+  [ 18] getparam 0 .............................. <me>
+  [ 20] getobjprop 276 .......................... <the hiliteMember of me>
+  [ 23] pusharglist 1 ........................... <the hiliteMember of me>
+  [ 25] extcall 124 ............................. <member the hiliteMember of me>
+  [ 27] pushint8 37 ............................. <37>
+  [ 29] set 6 ................................... set the member of sprite the spriteNum of me to member the hiliteMember of me
+  [ 31] getparam 0 .............................. <me>
+  [ 33] getlocal 0 .............................. <temp>
+  [ 35] setobjprop 276 .......................... set the hiliteMember of me to temp
+  [ 38] ret
+end
+
+on mouseUp me
+  [  0] pushzero ................................ <0>
+  [  1] setprop 162 ............................. set tracking to 0
+  [  3] getparam 0 .............................. <me>
+  [  5] getobjprop 120 .......................... <the spriteNum of me>
+  [  7] pushint8 37 ............................. <37>
+  [  9] get 6 ................................... <the member of sprite the spriteNum of me>
+  [ 11] setlocal 0 .............................. set temp to the member of sprite the spriteNum of me
+  [ 13] getparam 0 .............................. <me>
+  [ 15] getobjprop 120 .......................... <the spriteNum of me>
+  [ 17] getparam 0 .............................. <me>
+  [ 19] getobjprop 276 .......................... <the hiliteMember of me>
+  [ 22] pusharglist 1 ........................... <the hiliteMember of me>
+  [ 24] extcall 124 ............................. <member the hiliteMember of me>
+  [ 26] pushint8 37 ............................. <37>
+  [ 28] set 6 ................................... set the member of sprite the spriteNum of me to member the hiliteMember of me
+  [ 30] getparam 0 .............................. <me>
+  [ 32] getlocal 0 .............................. <temp>
+  [ 34] setobjprop 276 .......................... set the hiliteMember of me to temp
+  [ 37] getparam 0 .............................. <me>
+  [ 39] getobjprop 288 .......................... <the sending of me>
+  [ 42] jmpifz [ 61] ............................ if the sending of me then
+  [ 45] getparam 0 .............................. <me>
+  [ 47] pusharglist 1 ........................... <me>
+  [ 49] localcall 2 ............................. <compute_val(me)>
+  [ 51] setlocal 8 .............................. set x to compute_val(me)
+  [ 53] getparam 0 .............................. <me>
+  [ 55] getlocal 8 .............................. <x>
+  [ 57] pusharglistnoret 2 ...................... <me, x>
+  [ 59] localcall 3 ............................. send_the_val(me, x)
+  [ 61] ret
+end
+
+on mouseUpOutSide me
+  [  0] pushzero ................................ <0>
+  [  1] setprop 162 ............................. set tracking to 0
+  [  3] getparam 0 .............................. <me>
+  [  5] getobjprop 120 .......................... <the spriteNum of me>
+  [  7] pushint8 37 ............................. <37>
+  [  9] get 6 ................................... <the member of sprite the spriteNum of me>
+  [ 11] setlocal 0 .............................. set temp to the member of sprite the spriteNum of me
+  [ 13] getparam 0 .............................. <me>
+  [ 15] getobjprop 120 .......................... <the spriteNum of me>
+  [ 17] getparam 0 .............................. <me>
+  [ 19] getobjprop 276 .......................... <the hiliteMember of me>
+  [ 22] pusharglist 1 ........................... <the hiliteMember of me>
+  [ 24] extcall 124 ............................. <member the hiliteMember of me>
+  [ 26] pushint8 37 ............................. <37>
+  [ 28] set 6 ................................... set the member of sprite the spriteNum of me to member the hiliteMember of me
+  [ 30] getparam 0 .............................. <me>
+  [ 32] getlocal 0 .............................. <temp>
+  [ 34] setobjprop 276 .......................... set the hiliteMember of me to temp
+  [ 37] getparam 0 .............................. <me>
+  [ 39] getobjprop 288 .......................... <the sending of me>
+  [ 42] jmpifz [ 61] ............................ if the sending of me then
+  [ 45] getparam 0 .............................. <me>
+  [ 47] pusharglist 1 ........................... <me>
+  [ 49] localcall 2 ............................. <compute_val(me)>
+  [ 51] setlocal 8 .............................. set x to compute_val(me)
+  [ 53] getparam 0 .............................. <me>
+  [ 55] getlocal 8 .............................. <x>
+  [ 57] pusharglistnoret 2 ...................... <me, x>
+  [ 59] localcall 3 ............................. send_the_val(me, x)
+  [ 61] ret
+end
+
+on mouseEnter me
+  [  0] ret
+end
+
+on mouseLeave me
+  [  0] ret
+end

@@ -1,0 +1,235 @@
+property windowName, commandName, parameters, whichevent
+
+on initMIAWMessage me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] localcall 6 ............................. init(me)
+  [  6] ret
+end
+
+on mouseUp me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 6 .............................. <#mouseUp>
+  [  4] eq ...................................... <whichevent = #mouseUp>
+  [  5] jmpifz [ 14] ............................ if whichevent = #mouseUp then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 6 ............................. init(me)
+  [ 14] ret
+end
+
+on mouseDown me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 78 ............................. <#mouseDown>
+  [  4] eq ...................................... <whichevent = #mouseDown>
+  [  5] jmpifz [ 14] ............................ if whichevent = #mouseDown then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 6 ............................. init(me)
+  [ 14] ret
+end
+
+on prepareFrame me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 7 .............................. <#prepareFrame>
+  [  4] eq ...................................... <whichevent = #prepareFrame>
+  [  5] jmpifz [ 14] ............................ if whichevent = #prepareFrame then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 6 ............................. init(me)
+  [ 14] ret
+end
+
+on enterFrame me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 79 ............................. <#enterFrame>
+  [  4] eq ...................................... <whichevent = #enterFrame>
+  [  5] jmpifz [ 14] ............................ if whichevent = #enterFrame then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 6 ............................. init(me)
+  [ 14] ret
+end
+
+on exitFrame me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 0 .............................. <#exitFrame>
+  [  4] eq ...................................... <whichevent = #exitFrame>
+  [  5] jmpifz [ 14] ............................ if whichevent = #exitFrame then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 6 ............................. init(me)
+  [ 14] ret
+end
+
+on init me
+  [  0] pushzero ................................ <0>
+  [  1] pushzero ................................ <0>
+  [  2] pushint8 1 .............................. <1>
+  [  4] pushzero ................................ <0>
+  [  5] pushzero ................................ <0>
+  [  6] pushzero ................................ <0>
+  [  7] pushzero ................................ <0>
+  [  8] pushzero ................................ <0>
+  [  9] getprop 88 .............................. <parameters>
+  [ 11] getchunk ................................ <word 1 of parameters>
+  [ 12] pushcons 0 .............................. <"field">
+  [ 14] eq ...................................... <word 1 of parameters = "field">
+  [ 15] jmpifz [ 40] ............................ if word 1 of parameters = "field" then / else
+  [ 18] pushzero ................................ <0>
+  [ 19] pushzero ................................ <0>
+  [ 20] pushint8 2 .............................. <2>
+  [ 22] pushzero ................................ <0>
+  [ 23] pushzero ................................ <0>
+  [ 24] pushzero ................................ <0>
+  [ 25] pushzero ................................ <0>
+  [ 26] pushzero ................................ <0>
+  [ 27] getprop 88 .............................. <parameters>
+  [ 29] getchunk ................................ <word 2 of parameters>
+  [ 30] pushzero ................................ <0>
+  [ 31] pushint8 2 .............................. <2>
+  [ 33] get 11 .................................. <the text of field word 2 of parameters>
+  [ 35] setprop 88 .............................. set parameters to the text of field word 2 of parameters
+  [ 37] jmp [ 78]
+  [ 40] pushzero ................................ <0>
+  [ 41] pushzero ................................ <0>
+  [ 42] pushint8 1 .............................. <1>
+  [ 44] pushzero ................................ <0>
+  [ 45] pushzero ................................ <0>
+  [ 46] pushzero ................................ <0>
+  [ 47] pushzero ................................ <0>
+  [ 48] pushzero ................................ <0>
+  [ 49] getprop 88 .............................. <parameters>
+  [ 51] getchunk ................................ <word 1 of parameters>
+  [ 52] pushcons 8 .............................. <"sprite">
+  [ 54] eq ...................................... <word 1 of parameters = "sprite">
+  [ 55] jmpifz [ 78] ............................ if word 1 of parameters = "sprite" then
+  [ 58] pushzero ................................ <0>
+  [ 59] pushzero ................................ <0>
+  [ 60] pushint8 2 .............................. <2>
+  [ 62] pushzero ................................ <0>
+  [ 63] pushzero ................................ <0>
+  [ 64] pushzero ................................ <0>
+  [ 65] pushzero ................................ <0>
+  [ 66] pushzero ................................ <0>
+  [ 67] getprop 88 .............................. <parameters>
+  [ 69] getchunk ................................ <word 2 of parameters>
+  [ 70] pushint8 4 .............................. <4>
+  [ 72] get 6 ................................... <the castNum of sprite word 2 of parameters>
+  [ 74] pushzero ................................ <0>
+  [ 75] getfield ................................ <field the castNum of sprite word 2 of parameters>
+  [ 76] setprop 88 .............................. set parameters to field the castNum of sprite word 2 of parameters
+  [ 78] pushcons 16 ............................. <"(">
+  [ 80] pushcons 24 ............................. <QUOTE>
+  [ 82] joinstr ................................. <"(" & QUOTE>
+  [ 83] getprop 88 .............................. <parameters>
+  [ 85] joinstr ................................. <"(" & QUOTE & parameters>
+  [ 86] pushcons 32 ............................. <QUOTE>
+  [ 88] joinstr ................................. <"(" & QUOTE & parameters & QUOTE>
+  [ 89] pushcons 40 ............................. <")">
+  [ 91] joinstr ................................. <"(" & QUOTE & parameters & QUOTE & ")">
+  [ 92] setlocal 0 .............................. set argv to "(" & QUOTE & parameters & QUOTE & ")"
+  [ 94] getparam 0 .............................. <me>
+  [ 96] getobjprop 43 ........................... <the windowName of me>
+  [ 98] pusharglist 1 ........................... <the windowName of me>
+  [100] extcall 46 .............................. <window the windowName of me>
+  [102] starttell ............................... tell window the windowName of me
+  [103] getparam 0 .............................. <me>
+  [105] getobjprop 89 ........................... <the commandName of me>
+  [107] getlocal 0 .............................. <argv>
+  [109] joinpadstr .............................. <the commandName of me && argv>
+  [110] pusharglistnoret 1 ...................... <the commandName of me && argv>
+  [112] tellcall 81 ............................. do(the commandName of me && argv)
+  [114] endtell
+  [115] ret
+end
+
+on getPropertyDescriptionList
+  [  0] pushsymb 89 ............................. <#commandName>
+  [  2] pushsymb 15 ............................. <#comment>
+  [  4] pushcons 48 ............................. <"Command:">
+  [  6] pushsymb 16 ............................. <#format>
+  [  8] pushsymb 35 ............................. <#string>
+  [ 10] pushsymb 18 ............................. <#default>
+  [ 12] pushcons 56 ............................. <"                                     ">
+  [ 14] pusharglist 6 ........................... <[#comment: "Command:", #format: #string, #default: "                                     "]>
+  [ 16] pushproplist ............................ <[#comment: "Command:", #format: #string, #default: "                                     "]>
+  [ 17] pushsymb 88 ............................. <#parameters>
+  [ 19] pushsymb 15 ............................. <#comment>
+  [ 21] pushcons 64 ............................. <"Parameters:">
+  [ 23] pushsymb 16 ............................. <#format>
+  [ 25] pushsymb 35 ............................. <#string>
+  [ 27] pushsymb 18 ............................. <#default>
+  [ 29] pushcons 72 ............................. <"                                     ">
+  [ 31] pusharglist 6 ........................... <[#comment: "Parameters:", #format: #string, #default: "                                     "]>
+  [ 33] pushproplist ............................ <[#comment: "Parameters:", #format: #string, #default: "                                     "]>
+  [ 34] pushsymb 43 ............................. <#windowName>
+  [ 36] pushsymb 15 ............................. <#comment>
+  [ 38] pushcons 80 ............................. <"Target Window:">
+  [ 40] pushsymb 16 ............................. <#format>
+  [ 42] pushsymb 35 ............................. <#string>
+  [ 44] pushsymb 18 ............................. <#default>
+  [ 46] pushcons 88 ............................. <EMPTY>
+  [ 48] pusharglist 6 ........................... <[#comment: "Target Window:", #format: #string, #default: EMPTY]>
+  [ 50] pushproplist ............................ <[#comment: "Target Window:", #format: #string, #default: EMPTY]>
+  [ 51] pushsymb 11 ............................. <#whichevent>
+  [ 53] pushsymb 15 ............................. <#comment>
+  [ 55] pushcons 96 ............................. <"Initializing Event:">
+  [ 57] pushsymb 16 ............................. <#format>
+  [ 59] pushsymb 19 ............................. <#symbol>
+  [ 61] pushsymb 20 ............................. <#range>
+  [ 63] pushsymb 6 .............................. <#mouseUp>
+  [ 65] pushsymb 78 ............................. <#mouseDown>
+  [ 67] pushsymb 7 .............................. <#prepareFrame>
+  [ 69] pushsymb 79 ............................. <#enterFrame>
+  [ 71] pushsymb 0 .............................. <#exitFrame>
+  [ 73] pushsymb 87 ............................. <#initMIAWMessage>
+  [ 75] pusharglist 6 ........................... <[#mouseUp, #mouseDown, #prepareFrame, #enterFrame, #exitFrame, #initMIAWMessage]>
+  [ 77] pushlist ................................ <[#mouseUp, #mouseDown, #prepareFrame, #enterFrame, #exitFrame, #initMIAWMessage]>
+  [ 78] pushsymb 18 ............................. <#default>
+  [ 80] pushsymb 6 .............................. <#mouseUp>
+  [ 82] pusharglist 8 ........................... <[#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #mouseDown, #prepareFrame, #enterFrame, #exitFrame, #initMIAWMessage], #default: #mouseUp]>
+  [ 84] pushproplist ............................ <[#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #mouseDown, #prepareFrame, #enterFrame, #exitFrame, #initMIAWMessage], #default: #mouseUp]>
+  [ 85] pusharglist 8 ........................... <[#commandName: [#comment: "Command:", #format: #string, #default: "                                     "], #parameters: [#comment: "Parameters:", #format: #string, #default: "                                     "], #windowName: [#comment: "Target Window:", #format: #string, #default: EMPTY], #whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #mouseDown, #prepareFrame, #enterFrame, #exitFrame, #initMIAWMessage], #default: #mouseUp]]>
+  [ 87] pushproplist ............................ <[#commandName: [#comment: "Command:", #format: #string, #default: "                                     "], #parameters: [#comment: "Parameters:", #format: #string, #default: "                                     "], #windowName: [#comment: "Target Window:", #format: #string, #default: EMPTY], #whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #mouseDown, #prepareFrame, #enterFrame, #exitFrame, #initMIAWMessage], #default: #mouseUp]]>
+  [ 88] setlocal 0 .............................. set p_list to [#commandName: [#comment: "Command:", #format: #string, #default: "                                     "], #parameters: [#comment: "Parameters:", #format: #string, #default: "                                     "], #windowName: [#comment: "Target Window:", #format: #string, #default: EMPTY], #whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #mouseDown, #prepareFrame, #enterFrame, #exitFrame, #initMIAWMessage], #default: #mouseUp]]
+  [ 90] getlocal 0 .............................. <p_list>
+  [ 92] pusharglistnoret 1 ...................... <p_list>
+  [ 94] extcall 4 ............................... return p_list
+  [ 96] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 104 ............................ <"Sends a command or message to a movie in a window.  Enter arguments in the Parameters text entry box.">
+  [  2] pushcons 112 ............................ <RETURN>
+  [  4] joinstr ................................. <"Sends a command or message to a movie in a window.  Enter arguments in the Parameters text entry box." & RETURN>
+  [  5] pushcons 120 ............................ <"PARAMETERS:">
+  [  7] joinstr ................................. <"Sends a command or message to a movie in a window.  Enter arguments in the Parameters text entry box." & RETURN & "PARAMETERS:">
+  [  8] pushcons 128 ............................ <RETURN>
+  [ 10] joinstr ................................. <"Sends a command or message to a movie in a window.  Enter arguments in the Parameters text entry box." & RETURN & "PARAMETERS:" & RETURN>
+  [ 11] pushcons 136 ............................ <"\xA5 Command - Enter the name of command to send window.">
+  [ 13] joinstr ................................. <"Sends a command or message to a movie in a window.  Enter arguments in the Parameters text entry box." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Command - Enter the name of command to send window.">
+  [ 14] pushcons 144 ............................ <RETURN>
+  [ 16] joinstr ................................. <"Sends a command or message to a movie in a window.  Enter arguments in the Parameters text entry box." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Command - Enter the name of command to send window." & RETURN>
+  [ 17] pushcons 152 ............................ <"\xA5 Parameters - Enter the arguments required by the command.">
+  [ 19] joinstr ................................. <"Sends a command or message to a movie in a window.  Enter arguments in the Parameters text entry box." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Command - Enter the name of command to send window." & RETURN & "\xA5 Parameters - Enter the arguments required by the command.">
+  [ 20] pushcons 160 ............................ <RETURN>
+  [ 22] joinstr ................................. <"Sends a command or message to a movie in a window.  Enter arguments in the Parameters text entry box." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Command - Enter the name of command to send window." & RETURN & "\xA5 Parameters - Enter the arguments required by the command." & RETURN>
+  [ 23] pushcons 168 ............................ <"\xA5 Target Window - Enter the name of the window to which the message should be delivered.">
+  [ 25] joinstr ................................. <"Sends a command or message to a movie in a window.  Enter arguments in the Parameters text entry box." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Command - Enter the name of command to send window." & RETURN & "\xA5 Parameters - Enter the arguments required by the command." & RETURN & "\xA5 Target Window - Enter the name of the window to which the message should be delivered.">
+  [ 26] pushcons 176 ............................ <RETURN>
+  [ 28] joinstr ................................. <"Sends a command or message to a movie in a window.  Enter arguments in the Parameters text entry box." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Command - Enter the name of command to send window." & RETURN & "\xA5 Parameters - Enter the arguments required by the command." & RETURN & "\xA5 Target Window - Enter the name of the window to which the message should be delivered." & RETURN>
+  [ 29] pushcons 184 ............................ <"\xA5 Initializing Event - Specify the event that triggers the behavior.">
+  [ 31] joinstr ................................. <"Sends a command or message to a movie in a window.  Enter arguments in the Parameters text entry box." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Command - Enter the name of command to send window." & RETURN & "\xA5 Parameters - Enter the arguments required by the command." & RETURN & "\xA5 Target Window - Enter the name of the window to which the message should be delivered." & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior.">
+  [ 32] pushcons 192 ............................ <RETURN>
+  [ 34] joinstr ................................. <"Sends a command or message to a movie in a window.  Enter arguments in the Parameters text entry box." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Command - Enter the name of command to send window." & RETURN & "\xA5 Parameters - Enter the arguments required by the command." & RETURN & "\xA5 Target Window - Enter the name of the window to which the message should be delivered." & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior." & RETURN>
+  [ 35] pushcons 200 ............................ <"NOTES:">
+  [ 37] joinstr ................................. <"Sends a command or message to a movie in a window.  Enter arguments in the Parameters text entry box." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Command - Enter the name of command to send window." & RETURN & "\xA5 Parameters - Enter the arguments required by the command." & RETURN & "\xA5 Target Window - Enter the name of the window to which the message should be delivered." & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior." & RETURN & "NOTES:">
+  [ 38] pushcons 208 ............................ <RETURN>
+  [ 40] joinstr ................................. <"Sends a command or message to a movie in a window.  Enter arguments in the Parameters text entry box." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Command - Enter the name of command to send window." & RETURN & "\xA5 Parameters - Enter the arguments required by the command." & RETURN & "\xA5 Target Window - Enter the name of the window to which the message should be delivered." & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior." & RETURN & "NOTES:" & RETURN>
+  [ 41] pushcons 216 ............................ <"If the first two words in the Parameters box are 'field' (without quotes) followed by the name of the field cast member (enclosed in double quotes) then the text in the field cast member will be used as the argument for the command begin sent.">
+  [ 43] joinstr ................................. <"Sends a command or message to a movie in a window.  Enter arguments in the Parameters text entry box." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Command - Enter the name of command to send window." & RETURN & "\xA5 Parameters - Enter the arguments required by the command." & RETURN & "\xA5 Target Window - Enter the name of the window to which the message should be delivered." & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior." & RETURN & "NOTES:" & RETURN & "If the first two words in the Parameters box are 'field' (without quotes) followed by the name of the field cast member (enclosed in double quotes) then the text in the field cast member will be used as the argument for the command begin sent.">
+  [ 44] pusharglistnoret 1 ...................... <"Sends a command or message to a movie in a window.  Enter arguments in the Parameters text entry box." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Command - Enter the name of command to send window." & RETURN & "\xA5 Parameters - Enter the arguments required by the command." & RETURN & "\xA5 Target Window - Enter the name of the window to which the message should be delivered." & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior." & RETURN & "NOTES:" & RETURN & "If the first two words in the Parameters box are 'field' (without quotes) followed by the name of the field cast member (enclosed in double quotes) then the text in the field cast member will be used as the argument for the command begin sent.">
+  [ 46] extcall 4 ............................... return "Sends a command or message to a movie in a window.  Enter arguments in the Parameters text entry box." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Command - Enter the name of command to send window." & RETURN & "\xA5 Parameters - Enter the arguments required by the command." & RETURN & "\xA5 Target Window - Enter the name of the window to which the message should be delivered." & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior." & RETURN & "NOTES:" & RETURN & "If the first two words in the Parameters box are 'field' (without quotes) followed by the name of the field cast member (enclosed in double quotes) then the text in the field cast member will be used as the argument for the command begin sent."
+  [ 48] ret
+end

@@ -1,0 +1,31 @@
+on mouseDown
+  [  0] pushcons 0 .............................. <"kloonm2">
+  [  2] pusharglist 1 ........................... <"kloonm2">
+  [  4] extcall 6 ............................... <member "kloonm2">
+  [  6] pusharglistnoret 1 ...................... <member "kloonm2">
+  [  8] extcall 5 ............................... unloadMember(member "kloonm2")
+  [ 10] pushcons 8 .............................. <"sapmas2">
+  [ 12] pusharglist 1 ........................... <"sapmas2">
+  [ 14] extcall 6 ............................... <member "sapmas2">
+  [ 16] pusharglistnoret 1 ...................... <member "sapmas2">
+  [ 18] extcall 5 ............................... unloadMember(member "sapmas2")
+  [ 20] pushcons 16 ............................. <"rapmas2">
+  [ 22] pusharglist 1 ........................... <"rapmas2">
+  [ 24] extcall 6 ............................... <member "rapmas2">
+  [ 26] pusharglistnoret 1 ...................... <member "rapmas2">
+  [ 28] extcall 5 ............................... unloadMember(member "rapmas2")
+  [ 30] pushcons 24 ............................. <"granmas">
+  [ 32] pusharglist 1 ........................... <"granmas">
+  [ 34] extcall 6 ............................... <member "granmas">
+  [ 36] pusharglistnoret 1 ...................... <member "granmas">
+  [ 38] extcall 5 ............................... unloadMember(member "granmas")
+  [ 40] pushcons 32 ............................. <"wozmas2">
+  [ 42] pusharglist 1 ........................... <"wozmas2">
+  [ 44] extcall 6 ............................... <member "wozmas2">
+  [ 46] pusharglistnoret 1 ...................... <member "wozmas2">
+  [ 48] extcall 5 ............................... unloadMember(member "wozmas2")
+  [ 50] pushint8 1355 ........................... <1355>
+  [ 53] pusharglistnoret 1 ...................... <1355>
+  [ 55] extcall 2 ............................... go(1355)
+  [ 57] ret
+end

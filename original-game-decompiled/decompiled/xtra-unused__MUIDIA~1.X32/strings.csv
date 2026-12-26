@@ -1,0 +1,630 @@
+address,length,type,value,referenced_from_functions
+10020f40,6,string,IsTNT,10019530
+10020f48,13,string,kernel32.dll,10019530
+10020fd0,14,unicode,(null),1001a480;1002b264
+10020fe0,7,string,(null),1001a480;1002b260
+1002105f,21,string,?GetCurrentThread,
+10021074,22,string,SetThreadAffinityMask,1001b080
+1002108c,18,string,GetCurrentProcess,1001b080
+100210a0,23,string,GetProcessAffinityMask,1001b080
+100210b8,9,string,KERNEL32,1001b080
+100210d8,16,string,runtime error ,
+100210ec,16,string,"TLOSS error
+",
+100210fc,16,string,"SING error
+",
+1002110c,16,string,"DOMAIN error
+",
+1002111c,56,string,"R6027
+- not enough space for lowio initialization
+",
+10021154,56,string,"R6026
+- not enough space for stdio initialization
+",
+1002118c,40,string,"R6025
+- pure virtual function call
+",
+100211b4,56,string,"R6024
+- not enough space for _onexit/atexit table
+",
+100211ec,44,string,"R6019
+- unable to open console device
+",
+10021218,36,string,"R6018
+- unexpected heap error
+",
+1002123c,48,string,"R6017
+- unexpected multithread lock error
+",
+1002126c,44,string,"R6016
+- not enough space for thread data
+",
+10021298,36,string,"
+abnormal program termination
+",
+100212bc,44,string,"R6009
+- not enough space for environment
+",1001ba40;1002b304
+100212e8,44,string,"R6008
+- not enough space for arguments
+",
+10021314,40,string,"R6002
+- floating point not loaded
+",
+1002133c,37,string,Microsoft Visual C++ Runtime Library,1001ba40
+10021368,28,string,"Runtime Error!
+
+Program: ",1001ba40
+10021388,24,string,<program name unknown>,1001ba40
+100213a0,19,string,GetLastActivePopup,1001d9d0
+100213b4,16,string,GetActiveWindow,1001d9d0
+100213c4,12,string,MessageBoxA,1001d9d0
+100213d0,11,string,user32.dll,1001d9d0
+100247da,15,TerminatedCString,MUI DIALOG.x32,1002478c
+100247e9,16,TerminatedCString,DllCanUnloadNow,100247bc
+100247f9,16,TerminatedCString,DllGetClassForm,100247c0
+10024809,16,TerminatedCString,DllGetClassInfo,100247c4
+10024819,18,TerminatedCString,DllGetClassObject,100247c8
+1002482b,16,TerminatedCString,DllGetInterface,100247cc
+10025030,6996,string,"xtra Mui
+-- methods are Initialize, Run, WindowOperation, ItemUpdate --
+----------------------------------------------------------------------
+--  Data types (prop lists required formats)
+--      #widgetTypes	-- call GetWidgetList on object for complete list
+--          #checkBox , #radioButton, #editText, #editTextLarge, #labelNormal, etc
+--      #attributeTypes	-- varies depending on the type of widget, contains 0 or more of the following
+--          #textSize	  : [#large, #tiny, #normal(default)] 
+--          #textStyle   : [#bold, #italic, #underline, #plain (default), #inverse (v2)
+--          #textAlign   : [#left, #right, #center (defaults to system language standard)
+--          #popupStyle  : [#tiny, #cramped, #normal (default)
+--          #valueList   : ['one', #two, 3, 4.0] (list of mmvalues, all coerced to strings)
+--          #valueRange  : [#min:0.0, #max:1000.0, #increment:1.0, #jump:10.0, #acceleration:0.5]
+--          #sliderStyle : [#ticks, #value]
+--          #layoutStyle : [#lockPosition, #lockSize, #minimize, #centerH, #right, #left, #centerV, #top, #bottom ]
+--      according to the following breakdown of supported widgets and appropriate attributes
+--      #widgetTypes                         | vs  | UT | Attributes to use, UT	= Uses Title
+--          #none,                           | 1.0 | No | <layoutStyle>
+--          #dividerV,                       | 1.0 | No | <layoutStyle>
+--          #dividerH,                       | 1.0 | No | <layoutStyle>
+--          #bitmap,                         | 1.0 | No | <layoutStyle>
+--          #checkBox,                       | 1.0 | Yes| <textSize><layoutStyle>
+--          #radioButton,                    | 1.0 | Yes| <textSize><layoutStyle>
+--          #popupList,                      | 1.0 | No | <popupStyle><valueList><layoutStyle>
+--          #editText,                       | 1.0 | No | <textSize><justification><textStyle><layoutStyle>
+--          #windowBegin,                    | 1.0 | No |
+--          #windowEnd,                      | 1.0 | No |
+--          #groupHBegin,                    | 1.0 | No |
+--          #groupHEnd,                      | 1.0 | No |
+--          #groupVBegin,                    | 1.0 | No |
+--          #groupVEnd,                      | 1.0 | No |
+--          #label,                          | 1.0 | No | <textSize><justification><textStyle><layoutStyle>
+--          #IntegerSliderH,                 | 1.0 | No | <sliderStyle><valueRange><layoutStyle>
+--          #floatSliderH,                   | 1.0 | No | <sliderStyle><valueRange><layoutStyle>
+--          #defaultPushButton,              | 1.0 | Yes| <textSize><layoutStyle>
+--          #cancelPushButton,               | 1.0 | Yes| <textSize><layoutStyle>
+--          #pushButton,                     | 1.0 | Yes| <textSize><layoutStyle>
+--          #toggleButton,                   | 1.0 | Yes| <textSize><layoutStyle>
+-- 
+--     alertList    = 
+--        [ #buttons    : <#Ok/#OkCancel/#AbortRetryIgnore/#YesNoCancel/#YesNo/#RetryCancel>,
+--          #default    : 1, -- button number to default, 0 for no default
+--          #title      : 'Unsaved File Alert', 
+--          #message    : 'Save before quitting?',
+--          #icon       : <#stop/#note/#caution/#question/#error>,
+--          #movable    : <TRUE/FALSE>]
+--     itemPropList    = 
+--        [ #value      : <1 or 1.1 or 'string'>,
+--          #type       : <#widgetType>, 
+--          #attributes : #attributeTypes,
+--          #title      : <'title'>,          -- title to display for item, '' for no title
+--          #tip        : <'tooltip'>,        -- tip for item, '' for no tip
+--          #locH       : <10>,               -- in pixels from upper left, 0 to accept default
+--          #locV       : <10>                -- in pixels from upper left, 0 to accept default
+--          #width      : <16>,               -- in pixels, 0 if don't care
+--          #height     : <16>,               -- in pixels, 0 if don't care
+--          #enabled    : <TRUE or FALSE>     -- whether or not the item is enabled ]
+--      #windowItemList = [ itemPropList, itemPropList, ...]
+--      #windowPropList = 
+--        [ #type       : <#alert/#normal/#palette>,
+--          #name       : 'windowName',       -- name of window, '' for no name
+--          #callback   : 'nothing',          -- callback interface
+--          #mode       : <#data/#dialogUnit/#pixel>,  -- autolayout or your specifications
+--          #XPosition  : <16>,               -- left of window, from left of dialog, -1 = Center
+--          #YPosition  : <16>;               -- top  of window, from top  of dialog, -1 = Center
+--          #width      : <200>;              -- pixel width of window, 0 if don't care/automatic
+--          #height     : <200>,              -- pixel height of window, 0 if don't care/automatic
+--          #modal      : <TRUE or FALSE>,    -- whether or not dialog is modal
+--          #toolTips   : <TRUE or FALSE>,    -- whether or not to INITIALLY use tooltips
+--          #closeBox   : <TRUE or FALSE>,    -- whether or not dialog has close box
+--          #canZoom    : <TRUE or FALSE>;    -- whether or not window zooms
+--      initPropList = [ #windowPropList : [], #windowItemList : [] ]
+--      When an event occurs in dialog, the callback is called with 3 params, 1st a callback event symbol,
+--      callbackEvents = #itemChanged/#itemClicked/#windowOpening/#windowClosed/#windowZoomed/#windowResized
+--                       #itemEnteringFocus/#itemLosingFocus
+--      second, event specific information. (e.g.item events will return item position in #windowItemList), and
+--      third, the new item proplist for the item that was effected.
+----------------------------------------------------------------------
+New                object me -- call this first to access object methods
+Initialize         object me, object initPropList -- call this to setup window items
+Run                object me -- shows window
+Stop               object me, integer stopItem -- stops window, stopitem will be passed to callback if specified
+WindowOperation    object me, symbol operation -- #hide, #show, #center, #zoom, #tipsOn, #tipsOff
+ItemUpdate         object me, integer itemNumber, object itemInputPropList -- update an item
+GetWindowPropList  object me -- returns a property list in the standard format for initing window
+GetItemPropList    object me -- returns a default itemPropList
+GetWidgetList      object me -- returns a linear list of current supported widget symbols
+Alert              object me, object alertList -- display an alert
+GetUrl             object me, string url, boolean movable -- puts up url entry dialog
+FileOpen           object me, string file -- puts up a system standard dialog for opening a file
+FileSave           object me, string file, string prompt -- puts up system dialog for saving a file.
+*MoaErrorToString  integer MoaError -- xtra returns a big neg. int, call and get a string explaining.
+",
+10026b90,20,string,.?AVCMoaException@@,
+10026ba8,6996,string,"xtra Mui
+-- methods are Initialize, Run, WindowOperation, ItemUpdate --
+----------------------------------------------------------------------
+--  Data types (prop lists required formats)
+--      #widgetTypes	-- call GetWidgetList on object for complete list
+--          #checkBox , #radioButton, #editText, #editTextLarge, #labelNormal, etc
+--      #attributeTypes	-- varies depending on the type of widget, contains 0 or more of the following
+--          #textSize	  : [#large, #tiny, #normal(default)] 
+--          #textStyle   : [#bold, #italic, #underline, #plain (default), #inverse (v2)
+--          #textAlign   : [#left, #right, #center (defaults to system language standard)
+--          #popupStyle  : [#tiny, #cramped, #normal (default)
+--          #valueList   : ['one', #two, 3, 4.0] (list of mmvalues, all coerced to strings)
+--          #valueRange  : [#min:0.0, #max:1000.0, #increment:1.0, #jump:10.0, #acceleration:0.5]
+--          #sliderStyle : [#ticks, #value]
+--          #layoutStyle : [#lockPosition, #lockSize, #minimize, #centerH, #right, #left, #centerV, #top, #bottom ]
+--      according to the following breakdown of supported widgets and appropriate attributes
+--      #widgetTypes                         | vs  | UT | Attributes to use, UT	= Uses Title
+--          #none,                           | 1.0 | No | <layoutStyle>
+--          #dividerV,                       | 1.0 | No | <layoutStyle>
+--          #dividerH,                       | 1.0 | No | <layoutStyle>
+--          #bitmap,                         | 1.0 | No | <layoutStyle>
+--          #checkBox,                       | 1.0 | Yes| <textSize><layoutStyle>
+--          #radioButton,                    | 1.0 | Yes| <textSize><layoutStyle>
+--          #popupList,                      | 1.0 | No | <popupStyle><valueList><layoutStyle>
+--          #editText,                       | 1.0 | No | <textSize><justification><textStyle><layoutStyle>
+--          #windowBegin,                    | 1.0 | No |
+--          #windowEnd,                      | 1.0 | No |
+--          #groupHBegin,                    | 1.0 | No |
+--          #groupHEnd,                      | 1.0 | No |
+--          #groupVBegin,                    | 1.0 | No |
+--          #groupVEnd,                      | 1.0 | No |
+--          #label,                          | 1.0 | No | <textSize><justification><textStyle><layoutStyle>
+--          #IntegerSliderH,                 | 1.0 | No | <sliderStyle><valueRange><layoutStyle>
+--          #floatSliderH,                   | 1.0 | No | <sliderStyle><valueRange><layoutStyle>
+--          #defaultPushButton,              | 1.0 | Yes| <textSize><layoutStyle>
+--          #cancelPushButton,               | 1.0 | Yes| <textSize><layoutStyle>
+--          #pushButton,                     | 1.0 | Yes| <textSize><layoutStyle>
+--          #toggleButton,                   | 1.0 | Yes| <textSize><layoutStyle>
+-- 
+--     alertList    = 
+--        [ #buttons    : <#Ok/#OkCancel/#AbortRetryIgnore/#YesNoCancel/#YesNo/#RetryCancel>,
+--          #default    : 1, -- button number to default, 0 for no default
+--          #title      : 'Unsaved File Alert', 
+--          #message    : 'Save before quitting?',
+--          #icon       : <#stop/#note/#caution/#question/#error>,
+--          #movable    : <TRUE/FALSE>]
+--     itemPropList    = 
+--        [ #value      : <1 or 1.1 or 'string'>,
+--          #type       : <#widgetType>, 
+--          #attributes : #attributeTypes,
+--          #title      : <'title'>,          -- title to display for item, '' for no title
+--          #tip        : <'tooltip'>,        -- tip for item, '' for no tip
+--          #locH       : <10>,               -- in pixels from upper left, 0 to accept default
+--          #locV       : <10>                -- in pixels from upper left, 0 to accept default
+--          #width      : <16>,               -- in pixels, 0 if don't care
+--          #height     : <16>,               -- in pixels, 0 if don't care
+--          #enabled    : <TRUE or FALSE>     -- whether or not the item is enabled ]
+--      #windowItemList = [ itemPropList, itemPropList, ...]
+--      #windowPropList = 
+--        [ #type       : <#alert/#normal/#palette>,
+--          #name       : 'windowName',       -- name of window, '' for no name
+--          #callback   : 'nothing',          -- callback interface
+--          #mode       : <#data/#dialogUnit/#pixel>,  -- autolayout or your specifications
+--          #XPosition  : <16>,               -- left of window, from left of dialog, -1 = Center
+--          #YPosition  : <16>;               -- top  of window, from top  of dialog, -1 = Center
+--          #width      : <200>;              -- pixel width of window, 0 if don't care/automatic
+--          #height     : <200>,              -- pixel height of window, 0 if don't care/automatic
+--          #modal      : <TRUE or FALSE>,    -- whether or not dialog is modal
+--          #toolTips   : <TRUE or FALSE>,    -- whether or not to INITIALLY use tooltips
+--          #closeBox   : <TRUE or FALSE>,    -- whether or not dialog has close box
+--          #canZoom    : <TRUE or FALSE>;    -- whether or not window zooms
+--      initPropList = [ #windowPropList : [], #windowItemList : [] ]
+--      When an event occurs in dialog, the callback is called with 3 params, 1st a callback event symbol,
+--      callbackEvents = #itemChanged/#itemClicked/#windowOpening/#windowClosed/#windowZoomed/#windowResized
+--                       #itemEnteringFocus/#itemLosingFocus
+--      second, event specific information. (e.g.item events will return item position in #windowItemList), and
+--      third, the new item proplist for the item that was effected.
+----------------------------------------------------------------------
+New                object me -- call this first to access object methods
+Initialize         object me, object initPropList -- call this to setup window items
+Run                object me -- shows window
+Stop               object me, integer stopItem -- stops window, stopitem will be passed to callback if specified
+WindowOperation    object me, symbol operation -- #hide, #show, #center, #zoom, #tipsOn, #tipsOff
+ItemUpdate         object me, integer itemNumber, object itemInputPropList -- update an item
+GetWindowPropList  object me -- returns a property list in the standard format for initing window
+GetItemPropList    object me -- returns a default itemPropList
+GetWidgetList      object me -- returns a linear list of current supported widget symbols
+Alert              object me, object alertList -- display an alert
+GetUrl             object me, string url, boolean movable -- puts up url entry dialog
+FileOpen           object me, string file -- puts up a system standard dialog for opening a file
+FileSave           object me, string file, string prompt -- puts up system dialog for saving a file.
+*MoaErrorToString  integer MoaError -- xtra returns a big neg. int, call and get a string explaining.
+",10002f70
+100286fc,12,string,msgTable,10002f70
+10028708,31,string,** Error! Can't find string **,10003170;10028728
+10028740,24,string,.?AVCMoaLogicError@@,
+10028760,28,string,.?AVCMoaInvalidArgument@@,
+10028788,24,string,.?AVCMoaOutOfRange@@,
+100287a0,19,string,Interface Missing!,100039c0;10003c90;10003db0;10004b60;10005f50;10006c20;10006d60;10007da0;10008070;10008660;10008760;10008850;10008e80;10009240;1000c920;1000dc10;1000f7f0;100108d0;10010e70;10011240;10011a20;10011fc0;10012810;10013180;100137f0;10013c20;10013d60;100143b0;10014720;10014960;10014c60;100151b0;10015540;10015630;10015720;100158c0;100159a0;10015a60;10015be0;10015e10;10015fc0;100160a0;10016210;100162e0;10016500;10016650;100167f0;100168d0;10016a20
+100287c0,24,string,.?AVCMoaBadException@@,
+100287d8,19,string,CMuiAlertImplement,10003e90;10004f10;100287ec
+100287f8,24,string,.?AVCMoaRuntimeError@@,
+10028818,28,string,.?AVCMoaMemoryException@@,
+10028840,28,string,.?AVCMoaMmValueMismatch@@,
+1002885c,9,string,CMuiCore,100065cc;10028868
+10028870,21,string,CDERR_LOADRESFAILURE,10008070
+10028888,21,string,CDERR_INITIALIZATION,10008070
+100288a0,21,string,CDERR_FINDRESFAILURE,10008070
+100288b8,20,string,CDERR_DIALOGFAILURE,10008070
+100288d4,6,string,title,1000bc60
+100288e0,6996,string,"xtra Mui
+-- methods are Initialize, Run, WindowOperation, ItemUpdate --
+----------------------------------------------------------------------
+--  Data types (prop lists required formats)
+--      #widgetTypes	-- call GetWidgetList on object for complete list
+--          #checkBox , #radioButton, #editText, #editTextLarge, #labelNormal, etc
+--      #attributeTypes	-- varies depending on the type of widget, contains 0 or more of the following
+--          #textSize	  : [#large, #tiny, #normal(default)] 
+--          #textStyle   : [#bold, #italic, #underline, #plain (default), #inverse (v2)
+--          #textAlign   : [#left, #right, #center (defaults to system language standard)
+--          #popupStyle  : [#tiny, #cramped, #normal (default)
+--          #valueList   : ['one', #two, 3, 4.0] (list of mmvalues, all coerced to strings)
+--          #valueRange  : [#min:0.0, #max:1000.0, #increment:1.0, #jump:10.0, #acceleration:0.5]
+--          #sliderStyle : [#ticks, #value]
+--          #layoutStyle : [#lockPosition, #lockSize, #minimize, #centerH, #right, #left, #centerV, #top, #bottom ]
+--      according to the following breakdown of supported widgets and appropriate attributes
+--      #widgetTypes                         | vs  | UT | Attributes to use, UT	= Uses Title
+--          #none,                           | 1.0 | No | <layoutStyle>
+--          #dividerV,                       | 1.0 | No | <layoutStyle>
+--          #dividerH,                       | 1.0 | No | <layoutStyle>
+--          #bitmap,                         | 1.0 | No | <layoutStyle>
+--          #checkBox,                       | 1.0 | Yes| <textSize><layoutStyle>
+--          #radioButton,                    | 1.0 | Yes| <textSize><layoutStyle>
+--          #popupList,                      | 1.0 | No | <popupStyle><valueList><layoutStyle>
+--          #editText,                       | 1.0 | No | <textSize><justification><textStyle><layoutStyle>
+--          #windowBegin,                    | 1.0 | No |
+--          #windowEnd,                      | 1.0 | No |
+--          #groupHBegin,                    | 1.0 | No |
+--          #groupHEnd,                      | 1.0 | No |
+--          #groupVBegin,                    | 1.0 | No |
+--          #groupVEnd,                      | 1.0 | No |
+--          #label,                          | 1.0 | No | <textSize><justification><textStyle><layoutStyle>
+--          #IntegerSliderH,                 | 1.0 | No | <sliderStyle><valueRange><layoutStyle>
+--          #floatSliderH,                   | 1.0 | No | <sliderStyle><valueRange><layoutStyle>
+--          #defaultPushButton,              | 1.0 | Yes| <textSize><layoutStyle>
+--          #cancelPushButton,               | 1.0 | Yes| <textSize><layoutStyle>
+--          #pushButton,                     | 1.0 | Yes| <textSize><layoutStyle>
+--          #toggleButton,                   | 1.0 | Yes| <textSize><layoutStyle>
+-- 
+--     alertList    = 
+--        [ #buttons    : <#Ok/#OkCancel/#AbortRetryIgnore/#YesNoCancel/#YesNo/#RetryCancel>,
+--          #default    : 1, -- button number to default, 0 for no default
+--          #title      : 'Unsaved File Alert', 
+--          #message    : 'Save before quitting?',
+--          #icon       : <#stop/#note/#caution/#question/#error>,
+--          #movable    : <TRUE/FALSE>]
+--     itemPropList    = 
+--        [ #value      : <1 or 1.1 or 'string'>,
+--          #type       : <#widgetType>, 
+--          #attributes : #attributeTypes,
+--          #title      : <'title'>,          -- title to display for item, '' for no title
+--          #tip        : <'tooltip'>,        -- tip for item, '' for no tip
+--          #locH       : <10>,               -- in pixels from upper left, 0 to accept default
+--          #locV       : <10>                -- in pixels from upper left, 0 to accept default
+--          #width      : <16>,               -- in pixels, 0 if don't care
+--          #height     : <16>,               -- in pixels, 0 if don't care
+--          #enabled    : <TRUE or FALSE>     -- whether or not the item is enabled ]
+--      #windowItemList = [ itemPropList, itemPropList, ...]
+--      #windowPropList = 
+--        [ #type       : <#alert/#normal/#palette>,
+--          #name       : 'windowName',       -- name of window, '' for no name
+--          #callback   : 'nothing',          -- callback interface
+--          #mode       : <#data/#dialogUnit/#pixel>,  -- autolayout or your specifications
+--          #XPosition  : <16>,               -- left of window, from left of dialog, -1 = Center
+--          #YPosition  : <16>;               -- top  of window, from top  of dialog, -1 = Center
+--          #width      : <200>;              -- pixel width of window, 0 if don't care/automatic
+--          #height     : <200>,              -- pixel height of window, 0 if don't care/automatic
+--          #modal      : <TRUE or FALSE>,    -- whether or not dialog is modal
+--          #toolTips   : <TRUE or FALSE>,    -- whether or not to INITIALLY use tooltips
+--          #closeBox   : <TRUE or FALSE>,    -- whether or not dialog has close box
+--          #canZoom    : <TRUE or FALSE>;    -- whether or not window zooms
+--      initPropList = [ #windowPropList : [], #windowItemList : [] ]
+--      When an event occurs in dialog, the callback is called with 3 params, 1st a callback event symbol,
+--      callbackEvents = #itemChanged/#itemClicked/#windowOpening/#windowClosed/#windowZoomed/#windowResized
+--                       #itemEnteringFocus/#itemLosingFocus
+--      second, event specific information. (e.g.item events will return item position in #windowItemList), and
+--      third, the new item proplist for the item that was effected.
+----------------------------------------------------------------------
+New                object me -- call this first to access object methods
+Initialize         object me, object initPropList -- call this to setup window items
+Run                object me -- shows window
+Stop               object me, integer stopItem -- stops window, stopitem will be passed to callback if specified
+WindowOperation    object me, symbol operation -- #hide, #show, #center, #zoom, #tipsOn, #tipsOff
+ItemUpdate         object me, integer itemNumber, object itemInputPropList -- update an item
+GetWindowPropList  object me -- returns a property list in the standard format for initing window
+GetItemPropList    object me -- returns a default itemPropList
+GetWidgetList      object me -- returns a linear list of current supported widget symbols
+Alert              object me, object alertList -- display an alert
+GetUrl             object me, string url, boolean movable -- puts up url entry dialog
+FileOpen           object me, string file -- puts up a system standard dialog for opening a file
+FileSave           object me, string file, string prompt -- puts up system dialog for saving a file.
+*MoaErrorToString  integer MoaError -- xtra returns a big neg. int, call and get a string explaining.
+",
+1002a434,27,string,Couldn't create IMuiDialog,10008e80
+1002a450,39,string,Couldn't create IMoaNotificationClient,10008e80
+1002a478,8,string,nothing,10009210;1000ba50
+1002a480,22,string,listParseWindow error,10009240
+1002a498,13,string,too few args,10009240;10009ee0
+1002a4a8,10,string,Bad state,10009240
+1002a4b4,25,string,invalid window operation,10009c90
+1002a4d0,30,string,window operations are symbols,10009c90
+1002a4f0,28,string,error extracting value type,10009c90
+1002a50c,19,string,not in valid state,10009c90;1000a580;1000a9a0
+1002a520,40,string,Can't change item type with item update,10009ee0
+1002a548,7,string,window,1000ba50
+1002a558,24,string,.?AVCMoaRangeError@@,
+1002a570,12,string,minimize,
+1002a57c,8,string,bottom,
+1002a588,8,string,centerV,
+1002a590,8,string,centerH,
+1002a598,12,string,lockSize,
+1002a5a4,16,string,lockPosition,
+1002a5b4,12,string,layoutStyle,
+1002a5c0,8,string,member,
+1002a5c8,16,string,itemLosingFocus,
+1002a5d8,20,string,itemEnteringFocus,
+1002a5ec,16,string,windowResized,
+1002a5fc,16,string,windowZoomed,
+1002a60c,16,string,windowClosed,
+1002a61c,16,string,windowOpening,
+1002a62c,12,string,itemClicked,
+1002a638,12,string,itemChanged,
+1002a644,8,string,movable,
+1002a654,8,string,message,
+1002a65c,8,string,buttons,
+1002a664,12,string,RetryCancel,
+1002a678,12,string,YesNoCancel,
+1002a684,20,string,AbortRetryIgnore,
+1002a698,12,string,OkCancel,
+1002a6a8,8,string,error,
+1002a6b0,12,string,question,
+1002a6bc,8,string,caution,
+1002a6d4,12,string,bitmapIcon,
+1002a6e0,16,string,toggleButton,
+1002a6f0,12,string,pushButton,
+1002a6fc,20,string,cancelPushButton,
+1002a710,20,string,defaultPushButton,
+1002a724,16,string,FloatSliderH,
+1002a734,16,string,IntegerSliderH,
+1002a744,8,string,label,
+1002a74c,12,string,GroupVEnd,
+1002a758,12,string,GroupVBegin,
+1002a764,12,string,GroupHEnd,
+1002a770,12,string,GroupHBegin,
+1002a77c,12,string,WindowEnd,
+1002a788,12,string,WindowBegin,
+1002a794,12,string,editText,
+1002a7a0,12,string,PopupList,
+1002a7ac,12,string,radioButton,
+1002a7b8,12,string,checkBox,
+1002a7c4,8,string,bitmap,
+1002a7cc,12,string,dividerH,
+1002a7d8,12,string,dividerV,
+1002a7ec,12,string,UNSUPPORTED,
+1002a7f8,16,string,windowItemList,
+1002a808,16,string,windowPropList,
+1002a818,8,string,enabled,
+1002a830,12,string,attributes,
+1002a83c,8,string,widget,
+1002a844,8,string,canZoom,
+1002a84c,12,string,closeBox,
+1002a858,12,string,toolTips,
+1002a864,8,string,modal,
+1002a86c,12,string,yPosition,
+1002a878,12,string,xPosition,
+1002a88c,12,string,callback,
+1002a8a8,16,string,defaultWidget,
+1002a8b8,8,string,alert,
+1002a8c0,8,string,palette,
+1002a8c8,12,string,dialogUnit,
+1002a8d4,8,string,pixel,
+1002a8e4,8,string,width,
+1002a8ec,8,string,height,
+1002a8f4,8,string,tipsOff,
+1002a8fc,8,string,tipsOn,
+1002a91c,16,string,acceleration,
+1002a934,12,string,increment,
+1002a948,12,string,hscrollbar,
+1002a954,12,string,vscrollbar,
+1002a968,8,string,value,
+1002a970,8,string,ticks,
+1002a978,8,string,cramped,
+1002a980,8,string,default,
+1002a988,8,string,center,
+1002a990,8,string,right,
+1002a9a0,12,string,underline,
+1002a9ac,8,string,italic,
+1002a9bc,8,string,large,
+1002a9cc,8,string,normal,
+1002a9d4,12,string,editStyle,
+1002a9e0,12,string,sliderStyle,
+1002a9ec,12,string,popupStyle,
+1002a9f8,12,string,valueList,
+1002aa04,12,string,valueRange,
+1002aa10,12,string,textAlign,
+1002aa1c,12,string,textStyle,
+1002aa28,12,string,textSize,
+1002afa0,17,string,CMuiUrlImplement,1000a9a0;1000d5e0;1000de10;1000e1a0;1000e4a0;1000e630;1002afb4
+1002afb8,17,string,BitmapInfoHelper,100105e0;10012810;10012d49;10012fb0;1002aff8
+1002afcc,17,string,CMuiDialogWindow,1000f7f0;10011fc0;1002aff4
+1002afe0,12,string,CMuiWindow,
+1002b014,14,string,MS Sans Serif,1000ee30;100111b0
+1002b024,16,string,msctls_updown32,1000f100
+1002b034,18,string,msctls_trackbar32,1000f490
+1002b054,15,string,BitmapInfoProp,1000f7f0;100105e0;10012810;10012d49;10012fb0
+1002b070,28,string,.?AVCMoaToolboxException@@,
+1002b098,24,string,.?AVCMoaLengthError@@,
+1002b0b0,7,string,winDIB,100137f0
+1002b0b8,6,string,Image,100137f0
+1002b0c8,24,string,.?AVCMoaUnImplemented@@,
+1002b0e0,7,string,getPos,10014960
+1002b0e8,9,string,deleteAt,10014c60
+1002b0f4,7,string,String,10016500
+1002b0fc,6,string,Value,10016650
+1002b104,6,string,Float,100168d0
+1002b10c,8,string,Integer,10016a20
+1002b114,20,string,CMoaErrorMapStrings,10017020;1002b198
+1002b128,21,string,CMoaExceptionStrings,10016bf0;10017320;10017450;1002b194
+1002b140,19,string,CMoaExceptionNames,100175c0;10017710;10017860;100179c0;10017b20;10017c80;10017dd0;10017f30;10018090;100181f0;10018350;1002b190
+1002b154,46,string,A Fatal Error has occurred. Click OK to Quit.,10017290;10020edc
+1002b1a8,16,string,Not Initialized,100185d0;10018610;10020f10
+1002b1d8,16,string,.?AVtype_info@@,
+1002e3f6,13,TerminatedCString,FreeResource,
+1002e406,13,TerminatedCString,LockResource,
+1002e416,13,TerminatedCString,LoadResource,
+1002e426,14,TerminatedCString,FindResourceA,
+1002e436,14,TerminatedCString,GetVersionExA,
+1002e446,11,TerminatedCString,GlobalFree,
+1002e454,13,TerminatedCString,GlobalUnlock,
+1002e464,11,TerminatedCString,GlobalLock,
+1002e472,12,TerminatedCString,GlobalAlloc,
+1002e480,14,TerminatedCString,GlobalReAlloc,
+1002e490,11,TerminatedCString,GlobalSize,
+1002e49e,20,TerminatedCString,MultiByteToWideChar,
+1002e4b4,13,TerminatedCString,GetLastError,
+1002e4c4,15,TerminatedCString,IsDBCSLeadByte,
+1002e4d4,13,TerminatedCString,KERNEL32.dll,
+1002e4e4,16,TerminatedCString,GetActiveWindow,
+1002e4f6,13,TerminatedCString,SetWindowPos,
+1002e506,17,TerminatedCString,GetSystemMetrics,
+1002e51a,14,TerminatedCString,GetWindowRect,
+1002e52a,10,TerminatedCString,GetParent,
+1002e536,14,TerminatedCString,DestroyWindow,
+1002e546,11,TerminatedCString,ShowWindow,
+1002e554,13,TerminatedCString,UpdateWindow,
+1002e564,15,TerminatedCString,InvalidateRect,
+1002e576,15,TerminatedCString,SetWindowTextA,
+1002e588,11,TerminatedCString,GetDlgItem,
+1002e596,15,TerminatedCString,SetWindowLongA,
+1002e5a8,14,TerminatedCString,GetClientRect,
+1002e5b8,9,TerminatedCString,GetPropA,
+1002e5c4,13,TerminatedCString,SendMessageA,
+1002e5d4,13,TerminatedCString,PostMessageA,
+1002e5e4,13,TerminatedCString,EnableWindow,
+1002e5f4,16,TerminatedCString,IsWindowEnabled,
+1002e606,9,TerminatedCString,SetPropA,
+1002e612,10,TerminatedCString,LoadIconA,
+1002e61e,24,TerminatedCString,DialogBoxIndirectParamA,
+1002e638,10,TerminatedCString,EndDialog,
+1002e644,15,TerminatedCString,GetWindowTextA,
+1002e656,21,TerminatedCString,GetWindowTextLengthA,
+1002e66e,14,TerminatedCString,MapDialogRect,
+1002e67e,19,TerminatedCString,CreateDialogParamA,
+1002e694,13,TerminatedCString,GetDlgCtrlID,
+1002e6a4,15,TerminatedCString,DefWindowProcA,
+1002e6b6,16,TerminatedCString,CallWindowProcA,
+1002e6c8,12,TerminatedCString,RemovePropA,
+1002e6d6,12,TerminatedCString,DestroyIcon,
+1002e6e4,9,TerminatedCString,DrawIcon,
+1002e6f0,17,TerminatedCString,GetSysColorBrush,
+1002e704,11,TerminatedCString,BeginPaint,
+1002e712,9,TerminatedCString,EndPaint,
+1002e71e,11,TerminatedCString,OffsetRect,
+1002e72c,6,TerminatedCString,GetDC,
+1002e734,17,TerminatedCString,GetDesktopWindow,
+1002e748,10,TerminatedCString,ReleaseDC,
+1002e754,12,TerminatedCString,MessageBoxA,
+1002e760,11,TerminatedCString,USER32.dll,
+1002e76e,13,TerminatedCString,DeleteObject,
+1002e77e,20,TerminatedCString,CreateFontIndirectA,
+1002e794,11,TerminatedCString,GetObjectA,
+1002e7a2,15,TerminatedCString,GetStockObject,
+1002e7b4,9,TerminatedCString,DeleteDC,
+1002e7c0,10,TerminatedCString,Rectangle,
+1002e7cc,13,TerminatedCString,SelectObject,
+1002e7dc,23,TerminatedCString,CreateCompatibleBitmap,
+1002e7f6,19,TerminatedCString,CreateCompatibleDC,
+1002e80c,16,TerminatedCString,GetTextMetricsA,
+1002e81e,15,TerminatedCString,CreateDIBitmap,
+1002e82e,10,TerminatedCString,GDI32.dll,
+1002e83a,21,TerminatedCString,CommDlgExtendedError,
+1002e852,17,TerminatedCString,GetOpenFileNameA,
+1002e866,17,TerminatedCString,GetSaveFileNameA,
+1002e878,13,TerminatedCString,comdlg32.dll,
+1002e888,10,TerminatedCString,RtlUnwind,
+1002e894,15,TerminatedCString,RaiseException,
+1002e8a6,16,TerminatedCString,GetCommandLineA,
+1002e8b8,15,TerminatedCString,GetProcAddress,
+1002e8ca,17,TerminatedCString,GetModuleHandleA,
+1002e8de,11,TerminatedCString,GetVersion,
+1002e8ec,9,TerminatedCString,HeapFree,
+1002e8f8,28,TerminatedCString,SetUnhandledExceptionFilter,
+1002e916,12,TerminatedCString,ExitProcess,
+1002e924,17,TerminatedCString,TerminateProcess,
+1002e938,18,TerminatedCString,GetCurrentProcess,
+1002e94c,10,TerminatedCString,WriteFile,
+1002e958,13,TerminatedCString,GetStdHandle,
+1002e968,19,TerminatedCString,GetModuleFileNameA,
+1002e97e,11,TerminatedCString,HeapCreate,
+1002e98c,12,TerminatedCString,HeapDestroy,
+1002e99a,15,TerminatedCString,SetHandleCount,
+1002e9ac,12,TerminatedCString,GetFileType,
+1002e9ba,16,TerminatedCString,GetStartupInfoA,
+1002e9cc,10,TerminatedCString,GetCPInfo,
+1002e9d8,7,TerminatedCString,GetACP,
+1002e9e2,9,TerminatedCString,GetOEMCP,
+1002e9ee,24,TerminatedCString,FreeEnvironmentStringsA,
+1002ea08,22,TerminatedCString,GetEnvironmentStrings,
+1002ea20,24,TerminatedCString,FreeEnvironmentStringsW,
+1002ea3a,23,TerminatedCString,GetEnvironmentStringsW,
+1002ea54,20,TerminatedCString,WideCharToMultiByte,
+1002ea6a,13,TerminatedCString,IsBadReadPtr,
+1002ea7a,14,TerminatedCString,IsBadWritePtr,
+1002ea8a,13,TerminatedCString,IsBadCodePtr,
+1002ea9a,15,TerminatedCString,SetFilePointer,
+1002eaac,13,TerminatedCString,LoadLibraryA,
+1002eabc,10,TerminatedCString,HeapAlloc,
+1002eac8,13,TerminatedCString,SetStdHandle,
+1002ead8,12,TerminatedCString,HeapReAlloc,
+1002eae6,9,TerminatedCString,HeapSize,
+1002eaf2,15,TerminatedCString,GetStringTypeA,
+1002eb04,15,TerminatedCString,GetStringTypeW,
+1002eb16,13,TerminatedCString,LCMapStringA,
+1002eb26,13,TerminatedCString,LCMapStringW,
+1002eb36,17,TerminatedCString,FlushFileBuffers,
+1002eb4a,12,TerminatedCString,CloseHandle,
+10033142,30,TerminatedUnicode,StringFileInfo,
+10033166,18,TerminatedUnicode,040904b0,
+1003317e,24,TerminatedUnicode,CompanyName,
+10033198,34,TerminatedUnicode,"Macromedia, Inc.",
+100331c2,32,TerminatedUnicode,FileDescription,
+100331e4,52,TerminatedUnicode,Macromedia MuiDialog Xtra,
+1003321e,24,TerminatedUnicode,FileVersion,
+10033238,16,TerminatedUnicode,6.0r153,
+1003324e,26,TerminatedUnicode,InternalName,
+10033268,20,TerminatedUnicode,MUIDIALOG,
+10033282,30,TerminatedUnicode,LegalCopyright,
+100332a0,78,TerminatedUnicode,"Copyright © 1985-1997 Macromedia, Inc.",
+100332f6,32,TerminatedUnicode,LegalTrademarks,
+10033318,100,TerminatedUnicode,Director® is a registered trademark of Macromedia,
+10033382,34,TerminatedUnicode,OriginalFilename,
+100333a4,24,TerminatedUnicode,MUIDIAL.X32,
+100333c2,24,TerminatedUnicode,ProductName,
+100333dc,42,TerminatedUnicode,Macromedia MuiDialog,
+1003340e,30,TerminatedUnicode,ProductVersion,
+1003342c,8,TerminatedUnicode,6.0,
+1003343a,24,TerminatedUnicode,VarFileInfo,
+1003345a,24,TerminatedUnicode,Translation,

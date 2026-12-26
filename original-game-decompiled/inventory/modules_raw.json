@@ -1,0 +1,4325 @@
+[
+ {
+  "sha256": "445024d502cc3f3e76ce8cae7ddb2fb5e667d792390bf9a9562d648edc37dc98",
+  "size": 1253888,
+  "locations": [
+   "extracted/projector-overlay/KLOONW95_pe_image.exe"
+  ],
+  "primary_location": "extracted/projector-overlay/KLOONW95_pe_image.exe",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x400000",
+  "entry": "0x512110",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 453,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "Projector Skeleton",
+   "FileVersion": "6.0r153",
+   "InternalName": "PROJECTR",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1985-1997 Macromedia, Inc.",
+   "LegalTrademarks": "Director\u00c2\u00ae is a registered trademark of Macromedia",
+   "OriginalFilename": "Projectr.skl",
+   "ProductName": "Macromedia Director",
+   "ProductVersion": "6.0"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 1158934,
+    "rawsize": 1159168,
+    "chars": "0x60000020"
+   },
+   {
+    "name": "MacroMix",
+    "va": "0x11c000",
+    "vsize": 12046,
+    "rawsize": 12288,
+    "chars": "0x60000020"
+   },
+   {
+    "name": "MacroMix",
+    "va": "0x11f000",
+    "vsize": 15020,
+    "rawsize": 15360,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x123000",
+    "vsize": 14512,
+    "rawsize": 14848,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x127000",
+    "vsize": 71024,
+    "rawsize": 24064,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x139000",
+    "vsize": 11640,
+    "rawsize": 11776,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x13c000",
+    "vsize": 15340,
+    "rawsize": 15360,
+    "chars": "0x40000040"
+   }
+  ],
+  "exec_raw_bytes": 1186816,
+  "timestamp": 863304159,
+  "has_reloc": false,
+  "imports": {
+   "KERNEL32.dll": 141,
+   "USER32.dll": 171,
+   "GDI32.dll": 105,
+   "comdlg32.dll": 4,
+   "ADVAPI32.dll": 4,
+   "ole32.dll": 3,
+   "WINMM.dll": 19,
+   "MSVFW32.dll": 3,
+   "VERSION.dll": 3
+  }
+ },
+ {
+  "sha256": "894919a6b437c29f31938cf85e6b5442930f2182d99dc134dd303959599a52cd",
+  "size": 63488,
+  "locations": [
+   "extracted/projector-overlay/xobglu16.dll"
+  ],
+  "primary_location": "extracted/projector-overlay/xobglu16.dll",
+  "format": "MZ ('Invalid NT Headers signature. Probably a NE file')",
+  "machine": "",
+  "image_base": "",
+  "entry": "",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 0,
+  "version": {},
+  "sections": [],
+  "exec_raw_bytes": 0
+ },
+ {
+  "sha256": "42d6b465ba221beaf0b950ed3558c72488a77687622242ae80d8ff40a86e7115",
+  "size": 23552,
+  "locations": [
+   "extracted/projector-overlay/xobglu32.dll"
+  ],
+  "primary_location": "extracted/projector-overlay/xobglu32.dll",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x10001f52",
+  "is_dll": true,
+  "exports": [
+   "MyLoadLibrary32",
+   "ThunkCallFixed32",
+   "ThunkCallGeneral32",
+   "ThunkFreeLibrary32",
+   "ThunkFreeXMethHandle32",
+   "ThunkGetXMethData32",
+   "ThunkGetXMethHandle32",
+   "ThunkGetXMethResource32",
+   "ThunkGetXMethSize32",
+   "ThunkGetXObjectProcAddress32",
+   "_xxobj_Dispose32@4",
+   "thkBack_ThunkData32",
+   "thk_ThunkData32",
+   "xConvertMACToDosPath32",
+   "xConvertStrToSymbol32",
+   "xConvertSymbolToStr32",
+   "xFindFactory32",
+   "xGetLingoGlobal32",
+   "xSendPerform32",
+   "xSetLingoGlobal32",
+   "xShowMsg32",
+   "xfileDlg_Open32",
+   "xfileDlg_SaveAs32",
+   "xgetStageWindow32",
+   "xmem_AppendPtr32",
+   "xmem_Clone32",
+   "xmem_Copy32",
+   "xmem_Dispose32",
+   "xmem_Equal32",
+   "xmem_GetSize32",
+   "xmem_Lock32",
+   "xmem_New32",
+   "xmem_ReverseBytes32",
+   "xmem_SetSize32",
+   "xmem_Unlock32",
+   "xmem_ZeroPtr32",
+   "xstring_New32"
+  ],
+  "n_imports": 38,
+  "version": {},
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 10014,
+    "rawsize": 10240,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".bss",
+    "va": "0x4000",
+    "vsize": 1140,
+    "rawsize": 0,
+    "chars": "0xc0000080"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x5000",
+    "vsize": 123,
+    "rawsize": 512,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x6000",
+    "vsize": 4672,
+    "rawsize": 5120,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x8000",
+    "vsize": 1086,
+    "rawsize": 1536,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".edata",
+    "va": "0x9000",
+    "vsize": 1069,
+    "rawsize": 1536,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0xa000",
+    "vsize": 16,
+    "rawsize": 512,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0xb000",
+    "vsize": 896,
+    "rawsize": 1024,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 10240,
+  "timestamp": 804553518,
+  "has_reloc": true,
+  "export_dll_name": "XOBGLU32.dll",
+  "imports": {
+   "KERNEL32.dll": 38
+  }
+ },
+ {
+  "sha256": "3e7e1707781040d1cde9545e952c787604624dd9a346afa13819fbcf1d3f269a",
+  "size": 1616847,
+  "locations": [
+   "original/disc/KLOONTJE/KLOONW31.exe",
+   "original/disc/KLOONW31.EXE"
+  ],
+  "primary_location": "original/disc/KLOONTJE/KLOONW31.exe",
+  "format": "MZ ('Invalid NT Headers signature. Probably a NE file')",
+  "machine": "",
+  "image_base": "",
+  "entry": "",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 0,
+  "version": {},
+  "sections": [],
+  "exec_raw_bytes": 0
+ },
+ {
+  "sha256": "eaa0176074ae654d7f9049fdeb846cba4bc31e994c6b2d01c13d3adfeeaa444f",
+  "size": 1999203,
+  "locations": [
+   "original/disc/KLOONTJE/KLOONW95.exe",
+   "original/disc/KLOONW95.EXE"
+  ],
+  "primary_location": "original/disc/KLOONTJE/KLOONW95.exe",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x400000",
+  "entry": "0x512110",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 453,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "Projector Skeleton",
+   "FileVersion": "6.0r153",
+   "InternalName": "PROJECTR",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1985-1997 Macromedia, Inc.",
+   "LegalTrademarks": "Director\u00c2\u00ae is a registered trademark of Macromedia",
+   "OriginalFilename": "Projectr.skl",
+   "ProductName": "Macromedia Director",
+   "ProductVersion": "6.0"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 1158934,
+    "rawsize": 1159168,
+    "chars": "0x60000020"
+   },
+   {
+    "name": "MacroMix",
+    "va": "0x11c000",
+    "vsize": 12046,
+    "rawsize": 12288,
+    "chars": "0x60000020"
+   },
+   {
+    "name": "MacroMix",
+    "va": "0x11f000",
+    "vsize": 15020,
+    "rawsize": 15360,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x123000",
+    "vsize": 14512,
+    "rawsize": 14848,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x127000",
+    "vsize": 71024,
+    "rawsize": 24064,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x139000",
+    "vsize": 11640,
+    "rawsize": 11776,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x13c000",
+    "vsize": 15340,
+    "rawsize": 15360,
+    "chars": "0x40000040"
+   }
+  ],
+  "exec_raw_bytes": 1186816,
+  "timestamp": 863304159,
+  "has_reloc": false,
+  "imports": {
+   "KERNEL32.dll": 141,
+   "USER32.dll": 171,
+   "GDI32.dll": 105,
+   "comdlg32.dll": 4,
+   "ADVAPI32.dll": 4,
+   "ole32.dll": 3,
+   "WINMM.dll": 19,
+   "MSVFW32.dll": 3,
+   "VERSION.dll": 3
+  }
+ },
+ {
+  "sha256": "17b0cc58cca072ba6d4df0610793ab43fc77f5d8334b9a5804120049bfdbad5b",
+  "size": 299008,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/ALPHAM~1.X32",
+   "original/disc/KLOONTJE/XTRAS/ALPHAM~2.X32",
+   "original/disc/XTRAS/ALPHAM~1.X32",
+   "original/disc/XTRAS/AlphaMania.x32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/ALPHAM~1.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x10026820",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 117,
+  "version": {
+   "Comments": "Distributed by Media Lab, Inc.",
+   "CompanyName": "As Is Software",
+   "FileDescription": "AlphaMania",
+   "FileVersion": "2, 0, 4, 0",
+   "InternalName": "AlphaMania",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1998 As Is Software, All Rights Reserved",
+   "OriginalFilename": "Alpha..x32",
+   "ProductName": "AlphaMania",
+   "ProductVersion": "2, 0, 4, 0"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 202838,
+    "rawsize": 203264,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x33000",
+    "vsize": 8075,
+    "rawsize": 8192,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x35000",
+    "vsize": 15324,
+    "rawsize": 10240,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x39000",
+    "vsize": 3144,
+    "rawsize": 3584,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x3a000",
+    "vsize": 64072,
+    "rawsize": 64512,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x4a000",
+    "vsize": 8026,
+    "rawsize": 8192,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 203264,
+  "timestamp": 891981959,
+  "has_reloc": true,
+  "export_dll_name": "ALPHAMANIA.x32",
+  "imports": {
+   "KERNEL32.dll": 71,
+   "USER32.dll": 30,
+   "GDI32.dll": 11,
+   "comdlg32.dll": 1,
+   "ole32.dll": 3,
+   "COMCTL32.dll": 1
+  }
+ },
+ {
+  "sha256": "cfc9a56c16e3b5bbcd21f6d5099205b210bbb7523bb69964c3ad2da4998c43e8",
+  "size": 21504,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/AVIAGE~1.X32",
+   "original/disc/XTRAS/AVIAGE~1.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/AVIAGE~1.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x10001a90",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 41,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "AVI Agent",
+   "FileVersion": "1.0.1",
+   "InternalName": "AVI Agent",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1997 Macromedia, Inc. All rights reserved.",
+   "LegalTrademarks": "Copyright \u00c2\u00a9 1997, Macromedia Inc. All rights reserved.",
+   "OriginalFilename": "AVI Agent.x32",
+   "ProductName": "Macromedia Studios",
+   "ProductVersion": "1.0.1"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 11042,
+    "rawsize": 11264,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x4000",
+    "vsize": 1866,
+    "rawsize": 2048,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x5000",
+    "vsize": 7196,
+    "rawsize": 2560,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x7000",
+    "vsize": 1152,
+    "rawsize": 1536,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x8000",
+    "vsize": 1028,
+    "rawsize": 1536,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x9000",
+    "vsize": 1084,
+    "rawsize": 1536,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 11264,
+  "timestamp": 857821489,
+  "has_reloc": true,
+  "export_dll_name": "AVI Agent.x32",
+  "imports": {
+   "KERNEL32.dll": 41
+  }
+ },
+ {
+  "sha256": "6b274980fdc12c6a0e8785e42f93bee20f75453d7348e06765630364dae600f6",
+  "size": 46080,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/BMPIMP~1.X32",
+   "original/disc/KLOONTJE/XTRAS/BMPIMP~2.X32",
+   "original/disc/XTRAS/BMPIMP~1.X32",
+   "original/disc/XTRAS/BMPIMP~2.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/BMPIMP~1.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x100075f0",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 43,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "BMP Import Export Xtra",
+   "FileVersion": "1.1.1",
+   "InternalName": "BMP Import Export Xtra",
+   "LegalCopyright": "Copyright (c) 1996 Macromedia, Inc. All rights reserved.",
+   "LegalTrademarks": "Director\u00c2\u00ae is a registered trademark of Macromedia",
+   "OriginalFilename": "BMP Import Export.x32",
+   "ProductName": "Macromedia Director",
+   "ProductVersion": "6.0"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 35068,
+    "rawsize": 35328,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0xa000",
+    "vsize": 2420,
+    "rawsize": 2560,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0xb000",
+    "vsize": 2220,
+    "rawsize": 1536,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0xc000",
+    "vsize": 1202,
+    "rawsize": 1536,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0xd000",
+    "vsize": 4096,
+    "rawsize": 2048,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0xe000",
+    "vsize": 1660,
+    "rawsize": 2048,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 35328,
+  "timestamp": 857586598,
+  "has_reloc": true,
+  "export_dll_name": "BMP.x32",
+  "imports": {
+   "USER32.dll": 9,
+   "GDI32.dll": 1,
+   "KERNEL32.dll": 33
+  }
+ },
+ {
+  "sha256": "198e38e96875ffc57e04eed014b4c2f7093e71f7a8def2e2c9b582a8ec812db7",
+  "size": 111120,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/BUTTONED.X16",
+   "original/disc/XTRAS/BUTTONED.X16"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/BUTTONED.X16",
+  "format": "MZ ('Invalid NT Headers signature. Probably a NE file')",
+  "machine": "",
+  "image_base": "",
+  "entry": "",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 0,
+  "version": {},
+  "sections": [],
+  "exec_raw_bytes": 0
+ },
+ {
+  "sha256": "41627dd89ec2b61f45264ee81aed0056e72cb67fed802c94509c989283591eaf",
+  "size": 179712,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/BUTTONED.X32",
+   "original/disc/XTRAS/BUTTONED.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/BUTTONED.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x1000ebf0",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 243,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "Macromedia Director Button Editor Xtra",
+   "FileVersion": "1.0r21",
+   "InternalName": "ButtonEd",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1985-1997 Macromedia, Inc.",
+   "LegalTrademarks": "Director\u00c2\u00a9 is a registered trademark of Macromedia",
+   "OriginalFilename": "ButtonEd.x32",
+   "ProductName": "Macromedia Director",
+   "ProductVersion": "6.0"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 119071,
+    "rawsize": 119296,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x1f000",
+    "vsize": 16647,
+    "rawsize": 16896,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x24000",
+    "vsize": 23480,
+    "rawsize": 10240,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x2a000",
+    "vsize": 6302,
+    "rawsize": 6656,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x2c000",
+    "vsize": 12288,
+    "rawsize": 10752,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x2f000",
+    "vsize": 14418,
+    "rawsize": 14848,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 119296,
+  "timestamp": 860461552,
+  "has_reloc": true,
+  "export_dll_name": "BTED32.x32",
+  "imports": {
+   "KERNEL32.dll": 89,
+   "USER32.dll": 107,
+   "GDI32.dll": 39,
+   "WINSPOOL.DRV": 3,
+   "ADVAPI32.dll": 4,
+   "COMCTL32.dll": 1
+  }
+ },
+ {
+  "sha256": "2ea1ac04a9a15260cb72cade4ab980f8702e417e5c204138fee5d7bcf8581f9d",
+  "size": 265728,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/CUECAR~1.X32",
+   "original/disc/XTRAS/CUECAR~1.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/CUECAR~1.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x10005190",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 226,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "Cue Card Xtra",
+   "FileVersion": "6.0",
+   "InternalName": "CUECARD",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1997 Macromedia, Inc.",
+   "LegalTrademarks": "Director\u00c2\u00ae is a registered trademark of Macromedia, Inc.",
+   "OriginalFilename": "CueCard.x32",
+   "ProductName": "Macromedia Director",
+   "ProductVersion": "6.0"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 76124,
+    "rawsize": 76288,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x14000",
+    "vsize": 18808,
+    "rawsize": 18944,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x19000",
+    "vsize": 21708,
+    "rawsize": 8704,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x1f000",
+    "vsize": 5910,
+    "rawsize": 6144,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x21000",
+    "vsize": 139496,
+    "rawsize": 139776,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x44000",
+    "vsize": 14414,
+    "rawsize": 14848,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 76288,
+  "timestamp": 860459526,
+  "has_reloc": true,
+  "export_dll_name": "DrCueCd.x32",
+  "imports": {
+   "KERNEL32.dll": 89,
+   "USER32.dll": 98,
+   "GDI32.dll": 31,
+   "WINSPOOL.DRV": 3,
+   "ADVAPI32.dll": 4,
+   "COMCTL32.dll": 1
+  }
+ },
+ {
+  "sha256": "c18f6b91a8e7b0be7bcecb5a5e80441e2585b4875c010348feec34e243bcf37a",
+  "size": 55296,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/DIRMMX.X32",
+   "original/disc/XTRAS/DIRMMX.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/DIRMMX.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x10003ab0",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 50,
+  "version": {
+   "CompanyName": "Macromedia Inc.",
+   "FileDescription": "Macromedia Director MMX support Xtra",
+   "FileVersion": "5.0.1.r2",
+   "InternalName": "qdlxtra",
+   "LegalCopyright": "Copyright Macromedia Inc \u00c2\u00a9 1996",
+   "OriginalFilename": "dirmmx.x32",
+   "ProductName": "Macromedia Director MMX support Xtra",
+   "ProductVersion": "5.0.1"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 32094,
+    "rawsize": 32256,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x9000",
+    "vsize": 2812,
+    "rawsize": 3072,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0xa000",
+    "vsize": 14808,
+    "rawsize": 9216,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0xe000",
+    "vsize": 1965,
+    "rawsize": 2048,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0xf000",
+    "vsize": 1608,
+    "rawsize": 2048,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x10000",
+    "vsize": 1899,
+    "rawsize": 2048,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 32256,
+  "timestamp": 847782341,
+  "has_reloc": true,
+  "export_dll_name": "QDLXTRA.x32",
+  "imports": {
+   "USER32.dll": 3,
+   "KERNEL32.dll": 47
+  }
+ },
+ {
+  "sha256": "a4d133de410af6588a07e69a0c9ee8b38abb747e51f4efd5367d454cf371c17b",
+  "size": 368640,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/EFFECT~1.X32",
+   "original/disc/KLOONTJE/XTRAS/EFFECT~2.X32",
+   "original/disc/XTRAS/EFFECT~1.X32",
+   "original/disc/XTRAS/Effector Set I.x32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/EFFECT~1.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x10033860",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 65,
+  "version": {
+   "Comments": "www.medialab.com, requires AlphaMania 2",
+   "CompanyName": "As Is Software, Inc.",
+   "FileDescription": "Effector Set I",
+   "FileVersion": "1, 0, 4, 0",
+   "InternalName": "Effector Set I",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1997",
+   "OriginalFilename": "Effector Set I.x32",
+   "ProductName": "As Is Software, Inc. Effector Set I",
+   "ProductVersion": "1, 0, 4, 0"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 255078,
+    "rawsize": 255488,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x40000",
+    "vsize": 9847,
+    "rawsize": 10240,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x43000",
+    "vsize": 15820,
+    "rawsize": 10240,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x47000",
+    "vsize": 1790,
+    "rawsize": 2048,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x48000",
+    "vsize": 79840,
+    "rawsize": 79872,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x5c000",
+    "vsize": 9610,
+    "rawsize": 9728,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 255488,
+  "timestamp": 891977822,
+  "has_reloc": true,
+  "export_dll_name": "FXPACK.x32",
+  "imports": {
+   "KERNEL32.dll": 65
+  }
+ },
+ {
+  "sha256": "0f8d19e45e2de83ffd9cdef252ed1aef564f7f764a5924cb8815a0d28ff0357b",
+  "size": 87552,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/FILEIO.X32",
+   "original/disc/XTRAS/FILEIO.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/FILEIO.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x10006f10",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 73,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "Macromedia FileIO Xtra",
+   "FileVersion": "1.0",
+   "InternalName": "Fileio Xtra",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1995-1997 Macromedia, Inc.",
+   "LegalTrademarks": "Director\u00c2\u00ae is a registered trademark of Macromedia",
+   "OriginalFilename": "fileio.x32",
+   "ProductName": "Macromedia Director",
+   "ProductVersion": "6.0"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 61148,
+    "rawsize": 61440,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x10000",
+    "vsize": 5483,
+    "rawsize": 5632,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x12000",
+    "vsize": 17656,
+    "rawsize": 12288,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x17000",
+    "vsize": 2848,
+    "rawsize": 3072,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x18000",
+    "vsize": 4096,
+    "rawsize": 1024,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x19000",
+    "vsize": 2982,
+    "rawsize": 3072,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 61440,
+  "timestamp": 861837475,
+  "has_reloc": true,
+  "export_dll_name": "FILEIO.x32",
+  "imports": {
+   "KERNEL32.dll": 67,
+   "USER32.dll": 3,
+   "comdlg32.dll": 2,
+   "ole32.dll": 1
+  }
+ },
+ {
+  "sha256": "4f48dbd96353af154359062790dfb631dfce7884bf8ee0ae32d1674dc13752c9",
+  "size": 39936,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/FILEIO16.X16",
+   "original/disc/XTRAS/FILEIO16.X16"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/FILEIO16.X16",
+  "format": "MZ ('Invalid NT Headers signature. Probably a NE file')",
+  "machine": "",
+  "image_base": "",
+  "entry": "",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 0,
+  "version": {},
+  "sections": [],
+  "exec_raw_bytes": 0
+ },
+ {
+  "sha256": "b6a5f0f53bdc72d5cea82bf2140d0c18042a38c54b19cb144dc92dea01d1cec5",
+  "size": 65024,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/GIFIMP~1.X32",
+   "original/disc/XTRAS/GIFIMP~1.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/GIFIMP~1.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x10004d80",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 47,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "Macromedia GIF Import Xtra",
+   "FileVersion": "1.2r1",
+   "InternalName": "GIF Import",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1995-1997 Macromedia, Inc.",
+   "LegalTrademarks": "Director\u00c2\u00ae is a registered trademark of Macromedia",
+   "OriginalFilename": "GIF Import.x32",
+   "ProductName": "Macromedia Director",
+   "ProductVersion": "6.0"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 48738,
+    "rawsize": 49152,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0xd000",
+    "vsize": 4155,
+    "rawsize": 4608,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0xf000",
+    "vsize": 9348,
+    "rawsize": 4608,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x12000",
+    "vsize": 1292,
+    "rawsize": 1536,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x13000",
+    "vsize": 1024,
+    "rawsize": 1024,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x14000",
+    "vsize": 2748,
+    "rawsize": 3072,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 49152,
+  "timestamp": 863005193,
+  "has_reloc": true,
+  "export_dll_name": "GIF Import.x32",
+  "imports": {
+   "KERNEL32.dll": 47
+  }
+ },
+ {
+  "sha256": "383573f264c318e589d114ea51b48ffeaf62f56ced172be9561bfe34ac89df07",
+  "size": 71680,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/IMAGEM~1.X32",
+   "original/disc/XTRAS/IMAGEM~1.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/IMAGEM~1.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x10004790",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 69,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "ImageMark Import",
+   "FileVersion": "1.0.1",
+   "InternalName": "ImageMark Import",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1996 Macromedia, Inc. All rights reserved.",
+   "LegalTrademarks": "Copyright \u00c2\u00a9 1996, Macromedia Inc. All rights reserved.",
+   "OriginalFilename": "ImageMark Import.x32",
+   "ProductName": "Macromedia Studios",
+   "ProductVersion": "1.0.1"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 46102,
+    "rawsize": 46592,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0xd000",
+    "vsize": 4345,
+    "rawsize": 4608,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0xf000",
+    "vsize": 15800,
+    "rawsize": 11264,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x13000",
+    "vsize": 1866,
+    "rawsize": 2048,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x14000",
+    "vsize": 1076,
+    "rawsize": 1536,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x15000",
+    "vsize": 4252,
+    "rawsize": 4608,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 46592,
+  "timestamp": 857001810,
+  "has_reloc": true,
+  "export_dll_name": "MIXImgMk.x32",
+  "imports": {
+   "KERNEL32.dll": 65,
+   "USER32.dll": 2,
+   "GDI32.dll": 2
+  }
+ },
+ {
+  "sha256": "dcd84a0cc2bcafbf5b21a22b8f265490189f9ee720419b55a8bea8691fe689fa",
+  "size": 48688,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/INETURL.X16",
+   "original/disc/XTRAS/INETURL.X16"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/INETURL.X16",
+  "format": "MZ ('Invalid NT Headers signature. Probably a NE file')",
+  "machine": "",
+  "image_base": "",
+  "entry": "",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 0,
+  "version": {},
+  "sections": [],
+  "exec_raw_bytes": 0
+ },
+ {
+  "sha256": "7dc4ef39612c579dda70b32a544b02d7a58f8dbbe8a8510ec5e3f7433b6d4d1c",
+  "size": 74752,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/INETURL.X32",
+   "original/disc/XTRAS/INETURL.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/INETURL.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x10006a00",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 69,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "Macromedia Internet Access Xtra",
+   "FileVersion": "6.0r153",
+   "InternalName": "INETURL",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1985-1997 Macromedia, Inc.",
+   "LegalTrademarks": "Director\u00c2\u00ae is a registered trademark of Macromedia",
+   "OriginalFilename": "INETURL.X32",
+   "ProductName": "Macromedia Internet Access",
+   "ProductVersion": "6.0"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 53206,
+    "rawsize": 53248,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0xe000",
+    "vsize": 4168,
+    "rawsize": 4608,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x10000",
+    "vsize": 12484,
+    "rawsize": 7680,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x14000",
+    "vsize": 1842,
+    "rawsize": 2048,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x15000",
+    "vsize": 1036,
+    "rawsize": 1536,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x16000",
+    "vsize": 4588,
+    "rawsize": 4608,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 53248,
+  "timestamp": 863304666,
+  "has_reloc": true,
+  "export_dll_name": "INETURL.X32",
+  "imports": {
+   "KERNEL32.dll": 68,
+   "USER32.dll": 1
+  }
+ },
+ {
+  "sha256": "a8ea6a18ae318bf3828c1f5ab6cc0b61b537bbbb3dfec803d5d6507969b3587a",
+  "size": 89088,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/JPEGIM~1.X32",
+   "original/disc/XTRAS/JPEGIM~1.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/JPEGIM~1.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x1000ef40",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 32,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "Macromedia JPEG Import Xtra",
+   "FileVersion": "1.2r1",
+   "InternalName": "JPEG Import",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1995-1997 Macromedia, Inc.",
+   "LegalTrademarks": "Director\u00c2\u00ae is a registered trademark of Macromedia",
+   "OriginalFilename": "JPEG Import.x32",
+   "ProductName": "Macromedia Director",
+   "ProductVersion": "6.0"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 71890,
+    "rawsize": 72192,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x13000",
+    "vsize": 3996,
+    "rawsize": 4096,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x14000",
+    "vsize": 7640,
+    "rawsize": 7168,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x16000",
+    "vsize": 910,
+    "rawsize": 1024,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x17000",
+    "vsize": 1024,
+    "rawsize": 1024,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x18000",
+    "vsize": 2148,
+    "rawsize": 2560,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 72192,
+  "timestamp": 863005365,
+  "has_reloc": true,
+  "export_dll_name": "JPEG Import.x32",
+  "imports": {
+   "KERNEL32.dll": 32
+  }
+ },
+ {
+  "sha256": "9e0f1edba3694d50aa48b97fbcc13bbf035c63c9b8fe33eb2d8577b5c95bc3ab",
+  "size": 52224,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/LRGIMP~1.X32",
+   "original/disc/XTRAS/LRGIMP~1.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/LRGIMP~1.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x10005740",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 64,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "xRes\u00c2\u00aa LRG Import Export",
+   "FileVersion": "1.0.7",
+   "InternalName": "LRG Import Export",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1996 Macromedia, Inc. All rights reserved.",
+   "LegalTrademarks": "Copyright \u00c2\u00a9 1996, Macromedia Inc. All rights reserved.",
+   "OriginalFilename": "LRG Import Export.x32",
+   "ProductName": "Macromedia Studios",
+   "ProductVersion": "1.0.7"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 37494,
+    "rawsize": 37888,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0xb000",
+    "vsize": 2233,
+    "rawsize": 2560,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0xc000",
+    "vsize": 9452,
+    "rawsize": 5120,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0xf000",
+    "vsize": 1728,
+    "rawsize": 2048,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x10000",
+    "vsize": 1532,
+    "rawsize": 1536,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x11000",
+    "vsize": 2008,
+    "rawsize": 2048,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 37888,
+  "timestamp": 856976510,
+  "has_reloc": true,
+  "export_dll_name": "lrgagent.x32",
+  "imports": {
+   "USER32.dll": 9,
+   "GDI32.dll": 1,
+   "KERNEL32.dll": 54
+  }
+ },
+ {
+  "sha256": "0406a3da06fb665371113235baa19a79036c1e28d575db5b786d2b0250bc541e",
+  "size": 22528,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/MACPAI~1.X32",
+   "original/disc/XTRAS/MACPAI~1.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/MACPAI~1.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x10001f50",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 41,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "MacPaint Import",
+   "FileVersion": "1.0.1",
+   "InternalName": "MacPaint Import",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1996 Macromedia, Inc. All rights reserved.",
+   "LegalTrademarks": "Copyright \u00c2\u00a9 1996, Macromedia Inc. All rights reserved.",
+   "OriginalFilename": "MacPaint Import.x32",
+   "ProductName": "Macromedia Studios",
+   "ProductVersion": "1.0.1"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 12258,
+    "rawsize": 12288,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x4000",
+    "vsize": 1904,
+    "rawsize": 2048,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x5000",
+    "vsize": 7212,
+    "rawsize": 2560,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x7000",
+    "vsize": 1152,
+    "rawsize": 1536,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x8000",
+    "vsize": 1064,
+    "rawsize": 1536,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x9000",
+    "vsize": 1094,
+    "rawsize": 1536,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 12288,
+  "timestamp": 859492041,
+  "has_reloc": true,
+  "export_dll_name": "MacPaint Import.x32",
+  "imports": {
+   "KERNEL32.dll": 41
+  }
+ },
+ {
+  "sha256": "063341986f4f4ce2552fee7e5e59e15f7becef11616173f9be3b77da264879a0",
+  "size": 227392,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/MIX16.X16",
+   "original/disc/XTRAS/MIX16.X16"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/MIX16.X16",
+  "format": "MZ ('Invalid NT Headers signature. Probably a NE file')",
+  "machine": "",
+  "image_base": "",
+  "entry": "",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 0,
+  "version": {},
+  "sections": [],
+  "exec_raw_bytes": 0
+ },
+ {
+  "sha256": "11f036df4ba5bc863a7450d8e02a8e5b0375721030276b8de6660a9928ae3814",
+  "size": 119296,
+  "locations": [
+   "extracted/projector-overlay/MIX32.X32",
+   "original/disc/KLOONTJE/XTRAS/MIX32.X32",
+   "original/disc/XTRAS/MIX32.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/MIX32.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x10012764",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 105,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "MIX Services",
+   "FileVersion": "1.16",
+   "InternalName": "mix32",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1985-1997 Macromedia, Inc.",
+   "LegalTrademarks": "",
+   "OriginalFilename": "mix32.x32",
+   "ProductName": "MIX Services",
+   "ProductVersion": "1.16"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 95221,
+    "rawsize": 95232,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".bss",
+    "va": "0x19000",
+    "vsize": 5288,
+    "rawsize": 0,
+    "chars": "0xc0000080"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x1b000",
+    "vsize": 3617,
+    "rawsize": 4096,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x1c000",
+    "vsize": 9244,
+    "rawsize": 9728,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x1f000",
+    "vsize": 2992,
+    "rawsize": 3072,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".edata",
+    "va": "0x20000",
+    "vsize": 182,
+    "rawsize": 512,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x21000",
+    "vsize": 864,
+    "rawsize": 1024,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x22000",
+    "vsize": 4212,
+    "rawsize": 4608,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 95232,
+  "timestamp": 858104363,
+  "has_reloc": true,
+  "export_dll_name": "mix32.x32",
+  "imports": {
+   "KERNEL32.dll": 64,
+   "USER32.dll": 13,
+   "GDI32.dll": 6,
+   "ADVAPI32.dll": 5,
+   "SHELL32.dll": 2,
+   "ole32.dll": 12,
+   "VERSION.dll": 3
+  }
+ },
+ {
+  "sha256": "dce66f261a29dc67081e8166e734ab2c8507390b1afc34f7c1227658dfe44603",
+  "size": 42688,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/MIXBMP.X16",
+   "original/disc/XTRAS/MIXBMP.X16"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/MIXBMP.X16",
+  "format": "MZ ('Invalid NT Headers signature. Probably a NE file')",
+  "machine": "",
+  "image_base": "",
+  "entry": "",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 0,
+  "version": {},
+  "sections": [],
+  "exec_raw_bytes": 0
+ },
+ {
+  "sha256": "4466f7faa4b3c20769483bee7a24b6e49ae40a91c57d3842b63ba31da9b8b858",
+  "size": 42656,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/MIXGIF.X16",
+   "original/disc/XTRAS/MIXGIF.X16"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/MIXGIF.X16",
+  "format": "MZ ('Invalid NT Headers signature. Probably a NE file')",
+  "machine": "",
+  "image_base": "",
+  "entry": "",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 0,
+  "version": {},
+  "sections": [],
+  "exec_raw_bytes": 0
+ },
+ {
+  "sha256": "bd9480b6c2fbde37486c2f78049fa4bc58729deaa95409b22bfba870475ba4d8",
+  "size": 106064,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/MIXJPEG.X16",
+   "original/disc/XTRAS/MIXJPEG.X16"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/MIXJPEG.X16",
+  "format": "MZ ('Invalid NT Headers signature. Probably a NE file')",
+  "machine": "",
+  "image_base": "",
+  "entry": "",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 0,
+  "version": {},
+  "sections": [],
+  "exec_raw_bytes": 0
+ },
+ {
+  "sha256": "8fc9eaf00148f76a806377448e37f20429b184e13751290cd54454f6710e035d",
+  "size": 32976,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/MIXLRG.X16",
+   "original/disc/XTRAS/MIXLRG.X16"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/MIXLRG.X16",
+  "format": "MZ ('Invalid NT Headers signature. Probably a NE file')",
+  "machine": "",
+  "image_base": "",
+  "entry": "",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 0,
+  "version": {},
+  "sections": [],
+  "exec_raw_bytes": 0
+ },
+ {
+  "sha256": "5c95a0c0da48af44dd5eee511c6b6bdf9430b1f95080d3f6308448d0ee7a8e3b",
+  "size": 13984,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/MIXMCPNT.X16",
+   "original/disc/XTRAS/MIXMCPNT.X16"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/MIXMCPNT.X16",
+  "format": "MZ ('Invalid NT Headers signature. Probably a NE file')",
+  "machine": "",
+  "image_base": "",
+  "entry": "",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 0,
+  "version": {},
+  "sections": [],
+  "exec_raw_bytes": 0
+ },
+ {
+  "sha256": "7c85e607bde3315feccc4c1c6d26de967493bb87818c8d950eed0981141ee523",
+  "size": 14464,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/MIXPAL.X16",
+   "original/disc/XTRAS/MIXPAL.X16"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/MIXPAL.X16",
+  "format": "MZ ('Invalid NT Headers signature. Probably a NE file')",
+  "machine": "",
+  "image_base": "",
+  "entry": "",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 0,
+  "version": {},
+  "sections": [],
+  "exec_raw_bytes": 0
+ },
+ {
+  "sha256": "98c9ec5d30853d0fea99f7273e103e9bbc68fdc74be741c786e3b88949e556c4",
+  "size": 189968,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/MIXPNG.X16",
+   "original/disc/XTRAS/MIXPNG.X16"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/MIXPNG.X16",
+  "format": "MZ ('Invalid NT Headers signature. Probably a NE file')",
+  "machine": "",
+  "image_base": "",
+  "entry": "",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 0,
+  "version": {},
+  "sections": [],
+  "exec_raw_bytes": 0
+ },
+ {
+  "sha256": "862d501a466098072a3e88d648922a03432c7b4145067947825be5fd9081158b",
+  "size": 31760,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/MIXPS30.X16",
+   "original/disc/XTRAS/MIXPS30.X16"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/MIXPS30.X16",
+  "format": "MZ ('Invalid NT Headers signature. Probably a NE file')",
+  "machine": "",
+  "image_base": "",
+  "entry": "",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 0,
+  "version": {},
+  "sections": [],
+  "exec_raw_bytes": 0
+ },
+ {
+  "sha256": "63d6ac8c5061d4f1c6e63d68a7e5bc9a7498d7c2e3c07e127f9c3392a6307936",
+  "size": 127184,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/MIXSOUND.X16",
+   "original/disc/XTRAS/MIXSOUND.X16"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/MIXSOUND.X16",
+  "format": "MZ ('Invalid NT Headers signature. Probably a NE file')",
+  "machine": "",
+  "image_base": "",
+  "entry": "",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 0,
+  "version": {},
+  "sections": [],
+  "exec_raw_bytes": 0
+ },
+ {
+  "sha256": "224e0a9b4e0ae5e7d54fdc600985809250d0b02a6119486dc5f257fc21e733ae",
+  "size": 36208,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/MIXTARGA.X16",
+   "original/disc/XTRAS/MIXTARGA.X16"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/MIXTARGA.X16",
+  "format": "MZ ('Invalid NT Headers signature. Probably a NE file')",
+  "machine": "",
+  "image_base": "",
+  "entry": "",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 0,
+  "version": {},
+  "sections": [],
+  "exec_raw_bytes": 0
+ },
+ {
+  "sha256": "bbe5c866f42b7322331dc9940fdbf07593fe36dac63af750eb59376cad8de914",
+  "size": 188048,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/MIXTIFF.X16",
+   "original/disc/XTRAS/MIXTIFF.X16"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/MIXTIFF.X16",
+  "format": "MZ ('Invalid NT Headers signature. Probably a NE file')",
+  "machine": "",
+  "image_base": "",
+  "entry": "",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 0,
+  "version": {},
+  "sections": [],
+  "exec_raw_bytes": 0
+ },
+ {
+  "sha256": "7662d90b40acb041167a96e94380a8a07758a0fa083c39268e16add7a6c62733",
+  "size": 29920,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/MMPSF16.DLL",
+   "original/disc/XTRAS/MMPSF16.DLL"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/MMPSF16.DLL",
+  "format": "MZ ('Invalid NT Headers signature. Probably a NE file')",
+  "machine": "",
+  "image_base": "",
+  "entry": "",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 0,
+  "version": {},
+  "sections": [],
+  "exec_raw_bytes": 0
+ },
+ {
+  "sha256": "94b5b9fedea93d77db8faa000c23f61484d079365bb1e72000d7ac43809c9617",
+  "size": 6656,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/MMPSF32.DLL",
+   "original/disc/XTRAS/MMPSF32.DLL"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/MMPSF32.DLL",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x10001000",
+  "is_dll": true,
+  "exports": [
+   "DllEntryPoint",
+   "MstrmndFrom16_SetProgress",
+   "MstrmndFrom16_TestCancelPressed",
+   "MstrmndFrom16_TestConnect",
+   "MstrmndTo16_CallFilter16",
+   "MstrmndTo16_CopyPseudoHandleData16",
+   "MstrmndTo16_DataFromHandle16",
+   "MstrmndTo16_DataToHandle16",
+   "MstrmndTo16_DataToNewPseudoHandle16",
+   "MstrmndTo16_DecipherPseudoHandle16",
+   "MstrmndTo16_DisposePseudoHandle16",
+   "MstrmndTo16_FindProcAddress16",
+   "MstrmndTo16_FindResByNumber16",
+   "MstrmndTo16_FreeLibrary16",
+   "MstrmndTo16_FreeProc16",
+   "MstrmndTo16_FreeResource16",
+   "MstrmndTo16_GlobalSize16",
+   "MstrmndTo16_LoadLibrary16",
+   "MstrmndTo16_LoadResource16",
+   "MstrmndTo16_LockResource16",
+   "MstrmndTo16_PseudoHandleSize16",
+   "MstrmndTo16_UnlockResource16",
+   "mm16to32_ThunkData32",
+   "mm32to16_ThunkData32"
+  ],
+  "n_imports": 14,
+  "version": {},
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 1570,
+    "rawsize": 2048,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".data",
+    "va": "0x2000",
+    "vsize": 136,
+    "rawsize": 512,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x3000",
+    "vsize": 534,
+    "rawsize": 1024,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".edata",
+    "va": "0x4000",
+    "vsize": 967,
+    "rawsize": 1024,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x5000",
+    "vsize": 152,
+    "rawsize": 512,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x6000",
+    "vsize": 132,
+    "rawsize": 512,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 2048,
+  "timestamp": 815934011,
+  "has_reloc": true,
+  "export_dll_name": "mmndflat.dll",
+  "imports": {
+   "KERNEL32.dll": 13,
+   "USER32.dll": 1
+  }
+ },
+ {
+  "sha256": "ab8b1b8535df7f0548836ddf080185c81f44d34fb5fc63fdb92ebde57fee6114",
+  "size": 210944,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/MUIDIA~1.X32",
+   "original/disc/XTRAS/MUIDIA~1.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/MUIDIA~1.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x10019650",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 110,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "Macromedia MuiDialog Xtra",
+   "FileVersion": "6.0r153",
+   "InternalName": "MUIDIALOG",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1985-1997 Macromedia, Inc.",
+   "LegalTrademarks": "Director\u00c2\u00ae is a registered trademark of Macromedia",
+   "OriginalFilename": "MUIDIAL.X32",
+   "ProductName": "Macromedia MuiDialog",
+   "ProductVersion": "6.0"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 124096,
+    "rawsize": 124416,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x20000",
+    "vsize": 18491,
+    "rawsize": 18944,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x25000",
+    "vsize": 33272,
+    "rawsize": 28672,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x2e000",
+    "vsize": 2902,
+    "rawsize": 3072,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x2f000",
+    "vsize": 21360,
+    "rawsize": 21504,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x35000",
+    "vsize": 13092,
+    "rawsize": 13312,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 124416,
+  "timestamp": 863304681,
+  "has_reloc": true,
+  "export_dll_name": "MUI DIALOG.x32",
+  "imports": {
+   "KERNEL32.dll": 56,
+   "USER32.dll": 40,
+   "GDI32.dll": 11,
+   "comdlg32.dll": 3
+  }
+ },
+ {
+  "sha256": "4b5e78aa5a5294426918ac594888dc5fee4b769228fe2b0e838be0c2d2f8ad50",
+  "size": 78000,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/NETFILE.X16",
+   "original/disc/XTRAS/NETFILE.X16"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/NETFILE.X16",
+  "format": "MZ ('Invalid NT Headers signature. Probably a NE file')",
+  "machine": "",
+  "image_base": "",
+  "entry": "",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 0,
+  "version": {},
+  "sections": [],
+  "exec_raw_bytes": 0
+ },
+ {
+  "sha256": "e341cc4269df50e5d16568b416ba433f50ad48979e0132b43ab5f58830e26dae",
+  "size": 122880,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/NETFILE.X32",
+   "original/disc/XTRAS/NETFILE.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/NETFILE.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x1000d0d0",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 66,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "Macromedia Internet Support Xtra",
+   "FileVersion": "6.0r153",
+   "InternalName": "NETFILE",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1985-1997 Macromedia, Inc.",
+   "LegalTrademarks": "Director\u00c2\u00ae is a registered trademark of Macromedia",
+   "OriginalFilename": "NETFILE.X32",
+   "ProductName": "Macromedia Internet Support",
+   "ProductVersion": "6.0"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 93821,
+    "rawsize": 94208,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x18000",
+    "vsize": 6172,
+    "rawsize": 6656,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x1a000",
+    "vsize": 17580,
+    "rawsize": 10752,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x1f000",
+    "vsize": 2557,
+    "rawsize": 2560,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x20000",
+    "vsize": 1756,
+    "rawsize": 2048,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x21000",
+    "vsize": 5476,
+    "rawsize": 5632,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 94208,
+  "timestamp": 863304683,
+  "has_reloc": true,
+  "export_dll_name": "NETFILE.x32",
+  "imports": {
+   "KERNEL32.dll": 60,
+   "USER32.dll": 3,
+   "ADVAPI32.dll": 3
+  }
+ },
+ {
+  "sha256": "fb83d371f33d2f2a92482d3a8d7c4f59e666bc4c9fa7a32cc6927eb132f8d128",
+  "size": 38416,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/NETLINGO.X16",
+   "original/disc/XTRAS/NETLINGO.X16"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/NETLINGO.X16",
+  "format": "MZ ('Invalid NT Headers signature. Probably a NE file')",
+  "machine": "",
+  "image_base": "",
+  "entry": "",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 0,
+  "version": {},
+  "sections": [],
+  "exec_raw_bytes": 0
+ },
+ {
+  "sha256": "483f5517d18c79e1374b2fc6bb7a9b9730adc0c293f5c9d949584ef7312e5250",
+  "size": 100864,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/NETLINGO.X32",
+   "original/disc/XTRAS/NETLINGO.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/NETLINGO.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x10007940",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 63,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "Macromedia NetLingo Xtra",
+   "FileVersion": "6.0r153",
+   "InternalName": "NETLINGO",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1985-1997 Macromedia, Inc.",
+   "LegalTrademarks": "Director\u00c2\u00ae is a registered trademark of Macromedia",
+   "OriginalFilename": "NETLINGO.X32",
+   "ProductName": "Macromedia NetLingo",
+   "ProductVersion": "6.0"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 73203,
+    "rawsize": 73216,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x13000",
+    "vsize": 6446,
+    "rawsize": 6656,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x15000",
+    "vsize": 16940,
+    "rawsize": 11264,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x1a000",
+    "vsize": 2357,
+    "rawsize": 2560,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x1b000",
+    "vsize": 1728,
+    "rawsize": 2048,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x1c000",
+    "vsize": 3732,
+    "rawsize": 4096,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 73216,
+  "timestamp": 863304684,
+  "has_reloc": true,
+  "export_dll_name": "NETLINGO.x32",
+  "imports": {
+   "USER32.dll": 3,
+   "KERNEL32.dll": 60
+  }
+ },
+ {
+  "sha256": "6215d2b16d4e71600f5590c0e611201242eca48ab2b411c37b5c1c8585a42e00",
+  "size": 29184,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/PALETT~1.X32",
+   "original/disc/XTRAS/PALETT~1.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/PALETT~1.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x10002470",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 48,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "Palette Import",
+   "FileVersion": "1.0.2",
+   "InternalName": "Palette Import",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1997 Macromedia, Inc. All rights reserved.",
+   "LegalTrademarks": "Copyright \u00c2\u00a9 1997, Macromedia Inc. All rights reserved.",
+   "OriginalFilename": "Palette Import.x32",
+   "ProductName": "Macromedia Studios",
+   "ProductVersion": "1.0.2"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 18360,
+    "rawsize": 18432,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x6000",
+    "vsize": 2095,
+    "rawsize": 2560,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x7000",
+    "vsize": 7260,
+    "rawsize": 2560,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x9000",
+    "vsize": 1324,
+    "rawsize": 1536,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0xa000",
+    "vsize": 1064,
+    "rawsize": 1536,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0xb000",
+    "vsize": 1454,
+    "rawsize": 1536,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 18432,
+  "timestamp": 854842089,
+  "has_reloc": true,
+  "export_dll_name": "Palette Import.x32",
+  "imports": {
+   "KERNEL32.dll": 48
+  }
+ },
+ {
+  "sha256": "2d99b3564f0f2af896dc099cc60b49a918402f21d027dbe2457084c8d2e076dd",
+  "size": 66560,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/PHOTOS~1.X32",
+   "original/disc/XTRAS/PHOTOS~1.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/PHOTOS~1.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x10003cc0",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 57,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "Photoshop 3.0 Import",
+   "FileVersion": "1.0.7",
+   "InternalName": "Photoshop 3.0 Import",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1996 Macromedia, Inc. All rights reserved.",
+   "LegalTrademarks": "Copyright \u00c2\u00a9 1996, Macromedia Inc. All rights reserved.",
+   "OriginalFilename": "Photoshop 3.0 Import.x32",
+   "ProductName": "Macromedia Studios",
+   "ProductVersion": "1.0.7"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 43590,
+    "rawsize": 44032,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0xc000",
+    "vsize": 4170,
+    "rawsize": 4608,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0xe000",
+    "vsize": 13944,
+    "rawsize": 9216,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x12000",
+    "vsize": 1552,
+    "rawsize": 2048,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x13000",
+    "vsize": 1100,
+    "rawsize": 1536,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x14000",
+    "vsize": 3748,
+    "rawsize": 4096,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 44032,
+  "timestamp": 860613176,
+  "has_reloc": true,
+  "export_dll_name": "ps30agent.x32",
+  "imports": {
+   "KERNEL32.dll": 57
+  }
+ },
+ {
+  "sha256": "d9d96ea67123aa68d7e91056b036d229e0f4d7855253a2020c1055f5e6217c57",
+  "size": 21504,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/PICTAG~1.X32",
+   "original/disc/XTRAS/PICTAG~1.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/PICTAG~1.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x10001a90",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 41,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "PICT Agent",
+   "FileVersion": "1.0.1",
+   "InternalName": "PICT Agent",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1997 Macromedia, Inc. All rights reserved.",
+   "LegalTrademarks": "Copyright \u00c2\u00a9 1997, Macromedia Inc. All rights reserved.",
+   "OriginalFilename": "PICT Agent.x32",
+   "ProductName": "Macromedia Studios",
+   "ProductVersion": "1.0.1"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 11042,
+    "rawsize": 11264,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x4000",
+    "vsize": 1867,
+    "rawsize": 2048,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x5000",
+    "vsize": 7196,
+    "rawsize": 2560,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x7000",
+    "vsize": 1152,
+    "rawsize": 1536,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x8000",
+    "vsize": 1040,
+    "rawsize": 1536,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x9000",
+    "vsize": 1084,
+    "rawsize": 1536,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 11264,
+  "timestamp": 857821461,
+  "has_reloc": true,
+  "export_dll_name": "PICT Agent.x32",
+  "imports": {
+   "KERNEL32.dll": 41
+  }
+ },
+ {
+  "sha256": "c9bd92063b8ace586a3fed6f3905f4a2efbdf354d5aa624e51aedd434eb6d919",
+  "size": 201424,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/PMATIC.X16",
+   "original/disc/XTRAS/PMATIC.X16"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/PMATIC.X16",
+  "format": "MZ ('Invalid NT Headers signature. Probably a NE file')",
+  "machine": "",
+  "image_base": "",
+  "entry": "",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 0,
+  "version": {},
+  "sections": [],
+  "exec_raw_bytes": 0
+ },
+ {
+  "sha256": "f4988552a3b0b873867ae120aa3f1547a1bfe73000936478f2f0032fe5e1330c",
+  "size": 279552,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/PMATIC.X32",
+   "original/disc/XTRAS/PMATIC.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/PMATIC.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x100141dc",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 261,
+  "version": {
+   "CompanyName": "Electronic Ink",
+   "FileDescription": "PrintOMatic Xtra",
+   "FileVersion": "1.5.3",
+   "InternalName": "PrintOMatic",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1994-97 Electronic Ink",
+   "OriginalFilename": "PMatic.x32",
+   "ProductName": "PrintOMatic Xtra",
+   "ProductVersion": "1.5.3"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 167376,
+    "rawsize": 167424,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".bss",
+    "va": "0x2a000",
+    "vsize": 14620,
+    "rawsize": 0,
+    "chars": "0xc0000080"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x2e000",
+    "vsize": 23216,
+    "rawsize": 23552,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x34000",
+    "vsize": 12000,
+    "rawsize": 12288,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x37000",
+    "vsize": 6586,
+    "rawsize": 6656,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".edata",
+    "va": "0x39000",
+    "vsize": 188,
+    "rawsize": 512,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x3a000",
+    "vsize": 50076,
+    "rawsize": 50176,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x47000",
+    "vsize": 17658,
+    "rawsize": 17920,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 167424,
+  "timestamp": 854564833,
+  "has_reloc": true,
+  "export_dll_name": "PrintOMatic.x32",
+  "imports": {
+   "KERNEL32.dll": 70,
+   "USER32.dll": 125,
+   "GDI32.dll": 55,
+   "comdlg32.dll": 5,
+   "ADVAPI32.dll": 4,
+   "SHELL32.dll": 2
+  }
+ },
+ {
+  "sha256": "ea06bc93a2f3c21d23a27e0cfb2a62f8fc3bf444ee77f785e29fda939bac3318",
+  "size": 212992,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/PNGIMP~1.X32",
+   "original/disc/XTRAS/PNGIMP~1.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/PNGIMP~1.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x10020570",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 73,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "PNG Import Export",
+   "FileVersion": "1.0.9",
+   "InternalName": "PNG Import Export",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1996 Macromedia, Inc. All rights reserved.",
+   "LegalTrademarks": "Copyright \u00c2\u00a9 1996, Macromedia Inc. All rights reserved.",
+   "OriginalFilename": "PNG Import Export.x32",
+   "ProductName": "Macromedia Studios",
+   "ProductVersion": "1.0.9"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 179142,
+    "rawsize": 179200,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x2d000",
+    "vsize": 4983,
+    "rawsize": 5120,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x2f000",
+    "vsize": 29436,
+    "rawsize": 16896,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x37000",
+    "vsize": 1962,
+    "rawsize": 2048,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x38000",
+    "vsize": 1752,
+    "rawsize": 2048,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x39000",
+    "vsize": 6614,
+    "rawsize": 6656,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 179200,
+  "timestamp": 861309890,
+  "has_reloc": true,
+  "export_dll_name": "MIXPNG.x32",
+  "imports": {
+   "USER32.dll": 10,
+   "GDI32.dll": 1,
+   "KERNEL32.dll": 62
+  }
+ },
+ {
+  "sha256": "06d80361525785ebde77193c691a971a9205fa557a3a45e9929c0df32427f4c2",
+  "size": 159552,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/POMLITE.X16",
+   "original/disc/XTRAS/POMLITE.X16"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/POMLITE.X16",
+  "format": "MZ ('Invalid NT Headers signature. Probably a NE file')",
+  "machine": "",
+  "image_base": "",
+  "entry": "",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 0,
+  "version": {},
+  "sections": [],
+  "exec_raw_bytes": 0
+ },
+ {
+  "sha256": "dc6aa72cec08141231f249fdbb675e5528270f2aa4991ec507b7f6dd27afacea",
+  "size": 225792,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/POMLITE.X32",
+   "original/disc/XTRAS/POMLITE.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/POMLITE.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x1000bd7f",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 244,
+  "version": {
+   "CompanyName": "Electronic Ink",
+   "FileDescription": "PrintOMatic Lite Xtra",
+   "FileVersion": "1.5.3",
+   "InternalName": "PrintOMatic_Lite",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1996 Electronic Ink",
+   "OriginalFilename": "POMLite.x32",
+   "ProductName": "PrintOMatic Lite Xtra",
+   "ProductVersion": "1.5.3"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 127039,
+    "rawsize": 127488,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".bss",
+    "va": "0x21000",
+    "vsize": 14620,
+    "rawsize": 0,
+    "chars": "0xc0000080"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x25000",
+    "vsize": 17673,
+    "rawsize": 17920,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x2a000",
+    "vsize": 11040,
+    "rawsize": 11264,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x2d000",
+    "vsize": 6200,
+    "rawsize": 6656,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".edata",
+    "va": "0x2f000",
+    "vsize": 193,
+    "rawsize": 512,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x30000",
+    "vsize": 44072,
+    "rawsize": 44544,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x3b000",
+    "vsize": 15956,
+    "rawsize": 16384,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 127488,
+  "timestamp": 846904407,
+  "has_reloc": true,
+  "export_dll_name": "PrintOMatic_Lite.x32",
+  "imports": {
+   "KERNEL32.dll": 63,
+   "USER32.dll": 123,
+   "GDI32.dll": 47,
+   "comdlg32.dll": 5,
+   "ADVAPI32.dll": 4,
+   "SHELL32.dll": 2
+  }
+ },
+ {
+  "sha256": "4b12420011ba2b6bf1b3852eacd08275cdb2fc93e1c0f2ff80543d6a7d87de14",
+  "size": 426496,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/POPMENU.X32",
+   "original/disc/XTRAS/POPMENU.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/POPMENU.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x1002fb00",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 195,
+  "version": {
+   "CompanyName": "Red Eye Software",
+   "FileDescription": "PopMenu",
+   "FileVersion": "3.0",
+   "InternalName": "PopMenu",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1995-97, Red Eye Software",
+   "LegalTrademarks": "PopMenu Xtra is a registered trademark of g/matter, inc.",
+   "OriginalFilename": "PopMenu.x32",
+   "ProductName": "PopMenu",
+   "ProductVersion": "3.0"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 226878,
+    "rawsize": 227328,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x39000",
+    "vsize": 16760,
+    "rawsize": 16896,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x3e000",
+    "vsize": 27108,
+    "rawsize": 22528,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x45000",
+    "vsize": 4942,
+    "rawsize": 5120,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x47000",
+    "vsize": 140968,
+    "rawsize": 141312,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x6a000",
+    "vsize": 12184,
+    "rawsize": 12288,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 227328,
+  "timestamp": 858637215,
+  "has_reloc": true,
+  "export_dll_name": "PopMenu.x32",
+  "imports": {
+   "KERNEL32.dll": 79,
+   "USER32.dll": 58,
+   "GDI32.dll": 53,
+   "comdlg32.dll": 5
+  }
+ },
+ {
+  "sha256": "17ec437423722cdf4c1db65d0dde922e458d80c30612a3ded5a85b1395a13af8",
+  "size": 126464,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/PSHOPFLT.X32",
+   "original/disc/XTRAS/PSHOPFLT.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/PSHOPFLT.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x100153fa",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface",
+   "MstrmndCbk32SetProgress",
+   "MstrmndCbk32TestCancelPressed",
+   "MstrmndCbk32TestConnect"
+  ],
+  "n_imports": 70,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "Photoshop(tm) Filters",
+   "FileVersion": "7.0",
+   "InternalName": "PSHOPFLT",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1995-1996 Macromedia, Inc.",
+   "LegalTrademarks": "Copyright 1996, Macromedia Inc. All rights reserved.",
+   "OriginalFilename": "pshopflt.x32",
+   "ProductName": "Photoshop(tm) Filters",
+   "ProductVersion": "7.0"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 103656,
+    "rawsize": 103936,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".bss",
+    "va": "0x1b000",
+    "vsize": 5568,
+    "rawsize": 0,
+    "chars": "0xc0000080"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x1d000",
+    "vsize": 2585,
+    "rawsize": 3072,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x1e000",
+    "vsize": 9348,
+    "rawsize": 9728,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x21000",
+    "vsize": 1942,
+    "rawsize": 2048,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".edata",
+    "va": "0x22000",
+    "vsize": 293,
+    "rawsize": 512,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x23000",
+    "vsize": 1516,
+    "rawsize": 1536,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x24000",
+    "vsize": 4326,
+    "rawsize": 4608,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 103936,
+  "timestamp": 844356550,
+  "has_reloc": true,
+  "export_dll_name": "PSHOPFLT.x32",
+  "imports": {
+   "KERNEL32.dll": 61,
+   "USER32.dll": 4,
+   "GDI32.dll": 1,
+   "comdlg32.dll": 1,
+   "ole32.dll": 3
+  }
+ },
+ {
+  "sha256": "92e905e2fc897e5e008d10ffacb226a770ec811087d3f078869136467bade639",
+  "size": 85696,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/QTVRW.X16",
+   "original/disc/XTRAS/QTVRW.X16"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/QTVRW.X16",
+  "format": "MZ ('Invalid NT Headers signature. Probably a NE file')",
+  "machine": "",
+  "image_base": "",
+  "entry": "",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 0,
+  "version": {},
+  "sections": [],
+  "exec_raw_bytes": 0
+ },
+ {
+  "sha256": "b3c5466c1371c61d8243821f657a227b7a1f64ca134870c4c46aa0bd4ae28960",
+  "size": 117248,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/QTVRW32.X32",
+   "original/disc/XTRAS/QTVRW32.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/QTVRW32.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x1000c340",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 121,
+  "version": {
+   "CompanyName": "Apple Computer, Inc.",
+   "InternalName": "QuickTime VR",
+   "LegalCopyright": "(c) Copyright Apple Computer, Inc. 1988-97.  All rights reserved.",
+   "ProductName": "QuickTime VR for Windows Lingo Xtra",
+   "ProductVersion": "1.0.1",
+   "FileVersion": "1.0.1",
+   "FileDescription": "32-bit QTVRW Lingo Xtra for Macromedia Director"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 81492,
+    "rawsize": 81920,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x15000",
+    "vsize": 4236,
+    "rawsize": 4608,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x17000",
+    "vsize": 23256,
+    "rawsize": 18432,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x1d000",
+    "vsize": 3130,
+    "rawsize": 3584,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".cpp_sta",
+    "va": "0x1e000",
+    "vsize": 4,
+    "rawsize": 512,
+    "chars": "0xd0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x1f000",
+    "vsize": 952,
+    "rawsize": 1024,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x20000",
+    "vsize": 6098,
+    "rawsize": 6144,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 81920,
+  "timestamp": 858118760,
+  "has_reloc": true,
+  "export_dll_name": "QTVRW32XTRA.x32",
+  "imports": {
+   "USER32.dll": 55,
+   "KERNEL32.dll": 64,
+   "GDI32.dll": 2
+  }
+ },
+ {
+  "sha256": "0e4643025ac0b2730e6354be7723ecc0ee6dbb2e380a0d042cba6ab32e1e76ec",
+  "size": 21504,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/QUICKT~1.X32",
+   "original/disc/XTRAS/QUICKT~1.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/QUICKT~1.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x10001a90",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 41,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "QuickTime Agent",
+   "FileVersion": "1.0.2",
+   "InternalName": "QuickTime Agent",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1997 Macromedia, Inc. All rights reserved.",
+   "LegalTrademarks": "Copyright \u00c2\u00a9 1997, Macromedia Inc. All rights reserved.",
+   "OriginalFilename": "QuickTime Agent.x32",
+   "ProductName": "Macromedia Studios",
+   "ProductVersion": "1.0.2"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 11042,
+    "rawsize": 11264,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x4000",
+    "vsize": 1872,
+    "rawsize": 2048,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x5000",
+    "vsize": 7212,
+    "rawsize": 2560,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x7000",
+    "vsize": 1152,
+    "rawsize": 1536,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x8000",
+    "vsize": 1064,
+    "rawsize": 1536,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x9000",
+    "vsize": 1084,
+    "rawsize": 1536,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 11264,
+  "timestamp": 857821442,
+  "has_reloc": true,
+  "export_dll_name": "QuickTime Agent.x32",
+  "imports": {
+   "KERNEL32.dll": 41
+  }
+ },
+ {
+  "sha256": "3da916e27ca4c965b183d210950f1e50d9465546b329dee703a75cf6d08f89fa",
+  "size": 89600,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/SCRIPCOL.X32",
+   "original/disc/XTRAS/SCRIPCOL.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/SCRIPCOL.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x100083f0",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 54,
+  "version": {
+   "Comments": "Release v1.01, 2/18/1997.  For use with Macromedia Director 6 and later, 32-bit authoring environment only. ",
+   "CompanyName": "g/matter, inc. Developed by Glenn M. Picher, Dirigo Multimedia",
+   "FileDescription": "ScriptColor Xtra, used to set script styles and colors from Lingo",
+   "FileVersion": "1, 0, 1, 15",
+   "InternalName": "ScripCol",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1997 g/matter, inc.",
+   "OriginalFilename": "ScripCol.x32",
+   "ProductName": "g/matter ScriptOMatic",
+   "ProductVersion": "1, 0, 1, 15"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 58843,
+    "rawsize": 58880,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x10000",
+    "vsize": 2446,
+    "rawsize": 2560,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x11000",
+    "vsize": 23896,
+    "rawsize": 18432,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x17000",
+    "vsize": 2171,
+    "rawsize": 2560,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x18000",
+    "vsize": 2073,
+    "rawsize": 2560,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x19000",
+    "vsize": 3301,
+    "rawsize": 3584,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 58880,
+  "timestamp": 856328461,
+  "has_reloc": true,
+  "export_dll_name": "ScripCol.x32",
+  "imports": {
+   "USER32.dll": 3,
+   "GDI32.dll": 3,
+   "KERNEL32.dll": 48
+  }
+ },
+ {
+  "sha256": "0f4064d5a686f8dcfc40943a6d64631caa8d91d1f2773e4d7957128c13749363",
+  "size": 114176,
+  "locations": [
+   "extracted/projector-overlay/Sound Import Export.x32",
+   "original/disc/KLOONTJE/XTRAS/SOUNDI~1.X32",
+   "original/disc/KLOONTJE/XTRAS/SOUNDI~2.X32",
+   "original/disc/XTRAS/SOUNDI~1.X32",
+   "original/disc/XTRAS/SOUNDI~2.X32",
+   "original/disc/XTRAS/Sound Import Export.x32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/SOUNDI~1.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x1000d900",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 57,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "Sound Import Export",
+   "FileVersion": "1.2.1",
+   "InternalName": "Sound Import Export",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1997 Macromedia, Inc. All rights reserved.",
+   "LegalTrademarks": "Copyright \u00c2\u00a9 1997, Macromedia Inc. All rights reserved.",
+   "OriginalFilename": "Sound Import Export.x32",
+   "ProductName": "Macromedia Studios",
+   "ProductVersion": "1.2.1"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 86726,
+    "rawsize": 87040,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x17000",
+    "vsize": 6308,
+    "rawsize": 6656,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x19000",
+    "vsize": 15032,
+    "rawsize": 10240,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x1d000",
+    "vsize": 1552,
+    "rawsize": 2048,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x1e000",
+    "vsize": 1088,
+    "rawsize": 1536,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x1f000",
+    "vsize": 5390,
+    "rawsize": 5632,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 87040,
+  "timestamp": 862368253,
+  "has_reloc": true,
+  "export_dll_name": "Sound Import Export.x32",
+  "imports": {
+   "KERNEL32.dll": 57
+  }
+ },
+ {
+  "sha256": "a41d1bf75900e25d98ba2a31616a55221c4de698d58806448aba454f9fe46e61",
+  "size": 224768,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/SWACMPR.X32",
+   "original/disc/XTRAS/SWACMPR.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/SWACMPR.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x10019670",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 48,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "Macromedia SWA Compression Xtra",
+   "FileVersion": "6.0",
+   "InternalName": "SWACmpr",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1997 Macromedia, Inc.",
+   "LegalTrademarks": "Director\u00c2\u00ae is a registered trademark of Macromedia",
+   "OriginalFilename": "SWACmpr.x32",
+   "ProductName": "Macromedia Shockwave Audio",
+   "ProductVersion": "6.0"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 129394,
+    "rawsize": 129536,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x21000",
+    "vsize": 3480,
+    "rawsize": 3584,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x22000",
+    "vsize": 354588,
+    "rawsize": 76800,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x79000",
+    "vsize": 1300,
+    "rawsize": 1536,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x7a000",
+    "vsize": 4096,
+    "rawsize": 1536,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x7b000",
+    "vsize": 10360,
+    "rawsize": 10752,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 129536,
+  "timestamp": 862292896,
+  "has_reloc": true,
+  "export_dll_name": "SNDCMPR.x32",
+  "imports": {
+   "KERNEL32.dll": 47,
+   "USER32.dll": 1
+  }
+ },
+ {
+  "sha256": "9a1b2c065df02e46a1bccf922fa1b11a26a338b518d014f1cb523d7356eb0d42",
+  "size": 294912,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/SWACNVRT.X32",
+   "original/disc/XTRAS/SWACNVRT.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/SWACNVRT.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x10025549",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 68,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "SWA Converter Xtra",
+   "FileVersion": "6.0",
+   "InternalName": "Director SWA Converter Tool Xtra",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1996-1997 Macromedia, Inc.",
+   "LegalTrademarks": "Director\u00c2\u00ae is a registered trademark of Macromedia",
+   "OriginalFilename": "SWACnvrt.x32",
+   "ProductName": "SWACnvrt",
+   "ProductVersion": "6, 0, 0, 0"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 179636,
+    "rawsize": 179712,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".bss",
+    "va": "0x2d000",
+    "vsize": 302192,
+    "rawsize": 0,
+    "chars": "0xc0000080"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x77000",
+    "vsize": 2969,
+    "rawsize": 3072,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x78000",
+    "vsize": 91056,
+    "rawsize": 91136,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x8f000",
+    "vsize": 1840,
+    "rawsize": 2048,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".edata",
+    "va": "0x90000",
+    "vsize": 222,
+    "rawsize": 512,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x91000",
+    "vsize": 4960,
+    "rawsize": 5120,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x93000",
+    "vsize": 12072,
+    "rawsize": 12288,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 179712,
+  "timestamp": 842306264,
+  "has_reloc": true,
+  "export_dll_name": "BEEPTOOL.x32",
+  "imports": {
+   "KERNEL32.dll": 43,
+   "USER32.dll": 18,
+   "comdlg32.dll": 1,
+   "WINMM.dll": 6
+  }
+ },
+ {
+  "sha256": "98b76dbcfcc68bbc4c9637ed1bcd35c96280bde16a7f0837c5dccf481c4e74fd",
+  "size": 77520,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/SWADCMPR.X16",
+   "original/disc/XTRAS/SWADCMPR.X16"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/SWADCMPR.X16",
+  "format": "MZ ('Invalid NT Headers signature. Probably a NE file')",
+  "machine": "",
+  "image_base": "",
+  "entry": "",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 0,
+  "version": {},
+  "sections": [],
+  "exec_raw_bytes": 0
+ },
+ {
+  "sha256": "d74a7513e2d38969dbffbff47e432a6357b2a103bcb8a52b7099d8be2e45091c",
+  "size": 93184,
+  "locations": [
+   "extracted/projector-overlay/SWADCMPR.X32",
+   "original/disc/KLOONTJE/XTRAS/SWADCMPR.X32",
+   "original/disc/XTRAS/SWADCMPR.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/SWADCMPR.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x10006f90",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 49,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "Macromedia SWA Decompression Xtra",
+   "FileVersion": "6.0r153",
+   "InternalName": "SWADCMPR",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1985-1997 Macromedia, Inc.",
+   "LegalTrademarks": "Director\u00c2\u00ae is a registered trademark of Macromedia",
+   "OriginalFilename": "SWADCMPR.X32",
+   "ProductName": "Macromedia Shockwave Audio",
+   "ProductVersion": "6.0"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 58192,
+    "rawsize": 58368,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x10000",
+    "vsize": 4089,
+    "rawsize": 4096,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x11000",
+    "vsize": 68744,
+    "rawsize": 20992,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x22000",
+    "vsize": 1398,
+    "rawsize": 1536,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x23000",
+    "vsize": 1048,
+    "rawsize": 1536,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x24000",
+    "vsize": 5548,
+    "rawsize": 5632,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 58368,
+  "timestamp": 863304688,
+  "has_reloc": true,
+  "export_dll_name": "SWADCMPR.x32",
+  "imports": {
+   "KERNEL32.dll": 49
+  }
+ },
+ {
+  "sha256": "2a9a1d79b369070880aacb3ae335a4563bd6ca41ce555d46c923e5142e6c6bf6",
+  "size": 119296,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/SWAOPT.X32",
+   "original/disc/XTRAS/SWAOPT.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/SWAOPT.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x1000bc80",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 66,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "Macromedia SWA Options Xtra",
+   "FileVersion": "6.0r153",
+   "InternalName": "SWAOPT",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1985-1997 Macromedia, Inc.",
+   "LegalTrademarks": "Director\u00c2\u00ae is a registered trademark of Macromedia",
+   "OriginalFilename": "SWAOPT.X32",
+   "ProductName": "Macromedia Shockwave Audio Options",
+   "ProductVersion": "6.0"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 77074,
+    "rawsize": 77312,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x14000",
+    "vsize": 15111,
+    "rawsize": 15360,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x18000",
+    "vsize": 15320,
+    "rawsize": 10752,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x1c000",
+    "vsize": 1856,
+    "rawsize": 2048,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x1d000",
+    "vsize": 1748,
+    "rawsize": 2048,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x1e000",
+    "vsize": 10422,
+    "rawsize": 10752,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 77312,
+  "timestamp": 863304690,
+  "has_reloc": true,
+  "export_dll_name": "SWAOPT.x32",
+  "imports": {
+   "USER32.dll": 2,
+   "comdlg32.dll": 2,
+   "KERNEL32.dll": 62
+  }
+ },
+ {
+  "sha256": "f7244bf3e0f41a6266800520fbb3c9d823e993dc7a3c475c221ad536f15a777e",
+  "size": 93984,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/SWASTRM.X16",
+   "original/disc/XTRAS/SWASTRM.X16"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/SWASTRM.X16",
+  "format": "MZ ('Invalid NT Headers signature. Probably a NE file')",
+  "machine": "",
+  "image_base": "",
+  "entry": "",
+  "is_dll": false,
+  "exports": [],
+  "n_imports": 0,
+  "version": {},
+  "sections": [],
+  "exec_raw_bytes": 0
+ },
+ {
+  "sha256": "5e80dc503644641b478a7ab0b3396662532987a7f93efb76f0252f0ec255c387",
+  "size": 73728,
+  "locations": [
+   "extracted/projector-overlay/SWASTRM.X32",
+   "original/disc/KLOONTJE/XTRAS/SWASTRM.X32",
+   "original/disc/XTRAS/SWASTRM.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/SWASTRM.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x10006020",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 55,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "Macromedia SWA Streaming Xtra",
+   "FileVersion": "6.0r153",
+   "InternalName": "SWASTRM",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1985-1997 Macromedia, Inc.",
+   "LegalTrademarks": "Director\u00c2\u00ae is a registered trademark of Macromedia",
+   "OriginalFilename": "SWASTRM.X32",
+   "ProductName": "Macromedia Shockwave Audio",
+   "ProductVersion": "6.0"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 48844,
+    "rawsize": 49152,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0xd000",
+    "vsize": 5832,
+    "rawsize": 6144,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0xf000",
+    "vsize": 13656,
+    "rawsize": 8704,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x13000",
+    "vsize": 1504,
+    "rawsize": 1536,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x14000",
+    "vsize": 2612,
+    "rawsize": 3072,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x15000",
+    "vsize": 3938,
+    "rawsize": 4096,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 49152,
+  "timestamp": 863304693,
+  "has_reloc": true,
+  "export_dll_name": "SWASTRM.x32",
+  "imports": {
+   "KERNEL32.dll": 54,
+   "USER32.dll": 1
+  }
+ },
+ {
+  "sha256": "db095d7cbee02ad808f4f9c3f25cad614a0ca094dcf5bc19f25a9b00d108c7af",
+  "size": 27136,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/SWASTTNG.X32",
+   "original/disc/XTRAS/SWASTTNG.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/SWASTTNG.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x1000269c",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 42,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "SWA Settings Xtra",
+   "FileVersion": "6.0",
+   "InternalName": "Director SWA Settings Tool Xtra",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1996-1997 Macromedia, Inc.",
+   "LegalTrademarks": "Director\u00c2\u00ae is a registered trademark of Macromedia",
+   "OriginalFilename": "SWASttng.x32",
+   "ProductName": "SWASttng",
+   "ProductVersion": "6, 0, 0, 0"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 13262,
+    "rawsize": 13312,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".bss",
+    "va": "0x5000",
+    "vsize": 1268,
+    "rawsize": 0,
+    "chars": "0xc0000080"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x6000",
+    "vsize": 921,
+    "rawsize": 1024,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x7000",
+    "vsize": 5420,
+    "rawsize": 5632,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x9000",
+    "vsize": 1166,
+    "rawsize": 1536,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".edata",
+    "va": "0xa000",
+    "vsize": 222,
+    "rawsize": 512,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0xb000",
+    "vsize": 4096,
+    "rawsize": 2560,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0xc000",
+    "vsize": 1241,
+    "rawsize": 1536,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 13312,
+  "timestamp": 836940511,
+  "has_reloc": true,
+  "export_dll_name": "BEEPTOOL.x32",
+  "imports": {
+   "KERNEL32.dll": 29,
+   "USER32.dll": 13
+  }
+ },
+ {
+  "sha256": "a3d6d5aaa60e5c7aaf4260fac0087796a271a06806c7be42ea0f7ff0216bb0b9",
+  "size": 37376,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/TARGAI~1.X32",
+   "original/disc/XTRAS/TARGAI~1.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/TARGAI~1.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x100054b0",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 44,
+  "version": {
+   "CompanyName": "Macromedia",
+   "FileDescription": "Macromedia Studios \u00c2\u00ae Xtra",
+   "FileVersion": "1.0.0",
+   "InternalName": "Targa Import Export.x32",
+   "LegalCopyright": "Copyright \u00c2\u00a9 Macromedia 1996. All rights reserved.",
+   "LegalTrademarks": "Macromedia Studios \u00c2\u00ae is a trademark of Macromedia.",
+   "OriginalFilename": "Targa Import Export.x32",
+   "ProductName": "Macromedia Studios",
+   "ProductVersion": "1.0.0"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 26556,
+    "rawsize": 26624,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x8000",
+    "vsize": 2212,
+    "rawsize": 2560,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x9000",
+    "vsize": 2252,
+    "rawsize": 2048,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0xa000",
+    "vsize": 1228,
+    "rawsize": 1536,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0xb000",
+    "vsize": 1568,
+    "rawsize": 2048,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0xc000",
+    "vsize": 1510,
+    "rawsize": 1536,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 26624,
+  "timestamp": 844471352,
+  "has_reloc": true,
+  "export_dll_name": "Targa Import Export.x32",
+  "imports": {
+   "USER32.dll": 10,
+   "GDI32.dll": 1,
+   "KERNEL32.dll": 33
+  }
+ },
+ {
+  "sha256": "03df5c2d4559d4419265a6405acd10f7cd1da26e8f2fbf74de970443063b5bf1",
+  "size": 213504,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/TIFFIM~1.X32",
+   "original/disc/XTRAS/TIFFIM~1.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/TIFFIM~1.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x100149f0",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 80,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "TIFF Import Export",
+   "FileVersion": "1.0.20",
+   "InternalName": "TIFF Import Export",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1996 Macromedia, Inc. All rights reserved.",
+   "LegalTrademarks": "Copyright \u00c2\u00a9 1996, Macromedia Inc. All rights reserved.",
+   "OriginalFilename": "TIFF Import Export.x32",
+   "ProductName": "Macromedia Studios",
+   "ProductVersion": "1.0.20"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 125926,
+    "rawsize": 125952,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x20000",
+    "vsize": 59592,
+    "rawsize": 59904,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x2f000",
+    "vsize": 19848,
+    "rawsize": 14848,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x34000",
+    "vsize": 2104,
+    "rawsize": 2560,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0x35000",
+    "vsize": 1580,
+    "rawsize": 2048,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0x36000",
+    "vsize": 7136,
+    "rawsize": 7168,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 125952,
+  "timestamp": 863140205,
+  "has_reloc": true,
+  "export_dll_name": "MIXTIFF.x32",
+  "imports": {
+   "KERNEL32.dll": 66,
+   "USER32.dll": 13,
+   "GDI32.dll": 1
+  }
+ },
+ {
+  "sha256": "2df8bfdaf0b984a493a50870f8b59bb871f857e45b3096312bd5ddff79a411c1",
+  "size": 24576,
+  "locations": [
+   "original/disc/KLOONTJE/XTRAS/XRESAGT.X32",
+   "original/disc/XTRAS/XRESAGT.X32"
+  ],
+  "primary_location": "original/disc/KLOONTJE/XTRAS/XRESAGT.X32",
+  "format": "PE32",
+  "machine": "0x14c",
+  "image_base": "0x10000000",
+  "entry": "0x100024d0",
+  "is_dll": true,
+  "exports": [
+   "DllCanUnloadNow",
+   "DllGetClassForm",
+   "DllGetClassInfo",
+   "DllGetClassObject",
+   "DllGetInterface"
+  ],
+  "n_imports": 44,
+  "version": {
+   "CompanyName": "Macromedia, Inc.",
+   "FileDescription": "Macromedia Xres Import Xtra",
+   "FileVersion": "1.0",
+   "InternalName": "Xres Agent",
+   "LegalCopyright": "Copyright \u00c2\u00a9 1995-1997 Macromedia, Inc.",
+   "LegalTrademarks": "Director\u00c2\u00ae is a registered trademark of Macromedia",
+   "OriginalFilename": "Xresagt.x32",
+   "ProductName": "Macromedia Director",
+   "ProductVersion": "6.0"
+  },
+  "sections": [
+   {
+    "name": ".text",
+    "va": "0x1000",
+    "vsize": 13739,
+    "rawsize": 13824,
+    "chars": "0x60000020"
+   },
+   {
+    "name": ".rdata",
+    "va": "0x5000",
+    "vsize": 1096,
+    "rawsize": 1536,
+    "chars": "0x40000040"
+   },
+   {
+    "name": ".data",
+    "va": "0x6000",
+    "vsize": 8824,
+    "rawsize": 4096,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".idata",
+    "va": "0x9000",
+    "vsize": 1298,
+    "rawsize": 1536,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".rsrc",
+    "va": "0xa000",
+    "vsize": 4096,
+    "rawsize": 1024,
+    "chars": "0xc0000040"
+   },
+   {
+    "name": ".reloc",
+    "va": "0xb000",
+    "vsize": 1496,
+    "rawsize": 1536,
+    "chars": "0x42000040"
+   }
+  ],
+  "exec_raw_bytes": 13824,
+  "timestamp": 841950437,
+  "has_reloc": true,
+  "export_dll_name": "xresagt.x32",
+  "imports": {
+   "KERNEL32.dll": 39,
+   "ADVAPI32.dll": 4,
+   "ole32.dll": 1
+  }
+ }
+]

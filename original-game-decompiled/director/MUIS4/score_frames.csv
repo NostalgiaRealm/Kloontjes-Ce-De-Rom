@@ -1,0 +1,13 @@
+frame,label,tempo,frameScript,sound1,sound2,palette,transition,channel,castLib,member,memberName,ink,locH,locV,width,height,behaviors
+1,,,,,,,,1,1,12,muis20100,copy,96,50,260,183,
+1,,,,,,,,2,1,1,muis20000,backgroundTransparent,118,61,127,48,
+2,,,,,,,,1,1,12,muis20100,copy,96,50,260,183,
+2,,,,,,,,2,1,5,muis20040,backgroundTransparent,118,61,121,69,
+3,,,,,,,,1,1,12,muis20100,copy,96,50,260,183,
+3,,,,,,,,2,1,9,muis20080,backgroundTransparent,118,61,104,68,
+4,,,,,,,,1,1,12,muis20100,copy,96,50,260,183,
+4,,,,,,,,2,1,10,muis20090,backgroundTransparent,118,61,99,64,
+5,,,,,,,,1,1,12,muis20100,copy,96,50,260,183,
+5,,,,,,,,2,1,6,muis20050,backgroundTransparent,118,61,118,71,
+6,,,,,,,,1,1,12,muis20100,copy,96,50,260,183,
+6,,,,,,,,2,1,2,muis20010,backgroundTransparent,118,61,126,54,

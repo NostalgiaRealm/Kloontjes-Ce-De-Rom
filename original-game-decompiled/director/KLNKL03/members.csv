@@ -1,0 +1,12 @@
+castLib,number,type,name,scriptType,scriptId,width,height,regX,regY,depth,palette,section,castOffset,children
+1,1,bitmap,KLLP0000,,0,100,79,80,60,8,-102,112,0x30ba,BITD:116@0x6a24
+1,2,bitmap,KLLP0002,,0,85,79,80,60,8,-102,144,0x3122,BITD:148@0x783c
+1,3,bitmap,KLLP0004,,0,77,79,80,60,8,-102,29,0x318a,BITD:45@0x8516
+1,4,bitmap,KLLP0006,,0,75,79,80,60,8,-102,23,0x31f2,BITD:24@0x90dc
+1,5,bitmap,KLLP0008,,0,84,79,80,60,8,-102,34,0x325a,BITD:35@0x9ce0
+1,6,bitmap,KLLP0010,,0,87,79,80,60,8,-102,44,0x32c2,BITD:46@0xaa0e
+1,7,bitmap,KLLP0012,,0,83,79,80,60,8,-102,55,0x332a,BITD:56@0xb7c4
+1,8,bitmap,KLLP0014,,0,76,79,80,60,8,-102,66,0x3392,BITD:67@0xc4f8
+1,9,bitmap,KLLP0016,,0,78,79,80,60,8,-102,76,0x33fa,BITD:78@0xd120
+1,10,bitmap,KLLP0018,,0,87,79,80,60,8,-102,87,0x3462,BITD:88@0xdcd6
+1,11,bitmap,KLLP0020,,0,94,79,80,60,8,-102,98,0x34ca,BITD:99@0xe98a

@@ -1,0 +1,7 @@
+on exitFrame
+  [  0] pushsymb 4 .............................. <#fadeIn>
+  [  2] pushint8 2 .............................. <2>
+  [  4] pusharglistnoret 2 ...................... <2>
+  [  6] extcall 5 ............................... sound fadeIn 2
+  [  8] ret
+end

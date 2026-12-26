@@ -1,0 +1,17 @@
+on exitFrame
+  [  0] pushcons 0 .............................. <"DOOLHOF1.dir">
+  [  2] pusharglistnoret 1 ...................... <"DOOLHOF1.dir">
+  [  4] extcall 2 ............................... unloadMovie("DOOLHOF1.dir")
+  [  6] pushcons 8 .............................. <"DOOLHOF2.dir">
+  [  8] pusharglistnoret 1 ...................... <"DOOLHOF2.dir">
+  [ 10] extcall 2 ............................... unloadMovie("DOOLHOF2.dir")
+  [ 12] pushcons 16 ............................. <"DOOLHOF3.dir">
+  [ 14] pusharglistnoret 1 ...................... <"DOOLHOF3.dir">
+  [ 16] extcall 2 ............................... unloadMovie("DOOLHOF3.dir")
+  [ 18] pushcons 24 ............................. <"DOOLHOF4.dir">
+  [ 20] pusharglistnoret 1 ...................... <"DOOLHOF4.dir">
+  [ 22] extcall 2 ............................... unloadMovie("DOOLHOF4.dir")
+  [ 24] pusharglistnoret 0 ...................... <>
+  [ 26] extcall 6 ............................... updateStage()
+  [ 28] ret
+end

@@ -1,0 +1,1 @@
+14:50:33 xtra-unused__SWADCMPR.X32 ok {"program": "SWADCMPR.X32", "language": "x86:LE:32:default", "compiler_spec": "windows", "image_base": "10000000", "ghidra_version": "12.1.4", "functions": 427, "decompiled": 427, "assembly_only": 0, "retried": 0, "decompiled_with_fallback_style": 0, "strings": 241, "instructions": 17726, "executabl

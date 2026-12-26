@@ -1,0 +1,380 @@
+on Set_Memory_Double param1, param2
+  [  0] getparam 0 .............................. <param1>
+  [  2] pushcons 0 .............................. <"define coords">
+  [  4] eq ...................................... <param1 = "define coords">
+  [  5] jmpifz [135] ............................ if param1 = "define coords" then / else
+  [  8] pusharglist 0 ........................... <[]>
+  [ 10] pushlist ................................ <[]>
+  [ 11] setlocal 0 .............................. set t to []
+  [ 13] pushcons 8 .............................. <"start">
+  [ 15] pusharglist 1 ........................... <"start">
+  [ 17] extcall 1 ............................... <member "start">
+  [ 19] getobjprop 2 ............................ <the memberNum of member "start">
+  [ 21] pushint8 1 .............................. <1>
+  [ 23] add ..................................... <the memberNum of member "start" + 1>
+  [ 24] setlocal 8
+  [ 26] getlocal 8
+  [ 28] pushcons 16 ............................. <"einde">
+  [ 30] pusharglist 1 ........................... <"einde">
+  [ 32] extcall 1 ............................... <member "einde">
+  [ 34] getobjprop 2 ............................ <the memberNum of member "einde">
+  [ 36] pushint8 1 .............................. <1>
+  [ 38] sub ..................................... <the memberNum of member "einde" - 1>
+  [ 39] lteq
+  [ 40] jmpifz [ 66] ............................ repeat with i = the memberNum of member "start" + 1 to the memberNum of member "einde" - 1
+  [ 43] getlocal 0 .............................. <t>
+  [ 45] getlocal 8 .............................. <i>
+  [ 47] pusharglist 1 ........................... <i>
+  [ 49] extcall 1 ............................... <member i>
+  [ 51] getobjprop 4 ............................ <the name of member i>
+  [ 53] pusharglistnoret 2 ...................... <t, the name of member i>
+  [ 55] extcall 3 ............................... add(t, the name of member i)
+  [ 57] pushint8 1
+  [ 59] getlocal 8
+  [ 61] add
+  [ 62] setlocal 8
+  [ 64] endrepeat [ 26]
+  [ 66] pushcons 24 ............................. <"card names">
+  [ 68] pushzero ................................ <0>
+  [ 69] getlocal 0 .............................. <t>
+  [ 71] pusharglist 1 ........................... <t>
+  [ 73] extcall 5 ............................... <string(t)>
+  [ 75] pushint8 2 .............................. <2>
+  [ 77] set 11 .................................. set the text of field "card names" to string(t)
+  [ 79] pusharglist 0 ........................... <[]>
+  [ 81] pushlist ................................ <[]>
+  [ 82] setglobal 6 ............................. set coord_list to []
+  [ 84] pushint8 1 .............................. <1>
+  [ 86] setlocal 8
+  [ 88] getlocal 8
+  [ 90] getglobal 7 ............................. <max_cards>
+  [ 92] lteq
+  [ 93] jmpifz [123] ............................ repeat with i = 1 to max_cards
+  [ 96] getglobal 6 ............................. <coord_list>
+  [ 98] getlocal 8 .............................. <i>
+  [100] getparam 8 .............................. <param2>
+  [102] add ..................................... <i + param2>
+  [103] pushint8 1 .............................. <1>
+  [105] sub ..................................... <i + param2 - 1>
+  [106] pushint8 33 ............................. <33>
+  [108] get 6 ................................... <the loc of sprite (i + param2 - 1)>
+  [110] pusharglistnoret 2 ...................... <coord_list, the loc of sprite (i + param2 - 1)>
+  [112] extcall 3 ............................... add(coord_list, the loc of sprite (i + param2 - 1))
+  [114] pushint8 1
+  [116] getlocal 8
+  [118] add
+  [119] setlocal 8
+  [121] endrepeat [ 88]
+  [123] pushzero ................................ <0>
+  [124] setglobal 8 ............................. set place_counter to 0
+  [126] pushcons 32 ............................. <"done">
+  [128] pusharglistnoret 1 ...................... <"done">
+  [130] extcall 9 ............................... return "done"
+  [132] jmp [721]
+  [135] getparam 0 .............................. <param1>
+  [137] pushcons 40 ............................. <"place cards">
+  [139] eq ...................................... <param1 = "place cards">
+  [140] jmpifz [460] ............................ if param1 = "place cards" then / else
+  [143] getglobal 8 ............................. <place_counter>
+  [145] pushzero ................................ <0>
+  [146] eq ...................................... <place_counter = 0>
+  [147] jmpifz [363] ............................ if place_counter = 0 then / else
+  [150] pushcons 48 ............................. <"card names">
+  [152] pushzero ................................ <0>
+  [153] pushint8 2 .............................. <2>
+  [155] get 11 .................................. <the text of field "card names">
+  [157] pusharglist 1 ........................... <the text of field "card names">
+  [159] extcall 10 .............................. <value(the text of field "card names")>
+  [161] setlocal 16 ............................. set temp_names to value(the text of field "card names")
+  [163] pusharglist 0 ........................... <[]>
+  [165] pushlist ................................ <[]>
+  [166] setglobal 11 ............................ set card_names to []
+  [168] pushint8 1 .............................. <1>
+  [170] setlocal 8
+  [172] getlocal 8
+  [174] getglobal 12 ............................ <num_sets>
+  [176] lteq
+  [177] jmpifz [261] ............................ repeat with i = 1 to num_sets
+  [180] getlocal 16 ............................. <temp_names>
+  [182] pusharglist 1 ........................... <temp_names>
+  [184] extcall 14 .............................. <count(temp_names)>
+  [186] pusharglist 1 ........................... <count(temp_names)>
+  [188] extcall 13 .............................. <random(count(temp_names))>
+  [190] setlocal 24 ............................. set r to random(count(temp_names))
+  [192] getlocal 16 ............................. <temp_names>
+  [194] getlocal 24 ............................. <r>
+  [196] pusharglist 2 ........................... <temp_names, r>
+  [198] extcall 15 .............................. <getAt(temp_names, r)>
+  [200] setlocal 32 ............................. set name to getAt(temp_names, r)
+  [202] getlocal 16 ............................. <temp_names>
+  [204] getlocal 32 ............................. <name>
+  [206] pusharglistnoret 2 ...................... <temp_names, name>
+  [208] extcall 16 .............................. deleteOne(temp_names, name)
+  [210] pushint8 1 .............................. <1>
+  [212] setlocal 40
+  [214] getlocal 40
+  [216] pushint8 2 .............................. <2>
+  [218] lteq
+  [219] jmpifz [252] ............................ repeat with k = 1 to 2
+  [222] getglobal 11 ............................ <card_names>
+  [224] getglobal 11 ............................ <card_names>
+  [226] pusharglist 1 ........................... <card_names>
+  [228] extcall 14 .............................. <count(card_names)>
+  [230] pushint8 1 .............................. <1>
+  [232] add ..................................... <count(card_names) + 1>
+  [233] pusharglist 1 ........................... <count(card_names) + 1>
+  [235] extcall 13 .............................. <random(count(card_names) + 1)>
+  [237] getlocal 32 ............................. <name>
+  [239] pusharglistnoret 3 ...................... <card_names, random(count(card_names) + 1), name>
+  [241] extcall 17 .............................. addAt(card_names, random(count(card_names) + 1), name)
+  [243] pushint8 1
+  [245] getlocal 40
+  [247] add
+  [248] setlocal 40
+  [250] endrepeat [214]
+  [252] pushint8 1
+  [254] getlocal 8
+  [256] add
+  [257] setlocal 8
+  [259] endrepeat [172]
+  [261] getglobal 6 ............................. <coord_list>
+  [263] pusharglist 1 ........................... <coord_list>
+  [265] extcall 18 .............................. <duplicate(coord_list)>
+  [267] setlocal 48 ............................. set temp_coords to duplicate(coord_list)
+  [269] pusharglist 0 ........................... <[]>
+  [271] pushlist ................................ <[]>
+  [272] setglobal 19 ............................ set card_coords to []
+  [274] pushint8 1 .............................. <1>
+  [276] setlocal 8
+  [278] getlocal 8
+  [280] pushint8 2 .............................. <2>
+  [282] getglobal 12 ............................ <num_sets>
+  [284] mul ..................................... <2 * num_sets>
+  [285] lteq
+  [286] jmpifz [349] ............................ repeat with i = 1 to 2 * num_sets
+  [289] getlocal 48 ............................. <temp_coords>
+  [291] pusharglist 1 ........................... <temp_coords>
+  [293] extcall 14 .............................. <count(temp_coords)>
+  [295] pusharglist 1 ........................... <count(temp_coords)>
+  [297] extcall 13 .............................. <random(count(temp_coords))>
+  [299] setlocal 24 ............................. set r to random(count(temp_coords))
+  [301] getlocal 48 ............................. <temp_coords>
+  [303] getlocal 24 ............................. <r>
+  [305] pusharglist 2 ........................... <temp_coords, r>
+  [307] extcall 15 .............................. <getAt(temp_coords, r)>
+  [309] setlocal 56 ............................. set coord to getAt(temp_coords, r)
+  [311] getlocal 48 ............................. <temp_coords>
+  [313] getlocal 24 ............................. <r>
+  [315] pusharglistnoret 2 ...................... <temp_coords, r>
+  [317] extcall 20 .............................. deleteAt(temp_coords, r)
+  [319] getglobal 19 ............................ <card_coords>
+  [321] getglobal 19 ............................ <card_coords>
+  [323] pusharglist 1 ........................... <card_coords>
+  [325] extcall 14 .............................. <count(card_coords)>
+  [327] pushint8 1 .............................. <1>
+  [329] add ..................................... <count(card_coords) + 1>
+  [330] pusharglist 1 ........................... <count(card_coords) + 1>
+  [332] extcall 13 .............................. <random(count(card_coords) + 1)>
+  [334] getlocal 56 ............................. <coord>
+  [336] pusharglistnoret 3 ...................... <card_coords, random(count(card_coords) + 1), coord>
+  [338] extcall 17 .............................. addAt(card_coords, random(count(card_coords) + 1), coord)
+  [340] pushint8 1
+  [342] getlocal 8
+  [344] add
+  [345] setlocal 8
+  [347] endrepeat [278]
+  [349] pushint8 1 .............................. <1>
+  [351] setglobal 8 ............................. set place_counter to 1
+  [353] pushzero ................................ <0>
+  [354] setglobal 21 ............................ set num_sets_ok to 0
+  [356] pushcons 56 ............................. <"waiting">
+  [358] setglobal 22 ............................ set flip_result to "waiting"
+  [360] jmp [457]
+  [363] getglobal 8 ............................. <place_counter>
+  [365] pushint8 2 .............................. <2>
+  [367] getglobal 12 ............................ <num_sets>
+  [369] mul ..................................... <2 * num_sets>
+  [370] lteq .................................... <place_counter <= (2 * num_sets)>
+  [371] jmpifz [432] ............................ if place_counter <= (2 * num_sets) then / else
+  [374] getparam 8 .............................. <param2>
+  [376] getglobal 8 ............................. <place_counter>
+  [378] add ..................................... <param2 + place_counter>
+  [379] pushint8 1 .............................. <1>
+  [381] sub ..................................... <param2 + place_counter - 1>
+  [382] setlocal 64 ............................. set s to param2 + place_counter - 1
+  [384] getglobal 19 ............................ <card_coords>
+  [386] getglobal 8 ............................. <place_counter>
+  [388] pusharglist 2 ........................... <card_coords, place_counter>
+  [390] extcall 15 .............................. <getAt(card_coords, place_counter)>
+  [392] setlocal 56 ............................. set coord to getAt(card_coords, place_counter)
+  [394] getlocal 64 ............................. <s>
+  [396] pushcons 64 ............................. <"back of cards">
+  [398] pusharglist 1 ........................... <"back of cards">
+  [400] extcall 1 ............................... <member "back of cards">
+  [402] pushint8 4 .............................. <4>
+  [404] set 6 ................................... set the castNum of sprite s to member "back of cards"
+  [406] getlocal 64 ............................. <s>
+  [408] getlocal 56 ............................. <coord>
+  [410] pushint8 33 ............................. <33>
+  [412] set 6 ................................... set the loc of sprite s to coord
+  [414] getlocal 64 ............................. <s>
+  [416] pushint8 1 .............................. <1>
+  [418] pusharglistnoret 2 ...................... <s, 1>
+  [420] extcall 23 .............................. puppetSprite(s, 1)
+  [422] getglobal 8 ............................. <place_counter>
+  [424] pushint8 1 .............................. <1>
+  [426] add ..................................... <place_counter + 1>
+  [427] setglobal 8 ............................. set place_counter to place_counter + 1
+  [429] jmp [457]
+  [432] getglobal 8 ............................. <place_counter>
+  [434] pushint8 2 .............................. <2>
+  [436] getglobal 12 ............................ <num_sets>
+  [438] mul ..................................... <2 * num_sets>
+  [439] gt ...................................... <place_counter > (2 * num_sets)>
+  [440] jmpifz [457] ............................ if place_counter > (2 * num_sets) then
+  [443] pushzero ................................ <0>
+  [444] setglobal 8 ............................. set place_counter to 0
+  [446] pusharglist 0 ........................... <[]>
+  [448] pushlist ................................ <[]>
+  [449] setglobal 24 ............................ set first_card to []
+  [451] pushcons 72 ............................. <"done">
+  [453] pusharglistnoret 1 ...................... <"done">
+  [455] extcall 9 ............................... return "done"
+  [457] jmp [721]
+  [460] getparam 0 .............................. <param1>
+  [462] pushcons 80 ............................. <"flip cards">
+  [464] eq ...................................... <param1 = "flip cards">
+  [465] jmpifz [603] ............................ if param1 = "flip cards" then / else
+  [468] getglobal 24 ............................ <first_card>
+  [470] pusharglist 0 ........................... <[]>
+  [472] pushlist ................................ <[]>
+  [473] eq ...................................... <first_card = []>
+  [474] jmpifz [519] ............................ if first_card = [] then / else
+  [477] getparam 8 .............................. <param2>
+  [479] getglobal 11 ............................ <card_names>
+  [481] getparam 8 .............................. <param2>
+  [483] getglobal 25 ............................ <first_sprite>
+  [485] sub ..................................... <param2 - first_sprite>
+  [486] pushint8 1 .............................. <1>
+  [488] add ..................................... <param2 - first_sprite + 1>
+  [489] pusharglist 2 ........................... <card_names, param2 - first_sprite + 1>
+  [491] extcall 15 .............................. <getAt(card_names, param2 - first_sprite + 1)>
+  [493] pusharglist 2 ........................... <[param2, getAt(card_names, param2 - first_sprite + 1)]>
+  [495] pushlist ................................ <[param2, getAt(card_names, param2 - first_sprite + 1)]>
+  [496] setglobal 24 ............................ set first_card to [param2, getAt(card_names, param2 - first_sprite + 1)]
+  [498] getparam 8 .............................. <param2>
+  [500] getglobal 24 ............................ <first_card>
+  [502] pushint8 2 .............................. <2>
+  [504] pusharglist 2 ........................... <first_card, 2>
+  [506] extcall 15 .............................. <getAt(first_card, 2)>
+  [508] pusharglist 1 ........................... <getAt(first_card, 2)>
+  [510] extcall 1 ............................... <member getAt(first_card, 2)>
+  [512] pushint8 4 .............................. <4>
+  [514] set 6 ................................... set the castNum of sprite param2 to member getAt(first_card, 2)
+  [516] jmp [600]
+  [519] getparam 8 .............................. <param2>
+  [521] getglobal 24 ............................ <first_card>
+  [523] pushint8 1 .............................. <1>
+  [525] pusharglist 2 ........................... <first_card, 1>
+  [527] extcall 15 .............................. <getAt(first_card, 1)>
+  [529] nteq .................................... <param2 <> getAt(first_card, 1)>
+  [530] jmpifz [600] ............................ if param2 <> getAt(first_card, 1) then
+  [533] getparam 8 .............................. <param2>
+  [535] getglobal 11 ............................ <card_names>
+  [537] getparam 8 .............................. <param2>
+  [539] getglobal 25 ............................ <first_sprite>
+  [541] sub ..................................... <param2 - first_sprite>
+  [542] pushint8 1 .............................. <1>
+  [544] add ..................................... <param2 - first_sprite + 1>
+  [545] pusharglist 2 ........................... <card_names, param2 - first_sprite + 1>
+  [547] extcall 15 .............................. <getAt(card_names, param2 - first_sprite + 1)>
+  [549] pusharglist 2 ........................... <[param2, getAt(card_names, param2 - first_sprite + 1)]>
+  [551] pushlist ................................ <[param2, getAt(card_names, param2 - first_sprite + 1)]>
+  [552] setglobal 26 ............................ set second_card to [param2, getAt(card_names, param2 - first_sprite + 1)]
+  [554] getparam 8 .............................. <param2>
+  [556] getglobal 26 ............................ <second_card>
+  [558] pushint8 2 .............................. <2>
+  [560] pusharglist 2 ........................... <second_card, 2>
+  [562] extcall 15 .............................. <getAt(second_card, 2)>
+  [564] pusharglist 1 ........................... <getAt(second_card, 2)>
+  [566] extcall 1 ............................... <member getAt(second_card, 2)>
+  [568] pushint8 4 .............................. <4>
+  [570] set 6 ................................... set the castNum of sprite param2 to member getAt(second_card, 2)
+  [572] pushcons 88 ............................. <"wrong">
+  [574] setglobal 22 ............................ set flip_result to "wrong"
+  [576] getglobal 24 ............................ <first_card>
+  [578] pushint8 2 .............................. <2>
+  [580] pusharglist 2 ........................... <first_card, 2>
+  [582] extcall 15 .............................. <getAt(first_card, 2)>
+  [584] getglobal 26 ............................ <second_card>
+  [586] pushint8 2 .............................. <2>
+  [588] pusharglist 2 ........................... <second_card, 2>
+  [590] extcall 15 .............................. <getAt(second_card, 2)>
+  [592] eq ...................................... <getAt(first_card, 2) = getAt(second_card, 2)>
+  [593] jmpifz [600] ............................ if getAt(first_card, 2) = getAt(second_card, 2) then
+  [596] pushcons 96 ............................. <"ok">
+  [598] setglobal 22 ............................ set flip_result to "ok"
+  [600] jmp [721]
+  [603] getparam 0 .............................. <param1>
+  [605] pushcons 104 ............................ <"feedback">
+  [607] eq ...................................... <param1 = "feedback">
+  [608] jmpifz [721] ............................ if param1 = "feedback" then
+  [611] getglobal 22 ............................ <flip_result>
+  [613] pushcons 112 ............................ <"ok">
+  [615] eq ...................................... <flip_result = "ok">
+  [616] jmpifz [655] ............................ if flip_result = "ok" then / else
+  [619] getglobal 24 ............................ <first_card>
+  [621] pushint8 1 .............................. <1>
+  [623] pusharglist 2 ........................... <first_card, 1>
+  [625] extcall 15 .............................. <getAt(first_card, 1)>
+  [627] pushzero ................................ <0>
+  [628] pusharglistnoret 2 ...................... <getAt(first_card, 1), 0>
+  [630] extcall 23 .............................. puppetSprite(getAt(first_card, 1), 0)
+  [632] getglobal 26 ............................ <second_card>
+  [634] pushint8 1 .............................. <1>
+  [636] pusharglist 2 ........................... <second_card, 1>
+  [638] extcall 15 .............................. <getAt(second_card, 1)>
+  [640] pushzero ................................ <0>
+  [641] pusharglistnoret 2 ...................... <getAt(second_card, 1), 0>
+  [643] extcall 23 .............................. puppetSprite(getAt(second_card, 1), 0)
+  [645] getglobal 21 ............................ <num_sets_ok>
+  [647] pushint8 1 .............................. <1>
+  [649] add ..................................... <num_sets_ok + 1>
+  [650] setglobal 21 ............................ set num_sets_ok to num_sets_ok + 1
+  [652] jmp [691]
+  [655] getglobal 24 ............................ <first_card>
+  [657] pushint8 1 .............................. <1>
+  [659] pusharglist 2 ........................... <first_card, 1>
+  [661] extcall 15 .............................. <getAt(first_card, 1)>
+  [663] pushcons 120 ............................ <"back of cards">
+  [665] pusharglist 1 ........................... <"back of cards">
+  [667] extcall 1 ............................... <member "back of cards">
+  [669] pushint8 4 .............................. <4>
+  [671] set 6 ................................... set the castNum of sprite getAt(first_card, 1) to member "back of cards"
+  [673] getglobal 26 ............................ <second_card>
+  [675] pushint8 1 .............................. <1>
+  [677] pusharglist 2 ........................... <second_card, 1>
+  [679] extcall 15 .............................. <getAt(second_card, 1)>
+  [681] pushcons 128 ............................ <"back of cards">
+  [683] pusharglist 1 ........................... <"back of cards">
+  [685] extcall 1 ............................... <member "back of cards">
+  [687] pushint8 4 .............................. <4>
+  [689] set 6 ................................... set the castNum of sprite getAt(second_card, 1) to member "back of cards"
+  [691] pushcons 136 ............................ <"waiting">
+  [693] setglobal 22 ............................ set flip_result to "waiting"
+  [695] getglobal 12 ............................ <num_sets>
+  [697] getglobal 21 ............................ <num_sets_ok>
+  [699] eq ...................................... <num_sets = num_sets_ok>
+  [700] jmpifz [707] ............................ if num_sets = num_sets_ok then
+  [703] pushcons 144 ............................ <"next game">
+  [705] setglobal 22 ............................ set flip_result to "next game"
+  [707] pusharglist 0 ........................... <[]>
+  [709] pushlist ................................ <[]>
+  [710] setglobal 24 ............................ set first_card to []
+  [712] pusharglist 0 ........................... <[]>
+  [714] pushlist ................................ <[]>
+  [715] setglobal 26 ............................ set second_card to []
+  [717] pusharglistnoret 0 ...................... <>
+  [719] extcall 27 .............................. startTimer()
+  [721] ret
+end

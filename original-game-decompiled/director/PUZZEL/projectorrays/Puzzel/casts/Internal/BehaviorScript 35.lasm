@@ -1,0 +1,76 @@
+global stukje12, lijst12, var12
+
+on mouseDown
+  [  0] pusharglist 0 ........................... <>
+  [  2] thebuiltin 15 ........................... <the stillDown>
+  [  4] jmpifz [ 33] ............................ repeat while the stillDown
+  [  7] pushint8 39 ............................. <39>
+  [  9] pusharglist 0 ........................... <>
+  [ 11] thebuiltin 16 ........................... <the mouseH>
+  [ 13] pushint8 13 ............................. <13>
+  [ 15] set 6 ................................... set the locH of sprite 39 to the mouseH
+  [ 17] pushint8 39 ............................. <39>
+  [ 19] pusharglist 0 ........................... <>
+  [ 21] thebuiltin 17 ........................... <the mouseV>
+  [ 23] pushint8 14 ............................. <14>
+  [ 25] set 6 ................................... set the locV of sprite 39 to the mouseV
+  [ 27] pusharglistnoret 0 ...................... <>
+  [ 29] extcall 18 .............................. updateStage()
+  [ 31] endrepeat [  0]
+  [ 33] ret
+end
+
+on mouseUp
+  [  0] pushint8 39 ............................. <39>
+  [  2] getglobal 26 ............................ <stukje12>
+  [  4] pushint8 20 ............................. <20>
+  [  6] add ..................................... <stukje12 + 20>
+  [  7] pusharglist 1 ........................... <stukje12 + 20>
+  [  9] extcall 19 .............................. <sprite(stukje12 + 20)>
+  [ 11] ontospr ................................. <sprite 39 intersects sprite(stukje12 + 20)>
+  [ 12] jmpifz [ 70] ............................ if sprite 39 intersects sprite(stukje12 + 20) then / else
+  [ 15] pushint8 39 ............................. <39>
+  [ 17] pushzero ................................ <0>
+  [ 18] pushint8 25 ............................. <25>
+  [ 20] set 6 ................................... set the visible of sprite 39 to 0
+  [ 22] getglobal 26 ............................ <stukje12>
+  [ 24] pushint8 20 ............................. <20>
+  [ 26] add ..................................... <stukje12 + 20>
+  [ 27] pushint8 1 .............................. <1>
+  [ 29] pushint8 25 ............................. <25>
+  [ 31] set 6 ................................... set the visible of sprite (stukje12 + 20) to 1
+  [ 33] getglobal 24 ............................ <lijst12>
+  [ 35] getglobal 25 ............................ <var12>
+  [ 37] pusharglistnoret 2 ...................... <lijst12, var12>
+  [ 39] extcall 20 .............................. deleteAt(lijst12, var12)
+  [ 41] getglobal 24 ............................ <lijst12>
+  [ 43] pusharglist 1 ........................... <lijst12>
+  [ 45] extcall 6 ............................... <count(lijst12)>
+  [ 47] pushzero ................................ <0>
+  [ 48] eq ...................................... <count(lijst12) = 0>
+  [ 49] jmpifz [ 61] ............................ if count(lijst12) = 0 then / else
+  [ 52] pushcons 0 .............................. <"gefeliciteerd12">
+  [ 54] pusharglistnoret 1 ...................... <"gefeliciteerd12">
+  [ 56] extcall 21 .............................. go("gefeliciteerd12")
+  [ 58] jmp [ 67]
+  [ 61] pushcons 8 .............................. <"nieuw12">
+  [ 63] pusharglistnoret 1 ...................... <"nieuw12">
+  [ 65] extcall 21 .............................. go("nieuw12")
+  [ 67] jmp [ 83]
+  [ 70] pushint8 39 ............................. <39>
+  [ 72] pushzero ................................ <0>
+  [ 73] pushint8 25 ............................. <25>
+  [ 75] set 6 ................................... set the visible of sprite 39 to 0
+  [ 77] pushcons 16 ............................. <"nieuw12">
+  [ 79] pusharglistnoret 1 ...................... <"nieuw12">
+  [ 81] extcall 21 .............................. go("nieuw12")
+  [ 83] ret
+end
+
+on exitFrame
+  [  0] pusharglist 0 ........................... <>
+  [  2] thebuiltin 22 ........................... <the frame>
+  [  4] pusharglistnoret 1 ...................... <the frame>
+  [  6] extcall 21 .............................. go(the frame)
+  [  8] ret
+end

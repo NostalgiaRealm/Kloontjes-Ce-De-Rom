@@ -1,0 +1,219 @@
+[
+ {
+  "type": "text",
+  "typeId": 3,
+  "name": "README",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   0,
+   0,
+   518,
+   496
+  ],
+  "specHex": "000000000000ffffffffffff00000000000001f0020601f0000001f0",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 1,
+  "section": 41,
+  "castOffset": 1844,
+  "children": [
+   "STXT:42@0xc2c"
+  ]
+ },
+ {
+  "type": "palette",
+  "typeId": 4,
+  "name": "Rainbow - Win",
+  "scriptId": 0,
+  "flags": 0,
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 2,
+  "section": 23,
+  "castOffset": 1978,
+  "children": [
+   "CLUT:20@0x10c2"
+  ]
+ },
+ {
+  "type": "palette",
+  "typeId": 4,
+  "name": "Grayscale - Win",
+  "scriptId": 0,
+  "flags": 0,
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 3,
+  "section": 27,
+  "castOffset": 2048,
+  "children": [
+   "CLUT:28@0x16ca"
+  ]
+ },
+ {
+  "type": "palette",
+  "typeId": 4,
+  "name": "Pastels - Win",
+  "scriptId": 0,
+  "flags": 0,
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 4,
+  "section": 18,
+  "castOffset": 2120,
+  "children": [
+   "CLUT:30@0x1cd2"
+  ]
+ },
+ {
+  "type": "palette",
+  "typeId": 4,
+  "name": "Vivid - Win",
+  "scriptId": 0,
+  "flags": 0,
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 5,
+  "section": 31,
+  "castOffset": 2190,
+  "children": [
+   "CLUT:32@0x22da"
+  ]
+ },
+ {
+  "type": "palette",
+  "typeId": 4,
+  "name": "NTSC - Win",
+  "scriptId": 0,
+  "flags": 0,
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 6,
+  "section": 33,
+  "castOffset": 2258,
+  "children": [
+   "CLUT:34@0x28e2"
+  ]
+ },
+ {
+  "type": "palette",
+  "typeId": 4,
+  "name": "Metallic - Win",
+  "scriptId": 0,
+  "flags": 0,
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 7,
+  "section": 35,
+  "castOffset": 2324,
+  "children": [
+   "CLUT:36@0x2eea"
+  ]
+ },
+ {
+  "type": "palette",
+  "typeId": 4,
+  "name": "Win Startup",
+  "scriptId": 0,
+  "flags": 0,
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 8,
+  "section": 19,
+  "castOffset": 2394,
+  "children": [
+   "CLUT:24@0x34f2"
+  ]
+ },
+ {
+  "type": "palette",
+  "typeId": 4,
+  "name": "Indeo 3.2 Default",
+  "scriptId": 0,
+  "flags": 0,
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 9,
+  "section": 6,
+  "castOffset": 2462,
+  "children": [
+   "CLUT:9@0x3afa"
+  ]
+ },
+ {
+  "type": "palette",
+  "typeId": 4,
+  "name": "Indeo 4.1 Default",
+  "scriptId": 0,
+  "flags": 0,
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 10,
+  "section": 15,
+  "castOffset": 2536,
+  "children": [
+   "CLUT:25@0x4102"
+  ]
+ },
+ {
+  "type": "palette",
+  "typeId": 4,
+  "name": "Indeo 4.1 Configurable",
+  "scriptId": 0,
+  "flags": 0,
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 11,
+  "section": 26,
+  "castOffset": 2610,
+  "children": [
+   "CLUT:37@0x470a"
+  ]
+ },
+ {
+  "type": "palette",
+  "typeId": 4,
+  "name": "Cinepak",
+  "scriptId": 0,
+  "flags": 0,
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 12,
+  "section": 12,
+  "castOffset": 2688,
+  "children": [
+   "CLUT:13@0x4d12"
+  ]
+ },
+ {
+  "type": "palette",
+  "typeId": 4,
+  "name": "Netscape",
+  "scriptId": 0,
+  "flags": 0,
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 13,
+  "section": 44,
+  "castOffset": 2752,
+  "children": [
+   "CLUT:29@0x531a"
+  ]
+ },
+ {
+  "type": "palette",
+  "typeId": 4,
+  "name": "MSN",
+  "scriptId": 0,
+  "flags": 0,
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 14,
+  "section": 16,
+  "castOffset": 2816,
+  "children": [
+   "CLUT:17@0x5922"
+  ]
+ }
+]

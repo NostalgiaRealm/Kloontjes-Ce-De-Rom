@@ -1,0 +1,29 @@
+
+/* ==== FUN_10025493 @ 10025493 ==== 
+ * signature: undefined4 * __stdcall FUN_10025493(void)
+ * body: 10025493-1002557b
+ */
+
+undefined4 * FUN_10025493(void)
+
+{
+  if (DAT_1004162c == '\0') {
+    DAT_1004162c = '\x01';
+    DAT_10043708 = FUN_10025340;
+    DAT_1004370c = FUN_1002536b;
+    DAT_10043710 = FUN_1002539b;
+    DAT_10043714 = FUN_10023985;
+    DAT_10043718 = FUN_100239a4;
+    DAT_1004371c = FUN_100239c3;
+    DAT_10043720 = FUN_10023b9c;
+    DAT_10043724 = FUN_10023bcb;
+    DAT_10043728 = FUN_10023d9e;
+    DAT_1004372c = FUN_10023de4;
+    DAT_10043730 = FUN_10023dfb;
+    DAT_10043734 = FUN_10023e23;
+    DAT_10043738 = FUN_1002406a;
+  }
+  return &DAT_10043708;
+}
+
+

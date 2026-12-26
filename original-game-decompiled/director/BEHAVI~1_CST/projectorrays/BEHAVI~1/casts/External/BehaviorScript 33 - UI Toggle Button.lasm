@@ -1,0 +1,243 @@
+property normalMember, NormalMemberNum, toggleMember, ImageCastLib, setting, tracking
+
+on mouseDown me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushint8 1 .............................. <1>
+  [  4] setobjprop 162 .......................... set the tracking of me to 1
+  [  6] getparam 0 .............................. <me>
+  [  8] pusharglistnoret 1 ...................... <me>
+  [ 10] localcall 5 ............................. Toggle(me)
+  [ 12] ret
+end
+
+on mouseEnter me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 162 .......................... <the tracking of me>
+  [  4] jmpifz [ 13] ............................ if the tracking of me then
+  [  7] getparam 0 .............................. <me>
+  [  9] pusharglistnoret 1 ...................... <me>
+  [ 11] localcall 5 ............................. Toggle(me)
+  [ 13] ret
+end
+
+on mouseLeave me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 162 .......................... <the tracking of me>
+  [  4] jmpifz [ 13] ............................ if the tracking of me then
+  [  7] getparam 0 .............................. <me>
+  [  9] pusharglistnoret 1 ...................... <me>
+  [ 11] localcall 5 ............................. Toggle(me)
+  [ 13] ret
+end
+
+on mouseUp me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 162 .......................... <the tracking of me>
+  [  4] jmpifz [ 12] ............................ if the tracking of me then
+  [  7] getparam 0 .............................. <me>
+  [  9] pushzero ................................ <0>
+  [ 10] setobjprop 162 .......................... set the tracking of me to 0
+  [ 12] ret
+end
+
+on mouseUpOutSide me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 162 .......................... <the tracking of me>
+  [  4] jmpifz [ 12] ............................ if the tracking of me then
+  [  7] getparam 0 .............................. <me>
+  [  9] pushzero ................................ <0>
+  [ 10] setobjprop 162 .......................... set the tracking of me to 0
+  [ 12] ret
+end
+
+on Toggle me
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 0 .............................. <me>
+  [  4] getobjprop 119 .......................... <the setting of me>
+  [  6] not ..................................... <not (the setting of me)>
+  [  7] pusharglistnoret 2 ...................... <me, not (the setting of me)>
+  [  9] localcall 6 ............................. setValue(me, not (the setting of me))
+  [ 11] ret
+end
+
+on setValue me, v_me
+  [  0] getparam 8 .............................. <v_me>
+  [  2] pushzero ................................ <0>
+  [  3] eq ...................................... <v_me = 0>
+  [  4] jmpifz [ 27] ............................ if v_me = 0 then / else
+  [  7] getparam 0 .............................. <me>
+  [  9] getobjprop 120 .......................... <the spriteNum of me>
+  [ 11] getparam 0 .............................. <me>
+  [ 13] getobjprop 244 .......................... <the normalMember of me>
+  [ 15] pushint8 37 ............................. <37>
+  [ 17] set 6 ................................... set the member of sprite the spriteNum of me to the normalMember of me
+  [ 19] getparam 0 .............................. <me>
+  [ 21] pushzero ................................ <0>
+  [ 22] setobjprop 119 .......................... set the setting of me to 0
+  [ 24] jmp [ 45]
+  [ 27] getparam 0 .............................. <me>
+  [ 29] getobjprop 120 .......................... <the spriteNum of me>
+  [ 31] getparam 0 .............................. <me>
+  [ 33] getobjprop 245 .......................... <the toggleMember of me>
+  [ 35] pushint8 37 ............................. <37>
+  [ 37] set 6 ................................... set the member of sprite the spriteNum of me to the toggleMember of me
+  [ 39] getparam 0 .............................. <me>
+  [ 41] pushint8 1 .............................. <1>
+  [ 43] setobjprop 119 .......................... set the setting of me to 1
+  [ 45] pusharglistnoret 0 ...................... <>
+  [ 47] extcall 101 ............................. updateStage()
+  [ 49] ret
+end
+
+on beginSprite me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 120 .......................... <the spriteNum of me>
+  [  4] setlocal 0 .............................. set s to the spriteNum of me
+  [  6] getparam 0 .............................. <me>
+  [  8] getlocal 0 .............................. <s>
+  [ 10] pushint8 35 ............................. <35>
+  [ 12] get 6 ................................... <the memberNum of sprite s>
+  [ 14] setobjprop 247 .......................... set the NormalMemberNum of me to the memberNum of sprite s
+  [ 16] getparam 0 .............................. <me>
+  [ 18] getlocal 0 .............................. <s>
+  [ 20] pushint8 36 ............................. <36>
+  [ 22] get 6 ................................... <the castLibNum of sprite s>
+  [ 24] pusharglist 1 ........................... <the castLibNum of sprite s>
+  [ 26] extcall 152 ............................. <castLib the castLibNum of sprite s>
+  [ 28] getobjprop 153 .......................... <the number of castLib the castLibNum of sprite s>
+  [ 30] setobjprop 141 .......................... set the ImageCastLib of me to the number of castLib the castLibNum of sprite s
+  [ 32] getparam 0 .............................. <me>
+  [ 34] getparam 0 .............................. <me>
+  [ 36] getobjprop 247 .......................... <the NormalMemberNum of me>
+  [ 38] getparam 0 .............................. <me>
+  [ 40] getobjprop 141 .......................... <the ImageCastLib of me>
+  [ 42] pusharglist 2 ........................... <the NormalMemberNum of me, the ImageCastLib of me>
+  [ 44] extcall 124 ............................. <member the NormalMemberNum of me of castLib the ImageCastLib of me>
+  [ 46] setobjprop 244 .......................... set the normalMember of me to member the NormalMemberNum of me of castLib the ImageCastLib of me
+  [ 48] getparam 0 .............................. <me>
+  [ 50] getparam 0 .............................. <me>
+  [ 52] getobjprop 248 .......................... <the toggleMemberNum of me>
+  [ 54] getparam 0 .............................. <me>
+  [ 56] getobjprop 141 .......................... <the ImageCastLib of me>
+  [ 58] pusharglist 2 ........................... <the toggleMemberNum of me, the ImageCastLib of me>
+  [ 60] extcall 124 ............................. <member the toggleMemberNum of me of castLib the ImageCastLib of me>
+  [ 62] setobjprop 245 .......................... set the toggleMember of me to member the toggleMemberNum of me of castLib the ImageCastLib of me
+  [ 64] getparam 0 .............................. <me>
+  [ 66] getparam 0 .............................. <me>
+  [ 68] getobjprop 119 .......................... <the setting of me>
+  [ 70] pusharglistnoret 2 ...................... <me, the setting of me>
+  [ 72] localcall 6 ............................. setValue(me, the setting of me)
+  [ 74] ret
+end
+
+on getPropertyDescriptionList
+  [  0] getmovieprop 125 ........................ <the currentSpriteNum>
+  [  2] pushzero ................................ <0>
+  [  3] eq ...................................... <the currentSpriteNum = 0>
+  [  4] jmpifz [ 13] ............................ if the currentSpriteNum = 0 then / else
+  [  7] pushzero ................................ <0>
+  [  8] setlocal 0 .............................. set memdefault to 0
+  [ 10] jmp [ 46]
+  [ 13] getmovieprop 125 ........................ <the currentSpriteNum>
+  [ 15] pushint8 37 ............................. <37>
+  [ 17] get 6 ................................... <the member of sprite the currentSpriteNum>
+  [ 19] setlocal 8 .............................. set memref to the member of sprite the currentSpriteNum
+  [ 21] getlocal 8 .............................. <memref>
+  [ 23] getobjprop 126 .......................... <the castLibNum of memref>
+  [ 25] setlocal 16 ............................. set castLibNum to the castLibNum of memref
+  [ 27] getlocal 8 .............................. <memref>
+  [ 29] pusharglist 1 ........................... <memref>
+  [ 31] extcall 124 ............................. <member memref>
+  [ 33] getobjprop 127 .......................... <the memberNum of member memref>
+  [ 35] pushint8 1 .............................. <1>
+  [ 37] add ..................................... <the memberNum of member memref + 1>
+  [ 38] getlocal 16 ............................. <castLibNum>
+  [ 40] pusharglist 2 ........................... <the memberNum of member memref + 1, castLibNum>
+  [ 42] extcall 124 ............................. <member (the memberNum of member memref + 1) of castLib castLibNum>
+  [ 44] setlocal 0 .............................. set memdefault to member (the memberNum of member memref + 1) of castLib castLibNum
+  [ 46] pushsymb 248 ............................ <#toggleMemberNum>
+  [ 48] pushsymb 15 ............................. <#comment>
+  [ 50] pushcons 0 .............................. <"Toggle Image:">
+  [ 52] pushsymb 16 ............................. <#format>
+  [ 54] pushsymb 129 ............................ <#graphic>
+  [ 56] pushsymb 18 ............................. <#default>
+  [ 58] getlocal 0 .............................. <memdefault>
+  [ 60] pusharglist 6 ........................... <[#comment: "Toggle Image:", #format: #graphic, #default: memdefault]>
+  [ 62] pushproplist ............................ <[#comment: "Toggle Image:", #format: #graphic, #default: memdefault]>
+  [ 63] pushsymb 119 ............................ <#setting>
+  [ 65] pushsymb 15 ............................. <#comment>
+  [ 67] pushcons 8 .............................. <"Initially Toggled:">
+  [ 69] pushsymb 16 ............................. <#format>
+  [ 71] pushsymb 72 ............................. <#boolean>
+  [ 73] pushsymb 18 ............................. <#default>
+  [ 75] pushzero ................................ <0>
+  [ 76] pusharglist 6 ........................... <[#comment: "Initially Toggled:", #format: #boolean, #default: 0]>
+  [ 78] pushproplist ............................ <[#comment: "Initially Toggled:", #format: #boolean, #default: 0]>
+  [ 79] pusharglist 4 ........................... <[#toggleMemberNum: [#comment: "Toggle Image:", #format: #graphic, #default: memdefault], #setting: [#comment: "Initially Toggled:", #format: #boolean, #default: 0]]>
+  [ 81] pushproplist ............................ <[#toggleMemberNum: [#comment: "Toggle Image:", #format: #graphic, #default: memdefault], #setting: [#comment: "Initially Toggled:", #format: #boolean, #default: 0]]>
+  [ 82] setlocal 24 ............................. set p_list to [#toggleMemberNum: [#comment: "Toggle Image:", #format: #graphic, #default: memdefault], #setting: [#comment: "Initially Toggled:", #format: #boolean, #default: 0]]
+  [ 84] getlocal 24 ............................. <p_list>
+  [ 86] pusharglistnoret 1 ...................... <p_list>
+  [ 88] extcall 4 ............................... return p_list
+  [ 90] ret
+end
+
+on SetToggleValue me, v_me
+  [  0] getparam 8 .............................. <v_me>
+  [  2] pushzero ................................ <0>
+  [  3] eq ...................................... <v_me = 0>
+  [  4] jmpifz [ 27] ............................ if v_me = 0 then / else
+  [  7] getparam 0 .............................. <me>
+  [  9] getobjprop 120 .......................... <the spriteNum of me>
+  [ 11] getparam 0 .............................. <me>
+  [ 13] getobjprop 244 .......................... <the normalMember of me>
+  [ 15] pushint8 37 ............................. <37>
+  [ 17] set 6 ................................... set the member of sprite the spriteNum of me to the normalMember of me
+  [ 19] getparam 0 .............................. <me>
+  [ 21] pushzero ................................ <0>
+  [ 22] setobjprop 119 .......................... set the setting of me to 0
+  [ 24] jmp [ 45]
+  [ 27] getparam 0 .............................. <me>
+  [ 29] getobjprop 120 .......................... <the spriteNum of me>
+  [ 31] getparam 0 .............................. <me>
+  [ 33] getobjprop 245 .......................... <the toggleMember of me>
+  [ 35] pushint8 37 ............................. <37>
+  [ 37] set 6 ................................... set the member of sprite the spriteNum of me to the toggleMember of me
+  [ 39] getparam 0 .............................. <me>
+  [ 41] pushint8 1 .............................. <1>
+  [ 43] setobjprop 119 .......................... set the setting of me to 1
+  [ 45] pusharglistnoret 0 ...................... <>
+  [ 47] extcall 101 ............................. updateStage()
+  [ 49] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 16 ............................. <"Makes a sprite work as a toggle button with automatic highlighting and mouse tracking. The behavior responds when clicked, or when the SetToggleValue or Toggle messages are receieved. Use the the UI Radio Group behavior to control toggle buttons in radio button groups.">
+  [  2] pushcons 24 ............................. <RETURN>
+  [  4] joinstr ................................. <"Makes a sprite work as a toggle button with automatic highlighting and mouse tracking. The behavior responds when clicked, or when the SetToggleValue or Toggle messages are receieved. Use the the UI Radio Group behavior to control toggle buttons in radio button groups." & RETURN>
+  [  5] pushcons 32 ............................. <"PARAMETERS:">
+  [  7] joinstr ................................. <"Makes a sprite work as a toggle button with automatic highlighting and mouse tracking. The behavior responds when clicked, or when the SetToggleValue or Toggle messages are receieved. Use the the UI Radio Group behavior to control toggle buttons in radio button groups." & RETURN & "PARAMETERS:">
+  [  8] pushcons 40 ............................. <RETURN>
+  [ 10] joinstr ................................. <"Makes a sprite work as a toggle button with automatic highlighting and mouse tracking. The behavior responds when clicked, or when the SetToggleValue or Toggle messages are receieved. Use the the UI Radio Group behavior to control toggle buttons in radio button groups." & RETURN & "PARAMETERS:" & RETURN>
+  [ 11] pushcons 48 ............................. <"\xA5 Toggle Image - Choose the cast member to display when the button is toggled.">
+  [ 13] joinstr ................................. <"Makes a sprite work as a toggle button with automatic highlighting and mouse tracking. The behavior responds when clicked, or when the SetToggleValue or Toggle messages are receieved. Use the the UI Radio Group behavior to control toggle buttons in radio button groups." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Toggle Image - Choose the cast member to display when the button is toggled.">
+  [ 14] pushcons 56 ............................. <RETURN>
+  [ 16] joinstr ................................. <"Makes a sprite work as a toggle button with automatic highlighting and mouse tracking. The behavior responds when clicked, or when the SetToggleValue or Toggle messages are receieved. Use the the UI Radio Group behavior to control toggle buttons in radio button groups." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Toggle Image - Choose the cast member to display when the button is toggled." & RETURN>
+  [ 17] pushcons 64 ............................. <"\xA5 Initially Toggled - Turn this option to make the button toggled when it first appears.">
+  [ 19] joinstr ................................. <"Makes a sprite work as a toggle button with automatic highlighting and mouse tracking. The behavior responds when clicked, or when the SetToggleValue or Toggle messages are receieved. Use the the UI Radio Group behavior to control toggle buttons in radio button groups." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Toggle Image - Choose the cast member to display when the button is toggled." & RETURN & "\xA5 Initially Toggled - Turn this option to make the button toggled when it first appears.">
+  [ 20] pushcons 72 ............................. <RETURN>
+  [ 22] joinstr ................................. <"Makes a sprite work as a toggle button with automatic highlighting and mouse tracking. The behavior responds when clicked, or when the SetToggleValue or Toggle messages are receieved. Use the the UI Radio Group behavior to control toggle buttons in radio button groups." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Toggle Image - Choose the cast member to display when the button is toggled." & RETURN & "\xA5 Initially Toggled - Turn this option to make the button toggled when it first appears." & RETURN>
+  [ 23] pushcons 80 ............................. <"MESSAGES:">
+  [ 25] joinstr ................................. <"Makes a sprite work as a toggle button with automatic highlighting and mouse tracking. The behavior responds when clicked, or when the SetToggleValue or Toggle messages are receieved. Use the the UI Radio Group behavior to control toggle buttons in radio button groups." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Toggle Image - Choose the cast member to display when the button is toggled." & RETURN & "\xA5 Initially Toggled - Turn this option to make the button toggled when it first appears." & RETURN & "MESSAGES:">
+  [ 26] pushcons 88 ............................. <RETURN>
+  [ 28] joinstr ................................. <"Makes a sprite work as a toggle button with automatic highlighting and mouse tracking. The behavior responds when clicked, or when the SetToggleValue or Toggle messages are receieved. Use the the UI Radio Group behavior to control toggle buttons in radio button groups." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Toggle Image - Choose the cast member to display when the button is toggled." & RETURN & "\xA5 Initially Toggled - Turn this option to make the button toggled when it first appears." & RETURN & "MESSAGES:" & RETURN>
+  [ 29] pushcons 96 ............................. <"\xA5 SetToggleValue {TRUE or FALSE} - Sets the toggle button.">
+  [ 31] joinstr ................................. <"Makes a sprite work as a toggle button with automatic highlighting and mouse tracking. The behavior responds when clicked, or when the SetToggleValue or Toggle messages are receieved. Use the the UI Radio Group behavior to control toggle buttons in radio button groups." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Toggle Image - Choose the cast member to display when the button is toggled." & RETURN & "\xA5 Initially Toggled - Turn this option to make the button toggled when it first appears." & RETURN & "MESSAGES:" & RETURN & "\xA5 SetToggleValue {TRUE or FALSE} - Sets the toggle button.">
+  [ 32] pushcons 104 ............................ <RETURN>
+  [ 34] joinstr ................................. <"Makes a sprite work as a toggle button with automatic highlighting and mouse tracking. The behavior responds when clicked, or when the SetToggleValue or Toggle messages are receieved. Use the the UI Radio Group behavior to control toggle buttons in radio button groups." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Toggle Image - Choose the cast member to display when the button is toggled." & RETURN & "\xA5 Initially Toggled - Turn this option to make the button toggled when it first appears." & RETURN & "MESSAGES:" & RETURN & "\xA5 SetToggleValue {TRUE or FALSE} - Sets the toggle button." & RETURN>
+  [ 35] pushcons 112 ............................ <"\xA5 Toggle - Switches the toggle button state.">
+  [ 37] joinstr ................................. <"Makes a sprite work as a toggle button with automatic highlighting and mouse tracking. The behavior responds when clicked, or when the SetToggleValue or Toggle messages are receieved. Use the the UI Radio Group behavior to control toggle buttons in radio button groups." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Toggle Image - Choose the cast member to display when the button is toggled." & RETURN & "\xA5 Initially Toggled - Turn this option to make the button toggled when it first appears." & RETURN & "MESSAGES:" & RETURN & "\xA5 SetToggleValue {TRUE or FALSE} - Sets the toggle button." & RETURN & "\xA5 Toggle - Switches the toggle button state.">
+  [ 38] pusharglistnoret 1 ...................... <"Makes a sprite work as a toggle button with automatic highlighting and mouse tracking. The behavior responds when clicked, or when the SetToggleValue or Toggle messages are receieved. Use the the UI Radio Group behavior to control toggle buttons in radio button groups." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Toggle Image - Choose the cast member to display when the button is toggled." & RETURN & "\xA5 Initially Toggled - Turn this option to make the button toggled when it first appears." & RETURN & "MESSAGES:" & RETURN & "\xA5 SetToggleValue {TRUE or FALSE} - Sets the toggle button." & RETURN & "\xA5 Toggle - Switches the toggle button state.">
+  [ 40] extcall 4 ............................... return "Makes a sprite work as a toggle button with automatic highlighting and mouse tracking. The behavior responds when clicked, or when the SetToggleValue or Toggle messages are receieved. Use the the UI Radio Group behavior to control toggle buttons in radio button groups." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Toggle Image - Choose the cast member to display when the button is toggled." & RETURN & "\xA5 Initially Toggled - Turn this option to make the button toggled when it first appears." & RETURN & "MESSAGES:" & RETURN & "\xA5 SetToggleValue {TRUE or FALSE} - Sets the toggle button." & RETURN & "\xA5 Toggle - Switches the toggle button state."
+  [ 42] ret
+end

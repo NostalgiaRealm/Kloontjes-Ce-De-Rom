@@ -1,0 +1,24 @@
+
+/* ==== DllGetClassForm @ 100019f3 ==== 
+ * signature: uint __stdcall DllGetClassForm(int * param_1, undefined4 param_2, undefined4 param_3, undefined4 param_4)
+ * body: 100019f3-10001a36
+ */
+
+uint DllGetClassForm(int *param_1,undefined4 param_2,undefined4 param_3,undefined4 param_4)
+
+{
+  undefined4 local_14;
+  undefined4 local_10;
+  undefined4 local_c;
+  char local_8;
+  
+                    /* 0x19f3  2  DllGetClassForm */
+  local_14 = param_2;
+  local_10 = param_3;
+  local_c = param_4;
+  local_8 = '\0';
+  FUN_10001a37(param_1,FUN_100019c8,(undefined *)0x0,&local_14);
+  return -(uint)(local_8 == '\0') & 0x80040005;
+}
+
+

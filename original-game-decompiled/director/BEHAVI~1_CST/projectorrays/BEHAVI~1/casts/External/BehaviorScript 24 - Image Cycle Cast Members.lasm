@@ -1,0 +1,327 @@
+property enabled, membermin, membermax, ImageCastLib, MemberRefMin, MemberRefMax, CycleStyle, goingDown, currentstate, numstates, name
+
+on CycleState me, name
+  [  0] getprop 60 .............................. <name>
+  [  2] getparam 0 .............................. <me>
+  [  4] getobjprop 60 ........................... <the name of me>
+  [  6] eq ...................................... <name = the name of me>
+  [  7] jmpifz [ 16] ............................ if name = the name of me then
+  [ 10] getparam 0 .............................. <me>
+  [ 12] pusharglistnoret 1 ...................... <me>
+  [ 14] localcall 4 ............................. bumpstate_intern(me)
+  [ 16] ret
+end
+
+on setstate me, statenum
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 138 .......................... <the enabled of me>
+  [  4] jmpifz [ 62] ............................ if the enabled of me then
+  [  7] getparam 8 .............................. <statenum>
+  [  9] getparam 0 .............................. <me>
+  [ 11] getobjprop 139 .......................... <the numstates of me>
+  [ 13] gt ...................................... <statenum > the numstates of me>
+  [ 14] jmpifz [ 26] ............................ if statenum > the numstates of me then / else
+  [ 17] getparam 0 .............................. <me>
+  [ 19] getobjprop 139 .......................... <the numstates of me>
+  [ 21] setparam 8 .............................. set statenum to the numstates of me
+  [ 23] jmp [ 38]
+  [ 26] getparam 8 .............................. <statenum>
+  [ 28] pushint8 1 .............................. <1>
+  [ 30] lt ...................................... <statenum < 1>
+  [ 31] jmpifz [ 38] ............................ if statenum < 1 then
+  [ 34] pushint8 1 .............................. <1>
+  [ 36] setparam 8 .............................. set statenum to 1
+  [ 38] getparam 0 .............................. <me>
+  [ 40] getobjprop 120 .......................... <the spriteNum of me>
+  [ 42] getparam 0 .............................. <me>
+  [ 44] getobjprop 140 .......................... <the membermin of me>
+  [ 46] getparam 8 .............................. <statenum>
+  [ 48] add ..................................... <the membermin of me + statenum>
+  [ 49] pushint8 1 .............................. <1>
+  [ 51] sub ..................................... <the membermin of me + statenum - 1>
+  [ 52] getprop 141 ............................. <ImageCastLib>
+  [ 54] pusharglist 2 ........................... <the membermin of me + statenum - 1, ImageCastLib>
+  [ 56] extcall 124 ............................. <member (the membermin of me + statenum - 1) of castLib ImageCastLib>
+  [ 58] pushint8 37 ............................. <37>
+  [ 60] set 6 ................................... set the member of sprite the spriteNum of me to member (the membermin of me + statenum - 1) of castLib ImageCastLib
+  [ 62] ret
+end
+
+on setgoingDown me, value
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 8 .............................. <value>
+  [  4] setobjprop 143 .......................... set the goingDown of me to value
+  [  6] ret
+end
+
+on SetCycleStyle me, value
+  [  0] getparam 0 .............................. <me>
+  [  2] getparam 8 .............................. <value>
+  [  4] setobjprop 145 .......................... set the CycleStyle of me to value
+  [  6] ret
+end
+
+on bumpstate_intern me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 138 .......................... <the enabled of me>
+  [  4] jmpifz [160] ............................ if the enabled of me then
+  [  7] getparam 0 .............................. <me>
+  [  9] getobjprop 145 .......................... <the CycleStyle of me>
+  [ 11] pushsymb 146 ............................ <#repeat>
+  [ 13] eq ...................................... <the CycleStyle of me = #repeat>
+  [ 14] jmpifz [ 77] ............................ if the CycleStyle of me = #repeat then / else
+  [ 17] getparam 0 .............................. <me>
+  [ 19] getobjprop 143 .......................... <the goingDown of me>
+  [ 21] not ..................................... <not (the goingDown of me)>
+  [ 22] jmpifz [ 51] ............................ if not (the goingDown of me) then / else
+  [ 25] getparam 0 .............................. <me>
+  [ 27] getobjprop 147 .......................... <the currentstate of me>
+  [ 29] pushint8 1 .............................. <1>
+  [ 31] add ..................................... <the currentstate of me + 1>
+  [ 32] setlocal 0 .............................. set curr to the currentstate of me + 1
+  [ 34] getlocal 0 .............................. <curr>
+  [ 36] getparam 0 .............................. <me>
+  [ 38] getobjprop 139 .......................... <the numstates of me>
+  [ 40] gt ...................................... <curr > the numstates of me>
+  [ 41] jmpifz [ 48] ............................ if curr > the numstates of me then
+  [ 44] pushint8 1 .............................. <1>
+  [ 46] setlocal 0 .............................. set curr to 1
+  [ 48] jmp [ 74]
+  [ 51] getparam 0 .............................. <me>
+  [ 53] getobjprop 147 .......................... <the currentstate of me>
+  [ 55] pushint8 1 .............................. <1>
+  [ 57] sub ..................................... <the currentstate of me - 1>
+  [ 58] setlocal 0 .............................. set curr to the currentstate of me - 1
+  [ 60] getlocal 0 .............................. <curr>
+  [ 62] pushint8 1 .............................. <1>
+  [ 64] lt ...................................... <curr < 1>
+  [ 65] jmpifz [ 74] ............................ if curr < 1 then
+  [ 68] getparam 0 .............................. <me>
+  [ 70] getobjprop 139 .......................... <the numstates of me>
+  [ 72] setlocal 0 .............................. set curr to the numstates of me
+  [ 74] jmp [146]
+  [ 77] getparam 0 .............................. <me>
+  [ 79] getobjprop 143 .......................... <the goingDown of me>
+  [ 81] not ..................................... <not (the goingDown of me)>
+  [ 82] jmpifz [120] ............................ if not (the goingDown of me) then / else
+  [ 85] getparam 0 .............................. <me>
+  [ 87] getobjprop 147 .......................... <the currentstate of me>
+  [ 89] pushint8 1 .............................. <1>
+  [ 91] add ..................................... <the currentstate of me + 1>
+  [ 92] setlocal 0 .............................. set curr to the currentstate of me + 1
+  [ 94] getlocal 0 .............................. <curr>
+  [ 96] getparam 0 .............................. <me>
+  [ 98] getobjprop 139 .......................... <the numstates of me>
+  [100] gt ...................................... <curr > the numstates of me>
+  [101] jmpifz [117] ............................ if curr > the numstates of me then
+  [104] getlocal 0 .............................. <curr>
+  [106] pushint8 2 .............................. <2>
+  [108] sub ..................................... <curr - 2>
+  [109] setlocal 0 .............................. set curr to curr - 2
+  [111] getparam 0 .............................. <me>
+  [113] pushint8 1 .............................. <1>
+  [115] setobjprop 143 .......................... set the goingDown of me to 1
+  [117] jmp [146]
+  [120] getparam 0 .............................. <me>
+  [122] getobjprop 147 .......................... <the currentstate of me>
+  [124] pushint8 1 .............................. <1>
+  [126] sub ..................................... <the currentstate of me - 1>
+  [127] setlocal 0 .............................. set curr to the currentstate of me - 1
+  [129] getlocal 0 .............................. <curr>
+  [131] pushint8 1 .............................. <1>
+  [133] lt ...................................... <curr < 1>
+  [134] jmpifz [146] ............................ if curr < 1 then
+  [137] pushint8 2 .............................. <2>
+  [139] setlocal 0 .............................. set curr to 2
+  [141] getparam 0 .............................. <me>
+  [143] pushzero ................................ <0>
+  [144] setobjprop 143 .......................... set the goingDown of me to 0
+  [146] getparam 0 .............................. <me>
+  [148] getlocal 0 .............................. <curr>
+  [150] setobjprop 147 .......................... set the currentstate of me to curr
+  [152] getparam 0 .............................. <me>
+  [154] getlocal 0 .............................. <curr>
+  [156] pusharglistnoret 2 ...................... <me, curr>
+  [158] localcall 1 ............................. setstate(me, curr)
+  [160] ret
+end
+
+on beginSprite me
+  [  0] getparam 0 .............................. <me>
+  [  2] pushint8 1 .............................. <1>
+  [  4] setobjprop 138 .......................... set the enabled of me to 1
+  [  6] getparam 0 .............................. <me>
+  [  8] getprop 149 ............................. <MemberRefMin>
+  [ 10] pusharglist 1 ........................... <MemberRefMin>
+  [ 12] extcall 124 ............................. <member MemberRefMin>
+  [ 14] getobjprop 127 .......................... <the memberNum of member MemberRefMin>
+  [ 16] setobjprop 140 .......................... set the membermin of me to the memberNum of member MemberRefMin
+  [ 18] getparam 0 .............................. <me>
+  [ 20] getprop 150 ............................. <MemberRefMax>
+  [ 22] pusharglist 1 ........................... <MemberRefMax>
+  [ 24] extcall 124 ............................. <member MemberRefMax>
+  [ 26] getobjprop 127 .......................... <the memberNum of member MemberRefMax>
+  [ 28] setobjprop 151 .......................... set the membermax of me to the memberNum of member MemberRefMax
+  [ 30] getparam 0 .............................. <me>
+  [ 32] getparam 0 .............................. <me>
+  [ 34] getobjprop 151 .......................... <the membermax of me>
+  [ 36] getparam 0 .............................. <me>
+  [ 38] getobjprop 140 .......................... <the membermin of me>
+  [ 40] sub ..................................... <the membermax of me - the membermin of me>
+  [ 41] pushint8 1 .............................. <1>
+  [ 43] add ..................................... <the membermax of me - the membermin of me + 1>
+  [ 44] setobjprop 139 .......................... set the numstates of me to the membermax of me - the membermin of me + 1
+  [ 46] getparam 0 .............................. <me>
+  [ 48] getparam 0 .............................. <me>
+  [ 50] getobjprop 120 .......................... <the spriteNum of me>
+  [ 52] pushint8 35 ............................. <35>
+  [ 54] get 6 ................................... <the memberNum of sprite the spriteNum of me>
+  [ 56] getparam 0 .............................. <me>
+  [ 58] getobjprop 140 .......................... <the membermin of me>
+  [ 60] sub ..................................... <the memberNum of sprite the spriteNum of me - the membermin of me>
+  [ 61] pushint8 1 .............................. <1>
+  [ 63] add ..................................... <the memberNum of sprite the spriteNum of me - the membermin of me + 1>
+  [ 64] setobjprop 147 .......................... set the currentstate of me to the memberNum of sprite the spriteNum of me - the membermin of me + 1
+  [ 66] getparam 0 .............................. <me>
+  [ 68] getparam 0 .............................. <me>
+  [ 70] getobjprop 120 .......................... <the spriteNum of me>
+  [ 72] pushint8 36 ............................. <36>
+  [ 74] get 6 ................................... <the castLibNum of sprite the spriteNum of me>
+  [ 76] pusharglist 1 ........................... <the castLibNum of sprite the spriteNum of me>
+  [ 78] extcall 152 ............................. <castLib the castLibNum of sprite the spriteNum of me>
+  [ 80] getobjprop 153 .......................... <the number of castLib the castLibNum of sprite the spriteNum of me>
+  [ 82] setobjprop 141 .......................... set the ImageCastLib of me to the number of castLib the castLibNum of sprite the spriteNum of me
+  [ 84] getparam 0 .............................. <me>
+  [ 86] getparam 0 .............................. <me>
+  [ 88] getobjprop 147 .......................... <the currentstate of me>
+  [ 90] pusharglistnoret 2 ...................... <me, the currentstate of me>
+  [ 92] localcall 1 ............................. setstate(me, the currentstate of me)
+  [ 94] ret
+end
+
+on getPropertyDescriptionList
+  [  0] getmovieprop 125 ........................ <the currentSpriteNum>
+  [  2] pushzero ................................ <0>
+  [  3] eq ...................................... <the currentSpriteNum = 0>
+  [  4] jmpifz [ 13] ............................ if the currentSpriteNum = 0 then / else
+  [  7] pushzero ................................ <0>
+  [  8] setlocal 0 .............................. set memdefault to 0
+  [ 10] jmp [ 46]
+  [ 13] getmovieprop 125 ........................ <the currentSpriteNum>
+  [ 15] pushint8 37 ............................. <37>
+  [ 17] get 6 ................................... <the member of sprite the currentSpriteNum>
+  [ 19] setlocal 8 .............................. set memref to the member of sprite the currentSpriteNum
+  [ 21] getlocal 8 .............................. <memref>
+  [ 23] getobjprop 126 .......................... <the castLibNum of memref>
+  [ 25] setlocal 16 ............................. set castLibNum to the castLibNum of memref
+  [ 27] getlocal 8 .............................. <memref>
+  [ 29] pusharglist 1 ........................... <memref>
+  [ 31] extcall 124 ............................. <member memref>
+  [ 33] getobjprop 127 .......................... <the memberNum of member memref>
+  [ 35] pushint8 1 .............................. <1>
+  [ 37] add ..................................... <the memberNum of member memref + 1>
+  [ 38] getlocal 16 ............................. <castLibNum>
+  [ 40] pusharglist 2 ........................... <the memberNum of member memref + 1, castLibNum>
+  [ 42] extcall 124 ............................. <member (the memberNum of member memref + 1) of castLib castLibNum>
+  [ 44] setlocal 0 .............................. set memdefault to member (the memberNum of member memref + 1) of castLib castLibNum
+  [ 46] pushsymb 60 ............................. <#name>
+  [ 48] pushsymb 15 ............................. <#comment>
+  [ 50] pushcons 0 .............................. <"Item Name:">
+  [ 52] pushsymb 16 ............................. <#format>
+  [ 54] pushsymb 19 ............................. <#symbol>
+  [ 56] pushsymb 18 ............................. <#default>
+  [ 58] pushsymb 154 ............................ <#MultiState_1>
+  [ 60] pusharglist 6 ........................... <[#comment: "Item Name:", #format: #symbol, #default: #MultiState_1]>
+  [ 62] pushproplist ............................ <[#comment: "Item Name:", #format: #symbol, #default: #MultiState_1]>
+  [ 63] pushsymb 149 ............................ <#MemberRefMin>
+  [ 65] pushsymb 15 ............................. <#comment>
+  [ 67] pushcons 8 .............................. <"First Image:">
+  [ 69] pushsymb 16 ............................. <#format>
+  [ 71] pushsymb 129 ............................ <#graphic>
+  [ 73] pushsymb 18 ............................. <#default>
+  [ 75] getlocal 8 .............................. <memref>
+  [ 77] pusharglist 6 ........................... <[#comment: "First Image:", #format: #graphic, #default: memref]>
+  [ 79] pushproplist ............................ <[#comment: "First Image:", #format: #graphic, #default: memref]>
+  [ 80] pushsymb 150 ............................ <#MemberRefMax>
+  [ 82] pushsymb 15 ............................. <#comment>
+  [ 84] pushcons 16 ............................. <"Last Image:">
+  [ 86] pushsymb 16 ............................. <#format>
+  [ 88] pushsymb 129 ............................ <#graphic>
+  [ 90] pushsymb 18 ............................. <#default>
+  [ 92] getlocal 0 .............................. <memdefault>
+  [ 94] pusharglist 6 ........................... <[#comment: "Last Image:", #format: #graphic, #default: memdefault]>
+  [ 96] pushproplist ............................ <[#comment: "Last Image:", #format: #graphic, #default: memdefault]>
+  [ 97] pushsymb 145 ............................ <#CycleStyle>
+  [ 99] pushsymb 15 ............................. <#comment>
+  [101] pushcons 24 ............................. <"Cycle Style:">
+  [103] pushsymb 16 ............................. <#format>
+  [105] pushsymb 19 ............................. <#symbol>
+  [107] pushsymb 20 ............................. <#range>
+  [109] pushsymb 146 ............................ <#repeat>
+  [111] pushsymb 155 ............................ <#Reverse>
+  [113] pusharglist 2 ........................... <[#repeat, #Reverse]>
+  [115] pushlist ................................ <[#repeat, #Reverse]>
+  [116] pushsymb 18 ............................. <#default>
+  [118] pushsymb 146 ............................ <#repeat>
+  [120] pusharglist 8 ........................... <[#comment: "Cycle Style:", #format: #symbol, #range: [#repeat, #Reverse], #default: #repeat]>
+  [122] pushproplist ............................ <[#comment: "Cycle Style:", #format: #symbol, #range: [#repeat, #Reverse], #default: #repeat]>
+  [123] pushsymb 143 ............................ <#goingDown>
+  [125] pushsymb 15 ............................. <#comment>
+  [127] pushcons 32 ............................. <"Reverse Order:">
+  [129] pushsymb 16 ............................. <#format>
+  [131] pushsymb 72 ............................. <#boolean>
+  [133] pushsymb 18 ............................. <#default>
+  [135] pushzero ................................ <0>
+  [136] pusharglist 6 ........................... <[#comment: "Reverse Order:", #format: #boolean, #default: 0]>
+  [138] pushproplist ............................ <[#comment: "Reverse Order:", #format: #boolean, #default: 0]>
+  [139] pusharglist 10 .......................... <[#name: [#comment: "Item Name:", #format: #symbol, #default: #MultiState_1], #MemberRefMin: [#comment: "First Image:", #format: #graphic, #default: memref], #MemberRefMax: [#comment: "Last Image:", #format: #graphic, #default: memdefault], #CycleStyle: [#comment: "Cycle Style:", #format: #symbol, #range: [#repeat, #Reverse], #default: #repeat], #goingDown: [#comment: "Reverse Order:", #format: #boolean, #default: 0]]>
+  [141] pushproplist ............................ <[#name: [#comment: "Item Name:", #format: #symbol, #default: #MultiState_1], #MemberRefMin: [#comment: "First Image:", #format: #graphic, #default: memref], #MemberRefMax: [#comment: "Last Image:", #format: #graphic, #default: memdefault], #CycleStyle: [#comment: "Cycle Style:", #format: #symbol, #range: [#repeat, #Reverse], #default: #repeat], #goingDown: [#comment: "Reverse Order:", #format: #boolean, #default: 0]]>
+  [142] setlocal 24 ............................. set p_list to [#name: [#comment: "Item Name:", #format: #symbol, #default: #MultiState_1], #MemberRefMin: [#comment: "First Image:", #format: #graphic, #default: memref], #MemberRefMax: [#comment: "Last Image:", #format: #graphic, #default: memdefault], #CycleStyle: [#comment: "Cycle Style:", #format: #symbol, #range: [#repeat, #Reverse], #default: #repeat], #goingDown: [#comment: "Reverse Order:", #format: #boolean, #default: 0]]
+  [144] getlocal 24 ............................. <p_list>
+  [146] pusharglistnoret 1 ...................... <p_list>
+  [148] extcall 4 ............................... return p_list
+  [150] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 40 ............................. <"Makes the sprite cycle through a range of cast members when the CycleState message is received.">
+  [  2] pushcons 48 ............................. <RETURN>
+  [  4] joinstr ................................. <"Makes the sprite cycle through a range of cast members when the CycleState message is received." & RETURN>
+  [  5] pushcons 56 ............................. <"PARAMETERS:">
+  [  7] joinstr ................................. <"Makes the sprite cycle through a range of cast members when the CycleState message is received." & RETURN & "PARAMETERS:">
+  [  8] pushcons 64 ............................. <RETURN>
+  [ 10] joinstr ................................. <"Makes the sprite cycle through a range of cast members when the CycleState message is received." & RETURN & "PARAMETERS:" & RETURN>
+  [ 11] pushcons 72 ............................. <"\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors.">
+  [ 13] joinstr ................................. <"Makes the sprite cycle through a range of cast members when the CycleState message is received." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors.">
+  [ 14] pushcons 80 ............................. <RETURN>
+  [ 16] joinstr ................................. <"Makes the sprite cycle through a range of cast members when the CycleState message is received." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN>
+  [ 17] pushcons 88 ............................. <"\xA5 First Image - Enter the name of the first cast member in the cycling range.">
+  [ 19] joinstr ................................. <"Makes the sprite cycle through a range of cast members when the CycleState message is received." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 First Image - Enter the name of the first cast member in the cycling range.">
+  [ 20] pushcons 96 ............................. <RETURN>
+  [ 22] joinstr ................................. <"Makes the sprite cycle through a range of cast members when the CycleState message is received." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 First Image - Enter the name of the first cast member in the cycling range." & RETURN>
+  [ 23] pushcons 104 ............................ <"\xA5 Last Image  - Enter the name of the last cast member in the cycling range.">
+  [ 25] joinstr ................................. <"Makes the sprite cycle through a range of cast members when the CycleState message is received." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 First Image - Enter the name of the first cast member in the cycling range." & RETURN & "\xA5 Last Image  - Enter the name of the last cast member in the cycling range.">
+  [ 26] pushcons 112 ............................ <RETURN>
+  [ 28] joinstr ................................. <"Makes the sprite cycle through a range of cast members when the CycleState message is received." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 First Image - Enter the name of the first cast member in the cycling range." & RETURN & "\xA5 Last Image  - Enter the name of the last cast member in the cycling range." & RETURN>
+  [ 29] pushcons 120 ............................ <"\xA5 Cycle Mode - Choose Repeat to repeat the same sequence.  Choose Reverse to cycle back through the sequence in reverse order.">
+  [ 31] joinstr ................................. <"Makes the sprite cycle through a range of cast members when the CycleState message is received." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 First Image - Enter the name of the first cast member in the cycling range." & RETURN & "\xA5 Last Image  - Enter the name of the last cast member in the cycling range." & RETURN & "\xA5 Cycle Mode - Choose Repeat to repeat the same sequence.  Choose Reverse to cycle back through the sequence in reverse order.">
+  [ 32] pushcons 128 ............................ <RETURN>
+  [ 34] joinstr ................................. <"Makes the sprite cycle through a range of cast members when the CycleState message is received." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 First Image - Enter the name of the first cast member in the cycling range." & RETURN & "\xA5 Last Image  - Enter the name of the last cast member in the cycling range." & RETURN & "\xA5 Cycle Mode - Choose Repeat to repeat the same sequence.  Choose Reverse to cycle back through the sequence in reverse order." & RETURN>
+  [ 35] pushcons 136 ............................ <"\xA5 Reverse Order - Turn this option on to proceed from the last to the first image by default.">
+  [ 37] joinstr ................................. <"Makes the sprite cycle through a range of cast members when the CycleState message is received." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 First Image - Enter the name of the first cast member in the cycling range." & RETURN & "\xA5 Last Image  - Enter the name of the last cast member in the cycling range." & RETURN & "\xA5 Cycle Mode - Choose Repeat to repeat the same sequence.  Choose Reverse to cycle back through the sequence in reverse order." & RETURN & "\xA5 Reverse Order - Turn this option on to proceed from the last to the first image by default.">
+  [ 38] pushcons 144 ............................ <RETURN>
+  [ 40] joinstr ................................. <"Makes the sprite cycle through a range of cast members when the CycleState message is received." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 First Image - Enter the name of the first cast member in the cycling range." & RETURN & "\xA5 Last Image  - Enter the name of the last cast member in the cycling range." & RETURN & "\xA5 Cycle Mode - Choose Repeat to repeat the same sequence.  Choose Reverse to cycle back through the sequence in reverse order." & RETURN & "\xA5 Reverse Order - Turn this option on to proceed from the last to the first image by default." & RETURN>
+  [ 41] pushcons 152 ............................ <"MESSAGES:">
+  [ 43] joinstr ................................. <"Makes the sprite cycle through a range of cast members when the CycleState message is received." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 First Image - Enter the name of the first cast member in the cycling range." & RETURN & "\xA5 Last Image  - Enter the name of the last cast member in the cycling range." & RETURN & "\xA5 Cycle Mode - Choose Repeat to repeat the same sequence.  Choose Reverse to cycle back through the sequence in reverse order." & RETURN & "\xA5 Reverse Order - Turn this option on to proceed from the last to the first image by default." & RETURN & "MESSAGES:">
+  [ 44] pushcons 160 ............................ <RETURN>
+  [ 46] joinstr ................................. <"Makes the sprite cycle through a range of cast members when the CycleState message is received." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 First Image - Enter the name of the first cast member in the cycling range." & RETURN & "\xA5 Last Image  - Enter the name of the last cast member in the cycling range." & RETURN & "\xA5 Cycle Mode - Choose Repeat to repeat the same sequence.  Choose Reverse to cycle back through the sequence in reverse order." & RETURN & "\xA5 Reverse Order - Turn this option on to proceed from the last to the first image by default." & RETURN & "MESSAGES:" & RETURN>
+  [ 47] pushcons 168 ............................ <"\xA5 CycleState - Switches the sprite's cast member to the next image in the sequence.">
+  [ 49] joinstr ................................. <"Makes the sprite cycle through a range of cast members when the CycleState message is received." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 First Image - Enter the name of the first cast member in the cycling range." & RETURN & "\xA5 Last Image  - Enter the name of the last cast member in the cycling range." & RETURN & "\xA5 Cycle Mode - Choose Repeat to repeat the same sequence.  Choose Reverse to cycle back through the sequence in reverse order." & RETURN & "\xA5 Reverse Order - Turn this option on to proceed from the last to the first image by default." & RETURN & "MESSAGES:" & RETURN & "\xA5 CycleState - Switches the sprite's cast member to the next image in the sequence.">
+  [ 50] pushcons 176 ............................ <RETURN>
+  [ 52] joinstr ................................. <"Makes the sprite cycle through a range of cast members when the CycleState message is received." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 First Image - Enter the name of the first cast member in the cycling range." & RETURN & "\xA5 Last Image  - Enter the name of the last cast member in the cycling range." & RETURN & "\xA5 Cycle Mode - Choose Repeat to repeat the same sequence.  Choose Reverse to cycle back through the sequence in reverse order." & RETURN & "\xA5 Reverse Order - Turn this option on to proceed from the last to the first image by default." & RETURN & "MESSAGES:" & RETURN & "\xA5 CycleState - Switches the sprite's cast member to the next image in the sequence." & RETURN>
+  [ 53] pushcons 184 ............................ <"\xA5 SetState state_number - Advances directly to the position in the sequence identified by state_number.">
+  [ 55] joinstr ................................. <"Makes the sprite cycle through a range of cast members when the CycleState message is received." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 First Image - Enter the name of the first cast member in the cycling range." & RETURN & "\xA5 Last Image  - Enter the name of the last cast member in the cycling range." & RETURN & "\xA5 Cycle Mode - Choose Repeat to repeat the same sequence.  Choose Reverse to cycle back through the sequence in reverse order." & RETURN & "\xA5 Reverse Order - Turn this option on to proceed from the last to the first image by default." & RETURN & "MESSAGES:" & RETURN & "\xA5 CycleState - Switches the sprite's cast member to the next image in the sequence." & RETURN & "\xA5 SetState state_number - Advances directly to the position in the sequence identified by state_number.">
+  [ 56] pusharglistnoret 1 ...................... <"Makes the sprite cycle through a range of cast members when the CycleState message is received." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 First Image - Enter the name of the first cast member in the cycling range." & RETURN & "\xA5 Last Image  - Enter the name of the last cast member in the cycling range." & RETURN & "\xA5 Cycle Mode - Choose Repeat to repeat the same sequence.  Choose Reverse to cycle back through the sequence in reverse order." & RETURN & "\xA5 Reverse Order - Turn this option on to proceed from the last to the first image by default." & RETURN & "MESSAGES:" & RETURN & "\xA5 CycleState - Switches the sprite's cast member to the next image in the sequence." & RETURN & "\xA5 SetState state_number - Advances directly to the position in the sequence identified by state_number.">
+  [ 58] extcall 4 ............................... return "Makes the sprite cycle through a range of cast members when the CycleState message is received." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Item Name - (optional) Enter an item name to identify the current sprite so that it can receive a specific message. Do not use spaces. Use the name as an argument for the Message Sprite or Message All Sprites behaviors." & RETURN & "\xA5 First Image - Enter the name of the first cast member in the cycling range." & RETURN & "\xA5 Last Image  - Enter the name of the last cast member in the cycling range." & RETURN & "\xA5 Cycle Mode - Choose Repeat to repeat the same sequence.  Choose Reverse to cycle back through the sequence in reverse order." & RETURN & "\xA5 Reverse Order - Turn this option on to proceed from the last to the first image by default." & RETURN & "MESSAGES:" & RETURN & "\xA5 CycleState - Switches the sprite's cast member to the next image in the sequence." & RETURN & "\xA5 SetState state_number - Advances directly to the position in the sequence identified by state_number."
+  [ 60] ret
+end

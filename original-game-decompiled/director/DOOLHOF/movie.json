@@ -1,0 +1,63 @@
+{
+ "movie": "DOOLHOF",
+ "file": "DOOLHOF.DIR",
+ "codec": "MV93",
+ "config": {
+  "length": 84,
+  "fileVersion": 1223,
+  "stage": {
+   "top": 0,
+   "left": 0,
+   "bottom": 480,
+   "right": 640,
+   "width": 640,
+   "height": 480
+  },
+  "minMember": 1,
+  "maxMember": 64,
+  "stageColor": 0,
+  "bitDepth": 8,
+  "directorVersion": 1223,
+  "frameRate": 15,
+  "platform": 2,
+  "protection": 28792,
+  "checksum": 3502709222
+ },
+ "castLists": [
+  {
+   "name": "Internal",
+   "filePath": "",
+   "preload": 0
+  }
+ ],
+ "xtraStrings": [],
+ "chunkCounts": {
+  "BITD": 9,
+  "CAS*": 1,
+  "CASt": 64,
+  "Cinf": 1,
+  "DRCF": 1,
+  "FXmp": 1,
+  "Fmap": 1,
+  "KEY*": 1,
+  "Lctx": 1,
+  "Lnam": 1,
+  "Lscr": 24,
+  "MCsL": 1,
+  "RIFX": 1,
+  "STXT": 10,
+  "Sord": 1,
+  "THUM": 1,
+  "VWFI": 1,
+  "VWLB": 1,
+  "VWSC": 1,
+  "imap": 1,
+  "mmap": 1,
+  "snd ": 3,
+  "sndH": 3,
+  "sndS": 3
+ },
+ "members": 64,
+ "scripts": 24,
+ "handlers": 23
+}

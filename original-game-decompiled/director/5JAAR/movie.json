@@ -1,0 +1,56 @@
+{
+ "movie": "5JAAR",
+ "file": "5JAAR.DIR",
+ "codec": "MV93",
+ "config": {
+  "length": 84,
+  "fileVersion": 1223,
+  "stage": {
+   "top": 35,
+   "left": 0,
+   "bottom": 335,
+   "right": 288,
+   "width": 288,
+   "height": 300
+  },
+  "minMember": 71,
+  "maxMember": 91,
+  "stageColor": 0,
+  "bitDepth": 16,
+  "directorVersion": 1223,
+  "frameRate": 15,
+  "platform": 2,
+  "protection": 22357,
+  "checksum": 2246047468
+ },
+ "castLists": [
+  {
+   "name": "Internal",
+   "filePath": "",
+   "preload": 0
+  }
+ ],
+ "xtraStrings": [],
+ "chunkCounts": {
+  "BITD": 6,
+  "CAS*": 1,
+  "CASt": 11,
+  "Cinf": 1,
+  "DRCF": 1,
+  "FXmp": 1,
+  "Fmap": 1,
+  "KEY*": 1,
+  "MCsL": 1,
+  "RIFX": 1,
+  "STXT": 5,
+  "Sord": 1,
+  "THUM": 6,
+  "VWFI": 1,
+  "VWSC": 1,
+  "imap": 1,
+  "mmap": 1
+ },
+ "members": 11,
+ "scripts": 0,
+ "handlers": 0
+}

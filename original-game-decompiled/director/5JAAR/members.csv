@@ -1,0 +1,12 @@
+castLib,number,type,name,scriptType,scriptId,width,height,regX,regY,depth,palette,section,castOffset,children
+1,71,bitmap,1JAAR,,0,246,246,320,240,8,-102,19,0x1e66,BITD:20@0x57be THUM:22@0x24e2
+1,72,bitmap,2JAAR,,0,246,265,320,240,8,-102,23,0x1ecc,BITD:24@0xbb70 THUM:26@0x2bb2
+1,73,bitmap,3JAAR,,0,246,272,320,240,8,-102,27,0x1f32,BITD:28@0x120a0 THUM:30@0x31de
+1,74,bitmap,4JAAR,,0,246,272,320,240,8,-102,31,0x1f98,BITD:32@0x18728 THUM:34@0x380a
+1,75,bitmap,5JAAR,,0,246,272,320,240,8,-102,35,0x1ffe,BITD:36@0x1eec4 THUM:38@0x3e36
+1,81,text,1,,0,,,,,,,39,0x2064,STXT:40@0xbb44
+1,82,text,2,,0,,,,,,,41,0x20f2,STXT:42@0x12074
+1,83,text,3,,0,,,,,,,43,0x2180,STXT:44@0x186fc
+1,84,text,4,,0,,,,,,,45,0x220e,STXT:46@0x1ee98
+1,85,text,5,,0,,,,,,,47,0x229c,STXT:48@0x2570c
+1,91,bitmap,5JAAR,,0,315,318,320,240,8,-102,49,0x232a,BITD:50@0x25738 THUM:52@0x4462

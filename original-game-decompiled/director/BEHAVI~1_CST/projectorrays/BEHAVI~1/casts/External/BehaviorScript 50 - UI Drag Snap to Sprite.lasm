@@ -1,0 +1,186 @@
+property snapDistance, snapTarget, xoffset, yoffset, tracking, boxtop, boxleft, boxright, boxbottom
+
+on beginSprite me
+  [  0] getprop 350 ............................. <snapTarget>
+  [  3] pushint8 14 ............................. <14>
+  [  5] get 6 ................................... <the locV of sprite snapTarget>
+  [  7] getprop 351 ............................. <snapDistance>
+  [ 10] sub ..................................... <the locV of sprite snapTarget - snapDistance>
+  [ 11] setprop 349 ............................. set boxtop to the locV of sprite snapTarget - snapDistance
+  [ 14] getprop 350 ............................. <snapTarget>
+  [ 17] pushint8 14 ............................. <14>
+  [ 19] get 6 ................................... <the locV of sprite snapTarget>
+  [ 21] getprop 351 ............................. <snapDistance>
+  [ 24] add ..................................... <the locV of sprite snapTarget + snapDistance>
+  [ 25] setprop 352 ............................. set boxbottom to the locV of sprite snapTarget + snapDistance
+  [ 28] getprop 350 ............................. <snapTarget>
+  [ 31] pushint8 13 ............................. <13>
+  [ 33] get 6 ................................... <the locH of sprite snapTarget>
+  [ 35] getprop 351 ............................. <snapDistance>
+  [ 38] sub ..................................... <the locH of sprite snapTarget - snapDistance>
+  [ 39] setprop 353 ............................. set boxleft to the locH of sprite snapTarget - snapDistance
+  [ 42] getprop 350 ............................. <snapTarget>
+  [ 45] pushint8 13 ............................. <13>
+  [ 47] get 6 ................................... <the locH of sprite snapTarget>
+  [ 49] getprop 351 ............................. <snapDistance>
+  [ 52] add ..................................... <the locH of sprite snapTarget + snapDistance>
+  [ 53] setprop 354 ............................. set boxright to the locH of sprite snapTarget + snapDistance
+  [ 56] ret
+end
+
+on prepareFrame me
+  [  0] getprop 162 ............................. <tracking>
+  [  2] jmpifz [ 75] ............................ if tracking then
+  [  5] getparam 0 .............................. <me>
+  [  7] pusharglist 0 ........................... <>
+  [  9] thebuiltin 295 .......................... <the mouseH>
+  [ 12] getprop 355 ............................. <xoffset>
+  [ 15] sub ..................................... <the mouseH - xoffset>
+  [ 16] pusharglist 0 ........................... <>
+  [ 18] thebuiltin 296 .......................... <the mouseV>
+  [ 21] getprop 356 ............................. <yoffset>
+  [ 24] sub ..................................... <the mouseV - yoffset>
+  [ 25] pusharglist 3 ........................... <me, the mouseH - xoffset, the mouseV - yoffset>
+  [ 27] localcall 5 ............................. <inbox(me, the mouseH - xoffset, the mouseV - yoffset)>
+  [ 29] jmpifz [ 41] ............................ if inbox(me, the mouseH - xoffset, the mouseV - yoffset) then / else
+  [ 32] getparam 0 .............................. <me>
+  [ 34] pusharglistnoret 1 ...................... <me>
+  [ 36] localcall 4 ............................. snap(me)
+  [ 38] jmp [ 75]
+  [ 41] getparam 0 .............................. <me>
+  [ 43] getobjprop 120 .......................... <the spriteNum of me>
+  [ 45] pusharglist 0 ........................... <>
+  [ 47] thebuiltin 295 .......................... <the mouseH>
+  [ 50] getprop 355 ............................. <xoffset>
+  [ 53] sub ..................................... <the mouseH - xoffset>
+  [ 54] pushint8 13 ............................. <13>
+  [ 56] set 6 ................................... set the locH of sprite the spriteNum of me to the mouseH - xoffset
+  [ 58] getparam 0 .............................. <me>
+  [ 60] getobjprop 120 .......................... <the spriteNum of me>
+  [ 62] pusharglist 0 ........................... <>
+  [ 64] thebuiltin 296 .......................... <the mouseV>
+  [ 67] getprop 356 ............................. <yoffset>
+  [ 70] sub ..................................... <the mouseV - yoffset>
+  [ 71] pushint8 14 ............................. <14>
+  [ 73] set 6 ................................... set the locV of sprite the spriteNum of me to the mouseV - yoffset
+  [ 75] ret
+end
+
+on mouseDown me
+  [  0] pushint8 1 .............................. <1>
+  [  2] setprop 162 ............................. set tracking to 1
+  [  4] pusharglist 0 ........................... <>
+  [  6] thebuiltin 295 .......................... <the mouseH>
+  [  9] getparam 0 .............................. <me>
+  [ 11] getobjprop 120 .......................... <the spriteNum of me>
+  [ 13] pushint8 13 ............................. <13>
+  [ 15] get 6 ................................... <the locH of sprite the spriteNum of me>
+  [ 17] sub ..................................... <the mouseH - the locH of sprite the spriteNum of me>
+  [ 18] setprop 355 ............................. set xoffset to the mouseH - the locH of sprite the spriteNum of me
+  [ 21] pusharglist 0 ........................... <>
+  [ 23] thebuiltin 296 .......................... <the mouseV>
+  [ 26] getparam 0 .............................. <me>
+  [ 28] getobjprop 120 .......................... <the spriteNum of me>
+  [ 30] pushint8 14 ............................. <14>
+  [ 32] get 6 ................................... <the locV of sprite the spriteNum of me>
+  [ 34] sub ..................................... <the mouseV - the locV of sprite the spriteNum of me>
+  [ 35] setprop 356 ............................. set yoffset to the mouseV - the locV of sprite the spriteNum of me
+  [ 38] ret
+end
+
+on mouseUp me
+  [  0] pushzero ................................ <0>
+  [  1] setprop 162 ............................. set tracking to 0
+  [  3] ret
+end
+
+on snap me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 120 .......................... <the spriteNum of me>
+  [  4] getprop 350 ............................. <snapTarget>
+  [  7] pushint8 13 ............................. <13>
+  [  9] get 6 ................................... <the locH of sprite snapTarget>
+  [ 11] pushint8 13 ............................. <13>
+  [ 13] set 6 ................................... set the locH of sprite the spriteNum of me to the locH of sprite snapTarget
+  [ 15] getparam 0 .............................. <me>
+  [ 17] getobjprop 120 .......................... <the spriteNum of me>
+  [ 19] getprop 350 ............................. <snapTarget>
+  [ 22] pushint8 14 ............................. <14>
+  [ 24] get 6 ................................... <the locV of sprite snapTarget>
+  [ 26] pushint8 14 ............................. <14>
+  [ 28] set 6 ................................... set the locV of sprite the spriteNum of me to the locV of sprite snapTarget
+  [ 30] ret
+end
+
+on inbox me, x, y
+  [  0] getparam 8 .............................. <x>
+  [  2] getprop 354 ............................. <boxright>
+  [  5] lt ...................................... <x < boxright>
+  [  6] getparam 8 .............................. <x>
+  [  8] getprop 353 ............................. <boxleft>
+  [ 11] gt ...................................... <x > boxleft>
+  [ 12] and ..................................... <(x < boxright) and (x > boxleft)>
+  [ 13] getparam 16 ............................. <y>
+  [ 15] getprop 352 ............................. <boxbottom>
+  [ 18] lt ...................................... <y < boxbottom>
+  [ 19] and ..................................... <(x < boxright) and (x > boxleft) and (y < boxbottom)>
+  [ 20] getparam 16 ............................. <y>
+  [ 22] getprop 349 ............................. <boxtop>
+  [ 25] gt ...................................... <y > boxtop>
+  [ 26] and ..................................... <(x < boxright) and (x > boxleft) and (y < boxbottom) and (y > boxtop)>
+  [ 27] jmpifz [ 36] ............................ if (x < boxright) and (x > boxleft) and (y < boxbottom) and (y > boxtop) then
+  [ 30] pushint8 1 .............................. <1>
+  [ 32] pusharglistnoret 1 ...................... <1>
+  [ 34] extcall 4 ............................... return 1
+  [ 36] pushzero ................................ <0>
+  [ 37] pusharglistnoret 1 ...................... <0>
+  [ 39] extcall 4 ............................... return 0
+  [ 41] ret
+end
+
+on getPropertyDescriptionList
+  [  0] pushsymb 351 ............................ <#snapDistance>
+  [  3] pushsymb 15 ............................. <#comment>
+  [  5] pushcons 0 .............................. <"Snap Distance:">
+  [  7] pushsymb 16 ............................. <#format>
+  [  9] pushsymb 17 ............................. <#integer>
+  [ 11] pushsymb 18 ............................. <#default>
+  [ 13] pushint8 8 .............................. <8>
+  [ 15] pusharglist 6 ........................... <[#comment: "Snap Distance:", #format: #integer, #default: 8]>
+  [ 17] pushproplist ............................ <[#comment: "Snap Distance:", #format: #integer, #default: 8]>
+  [ 18] pushsymb 350 ............................ <#snapTarget>
+  [ 21] pushsymb 15 ............................. <#comment>
+  [ 23] pushcons 8 .............................. <"Target Sprite:">
+  [ 25] pushsymb 16 ............................. <#format>
+  [ 27] pushsymb 17 ............................. <#integer>
+  [ 29] pushsymb 18 ............................. <#default>
+  [ 31] pushint8 1 .............................. <1>
+  [ 33] pusharglist 6 ........................... <[#comment: "Target Sprite:", #format: #integer, #default: 1]>
+  [ 35] pushproplist ............................ <[#comment: "Target Sprite:", #format: #integer, #default: 1]>
+  [ 36] pusharglist 4 ........................... <[#snapDistance: [#comment: "Snap Distance:", #format: #integer, #default: 8], #snapTarget: [#comment: "Target Sprite:", #format: #integer, #default: 1]]>
+  [ 38] pushproplist ............................ <[#snapDistance: [#comment: "Snap Distance:", #format: #integer, #default: 8], #snapTarget: [#comment: "Target Sprite:", #format: #integer, #default: 1]]>
+  [ 39] setlocal 0 .............................. set p_list to [#snapDistance: [#comment: "Snap Distance:", #format: #integer, #default: 8], #snapTarget: [#comment: "Target Sprite:", #format: #integer, #default: 1]]
+  [ 41] getlocal 0 .............................. <p_list>
+  [ 43] pusharglistnoret 1 ...................... <p_list>
+  [ 45] extcall 4 ............................... return p_list
+  [ 47] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 16 ............................. <"Cause a sprite to snap to the registration point of the target sprite while being dragged.  ">
+  [  2] pushcons 24 ............................. <RETURN>
+  [  4] joinstr ................................. <"Cause a sprite to snap to the registration point of the target sprite while being dragged.  " & RETURN>
+  [  5] pushcons 32 ............................. <"PARAMETERS:">
+  [  7] joinstr ................................. <"Cause a sprite to snap to the registration point of the target sprite while being dragged.  " & RETURN & "PARAMETERS:">
+  [  8] pushcons 40 ............................. <RETURN>
+  [ 10] joinstr ................................. <"Cause a sprite to snap to the registration point of the target sprite while being dragged.  " & RETURN & "PARAMETERS:" & RETURN>
+  [ 11] pushcons 48 ............................. <"\xA5 Snap Distance - Enter the range in pixels within which snapping occurs.">
+  [ 13] joinstr ................................. <"Cause a sprite to snap to the registration point of the target sprite while being dragged.  " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Snap Distance - Enter the range in pixels within which snapping occurs.">
+  [ 14] pushcons 56 ............................. <RETURN>
+  [ 16] joinstr ................................. <"Cause a sprite to snap to the registration point of the target sprite while being dragged.  " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Snap Distance - Enter the range in pixels within which snapping occurs." & RETURN>
+  [ 17] pushcons 64 ............................. <"\xA5 Snap Target - Enter the channel number of the sprite to snap to.">
+  [ 19] joinstr ................................. <"Cause a sprite to snap to the registration point of the target sprite while being dragged.  " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Snap Distance - Enter the range in pixels within which snapping occurs." & RETURN & "\xA5 Snap Target - Enter the channel number of the sprite to snap to.">
+  [ 20] pusharglistnoret 1 ...................... <"Cause a sprite to snap to the registration point of the target sprite while being dragged.  " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Snap Distance - Enter the range in pixels within which snapping occurs." & RETURN & "\xA5 Snap Target - Enter the channel number of the sprite to snap to.">
+  [ 22] extcall 4 ............................... return "Cause a sprite to snap to the registration point of the target sprite while being dragged.  " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Snap Distance - Enter the range in pixels within which snapping occurs." & RETURN & "\xA5 Snap Target - Enter the channel number of the sprite to snap to."
+  [ 24] ret
+end

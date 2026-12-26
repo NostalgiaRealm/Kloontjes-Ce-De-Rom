@@ -1,0 +1,15 @@
+castLib,number,type,name,scriptType,scriptId,width,height,regX,regY,depth,palette,section,castOffset,children
+1,1,text,README,,0,,,,,,,41,0x734,STXT:42@0xc2c
+1,2,palette,Rainbow - Win,,0,,,,,,,23,0x7ba,CLUT:20@0x10c2
+1,3,palette,Grayscale - Win,,0,,,,,,,27,0x800,CLUT:28@0x16ca
+1,4,palette,Pastels - Win,,0,,,,,,,18,0x848,CLUT:30@0x1cd2
+1,5,palette,Vivid - Win,,0,,,,,,,31,0x88e,CLUT:32@0x22da
+1,6,palette,NTSC - Win,,0,,,,,,,33,0x8d2,CLUT:34@0x28e2
+1,7,palette,Metallic - Win,,0,,,,,,,35,0x914,CLUT:36@0x2eea
+1,8,palette,Win Startup,,0,,,,,,,19,0x95a,CLUT:24@0x34f2
+1,9,palette,Indeo 3.2 Default,,0,,,,,,,6,0x99e,CLUT:9@0x3afa
+1,10,palette,Indeo 4.1 Default,,0,,,,,,,15,0x9e8,CLUT:25@0x4102
+1,11,palette,Indeo 4.1 Configurable,,0,,,,,,,26,0xa32,CLUT:37@0x470a
+1,12,palette,Cinepak,,0,,,,,,,12,0xa80,CLUT:13@0x4d12
+1,13,palette,Netscape,,0,,,,,,,44,0xac0,CLUT:29@0x531a
+1,14,palette,MSN,,0,,,,,,,16,0xb00,CLUT:17@0x5922

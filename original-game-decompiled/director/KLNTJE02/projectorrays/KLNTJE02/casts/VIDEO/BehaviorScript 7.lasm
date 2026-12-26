@@ -1,0 +1,11 @@
+on exitFrame
+  [  0] pushcons 0 .............................. <"sapmas2">
+  [  2] pusharglist 1 ........................... <"sapmas2">
+  [  4] extcall 2 ............................... <member "sapmas2">
+  [  6] pusharglistnoret 1 ...................... <member "sapmas2">
+  [  8] extcall 1 ............................... unloadMember(member "sapmas2")
+  [ 10] pushint8 1356 ........................... <1356>
+  [ 13] pusharglistnoret 1 ...................... <1356>
+  [ 15] extcall 3 ............................... go(1356)
+  [ 17] ret
+end

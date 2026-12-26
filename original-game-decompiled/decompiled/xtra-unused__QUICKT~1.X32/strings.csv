@@ -1,0 +1,136 @@
+address,length,type,value,referenced_from_functions
+1000436c,6,string,IsTNT,10001940
+10004374,13,string,kernel32.dll,10001940
+10004384,16,string,runtime error ,
+10004398,16,string,"TLOSS error
+",
+100043a8,16,string,"SING error
+",
+100043b8,16,string,"DOMAIN error
+",
+100043c8,56,string,"R6027
+- not enough space for lowio initialization
+",
+10004400,56,string,"R6026
+- not enough space for stdio initialization
+",
+10004438,40,string,"R6025
+- pure virtual function call
+",
+10004460,56,string,"R6024
+- not enough space for _onexit/atexit table
+",
+10004498,44,string,"R6019
+- unable to open console device
+",
+100044c4,36,string,"R6018
+- unexpected heap error
+",
+100044e8,48,string,"R6017
+- unexpected multithread lock error
+",
+10004518,44,string,"R6016
+- not enough space for thread data
+",
+10004544,36,string,"
+abnormal program termination
+",
+10004568,44,string,"R6009
+- not enough space for environment
+",10002bb0;10005464
+10004594,44,string,"R6008
+- not enough space for arguments
+",
+100045c0,40,string,"R6002
+- floating point not loaded
+",
+100045e8,37,string,Microsoft Visual C++ Runtime Library,10002bb0
+10004614,28,string,"Runtime Error!
+
+Program: ",10002bb0
+10004634,24,string,<program name unknown>,10002bb0
+1000464c,19,string,GetLastActivePopup,10002f90
+10004660,16,string,GetActiveWindow,10002f90
+10004670,12,string,MessageBoxA,10002f90
+1000467c,11,string,user32.dll,10002f90
+100046ea,20,TerminatedCString,QuickTime Agent.x32,1000469c
+100046fe,16,TerminatedCString,DllCanUnloadNow,100046cc
+1000470e,16,TerminatedCString,DllGetClassForm,100046d0
+1000471e,16,TerminatedCString,DllGetClassInfo,100046d4
+1000472e,18,TerminatedCString,DllGetClassObject,100046d8
+10004740,16,TerminatedCString,DllGetInterface,100046dc
+10005038,6,string,HasUI,10001453
+10005040,20,string,UnderstoodReceptors,10001453
+10005054,19,string,*.mov;*.mpg;*.mpeg,10001453
+10005068,9,string,FileExts,10001453
+10005074,14,string,MacScrapTypes,10001453
+1000508c,10,string,FileTypes,10001453
+100050a0,12,string,FileCreator,10001453
+100050ac,18,string,kMoaCfFormat_MooV,10001453
+100050c0,7,string,Format,10001453
+100050c8,16,string,QuickTime Movie,10001453
+10007194,11,TerminatedCString,USER32.dll,
+100071a2,16,TerminatedCString,GetCommandLineA,
+100071b4,15,TerminatedCString,GetProcAddress,
+100071c6,17,TerminatedCString,GetModuleHandleA,
+100071da,11,TerminatedCString,GetVersion,
+100071e8,26,TerminatedCString,InitializeCriticalSection,
+10007204,22,TerminatedCString,DeleteCriticalSection,
+1000721c,21,TerminatedCString,EnterCriticalSection,
+10007234,21,TerminatedCString,LeaveCriticalSection,
+1000724c,12,TerminatedCString,ExitProcess,
+1000725a,17,TerminatedCString,TerminateProcess,
+1000726e,18,TerminatedCString,GetCurrentProcess,
+10007282,19,TerminatedCString,GetCurrentThreadId,
+10007298,12,TerminatedCString,TlsSetValue,
+100072a6,9,TerminatedCString,TlsAlloc,
+100072b2,8,TerminatedCString,TlsFree,
+100072bc,13,TerminatedCString,SetLastError,
+100072cc,12,TerminatedCString,TlsGetValue,
+100072da,13,TerminatedCString,GetLastError,
+100072ea,11,TerminatedCString,HeapCreate,
+100072f8,12,TerminatedCString,HeapDestroy,
+10007306,15,TerminatedCString,SetHandleCount,
+10007318,12,TerminatedCString,GetFileType,
+10007326,13,TerminatedCString,GetStdHandle,
+10007336,16,TerminatedCString,GetStartupInfoA,
+10007348,19,TerminatedCString,GetModuleFileNameA,
+1000735e,10,TerminatedCString,GetCPInfo,
+1000736a,7,TerminatedCString,GetACP,
+10007374,9,TerminatedCString,GetOEMCP,
+10007380,24,TerminatedCString,FreeEnvironmentStringsA,
+1000739a,22,TerminatedCString,GetEnvironmentStrings,
+100073b2,24,TerminatedCString,FreeEnvironmentStringsW,
+100073cc,23,TerminatedCString,GetEnvironmentStringsW,
+100073e6,20,TerminatedCString,WideCharToMultiByte,
+100073fc,10,TerminatedCString,WriteFile,
+10007408,9,TerminatedCString,HeapFree,
+10007414,10,TerminatedCString,HeapAlloc,
+10007420,13,TerminatedCString,LoadLibraryA,
+10007430,17,TerminatedCString,FlushFileBuffers,
+10007444,12,TerminatedCString,CloseHandle,
+10007452,13,TerminatedCString,SetStdHandle,
+10007462,15,TerminatedCString,SetFilePointer,
+10007472,13,TerminatedCString,KERNEL32.dll,
+100080c2,30,TerminatedUnicode,StringFileInfo,
+100080e6,18,TerminatedUnicode,040904b0,
+100080fe,24,TerminatedUnicode,CompanyName,
+10008118,34,TerminatedUnicode,"Macromedia, Inc.",
+10008142,32,TerminatedUnicode,FileDescription,
+10008164,32,TerminatedUnicode,QuickTime Agent,
+1000818a,24,TerminatedUnicode,FileVersion,
+100081a4,12,TerminatedUnicode,1.0.2,
+100081b6,26,TerminatedUnicode,InternalName,
+100081d0,32,TerminatedUnicode,QuickTime Agent,
+100081f6,30,TerminatedUnicode,LegalCopyright,
+10008214,110,TerminatedUnicode,"Copyright © 1997 Macromedia, Inc. All rights reserved.",
+1000828a,32,TerminatedUnicode,LegalTrademarks,
+100082ac,110,TerminatedUnicode,"Copyright © 1997, Macromedia Inc. All rights reserved.",
+10008322,34,TerminatedUnicode,OriginalFilename,
+10008344,40,TerminatedUnicode,QuickTime Agent.x32,
+10008372,24,TerminatedUnicode,ProductName,
+1000838c,38,TerminatedUnicode,Macromedia Studios,
+100083ba,30,TerminatedUnicode,ProductVersion,
+100083d8,12,TerminatedUnicode,1.0.2,
+100083ea,24,TerminatedUnicode,VarFileInfo,
+1000840a,24,TerminatedUnicode,Translation,

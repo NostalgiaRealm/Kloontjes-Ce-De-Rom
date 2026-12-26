@@ -1,0 +1,7 @@
+[Software Credits]
+Software=Microangelo(tm)
+Company=Impact Software
+Website=http://www.impactsoft.com
+
+[SOFTWARE\Microsoft\Windows\CurrentVersion\explorer\Shell Icons]
+19=%Folder%kl Programs.ico,0

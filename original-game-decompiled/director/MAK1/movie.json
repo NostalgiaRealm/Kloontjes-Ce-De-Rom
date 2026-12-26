@@ -1,0 +1,76 @@
+{
+ "movie": "MAK1",
+ "file": "Mak1.dir",
+ "codec": "MV93",
+ "config": {
+  "length": 84,
+  "fileVersion": 1223,
+  "stage": {
+   "top": 0,
+   "left": 0,
+   "bottom": 480,
+   "right": 640,
+   "width": 640,
+   "height": 480
+  },
+  "minMember": 1,
+  "maxMember": 78,
+  "stageColor": 190,
+  "bitDepth": 16,
+  "directorVersion": 1223,
+  "frameRate": 15,
+  "platform": 2,
+  "protection": 1760,
+  "checksum": 1364537830
+ },
+ "castLists": [
+  {
+   "name": "Internal",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "KLKOS",
+   "filePath": "E:\\KLOONTJE\\KLKOS.cst",
+   "preload": 0
+  }
+ ],
+ "xtraStrings": [
+  "MIX32.X32",
+  "Sound Import Export.x32"
+ ],
+ "chunkCounts": {
+  "BITD": 46,
+  "CAS*": 1,
+  "CASt": 78,
+  "Cinf": 1,
+  "DRCF": 1,
+  "FXmp": 1,
+  "Fmap": 1,
+  "KEY*": 1,
+  "Lctx": 1,
+  "Lnam": 1,
+  "Lscr": 12,
+  "MCsL": 1,
+  "RIFX": 1,
+  "RTE0": 5,
+  "RTE1": 5,
+  "RTE2": 5,
+  "SCRF": 1,
+  "SCVW": 1,
+  "Sord": 1,
+  "THUM": 26,
+  "VWFI": 1,
+  "VWSC": 1,
+  "XTRl": 1,
+  "ccl ": 1,
+  "imap": 1,
+  "mmap": 1,
+  "snd ": 8,
+  "sndH": 7,
+  "sndS": 7
+ },
+ "members": 78,
+ "scripts": 12,
+ "handlers": 12
+}

@@ -1,0 +1,11 @@
+frame,label,tempo,frameScript,sound1,sound2,palette,transition,channel,castLib,member,memberName,ink,locH,locV,width,height,behaviors
+1,,,,,,,,1,1,1,klZW100000001,backgroundTransparent,-33,162,233,274,
+2,,,,,,,,1,1,3,klZW100000003,backgroundTransparent,-33,162,236,274,
+3,,,,,,,,1,1,5,klZW100000005,backgroundTransparent,-33,162,247,272,
+4,,,,,,,,1,1,7,klZW100000007,backgroundTransparent,-33,162,257,268,
+5,,,,,,,,1,1,9,klZW100000009,backgroundTransparent,-33,162,270,260,
+6,,,,,,,,1,1,10,klZW100000010,backgroundTransparent,-33,162,275,256,
+7,,,,,,,,1,1,8,klZW100000008,backgroundTransparent,-33,162,264,264,
+8,,,,,,,,1,1,6,klZW100000006,backgroundTransparent,-33,162,252,270,
+9,,,,,,,,1,1,4,klZW100000004,backgroundTransparent,-33,162,242,274,
+10,,,,,,,,1,1,2,klZW100000002,backgroundTransparent,-33,162,233,275,

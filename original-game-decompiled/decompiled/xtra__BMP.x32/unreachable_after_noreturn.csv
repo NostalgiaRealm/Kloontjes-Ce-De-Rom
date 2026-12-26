@@ -1,0 +1,5 @@
+region_start,region_end,bytes,parent_function,call_site,noreturn_target
+100076f4,100076f7,4,100076c0,100076ee,"__exit"
+1000820d,1000821c,16,100081b0,10008208,"_abort"
+1000941b,1000941e,4,10009400,10009416,"__exit"
+1000972c,1000972e,3,100096a0,10009727,"__exit"

@@ -1,0 +1,10 @@
+address,name
+100127da,DllCanUnloadNow
+10012841,DllGetClassForm
+10012a41,DllGetClassInfo
+100127c3,DllGetClassObject
+100128da,DllGetInterface
+100068fc,MstrmndCbk32SetProgress
+1000693d,MstrmndCbk32TestCancelPressed
+10006930,MstrmndCbk32TestConnect
+100153fa,entry

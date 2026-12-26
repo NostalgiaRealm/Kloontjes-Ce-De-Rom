@@ -1,0 +1,38 @@
+
+/* ==== FUN_004280d6 @ 004280d6 ==== 
+ * signature: int __stdcall FUN_004280d6(int param_1, int param_2)
+ * body: 004280d6-0042813f
+ */
+
+int FUN_004280d6(int param_1,int param_2)
+
+{
+  int *piVar1;
+  short sVar2;
+  int iVar3;
+  
+  if (*(char *)(param_1 + 0x14) == '\0') {
+    if (param_2 == 0) {
+      piVar1 = (int *)(param_1 + 8);
+      FUN_00425ad5(*piVar1);
+      sVar2 = FUN_00425d15(*piVar1,*(int *)(param_1 + 0xc),4);
+      iVar3 = FUN_004b5928(sVar2);
+      if (iVar3 == 0) {
+        FUN_00426c37(*piVar1,8);
+        *(undefined4 *)(param_1 + 0x10) = 0;
+        *(undefined4 *)(param_1 + 0x16) = 0;
+        *(undefined1 *)(param_1 + 0x14) = 1;
+      }
+      FUN_00425afb(*piVar1);
+    }
+    else {
+      iVar3 = -0x7ffbffab;
+    }
+  }
+  else {
+    iVar3 = -0x7ffbffaf;
+  }
+  return iVar3;
+}
+
+

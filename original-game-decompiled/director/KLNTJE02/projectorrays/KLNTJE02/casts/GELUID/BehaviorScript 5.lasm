@@ -1,0 +1,13 @@
+on exitFrame
+  [  0] pushcons 0 .............................. <"gezicht">
+  [  2] pusharglistnoret 1 ...................... <"gezicht">
+  [  4] extcall 2 ............................... preloadMember("gezicht")
+  [  6] pushcons 8 .............................. <"gezicht2">
+  [  8] pusharglistnoret 1 ...................... <"gezicht2">
+  [ 10] extcall 2 ............................... preloadMember("gezicht2")
+  [ 12] pushint8 2 .............................. <2>
+  [ 14] pushint8 133 ............................ <133>
+  [ 17] pushint8 1 .............................. <1>
+  [ 19] set 4 ................................... set the volume of sound 2 to 133
+  [ 21] ret
+end

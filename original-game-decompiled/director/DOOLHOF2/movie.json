@@ -1,0 +1,84 @@
+{
+ "movie": "DOOLHOF2",
+ "file": "DOOLHOF2.DIR",
+ "codec": "MV93",
+ "config": {
+  "length": 84,
+  "fileVersion": 1223,
+  "stage": {
+   "top": 0,
+   "left": 0,
+   "bottom": 480,
+   "right": 640,
+   "width": 640,
+   "height": 480
+  },
+  "minMember": 1,
+  "maxMember": 69,
+  "stageColor": 82,
+  "bitDepth": 16,
+  "directorVersion": 1223,
+  "frameRate": 15,
+  "platform": 2,
+  "protection": 4306,
+  "checksum": 2733915186
+ },
+ "castLists": [
+  {
+   "name": "Internal",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "ANIMATIES",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "GELUID",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "KLKOS",
+   "filePath": "E:\\KLOONTJE\\KLKOS.cst",
+   "preload": 0
+  }
+ ],
+ "xtraStrings": [
+  "MIX32.X32",
+  "Sound Import Export.x32"
+ ],
+ "chunkCounts": {
+  "BITD": 22,
+  "CAS*": 3,
+  "CASt": 152,
+  "Cinf": 3,
+  "DRCF": 1,
+  "FXmp": 1,
+  "Fmap": 1,
+  "KEY*": 1,
+  "Lctx": 3,
+  "Lnam": 3,
+  "Lscr": 45,
+  "MCsL": 1,
+  "RIFX": 1,
+  "SCRF": 1,
+  "SCVW": 1,
+  "Sord": 1,
+  "THUM": 6,
+  "VWFI": 1,
+  "VWLB": 1,
+  "VWSC": 1,
+  "XTRl": 1,
+  "ccl ": 1,
+  "imap": 1,
+  "mmap": 1,
+  "snd ": 52,
+  "sndH": 50,
+  "sndS": 50
+ },
+ "members": 152,
+ "scripts": 45,
+ "handlers": 45
+}

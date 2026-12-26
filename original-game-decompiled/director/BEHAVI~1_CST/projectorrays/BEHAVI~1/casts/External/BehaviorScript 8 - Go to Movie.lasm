@@ -1,0 +1,171 @@
+property movieName, playMode, whichevent
+
+on initGotoMovie me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] localcall 4 ............................. init(me)
+  [  6] ret
+end
+
+on mouseUp me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 6 .............................. <#mouseUp>
+  [  4] eq ...................................... <whichevent = #mouseUp>
+  [  5] jmpifz [ 14] ............................ if whichevent = #mouseUp then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 4 ............................. init(me)
+  [ 14] ret
+end
+
+on prepareFrame me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 7 .............................. <#prepareFrame>
+  [  4] eq ...................................... <whichevent = #prepareFrame>
+  [  5] jmpifz [ 14] ............................ if whichevent = #prepareFrame then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 4 ............................. init(me)
+  [ 14] ret
+end
+
+on exitFrame me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 0 .............................. <#exitFrame>
+  [  4] eq ...................................... <whichevent = #exitFrame>
+  [  5] jmpifz [ 14] ............................ if whichevent = #exitFrame then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 4 ............................. init(me)
+  [ 14] ret
+end
+
+on init me
+  [  0] getparam 0 .............................. <me>
+  [  2] getprop 32 .............................. <movieName>
+  [  4] pusharglist 1 ........................... <movieName>
+  [  6] localcall 5 ............................. <get_filename(movieName)>
+  [  8] setobjprop 32 ........................... set the movieName of me to get_filename(movieName)
+  [ 10] getprop 12 .............................. <playMode>
+  [ 12] peek 0 .................................. case playMode of
+  [ 14] pushcons 0 .............................. <"Go to">
+  [ 16] eq
+  [ 17] jmpifz [ 31] ............................ (case) "Go to":
+  [ 20] pushint8 1 .............................. <1>
+  [ 22] getprop 32 .............................. <movieName>
+  [ 24] pusharglistnoret 2 ...................... <1, movieName>
+  [ 26] extcall 3 ............................... go(1, movieName)
+  [ 28] jmp [ 47]
+  [ 31] peek 0
+  [ 33] pushcons 8 .............................. <"Play and Return">
+  [ 35] eq
+  [ 36] jmpifz [ 47] ............................ (case) "Play and Return":
+  [ 39] pushint8 1 .............................. <1>
+  [ 41] getprop 32 .............................. <movieName>
+  [ 43] pusharglistnoret 2 ...................... <1, movieName>
+  [ 45] extcall 14 .............................. play movie movieName
+  [ 47] pop 1 ................................... end case
+  [ 49] ret
+end
+
+on get_filename f_name
+  [  0] getparam 0 .............................. <f_name>
+  [  2] pushcons 16 ............................. <".dir">
+  [  4] containsstr ............................. <f_name contains ".dir">
+  [  5] not ..................................... <not (f_name contains ".dir")>
+  [  6] jmpifz [ 16] ............................ if not (f_name contains ".dir") then
+  [  9] getparam 0 .............................. <f_name>
+  [ 11] pushcons 24 ............................. <".dir">
+  [ 13] joinstr ................................. <f_name & ".dir">
+  [ 14] setparam 0 .............................. set f_name to f_name & ".dir"
+  [ 16] getparam 0 .............................. <f_name>
+  [ 18] pushcons 32 ............................. <"/">
+  [ 20] containsstr ............................. <f_name contains "/">
+  [ 21] getparam 0 .............................. <f_name>
+  [ 23] pushcons 40 ............................. <"\\">
+  [ 25] containsstr ............................. <f_name contains "\\">
+  [ 26] or ...................................... <(f_name contains "/") or (f_name contains "\\")>
+  [ 27] jmpifz [ 48] ............................ if (f_name contains "/") or (f_name contains "\\") then
+  [ 30] getparam 0 .............................. <f_name>
+  [ 32] not ..................................... <not f_name>
+  [ 33] pushcons 48 ............................. <":">
+  [ 35] containsstr ............................. <not f_name contains ":">
+  [ 36] jmpifz [ 48] ............................ if not f_name contains ":" then
+  [ 39] pusharglist 0 ........................... <>
+  [ 41] thebuiltin 33 ........................... <the pathName>
+  [ 43] getparam 0 .............................. <f_name>
+  [ 45] joinstr ................................. <the pathName & f_name>
+  [ 46] setparam 0 .............................. set f_name to the pathName & f_name
+  [ 48] getparam 0 .............................. <f_name>
+  [ 50] pusharglistnoret 1 ...................... <f_name>
+  [ 52] extcall 4 ............................... return f_name
+  [ 54] ret
+end
+
+on getPropertyDescriptionList
+  [  0] pushsymb 32 ............................. <#movieName>
+  [  2] pushsymb 15 ............................. <#comment>
+  [  4] pushcons 56 ............................. <"Movie:">
+  [  6] pushsymb 16 ............................. <#format>
+  [  8] pushsymb 35 ............................. <#string>
+  [ 10] pushsymb 18 ............................. <#default>
+  [ 12] pushcons 64 ............................. <"       ">
+  [ 14] pusharglist 6 ........................... <[#comment: "Movie:", #format: #string, #default: "       "]>
+  [ 16] pushproplist ............................ <[#comment: "Movie:", #format: #string, #default: "       "]>
+  [ 17] pushsymb 12 ............................. <#playMode>
+  [ 19] pushsymb 15 ............................. <#comment>
+  [ 21] pushcons 72 ............................. <"Play Mode:">
+  [ 23] pushsymb 16 ............................. <#format>
+  [ 25] pushsymb 19 ............................. <#symbol>
+  [ 27] pushsymb 20 ............................. <#range>
+  [ 29] pushcons 80 ............................. <"Go to">
+  [ 31] pushcons 88 ............................. <"Play and Return">
+  [ 33] pusharglist 2 ........................... <["Go to", "Play and Return"]>
+  [ 35] pushlist ................................ <["Go to", "Play and Return"]>
+  [ 36] pushsymb 18 ............................. <#default>
+  [ 38] pushcons 96 ............................. <"Go to">
+  [ 40] pusharglist 8 ........................... <[#comment: "Play Mode:", #format: #symbol, #range: ["Go to", "Play and Return"], #default: "Go to"]>
+  [ 42] pushproplist ............................ <[#comment: "Play Mode:", #format: #symbol, #range: ["Go to", "Play and Return"], #default: "Go to"]>
+  [ 43] pushsymb 11 ............................. <#whichevent>
+  [ 45] pushsymb 15 ............................. <#comment>
+  [ 47] pushcons 104 ............................ <"Initializing Event:">
+  [ 49] pushsymb 16 ............................. <#format>
+  [ 51] pushsymb 19 ............................. <#symbol>
+  [ 53] pushsymb 20 ............................. <#range>
+  [ 55] pushsymb 6 .............................. <#mouseUp>
+  [ 57] pushsymb 7 .............................. <#prepareFrame>
+  [ 59] pushsymb 0 .............................. <#exitFrame>
+  [ 61] pushsymb 30 ............................. <#initGotoMovie>
+  [ 63] pusharglist 4 ........................... <[#mouseUp, #prepareFrame, #exitFrame, #initGotoMovie]>
+  [ 65] pushlist ................................ <[#mouseUp, #prepareFrame, #exitFrame, #initGotoMovie]>
+  [ 66] pushsymb 18 ............................. <#default>
+  [ 68] pushsymb 6 .............................. <#mouseUp>
+  [ 70] pusharglist 8 ........................... <[#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initGotoMovie], #default: #mouseUp]>
+  [ 72] pushproplist ............................ <[#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initGotoMovie], #default: #mouseUp]>
+  [ 73] pusharglist 6 ........................... <[#movieName: [#comment: "Movie:", #format: #string, #default: "       "], #playMode: [#comment: "Play Mode:", #format: #symbol, #range: ["Go to", "Play and Return"], #default: "Go to"], #whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initGotoMovie], #default: #mouseUp]]>
+  [ 75] pushproplist ............................ <[#movieName: [#comment: "Movie:", #format: #string, #default: "       "], #playMode: [#comment: "Play Mode:", #format: #symbol, #range: ["Go to", "Play and Return"], #default: "Go to"], #whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initGotoMovie], #default: #mouseUp]]>
+  [ 76] setlocal 0 .............................. set p_list to [#movieName: [#comment: "Movie:", #format: #string, #default: "       "], #playMode: [#comment: "Play Mode:", #format: #symbol, #range: ["Go to", "Play and Return"], #default: "Go to"], #whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initGotoMovie], #default: #mouseUp]]
+  [ 78] getlocal 0 .............................. <p_list>
+  [ 80] pusharglistnoret 1 ...................... <p_list>
+  [ 82] extcall 4 ............................... return p_list
+  [ 84] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 112 ............................ <"Plays a new Director movie in the same window.">
+  [  2] pushcons 120 ............................ <RETURN>
+  [  4] joinstr ................................. <"Plays a new Director movie in the same window." & RETURN>
+  [  5] pushcons 128 ............................ <"\xA5 Movie - Enter the file name of a movie to play.">
+  [  7] joinstr ................................. <"Plays a new Director movie in the same window." & RETURN & "\xA5 Movie - Enter the file name of a movie to play.">
+  [  8] pushcons 136 ............................ <RETURN>
+  [ 10] joinstr ................................. <"Plays a new Director movie in the same window." & RETURN & "\xA5 Movie - Enter the file name of a movie to play." & RETURN>
+  [ 11] pushcons 144 ............................ <"\xA5 Play Mode - Choose Play and Return to return to the current movie when the Playback Head reaches the end of the other movie or when the Play Done behavior is encountered. Choose Go To to play the other movie without returning to the current movie.">
+  [ 13] joinstr ................................. <"Plays a new Director movie in the same window." & RETURN & "\xA5 Movie - Enter the file name of a movie to play." & RETURN & "\xA5 Play Mode - Choose Play and Return to return to the current movie when the Playback Head reaches the end of the other movie or when the Play Done behavior is encountered. Choose Go To to play the other movie without returning to the current movie.">
+  [ 14] pushcons 152 ............................ <RETURN>
+  [ 16] joinstr ................................. <"Plays a new Director movie in the same window." & RETURN & "\xA5 Movie - Enter the file name of a movie to play." & RETURN & "\xA5 Play Mode - Choose Play and Return to return to the current movie when the Playback Head reaches the end of the other movie or when the Play Done behavior is encountered. Choose Go To to play the other movie without returning to the current movie." & RETURN>
+  [ 17] pushcons 160 ............................ <"\xA5 Initializing Event - Specify the event that triggers the behavior.">
+  [ 19] joinstr ................................. <"Plays a new Director movie in the same window." & RETURN & "\xA5 Movie - Enter the file name of a movie to play." & RETURN & "\xA5 Play Mode - Choose Play and Return to return to the current movie when the Playback Head reaches the end of the other movie or when the Play Done behavior is encountered. Choose Go To to play the other movie without returning to the current movie." & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior.">
+  [ 20] pusharglistnoret 1 ...................... <"Plays a new Director movie in the same window." & RETURN & "\xA5 Movie - Enter the file name of a movie to play." & RETURN & "\xA5 Play Mode - Choose Play and Return to return to the current movie when the Playback Head reaches the end of the other movie or when the Play Done behavior is encountered. Choose Go To to play the other movie without returning to the current movie." & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior.">
+  [ 22] extcall 4 ............................... return "Plays a new Director movie in the same window." & RETURN & "\xA5 Movie - Enter the file name of a movie to play." & RETURN & "\xA5 Play Mode - Choose Play and Return to return to the current movie when the Playback Head reaches the end of the other movie or when the Play Done behavior is encountered. Choose Go To to play the other movie without returning to the current movie." & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior."
+  [ 24] ret
+end

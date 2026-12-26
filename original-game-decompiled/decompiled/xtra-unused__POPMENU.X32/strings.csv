@@ -1,0 +1,854 @@
+address,length,type,value,referenced_from_functions
+10039ed0,24,string,SunMonTueWedThuFriSat,
+10039ee8,40,string,JanFebMarAprMayJunJulAugSepOctNovDec,
+1003d11a,12,TerminatedCString,PopMenu.x32,1003d0cc
+1003d126,16,TerminatedCString,DllCanUnloadNow,1003d0fc
+1003d136,16,TerminatedCString,DllGetClassForm,1003d100
+1003d146,16,TerminatedCString,DllGetClassInfo,1003d104
+1003d156,18,TerminatedCString,DllGetClassObject,1003d108
+1003d168,16,TerminatedCString,DllGetInterface,1003d10c
+1003e044,9,string,ComboBox,100021bc
+1003e050,7,string,Button,100021bc
+1003e058,8,string,ListBox,100021bc
+1003e060,7,string,Static,100021bc
+1003e068,10,string,Scrollbar,100021bc
+1003e074,68,string,16 color bitmaps are not yet supported [CWinDialog::DrawFullBitmap],1000276d
+1003e0b8,59,string,The bitmap is not a 256 color image [CWinDialog::PaintDIB],10002979
+1003e0f4,44,string,Can't create palette [CWinDialog::PaintDIB],10002979
+1003e120,46,string,NULL Palette handle in CWinDialog::PaintDIB(),10002979
+1003e158,50,string,Cannot reselect palette in CWinDialog::PaintDIB(),10002979
+1003e1b0,20,string,.?AVCWinDialog@@,
+1003e1d0,20,string,.?AVCException@@,
+1003e1f0,28,string,.?AVMMoaPropertyInterface@@,
+1003e218,28,string,.?AVMMoaFunctionInterface@@,
+1003e240,28,string,.?AVMMoaPopupInterface@@,
+1003e264,57,string,Unknown function ID. [MMoaPopupInterface::RouteFunction],10002ef4
+1003e2a0,55,string,Unknown property ID. [MMoaPopupInterface::SetProperty],10003c57
+1003e2d8,55,string,Unknown property ID. [MMoaPopupInterface::GetProperty],10003ff9
+1003e310,76,string,pPopupContainer->pCMRef is NULL [MMoaPopupInterface::BeginPropertiesDialog],10004859
+1003e35c,80,string,pPopupContainer->pPopupMenu is NULL [MMoaPopupInterface::BeginPropertiesDialog],10004859
+1003e4e0,10,string,TEXT_HELP,1000621e
+1003e4ec,45,string,PopMenu Xtra error: Unable to load help text,1000621e
+1003e520,19,string,TEXT_PROPERTYNAMES,100062e0
+1003e534,50,string,PopMenu Xtra error: Unable to load property names,100062e0
+1003e56c,19,string,TEXT_FUNCTIONNAMES,1000635e
+1003e580,50,string,PopMenu Xtra error: Unable to load function names,1000635e
+1003e5b8,82,string,M_GenerateCastList() reports an error [MMoaPopupInterface::BuildFieldMemberLists],10006420
+1003e61c,85,string,MD_GenerateMemberList() reports an error [MMoaPopupInterface::BuildFieldMemberLists],100066f6
+1003e6b8,47,string,pDrawingBuffer is NULL [CDrawer::BeginDrawing],10006f7b
+1003e6e8,45,string,pDrawingBuffer is NULL [CDrawer::EndDrawing],1000702d
+1003e718,53,string,Unable to get the bounding rect [CDrawer::FloodFill],10007495
+1003e750,60,string,Out of memory allocating fill segments [CDrawer::FloodFill],10007495
+1003e78c,39,string,hDC is NULL [CWinDrawer::BeginDrawing],10007f9c
+1003e7b4,58,string,Cannot delete forebrush! [CWinDrawer::SetForegroundColor],100080a3
+1003e7f0,56,string,Cannot delete forepen! [CWinDrawer::SetForegroundColor],100080a3
+1003e828,56,string,Cannot delete forepen! [CWinDrawer::SetForegroundColor],1000851d
+1003e860,6,string,Err24,10008806
+1003e868,6,string,Err25,100088de
+1003e870,67,string,GetTextExtentPoint32() failed [CWinDrawer::GetRenderableCharCount],10008cbb
+1003e8b4,49,string,Error creating a region [CWinDrawer::NewPolyRgn],1000948b
+1003e8e8,44,string,Can't delete font! [CWinDrawer::CreateFont],1000976e
+1003e914,6,string,Err30,100098cb
+1003e91c,6,string,Err31,100098cb
+1003e924,6,string,Err32,100098cb
+1003e92c,41,string,Error in CWinDrawer::DestroyPaintObjects,10009a04
+1003e960,20,string,.?AVCWinDrawer@@,
+1003e980,16,string,.?AVCControl@@,
+1003e990,44,string,Look pointer is NULL. [CControl::~CControl],10009f6c
+1003e9bc,33,string,pDrawer is NULL [CControl::Draw],1000a082
+1003e9e0,31,string,pLook is NULL [CControl::Draw],1000a082
+1003ea00,47,string,Unsupported look type. [CControl::ChangeLook].,1000a1e2
+1003ea50,24,string,.?AVCInvisibleLook@@,
+1003ea70,20,string,.?AVCWinHandle@@,
+1003ea90,16,string,.?AVCHandle@@,
+1003eaa0,40,string,Handle is NULL [CWinHandle::CWinHandle],1000a851
+1003eac8,41,string,Handle is NULL [CWinHandle::~CWinHandle],1000aa79
+1003eaf4,38,string,Handle is not NULL [CWinHandle::Lock],1000ab50
+1003eb1c,56,string,GlobalLock() returned a NULL pointer [CWinHandle::Lock],1000ab50
+1003eb54,40,string,Handle is not NULL [CWinHandle::Unlock],1000ac60
+1003eb7c,41,string,Handle is not NULL [CWinHandle::SetSize],1000ad34
+1003eba8,41,string,Handle is not NULL [CWinHandle::GetSize],1000ae7a
+1003ebd4,41,string,Handle is not NULL [CMacHandle::GetSize],1000af51
+1003ec00,41,string,Handle is not NULL [CMacHandle::GetSize],1000b06c
+1003ec50,24,string,.?AVCDrawingBuffer@@,
+1003ec70,24,string,.?AVCWinDrawingBuffer@@,
+1003ec88,62,string,Cannot select palette in CWinDrawingBuffer::ActivatePalette(),1000bd44
+1003ecc8,70,string,GDI Error realizing menu palette in [CWinDrawingBuffer::BeginDrawing],1000bd44
+1003ed10,63,string,Cannot select saved palette in CWinDrawingBuffer::EndDrawing(),1000bec0
+1003ed50,42,string,"*** Error! EndDrawing() call out of sync
+",1000bec0
+1003ed7c,65,string,Both an hDC and an hWnd are NULL [CWinDrawingBuffer::CopyToBits],1000c058
+1003edc0,50,string,source DC is NULL [CWinDrawingBuffer::CopyToBits],1000c058
+1003edf4,48,string,dest DC is NULL [CWinDrawingBuffer::CopyToBits],1000c058
+1003ee24,50,string,StretchBlt failed [CWinDrawingBuffer::CopyToBits],1000c058
+1003ee58,48,string,Unimplemented [CWinDrawingBuffer::CopyFromBits],1000c41a
+1003ee88,53,string,NULL HDC passed to CWinDrawingBuffer::BeginDrawing(),1000c443
+1003eec0,68,string,BeginDraw called twice w/no end [CWinDrawingBuffer::BeginDrawing()],1000c443
+1003ef04,67,string,Invalid GDI flag constant in  CWinDrawingBuffer::SelectGDIObject(),1000c4cf
+1003ef48,58,string,ERROR restoring bitmap in CWinDrawingBuffer::EndDrawing(),1000c4cf
+1003ef84,58,string,ERROR restoring region in CWinDrawingBuffer::EndDrawing(),1000c4cf
+1003efc0,63,string,Cannot select saved palette in CWinDrawingBuffer::EndDrawing(),1000c4cf
+1003f000,16,string,can't save font,1000c4cf
+1003f010,15,string,can't save pen,1000c4cf
+1003f020,17,string,can't save brush,1000c4cf
+1003f034,18,string,can't save bitmap,1000c4cf
+1003f048,18,string,can't save region,1000c4cf
+1003f05c,9,string,Director,1000cb20
+1003f068,11,string,Authorware,1000cb20
+1003f074,77,string,QueryInterface() failed with IID_IMoaMmUtils. [M_GetGenericMoaInterfaces()].,1000cd05
+1003f0c4,76,string,QueryInterface() failed with IID_IMoaHandle. [M_GetGenericMoaInterfaces()].,1000cd05
+1003f110,77,string,QueryInterface() failed with IID_IMoaAppInfo. [M_GetGenericMoaInterfaces()].,1000cd05
+1003f160,52,string,Moa interfaces pointers is NULL [M_EnterXtraMethod],1000ce2f
+1003f194,51,string,Moa interfaces pointers is NULL [M_ExitXtraMethod],1000cf03
+1003f1c8,50,string,IMoaMmUtils pointer is NULL [M_DisplayOpenDialog],1000d097
+1003f1fc,50,string,IMoaMmUtils pointer is NULL [M_DisplayOpenDialog],1000d19d
+1003f230,50,string,No IMoaDrMovie interface [M_GetCurrentColorDepth],1000d2a7
+1003f264,51,string,PIMoaAppInfo intergace is NULL [M_GetHelpPathname],1000d3a1
+1003f29c,36,string,List handle is NULL [CList::Append],1000d91f
+1003f2c0,36,string,List handle is NULL [CList::Insert],1000d9e7
+1003f2e4,49,string,Requested position out of range [CList::Replace],1000daac
+1003f318,39,string,List handle is NULL [CList::DeleteAll],1000db3e
+1003f340,39,string,List handle is NULL [CList::DeleteAll],1000dc00
+1003f368,43,string,List handle is NULL [CList::GetElementPtr],1000dcc1
+1003f394,52,string,Requested position out of range [CList::GetElement],1000dda3
+1003f3d0,36,string,.?AVCWinOffscreenDrawingBuffer@@,
+1003f3f4,57,string,NULL HDC in [CWinOffscreenDrawingBuffer::BeginDrawing()],1000e54e
+1003f430,73,string,The first GetDIBits()failed! [CWinOffscreenDrawingBuffer::GenerateImage],1000e67b
+1003f47c,74,string,The second GetDIBits()failed! [CWinOffscreenDrawingBuffer::GenerateImage],1000e67b
+1003f4c8,68,string,Calling SetDIBits failed [CWinOffscreenDrawingBuffer::TransferBits],1000ec91
+1003f530,20,string,.?AVCImageFile@@,
+1003f574,43,string,pRegistryDict is NULL [M_GetRegistryEntry],1000f3b0
+1003f5a0,43,string,pRegistryDict is NULL [M_SetRegistryEntry],1000f47d
+1003f5cc,46,string,pRegistryDict is NULL [M_ChangeRegistryEntry],1000f54a
+1003f5fc,46,string,pRegistryDict is NULL [M_RemoveRegistryEntry],1000f626
+1003f62c,81,string,Unable to register the IMoaLoadControl interface [M_RegisterIMoaXtraLoadControl],1000f6e7
+1003f680,23,string,XtraLoadControlOptions,1000f6e7
+1003f698,97,string,Putting the load control options into the LoadControl Dict failed [M_RegisterIMoaXtraLoadControl,1000f6e7
+1003f6fc,33,string,GetDCOrgEx failed! [C_GetDCRect],1000f7c3
+1003f720,68,string,Property interface is NULL. [MoaPropertyDialog::MoaPropertyDialog].,1000fe00
+1003f770,24,string,.?AVMoaPropertyDialog@@,
+1003f790,16,string,.?AVMoaDialog@@,
+1003f7a8,24,string,.?AVCMacPopupMenuLook@@,
+1003f7c0,56,string,Region redraw error [CMacPopupMenuLook::ChangeSettings],100101a1
+1003f7fc,80,string,Property table pointer is NULL. [MMoaPropertyInterface::~MMoaPropertyInterface],10010e1c
+1003f84c,73,string,Property table pointer is NULL. [MMoaPropertyInterface::ClearProperties],10010e92
+1003f898,73,string,Property table pointer is NULL. [MMoaPropertyInterface::ClearProperties],10011200
+1003f8e4,73,string,Property table pointer is NULL. [MMoaPropertyInterface::StoreProperties],100118fc
+1003f930,73,string,Property table pointer is NULL. [MMoaPropertyInterface::ClearProperties],10011b27
+1003f97c,74,string,Property table pointer is NULL. [MMoaPropertyInterface::AddPropertyEntry],10011c39
+1003f9c8,105,string,"Extracting this MOA type to a dialog is not yet supported, [MMoaPropertyInterface::SendPropertyToDialog]",10012067
+1003fa34,60,string,"Unknown type, [MMoaPropertyInterface::SendPropertyToDialog]",10012067
+1003fa70,75,string,Properties not allocated [MMoaPropertyInterface::LoadPropertiesIntoStream],100123c8
+1003fabc,79,string,Property data pointer is nil [MMoaPropertyInterface::LoadPropertiesIntoStream],100123c8
+1003fb0c,102,string,Properties size is less than the size of the stream [MMoaPropertyInterface::LoadPropertiesIntoStream],100123c8
+1003fb74,98,string,"Writing this MOA type to a stream is not yet supported, [MMoaPropertyInterface::PropertyToStream]",100125eb
+1003fbd8,56,string,"Unknown type, [MMoaPropertyInterface::PropertyToStream]",100125eb
+1003fc10,44,string,Property table size exceeds the stream size,100125eb
+1003fc3c,75,string,Properties are allocated [MMoaPropertyInterface::ReadPropertiesFromStream],1001285a
+1003fc88,102,string,Properties size is less than the size of the stream [MMoaPropertyInterface::ReadPropertiesFromStream],1001285a
+1003fcf0,65,string,Unsupported value type [MMoaPropertyInterface::StreamToProperty],10012a05
+1003fd34,44,string,Property table size exceeds the stream size,10012a05
+1003fd60,76,string,Property table pointer is NULL. [MMoaPropertyInterface::RetrieveProperties],10012bc9
+1003fdac,76,string,Property table pointer is NULL. [MMoaPropertyInterface::ActivateProperties],10012d47
+1003fdf8,81,string,No properties available to activate. [MMoaPropertyInterface::ActivateProperties],10012d47
+1003fe54,94,string,"Extracting this MOA type is not yet supported, [MMoaFunctionInterface::M_ExtractMoaParameter]",1001348a
+1003feb4,94,string,"Extracting this MOA type is not yet supported, [MMoaFunctionInterface::M_ExtractMoaParameter]",1001348a
+1003ff14,61,string,"Unknown type, [MMoaFunctionInterface::M_ExtractMoaParameter]",1001348a
+1003ff54,67,string,"Extracting this MOA type is not yet supported, [M_AllocatePointer]",100138ae
+1003ff98,34,string,"Unknown type, [M_AllocatePointer]",100138ae
+1003ffbc,63,string,"Extracting this MOA type is not yet supported, [M_KillPointer]",10013b84
+1003fffc,30,string,"Unknown type, [M_KillPointer]",10013b84
+1004001c,36,string,pString is NULL [M_EncodeMoaValue],10013d75
+10040040,34,string,pCMRef is NULL [M_EncodeMoaValue],10013e02
+10040064,46,string,pMIP->pIMoaDrUtils is NULL [M_EncodeMoaValue],10013e02
+10040094,33,string,pData is NULL [M_EncodeMoaValue],10013e5d
+100400b8,89,string,"Extracting this MOA type is not yet supported, [MMoaFunctionInterface::M_EncodeMoaValue]",10013e5d
+10040114,33,string,"Unknown type, [M_EncodeMoaValue]",10013e5d
+1004013c,13,string,PopMenuClass,1001407d
+1004014c,19,string,Hidden Xtra Window,1001407d
+10040160,61,string,Error parsing out item name in [CWinPopupMgr::DoMeasureItem],10014210
+100401a0,6,string,Err14,100142d8
+100401a8,6,string,Err15,100142d8
+100401b0,36,string,Error in [CWinPopupMgr::DoDrawItem],100144c5
+100401d4,47,string,SetBkColor() failed [CWinPopupMgr::DoDrawItem],100144c5
+10040204,56,string,Error loading item bitmap in [CWinPopupMgr::DoDrawItem],100144c5
+1004023c,6,string,Err21,100144c5
+10040244,52,string,StretchBlt Error (%d) in [CWinPopupMgr::DoDrawItem],100144c5
+10040278,6,string,Err22,100144c5
+10040280,74,string,GDI Error realizing menu palette in [CWinPopupMgr::ProcessPaletteCommand],10014e84
+100402cc,20,string,RedEye_Xtra_ToolNum,10015050
+100402e0,20,string,RedEye_Xtra_ToolNum,10015088
+100402f4,55,string,Unable to retrieve the tool number [M_GetToolNumber()],10015088
+10040330,48,string,inData is NULL [MoaRegistrationDialog::Display],100151b4
+10040360,49,string,outData is NULL [MoaRegistrationDialog::Display],100151b4
+100403a0,28,string,.?AVMoaRegistrationDialog@@,
+100403c8,28,string,.?AVMPopupPropertyDialog@@,
+100403f4,10,string,MOA_DEBUG,10015b83
+10040438,16,string,.?AVCWinImage@@,
+1004044c,7,string,Author,100180b9
+10040454,13,string,Registration,100185f8
+10040470,20,string,.?AVMRegistrar@@,
+10040490,20,string,.?AVMWinRegistrar@@,
+100404a4,80,string,QueryInterface() failed with IID_IMoaDrPlayer. [MD_GetDirectorMoaInterfaces()].,10019e40
+100404f4,76,string,QueryInterface() failed with pIMoaDrUtils. [MD_GetDirectorMoaInterfaces()].,10019e40
+10040540,58,string,GetActiveMovie() failed. [MD_GetDirectorMoaInterfaces()].,10019e40
+1004057c,6,string,alert,1001a1e8
+10040584,35,string,pText is NULL [MD_DisplayAlertBox],1001a1e8
+100405a8,6,string,alert,1001a479
+100405b0,35,string,pIMoaMmUtils is NULL [MD_OpenMIAW],1001a5ed
+100405d8,14,string,"open window """,1001a5ed
+100405e8,14,string,"open window """,1001a5ed
+10040600,9,string,pathname,1001a993
+1004060c,85,string,Image data size is different than what we are reading in [CImageFile::ReadImageData],1001ad4d
+10040664,85,string,Image data size is different than what we are reading in [CImageFile::ReadImageData],1001adf5
+100406c4,60,string,Allocation of CWinFile object failed! [C_DisplayOpenDialog],1001b210
+10040700,49,string,Error in GetOpenFileName() [C_DisplayOpenDialog],1001b210
+10040734,60,string,Allocation of CWinFile object failed! [C_DisplaySaveDialog],1001b3d2
+10040770,49,string,Error in GetOpenFileName() [C_DisplayOpenDialog],1001b3d2
+100407a4,40,string,Desktop is NULL [C_GetScreenDimensions],1001b67b
+100407d0,37,string,Invalid file operator [CFile::CFile],1001b9d0
+100407fc,47,string,Invalid file operator [CWinFile::CreateOrOpen],1001c2e6
+10040834,47,string,pMIP->pIMoaDrPlayer is NULL [MD_CreateCastMem],1001c814
+10040864,46,string,pMIP->pIMoaMmUtils is NULL [MD_CreateCastMem],1001c867
+10040894,47,string,pMIP->pIMoaDrPlayer is NULL [MD_DeleteCastMem],1001ca38
+100408c4,46,string,pMIP->pIMoaMmUtils is NULL [MD_DeleteCastMem],1001ca38
+100408f4,47,string,pMIP->pIMoaDrPlayer is NULL [MD_DeleteCastMem],1001cba4
+10040924,46,string,pMIP->pIMoaMmUtils is NULL [MD_DeleteCastMem],1001cba4
+10040954,42,string,Invalid list format [MD_GenerateCastList],1001cba4
+10040980,62,string,Allocating the name list object failed! [MD_GenerateCastList],1001cba4
+100409c0,69,string,Allocating the PIMoaDrCast list object failed! [MD_GenerateCastList],1001cba4
+10040a14,9,string,castType,1001d257
+10040a20,12,string,memberCount,1001d546
+10040a2c,66,string,Allocating the member list object failed! [MD_GenerateMemberList],1001d546
+10040a78,12,string,memberCount,1001d9ef
+10040a84,67,string,Both the pCMRef and pCastMem pointers are NULL [MD_GetCastMemText],1001dd03
+10040ad0,10,string,moaHandle,1001dd03
+10040adc,51,string,pIMoaDrUtils pointer is NULL. [MD_SetCastMemImage],1001df7a
+10040b10,15,string,defaultPalette,1001dfff
+10040b20,6,string,image,1001dfff
+10040b28,7,string,windib,1001dfff
+10040b30,56,string,IMoaDrUtils::NewMediaInfo() failed [MD_SetCastMemImage],1001dfff
+10040b68,47,string,The CMRef pointer is NULL [MD_GetCastMemImage],1001e4b2
+10040b98,7,string,winDIB,1001e4b2
+10040ba0,6,string,image,1001e4b2
+10040ba8,56,string,No pointer to the Director player [ExtractCastMember()],1001e731
+10040be0,10,string,systemMac,1001ea1b
+10040bec,10,string,systemWin,1001ea1b
+10040bf8,14,string,systemWinDir4,1001ea1b
+10040c08,8,string,Rainbow,1001ea1b
+10040c10,10,string,Grayscale,1001ea1b
+10040c1c,8,string,Pastels,1001ea1b
+10040c24,6,string,Vivid,1001ea1b
+10040c34,9,string,Metallic,1001ea1b
+10040c50,24,string,.?AVMoaAboutDialog@@,
+10040c6c,38,string,Bad language code [C_SetLanguageCode],1001eea0
+10040c94,43,string,Unimplemented [C_SwitchApplicationToFront],1001f0c0
+10040cc0,37,string,Null device context [C_GetDesktopIC],1001f19a
+10040ce8,8,string,DISPLAY,1001fab6
+10040cf0,33,string,NULL hDC in C_ReleaseDesktopIC(),1001fb11
+10040d20,24,string,.?AVMDrawingBuffer@@,
+10040d38,54,string,Device context is NULL [MDrawingBuffer::BeginDrawing],1001fe45
+10040d70,50,string,GC Pointer is NULL [MDrawingBuffer::CopyFromBits],100201c3
+10040da4,59,string,IMoaMmUtils Pointer is NULL [MDrawingBuffer::CopyFromBits],100201c3
+10040de0,57,string,Unable to get source rect [MDrawingBuffer::CopyFromBits],100201c3
+10040e1c,55,string,Unable to get dest rect [MDrawingBuffer::CopyFromBits],100201c3
+10040e58,8,string,PopMenu,100207eb
+10040e68,48,string,PopMenu Xtra: SetXtraEntryNoncacheable FAILED!!,100207eb
+10040e98,13,string,symbolString,100207eb
+10040ea8,18,string,displayNameString,100207eb
+10040ebc,22,string,displayCategoryString,100207eb
+10040ed4,10,string,actorType,100207eb
+10040ee0,10,string,assetCaps,100207eb
+10040eec,36,string,PopMenu Xtra: Registration failed,10020c24
+10040f10,22,string,RedEye_Xtra_AssetDict,10020dc3
+10040f28,40,string,Unable to retrieve registry dictionary!,10020dc3
+10040f50,20,string,RedEye_Xtra_ToolNum,10020fad
+10040f64,68,string,Unable to retrieve the tool number [ToolPopup_IMoaDrXTool_Invoke()],10020fad
+10040fa8,20,string,RedEye_PopupGlobals,10020fad
+10040fbc,70,string,Unable to retrieve the popup globals [ToolPopup_IMoaDrXTool_Invoke()],10020fad
+10041004,11,string,POPX_About,10020fad
+10041010,47,string,Invoke the Tool Xtra reports a bad tool number,10020fad
+10041040,20,string,RedEye_Xtra_ToolNum,1002131a
+10041054,72,string,Unable to retrieve the tool number [ToolPopup_IMoaDrXTool_GetEnabled()],1002131a
+1004109c,20,string,RedEye_PopupGlobals,1002131a
+100410b0,74,string,Unable to retrieve the popup globals [ToolPopup_IMoaDrXTool_GetEnabled()],1002131a
+100410fc,63,string,Getting the enabled of the Tool Xtra reports a bad tool number,1002131a
+1004113c,47,string,Asset callback is NULL [MoaDestroy_AssetPopup],10021634
+1004116c,49,string,pPopMenu pointer is NUL [MoaDestroy_AssetPopup]L,10021634
+100411a0,40,string,Unable to retrieve registry dictionary!,10021782
+100411c8,29,string,Popup menu allocation failed,10021782
+100411e8,20,string,RedEye_PopupGlobals,10022447
+10041200,20,string,RedEye_PopupGlobals,10022447
+10041218,20,string,RedEye_PopupGlobals,10022ed7
+1004122c,16,string,POPX_Properties,10022ed7
+1004123c,11,string,POPX_About,10023410
+10041248,11,string,Icon_Color,10023587
+10041264,67,string,Unknown notification code. [SpritePopup_IMoaMmXSpriteActor_Notify],10023bcb
+100412a8,69,string,QueryInterface() failed with IID_IMoaDrPlayer. [GetMoaInterfaces()].,10024371
+100412f0,68,string,QueryInterface() failed with IID_IMoaDrUtils. [GetMoaInterfaces()].,10024371
+10041334,68,string,QueryInterface() failed with IID_IMoaMmUtils. [GetMoaInterfaces()].,10024371
+10041378,67,string,QueryInterface() failed with IID_IMoaHandle. [GetMoaInterfaces()].,10024371
+100413bc,68,string,QueryInterface() failed with IID_IMoaAppInfo. [GetMoaInterfaces()].,10024371
+10041400,39,string,Allocating the Popup interface failed!,100245c5
+10041428,30,string,Allocating the drawer FAILED!,100245c5
+10041448,39,string,Allocating the director buffer FAILED!,100245c5
+10041474,33,string,Allocating the registrar FAILED!,100245c5
+10041498,16,string,POPX_Properties,100245c5
+100414b8,18,string,displayNameString,10024c33
+100414cc,22,string,displayCategoryString,10024c33
+100414e4,14,string,alwaysEnabled,10024c33
+100414f4,20,string,RedEye_Xtra_ToolNum,10024c33
+10041508,22,string,RedEye_Xtra_AssetDict,10024c33
+10041520,20,string,RedEye_PopupGlobals,10025025
+10041534,20,string,RedEye_PopupGlobals,10025025
+10041548,75,string,M_ChangeRegistryEntry() failed! [AssetPopup_IMoaInitFromDict_InitFromDict],10025025
+10041594,20,string,RedEye_PopupGlobals,10025025
+100415a8,72,string,M_SetRegistryEntry() failed! [AssetPopup_IMoaInitFromDict_InitFromDict],10025025
+100415f0,20,string,RedEye_PopupGlobals,10025202
+10041604,20,string,RedEye_PopupGlobals,10025202
+10041618,20,string,RedEye_PopupGlobals,10025202
+10041630,80,string,Function table pointer is NULL. [MMoaFunctionInterface::~MMoaFunctionInterface],100256a2
+10041680,74,string,Function table pointer is NULL. [MMoaFunctionInterface::AddFunctionEntry],10025c29
+100416d0,51,string,pMenuRecordList is NULL. [CPopupMenu::~CPopupMenu],10026b1c
+10041708,60,string,Out of memory allocating string. [CPopupMenu::SelectedText],10027076
+10041744,60,string,Out of memory allocating string. [CPopupMenu::SelectedSpec],1002712b
+10041780,52,string,Invalid menu location [CPopupMenu::SetMenuLocation],1002770d
+100417b4,60,string,Out of memory allocating string. [CPopupMenu::SelectedSpec],10027b69
+100417f0,45,string,Parse Error: CPopupMenu::GetToBufferStartPos,10027d55
+10041824,48,string,Menu list is NULL [CPopupMenu::RebuildMenuList],10028f02
+10041864,56,string,Ran out of hierarchical menus. [CPopupMenu::BuildMenus],10029462
+1004189c,58,string,Allocation of a new menu failed. [CPopupMenu::BuildMenus],10029462
+100418dc,44,string,Buffer error in CPopupMenu::InsertRawText(),10029ac6
+10041910,56,string,Parsed menu list is NULL [CPopupMenu::ExtractFirstItem],1002ac7a
+10041948,52,string,Invalid menu location [CPopupMenu::GetDisplayPoint],1002b13b
+1004197c,58,string,Current menu list is NULL. [CWinPopupMenu::CMacPopupMenu],1002b3f8
+100419b8,7,string,System,1002b3f8
+100419c0,7,string,System,1002b3f8
+100419c8,50,string,Error getting HWND Mgr [CWinPopupMenu::MouseDown],1002b628
+100419fc,51,string,TrackPopupMenu() failed [CWinPopupMenu::MouseDown],1002b628
+10041a38,47,string,No Window in [CWinPopupMenu::GetWinItemHeight],1002babb
+10041a68,48,string,Font error in [CWinPopupMenu::GetWinItemHeight],1002babb
+10041a98,11,string,Font error,1002babb
+10041aa4,47,string,Parsing error in [CWinPopupMenu::ItemPosition],1002bbfc
+10041ad4,70,string,"ModifyMenu() failed [CWinPopupMenu::AttachSubmenu] Last error == %lu
+",1002bcb4
+10041b1c,47,string,Menu handle is NULL. [CMacPopupMenu::MarkItem],1002be0f
+10041b4c,52,string,Trying to mark a submenu. [CWinPopupMenu::MarkItem],1002be0f
+10041b80,46,string,Item check error in [CWinPopupMenu::MarkItem],1002be0f
+10041bb0,18,string,Can't insert menu,1002c284
+10041bc4,55,string,No Window handle in [CWinPopupMenu::GetMenuAdjustment],1002cc34
+10041bfc,20,string,PopMenu Xtra Error:,1002cd84
+10041c10,67,string,%s #%lu creating menu's controller [CWinPopupMenu::CreatePopupMgr],1002cd84
+10041c60,20,string,.?AVCPopupMenu@@,
+10041c80,20,string,.?AVCWinPopupMenu@@,
+10041c94,60,string,An error occurred creating the dialog. [MoaDialog::Display],1002d1b7
+10041cd0,23,string,Calling WinDialogBox(),1002d314
+10041ce8,25,string,Done with WinDialogBox(),1002d314
+10041d04,45,string,pResourceRec is NULL [M_GetTextResourceSize],1002d3e8
+10041d34,42,string,pResourceRec is NULL [M_LoadTextResource],1002d5f6
+10041d78,16,string,.?AVtype_info@@,
+10041f34,6,string,IsTNT,1002f9b0
+10041f3c,13,string,kernel32.dll,1002f9b0
+10042018,17,string,GetCurrentThread,10030c60
+1004202c,22,string,SetThreadAffinityMask,10030c60
+10042044,18,string,GetCurrentProcess,10030c60
+10042058,23,string,GetProcessAffinityMask,10030c60
+10042070,9,string,KERNEL32,10030c60
+10042200,40,string,"Assertion failed: %s, file %s, line %d
+",
+10042234,37,string,Microsoft Visual C++ Runtime Library,100339a0
+1004225c,24,string,<program name unknown>,100339a0
+10042276,12,unicode,null),10031770
+10042285,6,string,null),10031770
+1004283c,16,string,runtime error ,
+10042850,16,string,"TLOSS error
+",
+10042860,16,string,"SING error
+",
+10042870,16,string,"DOMAIN error
+",
+10042880,56,string,"R6027
+- not enough space for lowio initialization
+",
+100428b8,56,string,"R6026
+- not enough space for stdio initialization
+",
+100428f0,40,string,"R6025
+- pure virtual function call
+",
+10042918,56,string,"R6024
+- not enough space for _onexit/atexit table
+",
+10042950,44,string,"R6019
+- unable to open console device
+",
+1004297c,36,string,"R6018
+- unexpected heap error
+",
+100429a0,48,string,"R6017
+- unexpected multithread lock error
+",
+100429d0,44,string,"R6016
+- not enough space for thread data
+",
+100429fc,36,string,"
+abnormal program termination
+",
+10042a20,44,string,"R6009
+- not enough space for environment
+",100339a0;10042ab4
+10042a4c,44,string,"R6008
+- not enough space for arguments
+",
+10042a78,40,string,"R6002
+- floating point not loaded
+",
+10042b2c,28,string,"Runtime Error!
+
+Program: ",100339a0
+10042fcc,19,string,GetLastActivePopup,10035180
+10042fe0,16,string,GetActiveWindow,10035180
+10042ff0,12,string,MessageBoxA,10035180
+10042ffc,11,string,user32.dll,10035180
+10043074,8,string,floor,
+1004569e,15,TerminatedCString,GlobalAddAtomA,
+100456b0,16,TerminatedCString,GlobalFindAtomA,
+100456c2,13,TerminatedCString,FreeResource,
+100456d2,13,TerminatedCString,LockResource,
+100456e2,13,TerminatedCString,LoadResource,
+100456f2,14,TerminatedCString,FindResourceA,
+10045702,10,TerminatedCString,LocalFree,
+1004570e,11,TerminatedCString,LocalAlloc,
+1004571c,13,TerminatedCString,GlobalUnlock,
+1004572c,11,TerminatedCString,GlobalLock,
+1004573a,11,TerminatedCString,GlobalSize,
+10045748,12,TerminatedCString,GlobalAlloc,
+10045756,11,TerminatedCString,GlobalFree,
+10045764,14,TerminatedCString,GlobalReAlloc,
+10045774,13,TerminatedCString,GetLastError,
+10045784,11,TerminatedCString,GetVersion,
+10045792,18,TerminatedCString,GetDiskFreeSpaceA,
+100457a6,19,TerminatedCString,GetModuleFileNameA,
+100457bc,9,TerminatedCString,OpenFile,
+100457c8,15,TerminatedCString,SetFilePointer,
+100457da,12,TerminatedCString,GetFileSize,
+100457e8,9,TerminatedCString,ReadFile,
+100457f4,10,TerminatedCString,WriteFile,
+10045800,12,TerminatedCString,CloseHandle,
+1004580e,12,TerminatedCString,DeleteFileA,
+1004581c,12,TerminatedCString,CreateFileA,
+1004582a,16,TerminatedCString,FindResourceExA,
+1004583c,15,TerminatedCString,SizeofResource,
+1004584c,13,TerminatedCString,KERNEL32.dll,
+1004585c,14,TerminatedCString,DestroyWindow,
+1004586c,9,TerminatedCString,IsWindow,
+10045878,15,TerminatedCString,CheckDlgButton,
+1004588a,17,TerminatedCString,CheckRadioButton,
+1004589e,15,TerminatedCString,GetWindowLongA,
+100458b0,11,TerminatedCString,GetDlgItem,
+100458be,13,TerminatedCString,SetScrollPos,
+100458ce,20,TerminatedCString,SendDlgItemMessageA,
+100458e4,14,TerminatedCString,SetDlgItemInt,
+100458f4,16,TerminatedCString,SetDlgItemTextA,
+10045906,19,TerminatedCString,IsDlgButtonChecked,
+1004591c,13,TerminatedCString,GetScrollPos,
+1004592c,14,TerminatedCString,GetDlgItemInt,
+1004593c,16,TerminatedCString,GetDlgItemTextA,
+1004594e,13,TerminatedCString,SendMessageA,
+1004595e,15,TerminatedCString,SetWindowLongA,
+10045970,10,TerminatedCString,ReleaseDC,
+1004597c,6,TerminatedCString,GetDC,
+10045984,10,TerminatedCString,wsprintfA,
+10045990,16,TerminatedCString,IsWindowEnabled,
+100459a2,13,TerminatedCString,EnableWindow,
+100459b2,14,TerminatedCString,GetClassNameA,
+100459c2,10,TerminatedCString,EndDialog,
+100459ce,9,TerminatedCString,FillRect,
+100459da,12,TerminatedCString,GetWindowDC,
+100459e8,14,TerminatedCString,GetWindowRect,
+100459f8,11,TerminatedCString,ShowWindow,
+10045a06,16,TerminatedCString,CreateWindowExA,
+10045a18,17,TerminatedCString,GetSystemMetrics,
+10045a2c,15,TerminatedCString,RegisterClassA,
+10045a3e,12,TerminatedCString,LoadCursorA,
+10045a4c,10,TerminatedCString,LoadIconA,
+10045a58,14,TerminatedCString,GetClassInfoA,
+10045a68,14,TerminatedCString,DrawFocusRect,
+10045a78,12,TerminatedCString,LoadBitmapA,
+10045a86,13,TerminatedCString,GetMenuState,
+10045a96,15,TerminatedCString,DefWindowProcA,
+10045aa8,12,TerminatedCString,MessageBoxA,
+10045ab6,16,TerminatedCString,GetActiveWindow,
+10045ac8,11,TerminatedCString,wvsprintfA,
+10045ad6,17,TerminatedCString,GetDesktopWindow,
+10045aea,9,TerminatedCString,WinHelpA,
+10045af6,20,TerminatedCString,GetForegroundWindow,
+10045b0c,13,TerminatedCString,PeekMessageA,
+10045b1c,15,TerminatedCString,TrackPopupMenu,
+10045b2e,15,TerminatedCString,ClientToScreen,
+10045b40,16,TerminatedCString,CreatePopupMenu,
+10045b52,12,TerminatedCString,DestroyMenu,
+10045b60,12,TerminatedCString,AppendMenuA,
+10045b6e,12,TerminatedCString,ModifyMenuA,
+10045b7c,14,TerminatedCString,GetMenuItemID,
+10045b8c,14,TerminatedCString,CheckMenuItem,
+10045b9c,11,TerminatedCString,GetSubMenu,
+10045baa,17,TerminatedCString,GetMenuItemCount,
+10045bbe,12,TerminatedCString,InsertMenuA,
+10045bcc,11,TerminatedCString,RemoveMenu,
+10045bda,15,TerminatedCString,EnableMenuItem,
+10045bec,12,TerminatedCString,LoadStringA,
+10045bf8,11,TerminatedCString,USER32.dll,
+10045c06,18,TerminatedCString,EnumFontFamiliesA,
+10045c1a,14,TerminatedCString,GetDeviceCaps,
+10045c2a,15,TerminatedCString,GetStockObject,
+10045c3c,14,TerminatedCString,CreatePalette,
+10045c4c,13,TerminatedCString,DeleteObject,
+10045c5c,14,TerminatedCString,SelectPalette,
+10045c6c,9,TerminatedCString,DeleteDC,
+10045c78,13,TerminatedCString,SelectObject,
+10045c88,7,TerminatedCString,BitBlt,
+10045c92,11,TerminatedCString,GetObjectA,
+10045ca0,10,TerminatedCString,SetDIBits,
+10045cac,23,TerminatedCString,CreateCompatibleBitmap,
+10045cc6,19,TerminatedCString,CreateCompatibleDC,
+10045cdc,15,TerminatedCString,RealizePalette,
+10045cee,8,TerminatedCString,SetROP2,
+10045cf8,10,TerminatedCString,SetBkMode,
+10045d04,13,TerminatedCString,SetTextColor,
+10045d14,10,TerminatedCString,CreatePen,
+10045d20,17,TerminatedCString,CreateSolidBrush,
+10045d34,16,TerminatedCString,GetTextMetricsA,
+10045d46,13,TerminatedCString,SetTextAlign,
+10045d56,9,TerminatedCString,TextOutA,
+10045d62,21,TerminatedCString,GetCurrentPositionEx,
+10045d7a,22,TerminatedCString,GetTextExtentPoint32A,
+10045d92,14,TerminatedCString,SelectClipRgn,
+10045da2,14,TerminatedCString,CreateRectRgn,
+10045db2,11,TerminatedCString,GetClipBox,
+10045dc0,7,TerminatedCString,LineTo,
+10045dca,8,TerminatedCString,Ellipse,
+10045dd4,10,TerminatedCString,SetPixelV,
+10045de0,9,TerminatedCString,GetPixel,
+10045dec,9,TerminatedCString,MoveToEx,
+10045df8,17,TerminatedCString,CreatePolygonRgn,
+10045e0c,10,TerminatedCString,OffsetRgn,
+10045e18,9,TerminatedCString,FrameRgn,
+10045e24,8,TerminatedCString,FillRgn,
+10045e2e,13,TerminatedCString,ExtFloodFill,
+10045e3e,20,TerminatedCString,CreateFontIndirectA,
+10045e54,16,TerminatedCString,UnrealizeObject,
+10045e66,18,TerminatedCString,SetStretchBltMode,
+10045e7a,11,TerminatedCString,StretchBlt,
+10045e88,8,TerminatedCString,GetROP2,
+10045e92,13,TerminatedCString,GetTextColor,
+10045ea2,18,TerminatedCString,GetStretchBltMode,
+10045eb6,15,TerminatedCString,CreateDIBitmap,
+10045ec8,10,TerminatedCString,GetDIBits,
+10045ed4,11,TerminatedCString,GetDCOrgEx,
+10045ee2,12,TerminatedCString,CreateFontA,
+10045ef0,11,TerminatedCString,SetBkColor,
+10045efe,12,TerminatedCString,ExtTextOutA,
+10045f0c,18,TerminatedCString,GetPaletteEntries,
+10045f20,24,TerminatedCString,GetSystemPaletteEntries,
+10045f3a,10,TerminatedCString,CreateICA,
+10045f44,10,TerminatedCString,GDI32.dll,
+10045f50,21,TerminatedCString,CommDlgExtendedError,
+10045f68,17,TerminatedCString,GetOpenFileNameA,
+10045f7c,17,TerminatedCString,GetSaveFileNameA,
+10045f90,13,TerminatedCString,ChooseColorA,
+10045fa0,14,TerminatedCString,GetFileTitleA,
+10045fae,13,TerminatedCString,comdlg32.dll,
+10045fbe,10,TerminatedCString,RtlUnwind,
+10045fca,15,TerminatedCString,RaiseException,
+10045fdc,13,TerminatedCString,GetLocalTime,
+10045fec,16,TerminatedCString,GetCommandLineA,
+10045ffe,15,TerminatedCString,GetProcAddress,
+10046010,17,TerminatedCString,GetModuleHandleA,
+10046024,26,TerminatedCString,InitializeCriticalSection,
+10046040,22,TerminatedCString,DeleteCriticalSection,
+10046058,21,TerminatedCString,EnterCriticalSection,
+10046070,21,TerminatedCString,LeaveCriticalSection,
+10046088,12,TerminatedCString,ExitProcess,
+10046096,9,TerminatedCString,HeapFree,
+100460a2,19,TerminatedCString,GetCurrentThreadId,
+100460b8,12,TerminatedCString,TlsSetValue,
+100460c6,9,TerminatedCString,TlsAlloc,
+100460d2,8,TerminatedCString,TlsFree,
+100460dc,13,TerminatedCString,SetLastError,
+100460ec,12,TerminatedCString,TlsGetValue,
+100460fa,28,TerminatedCString,SetUnhandledExceptionFilter,
+10046118,10,TerminatedCString,HeapAlloc,
+10046124,13,TerminatedCString,LoadLibraryA,
+10046134,10,TerminatedCString,GetCPInfo,
+10046140,7,TerminatedCString,GetACP,
+1004614a,9,TerminatedCString,GetOEMCP,
+10046156,20,TerminatedCString,MultiByteToWideChar,
+1004616c,13,TerminatedCString,LCMapStringA,
+1004617c,20,TerminatedCString,WideCharToMultiByte,
+10046192,13,TerminatedCString,LCMapStringW,
+100461a2,23,TerminatedCString,GetTimeZoneInformation,
+100461bc,11,TerminatedCString,HeapCreate,
+100461ca,12,TerminatedCString,HeapDestroy,
+100461d8,15,TerminatedCString,SetHandleCount,
+100461ea,12,TerminatedCString,GetFileType,
+100461f8,13,TerminatedCString,GetStdHandle,
+10046208,16,TerminatedCString,GetStartupInfoA,
+1004621a,24,TerminatedCString,FreeEnvironmentStringsA,
+10046234,22,TerminatedCString,GetEnvironmentStrings,
+1004624c,24,TerminatedCString,FreeEnvironmentStringsW,
+10046266,23,TerminatedCString,GetEnvironmentStringsW,
+10046280,13,TerminatedCString,IsBadReadPtr,
+10046290,14,TerminatedCString,IsBadWritePtr,
+100462a0,13,TerminatedCString,IsBadCodePtr,
+100462b0,15,TerminatedCString,GetStringTypeA,
+100462c2,15,TerminatedCString,GetStringTypeW,
+100462d4,12,TerminatedCString,HeapReAlloc,
+100462e2,9,TerminatedCString,HeapSize,
+100462ee,17,TerminatedCString,FlushFileBuffers,
+10046302,13,TerminatedCString,SetStdHandle,
+10046312,15,TerminatedCString,CompareStringA,
+10046324,15,TerminatedCString,CompareStringW,
+10046336,24,TerminatedCString,SetEnvironmentVariableA,
+100684fa,30,TerminatedUnicode,StringFileInfo,
+1006851e,18,TerminatedUnicode,040904b0,
+10068536,24,TerminatedUnicode,CompanyName,
+10068550,34,TerminatedUnicode,Red Eye Software,
+1006857a,32,TerminatedUnicode,FileDescription,
+1006859c,16,TerminatedUnicode,PopMenu,
+100685b2,24,TerminatedUnicode,FileVersion,
+100685cc,8,TerminatedUnicode,3.0,
+100685da,26,TerminatedUnicode,InternalName,
+100685f4,16,TerminatedUnicode,PopMenu,
+1006860a,30,TerminatedUnicode,LegalCopyright,
+10068628,76,TerminatedUnicode,"Copyright © 1995-97, Red Eye Software",
+1006867a,32,TerminatedUnicode,LegalTrademarks,
+1006869c,114,TerminatedUnicode,"PopMenu Xtra is a registered trademark of g/matter, inc.",
+10068716,34,TerminatedUnicode,OriginalFilename,
+10068738,24,TerminatedUnicode,PopMenu.x32,
+10068756,24,TerminatedUnicode,ProductName,
+10068770,16,TerminatedUnicode,PopMenu,
+10068786,30,TerminatedUnicode,ProductVersion,
+100687a4,8,TerminatedUnicode,3.0,
+100687b2,24,TerminatedUnicode,VarFileInfo,
+100687d2,24,TerminatedUnicode,Translation,
+100687f0,2,PascalUnicode,,
+100687f2,16,PascalUnicode,SetMenu,
+10068802,16,PascalUnicode,GetMenu,
+10068812,20,PascalUnicode,ClearMenu,
+10068826,22,PascalUnicode,AppendItem,
+1006883c,22,PascalUnicode,InsertItem,
+10068852,22,PascalUnicode,DeleteItem,
+10068868,22,PascalUnicode,EnableItem,
+1006887e,16,PascalUnicode,SetItem,
+1006888e,16,PascalUnicode,GetItem,
+1006889e,26,PascalUnicode,SelectedSpec,
+100688b8,26,PascalUnicode,SelectedText,
+100688d2,24,PascalUnicode,SetMarkType,
+100688ea,24,PascalUnicode,GetMarkType,
+10068902,22,PascalUnicode,ClearMarks,
+10068918,24,PascalUnicode,SetItemMark,
+10068930,24,PascalUnicode,GetItemMark,
+10068948,26,PascalUnicode,SetItemStyle,
+10068962,26,PascalUnicode,GetItemStyle,
+1006897c,24,PascalUnicode,SetAutoMark,
+10068994,24,PascalUnicode,GetAutoMark,
+100689ac,16,PascalUnicode,SetFont,
+100689bc,16,PascalUnicode,GetFont,
+100689cc,24,PascalUnicode,SetFontSize,
+100689e4,24,PascalUnicode,GetFontSize,
+100689fc,2,PascalUnicode,,
+100689fe,2,PascalUnicode,,
+10068a00,2,PascalUnicode,,
+10068a02,2,PascalUnicode,,
+10068a04,16,PascalUnicode,SetLook,
+10068a14,16,PascalUnicode,GetLook,
+10068a24,26,PascalUnicode,SetForecolor,
+10068a40,26,PascalUnicode,GetForecolor,
+10068a5a,26,PascalUnicode,SetBackcolor,
+10068a74,26,PascalUnicode,GetBackcolor,
+10068a8e,30,PascalUnicode,SetDisplayText,
+10068aac,30,PascalUnicode,GetDisplayText,
+10068aca,2,PascalUnicode,,
+10068acc,2,PascalUnicode,,
+10068ace,2,PascalUnicode,,
+10068ad0,2,PascalUnicode,,
+10068ad2,2,PascalUnicode,,
+10068ad4,16,PascalUnicode,version,
+10068ae4,10,PascalUnicode,menu,
+10068aee,26,PascalUnicode,menuAutoMark,
+10068b08,28,PascalUnicode,menuForecolor,
+10068b24,28,PascalUnicode,menuBackcolor,
+10068b40,32,PascalUnicode,menuDisplayText,
+10068b60,26,PascalUnicode,menuAutoText,
+10068b7a,28,PascalUnicode,menuIndicator,
+10068b96,20,PascalUnicode,menuField,
+10068baa,18,PascalUnicode,menuLook,
+10068bbc,18,PascalUnicode,menuFont,
+10068bce,26,PascalUnicode,menuFontSize,
+10068be8,26,PascalUnicode,menuMarkType,
+10068c02,10,PascalUnicode,help,
+10068c0c,26,PascalUnicode,selectedSpec,
+10068c26,26,PascalUnicode,selectedText,
+10068c40,16,PascalUnicode,menuLoc,
+10068c50,28,PascalUnicode,menuAutoAlign,
+10068c6c,24,PascalUnicode,disableItem,
+10068c84,24,PascalUnicode,SetAutoText,
+10068c9c,24,PascalUnicode,GetAutoText,
+10068cb4,36,PascalUnicode,tastesLikeChicken,
+10068cd8,2,PascalUnicode,,
+10068cda,2,PascalUnicode,,
+10068cdc,2,PascalUnicode,,
+10068cde,2,PascalUnicode,,
+10068ce0,2,PascalUnicode,,
+10068ce2,2,PascalUnicode,,
+10068ce4,2,PascalUnicode,,
+10068ce6,2,PascalUnicode,,
+10068ce8,26,PascalUnicode,popmxtra.prf,
+10068d02,26,PascalUnicode,PopMenu Xtra,
+10068d1c,28,PascalUnicode,Red Eye Xtras,
+10068d38,12,PascalUnicode,alert,
+10068d44,330,PascalUnicode,"PopMenu Xtra Warning: This is an unregistered Xtra!
+
+Properties of the PopMenu Xtra castmembers will not be saved to disk and will be reset to their default values.",
+10068e8e,482,PascalUnicode,"PopMenu Xtra Warning: This is an unregistered Xtra! Until it is registered, using certain functions and setting specific properties will not work. These are:
+
+Functions:
+AppendItem
+InsertItem
+SetMenu
+SetMenuField
+
+Properties:
+menu
+menuField",
+10069070,2,PascalUnicode,,
+10069072,24,PascalUnicode,Register...,
+1006908c,2,PascalUnicode,,
+1006908e,2,PascalUnicode,,
+10069090,2,PascalUnicode,,
+10069092,2,PascalUnicode,,
+10069094,2,PascalUnicode,,
+10069096,2,PascalUnicode,,
+10069098,2,PascalUnicode,,
+1006909a,2,PascalUnicode,,
+1006909c,2,PascalUnicode,,
+1006909e,2,PascalUnicode,,
+100690a0,2,PascalUnicode,,
+100690a2,2,PascalUnicode,,
+100690a4,20,PascalUnicode,Invisible,
+100690b8,38,PascalUnicode,Macintosh standard,
+100690de,2,PascalUnicode,,
+100690e0,2,PascalUnicode,,
+100690e4,2,PascalUnicode,,
+100690e6,2,PascalUnicode,,
+100690e8,2,PascalUnicode,,
+100690ea,2,PascalUnicode,,
+100690ec,16,PascalUnicode,No Mark,
+100690fc,12,PascalUnicode,Check,
+10069108,30,PascalUnicode,Filled Diamond,
+10069126,16,PascalUnicode,Command,
+10069136,14,PascalUnicode,Bullet,
+10069144,24,PascalUnicode,Serif Check,
+1006915c,14,PascalUnicode,Prompt,
+1006916a,26,PascalUnicode,Open Diamond,
+10069184,2,PascalUnicode,,
+10069186,2,PascalUnicode,,
+10069188,2,PascalUnicode,,
+1006918a,2,PascalUnicode,,
+1006918c,2,PascalUnicode,,
+1006918e,2,PascalUnicode,,
+10069190,2,PascalUnicode,,
+10069192,2,PascalUnicode,,
+10069194,30,PascalUnicode,Mouse Location,
+100691b2,14,PascalUnicode,Center,
+100691c0,22,PascalUnicode,Upper-Left,
+100691d6,24,PascalUnicode,Upper-Right,
+100691ee,22,PascalUnicode,Lower-Left,
+10069204,24,PascalUnicode,Lower-Right,
+1006921c,2,PascalUnicode,,
+1006921e,2,PascalUnicode,,
+10069220,2,PascalUnicode,,
+10069222,2,PascalUnicode,,
+10069224,2,PascalUnicode,,
+10069226,2,PascalUnicode,,
+10069228,26,PascalUnicode,mMessageList,
+10069242,28,PascalUnicode,propertyNames,
+1006925e,28,PascalUnicode,functionNames,
+1006927a,24,PascalUnicode,RefreshMenu,
+10069292,14,PascalUnicode,Redraw,
+100692a0,26,PascalUnicode,SetMenuField,
+100692ba,26,PascalUnicode,GetMenuField,
+100692d4,26,PascalUnicode,SetAutoAlign,
+100692ee,26,PascalUnicode,GetAutoAlign,
+10069308,26,PascalUnicode,SetIndicator,
+10069322,26,PascalUnicode,GetIndicator,
+1006933c,32,PascalUnicode,SetMenuLocation,
+1006935c,32,PascalUnicode,GetMenuLocation,
+1006937c,10,PascalUnicode,Help,
+10069386,20,PascalUnicode,interface,
+1006939a,2,PascalUnicode,,
+1006939c,2,PascalUnicode,,
+1006939e,2,PascalUnicode,,
+100693a0,2,PascalUnicode,,
+100693a2,2,PascalUnicode,,
+100693a4,2,PascalUnicode,,
+100693a6,2,PascalUnicode,,
+100693a8,2,PascalUnicode,,
+100693aa,2,PascalUnicode,,
+100693ac,2,PascalUnicode,,
+100693ae,2,PascalUnicode,,
+100693b0,2,PascalUnicode,,
+100693b2,2,PascalUnicode,,
+100693b4,26,PascalUnicode,No indicator,
+100693ce,22,PascalUnicode,Down arrow,
+100693e4,30,PascalUnicode,Diagonal Arrow,
+10069402,2,PascalUnicode,,
+10069404,2,PascalUnicode,,
+10069406,2,PascalUnicode,,
+10069408,2,PascalUnicode,,
+1006940a,2,PascalUnicode,,
+1006940c,2,PascalUnicode,,
+1006940e,2,PascalUnicode,,
+10069410,2,PascalUnicode,,
+10069412,2,PascalUnicode,,
+10069414,24,PascalUnicode,placeholder,
+1006942c,24,PascalUnicode,placeholder,
+10069444,2,PascalUnicode,,
+10069446,2,PascalUnicode,,
+10069448,2,PascalUnicode,,
+1006944a,2,PascalUnicode,,
+1006944c,2,PascalUnicode,,
+1006944e,2,PascalUnicode,,
+10069450,24,PascalUnicode,placeholder,
+10069468,24,PascalUnicode,placeholder,
+10069480,24,PascalUnicode,placeholder,
+10069498,24,PascalUnicode,placeholder,
+100694b0,24,PascalUnicode,placeholder,
+100694c8,2,PascalUnicode,,
+100694ca,2,PascalUnicode,,
+100694cc,2,PascalUnicode,,
+100694ce,2,PascalUnicode,,
+100694d0,2,PascalUnicode,,
+100694d2,2,PascalUnicode,,
+100694d4,2,PascalUnicode,,
+100694d6,2,PascalUnicode,,
+100694d8,2,PascalUnicode,,
+100694da,2,PascalUnicode,,
+100694dc,2,PascalUnicode,,
+100694e0,54,PascalUnicode,Select a foreground color:,
+10069516,54,PascalUnicode,Select a background color:,
+1006954c,18,PascalUnicode,About...,
+1006955e,10,PascalUnicode,Help,
+10069568,24,PascalUnicode,popmenu.hlp,
+10069580,104,PascalUnicode,The help file for PopMenu Xtra(tm) cannot be found.,
+100695e8,68,PascalUnicode,Not a valid castmember reference.,
+1006962c,92,PascalUnicode,Menu field reference: member ^0 of castlib ^1,
+10069688,18,PascalUnicode,<unused>,
+1006969a,2,PascalUnicode,,
+1006969c,2,PascalUnicode,,
+1006969e,2,PascalUnicode,,
+100696a0,2,PascalUnicode,,
+100696a2,2,PascalUnicode,,
+100696a4,2,PascalUnicode,,
+100696a6,2,PascalUnicode,,

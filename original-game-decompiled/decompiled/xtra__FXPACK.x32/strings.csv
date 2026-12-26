@@ -1,0 +1,420 @@
+address,length,type,value,referenced_from_functions
+1004070a,10,string,DESTao,
+10040840,6,string,IsTNT,10033710
+10040848,13,string,kernel32.dll,10033710
+100408b7,21,string,?GetCurrentThread,
+100408cc,22,string,SetThreadAffinityMask,10034670
+100408e4,18,string,GetCurrentProcess,10034670
+100408f8,23,string,GetProcessAffinityMask,10034670
+10040910,9,string,KERNEL32,10034670
+100409ba,12,unicode,null),10036910
+100409c9,6,string,null),10036910
+10040a70,8,string,floor,
+10040af0,16,string,runtime error ,
+10040b04,16,string,"TLOSS error
+",
+10040b14,16,string,"SING error
+",
+10040b24,16,string,"DOMAIN error
+",
+10040b34,56,string,"R6027
+- not enough space for lowio initialization
+",
+10040b6c,56,string,"R6026
+- not enough space for stdio initialization
+",
+10040ba4,40,string,"R6025
+- pure virtual function call
+",
+10040bcc,56,string,"R6024
+- not enough space for _onexit/atexit table
+",
+10040c04,44,string,"R6019
+- unable to open console device
+",
+10040c30,36,string,"R6018
+- unexpected heap error
+",
+10040c54,48,string,"R6017
+- unexpected multithread lock error
+",
+10040c84,44,string,"R6016
+- not enough space for thread data
+",
+10040cb0,36,string,"
+abnormal program termination
+",
+10040cd4,44,string,"R6009
+- not enough space for environment
+",10038b70;10043fdc
+10040d00,44,string,"R6008
+- not enough space for arguments
+",
+10040d2c,40,string,"R6002
+- floating point not loaded
+",
+10040d54,37,string,Microsoft Visual C++ Runtime Library,10038b70
+10040d80,28,string,"Runtime Error!
+
+Program: ",10038b70
+10040da0,24,string,<program name unknown>,10038b70
+10040e07,21,string,?GetLastActivePopup,
+10040e1c,16,string,GetActiveWindow,1003c140
+10040e2c,12,string,MessageBoxA,1003c140
+10040e38,11,string,user32.dll,1003c140
+10040e44,8,string,LC_TIME,100447ec
+10040e4c,11,string,LC_NUMERIC,100447e0
+10040e58,12,string,LC_MONETARY,100447d4
+10040e64,9,string,LC_CTYPE,100447c8
+10040e70,11,string,LC_COLLATE,100447bc
+10040e7c,8,string,LC_ALL,
+10040eb8,16,string,united-states,
+10040ec8,16,string,united-kingdom,
+10040ed8,16,string,united states,
+10040ee8,16,string,united kingdom,
+10040efc,8,string,turkey,
+10040f10,12,string,switzerland,
+10040f1c,8,string,sweden,
+10040f2c,8,string,spain,
+10040f34,12,string,south-korea,
+10040f40,12,string,south korea,
+10040f50,12,string,singapore,
+10040f5c,8,string,russia,
+10040f68,12,string,pr-china,
+10040f74,12,string,pr china,
+10040f80,12,string,portugal,
+10040f8c,8,string,poland,
+10040fa0,8,string,norway,
+10040fa8,12,string,new-zealand,
+10040fb4,12,string,new zealand,
+10040fc0,12,string,netherlands,
+10040fcc,8,string,mexico,
+10040fd8,8,string,korea,
+10040fe0,8,string,japan,
+10040fe8,8,string,italy,
+10040ff4,8,string,ireland,
+10040ffc,8,string,iceland,
+10041004,8,string,hungary,
+1004100c,12,string,hong-kong,
+10041018,12,string,hong kong,
+10041024,8,string,holland,
+10041030,8,string,greece,
+10041038,16,string,great britain,
+1004104c,8,string,germany,
+10041058,8,string,france,
+10041060,8,string,finland,
+10041068,8,string,england,
+10041074,8,string,denmark,
+10041084,8,string,china,
+10041090,8,string,canada,
+1004109c,8,string,britain,
+100410b0,8,string,belgium,
+100410c0,8,string,austria,
+100410c8,12,string,australia,
+100410d8,8,string,america,
+100410ec,8,string,turkish,
+100410f8,8,string,swiss,
+10041100,8,string,swedish,
+1004110c,16,string,spanish-modern,
+1004111c,16,string,spanish-mexican,
+1004112c,8,string,spanish,
+10041140,8,string,russian,
+10041154,24,string,portuguese-brazilian,
+1004116c,12,string,portuguese,
+10041178,8,string,polish,
+10041184,20,string,norwegian-nynorsk,
+10041198,20,string,norwegian-bokmal,
+100411ac,12,string,norwegian,
+100411c8,8,string,korean,
+100411d8,12,string,japanese,
+100411e8,16,string,italian-swiss,
+100411f8,8,string,italian,
+10041208,16,string,irish-english,
+10041218,12,string,icelandic,
+10041224,12,string,hungarian,
+10041234,8,string,greek,
+1004123c,16,string,german-swiss,
+1004124c,16,string,german-austrian,
+1004125c,8,string,german,
+10041268,16,string,french-swiss,
+10041278,16,string,french-canadian,
+10041288,16,string,french-belgian,
+10041298,8,string,french,
+100412ac,8,string,finnish,
+100412d0,12,string,english-usa,
+100412dc,12,string,english-us,
+100412e8,12,string,english-uk,
+100412f4,12,string,english-nz,
+10041300,12,string,english-ire,
+1004130c,12,string,english-can,
+10041318,12,string,english-aus,
+10041324,20,string,english-american,
+10041338,8,string,english,
+10041350,16,string,dutch-belgian,
+10041360,8,string,dutch,
+10041374,8,string,danish,
+10041394,20,string,chinese-traditional,
+100413a8,20,string,chinese-singapore,
+100413bc,20,string,chinese-simplified,
+100413d0,20,string,chinese-hongkong,
+100413e4,8,string,chinese,
+100413f4,12,string,canadian,
+10041400,8,string,belgian,
+10041408,12,string,australian,
+10041414,20,string,american-english,
+10041428,20,string,american english,
+1004143c,12,string,american,
+10041458,8,string,H:mm:ss,10045208
+10041460,20,string,"dddd, MMMM dd, yyyy",10045204
+10041474,7,string,M/d/yy,10045200
+10041484,9,string,December,100451f4
+10041490,9,string,November,100451f0
+1004149c,8,string,October,100451ec
+100414a4,10,string,September,100451e8
+100414b0,7,string,August,100451e4
+100414c8,6,string,April,100451d4
+100414d0,6,string,March,100451d0
+100414d8,9,string,February,100451cc
+100414e4,8,string,January,100451c8
+1004151c,9,string,Saturday,10045194
+10041528,7,string,Friday,10045190
+10041530,9,string,Thursday,1004518c
+1004153c,10,string,Wednesday,10045188
+10041548,8,string,Tuesday,10045184
+10041550,7,string,Monday,10045180
+10041558,7,string,Sunday,1004517c
+10041580,24,string,SunMonTueWedThuFriSat,
+10041598,40,string,JanFebMarAprMayJunJulAugSepOctNovDec,
+1004261a,11,TerminatedCString,FXPACK.x32,100425cc
+10042625,16,TerminatedCString,DllCanUnloadNow,100425fc
+10042635,16,TerminatedCString,DllGetClassForm,10042600
+10042645,16,TerminatedCString,DllGetClassInfo,10042604
+10042655,18,TerminatedCString,DllGetClassObject,10042608
+10042667,16,TerminatedCString,DllGetInterface,1004260c
+10043030,10,string,PLASMAMAP,10001000;10029220
+1004304c,9,string,FX Set 1,10001350;10007080;1000a640;100124b0;10013020;1001a5b0;10020a30;100240f0;10029660;1002fad0
+10043058,7,string,chroma,100013c0
+10043060,9,string,strength,100013c0
+1004306c,10,string,intensity,100013c0;100296d0
+10043078,6,string,speed,100013c0;100296d0
+10043080,9,string,animMode,100013c0;100070f0;1000a6b0;10013090;1001a620;10020aa0;10024160;100296d0;1002fb40
+1004309c,8,string,easeOut,100070f0;1000a6b0;10013090;1001a620;10024160
+100430a4,7,string,easeIn,100070f0;1000a6b0;10013090;1001a620;10024160
+100430b4,6,string,green,100070f0
+100430c0,9,string,endShift,100070f0;1001a620
+100430cc,11,string,startShift,100070f0;1001a620
+100430d8,11,string,colorShift,100070f0;1001a620
+100430e4,8,string,endBlue,100070f0
+100430ec,9,string,endGreen,100070f0
+100430f8,7,string,endRed,100070f0
+10043100,10,string,startBlue,100070f0
+1004310c,11,string,startGreen,100070f0
+10043118,9,string,startRed,100070f0
+10043124,10,string,blueShift,100070f0
+10043130,11,string,greenShift,100070f0
+1004313c,9,string,redShift,100070f0
+10043148,10,string,numFrames,100070f0;1000a6b0;10013090;1001a620;10020aa0;10024160;1002fb40
+10043154,14,string,interpolation,100070f0;1000a6b0;10013090;1001a620;10020aa0;10024160;1002fb40
+10043164,6,string,swirl,1000a1b0;100124b0
+1004316c,6,string,Swirl,1000a5d0;100124b0
+10043174,13,string,deltaRadians,1000a6b0;10013090
+10043184,13,string,deltaDegrees,1000a6b0;10013090
+10043194,11,string,endRadians,1000a6b0;10013090
+100431a0,13,string,startRadians,1000a6b0;10013090
+100431b0,8,string,radians,1000a6b0;10013090
+100431b8,11,string,endDegrees,1000a6b0;10013090
+100431c4,13,string,startDegrees,1000a6b0;10013090
+100431d4,8,string,degrees,1000a6b0;10013090
+100431dc,9,string,GetAngle,1000bd70;10014a30
+100431e8,11,string,UseRadians,1000bd70;10014a30
+100431f4,17,string,SetInterpolation,1000bd70;10014a30;10025290
+10043208,15,string,InterpolateNow,1000bd70;10014a30;10025290
+10043234,36,string,0123456789ABCDEFGHIJKLMNPQRSTUVWXYZ,10011c10
+10043258,6,string,%05lu,10011c60;10011ff0
+10043260,11,string,UnlockCode,100123f0;10012440
+1004326c,7,string,Seurat,100124b0;100295f0
+10043274,7,string,seurat,100124b0;10029220
+10043284,10,string,Line Skip,100124b0
+10043290,9,string,lineSkip,100124b0
+1004329c,7,string,Mosaic,100124b0;100209c0
+100432a4,7,string,mosaic,100124b0;100208a0
+100432b8,14,string,Changes Alpha,100124b0
+100432c8,7,string,Rotate,100124b0;10012fb0
+100432d0,7,string,rotate,100124b0;10012b80
+100432d8,8,string,Magnify,100124b0;10024080
+100432e0,8,string,magnify,100124b0;10023f60
+100432e8,11,string,My Version,100124b0
+100432f4,21,string,Architecture Version,100124b0
+1004330c,16,string,Interface Movie,100124b0
+1004331c,18,string,displayNameString,100124b0
+10043330,13,string,symbolString,100124b0
+10043340,15,string,offsetAngleRad,10013090
+10043350,12,string,offsetAngle,10013090
+1004335c,12,string,relativeToY,10013090
+10043368,12,string,relativeToX,10013090
+10043374,11,string,relativeTo,10013090
+10043388,20,string,framesPerRevolution,10013090
+1004339c,21,string,IsPointInRotatedRect,10014a30
+100433b4,15,string,GetRotatedRect,10014a30
+100433c4,13,string,GetProductID,10014a30
+100433d8,10,string,GetVector,10014a30
+100433ec,11,string,RelToPoint,10014a30
+100433f8,12,string,forceBright,1001a620
+10043404,9,string,forceSat,1001a620
+10043410,9,string,forceHue,1001a620
+1004341c,11,string,brightness,1001a620
+10043428,11,string,saturation,1001a620
+10043438,10,string,endBright,1001a620
+10043444,7,string,endSat,1001a620
+1004344c,7,string,endHue,1001a620
+10043454,12,string,startBright,1001a620
+10043460,9,string,startSat,1001a620
+1004346c,9,string,startHue,1001a620
+10043478,12,string,brightShift,1001a620
+10043484,9,string,satShift,1001a620
+10043490,9,string,hueShift,1001a620
+100434a0,16,string,changeColorFlag,10020aa0
+100434b0,8,string,endYRes,10020aa0
+100434b8,8,string,endXRes,10020aa0
+100434c0,10,string,startYRes,10020aa0
+100434cc,10,string,startXRes,10020aa0
+100434d8,12,string,yResolution,10020aa0
+100434e4,12,string,xResolution,10020aa0
+100434f0,10,string,magPointY,10024160
+100434fc,10,string,magPointX,10024160
+10043508,9,string,magPoint,10024160
+10043514,14,string,endPercentage,10024160
+10043524,16,string,startPercentage,10024160
+10043534,11,string,percentage,10024160
+10043540,12,string,SetMagPoint,10025290
+1004354c,7,string,radius,100296d0
+10043580,10,string,MDESCRIBE,1002eb30
+1004358c,16,string,relativeToPoint,1002f090
+1004359c,7,string,follow,1002f090
+100435a4,9,string,pendulum,1002f090
+100435b0,9,string,infinite,1002f090
+100435bc,6,string,range,1002f090
+100435c4,7,string,static,1002f090
+100435cc,9,string,lineskip,1002f850
+100435d8,12,string,LineSkip,1002fa60
+100435e4,10,string,endOffset,1002fb40
+100435f0,12,string,startOffset,1002fb40
+100435fc,7,string,offset,1002fb40
+10043604,8,string,endDraw,1002fb40
+1004360c,8,string,endSkip,1002fb40
+10043614,10,string,startDraw,1002fb40
+10043620,10,string,startSkip,1002fb40
+1004362c,12,string,linesToDraw,1002fb40
+10043638,12,string,linesToSkip,1002fb40
+10043690,16,string,.?AVistream@@,
+100436a8,16,string,.?AVifstream@@,
+100436c0,16,string,.?AVstreambuf@@,
+10043720,16,string,.?AVostream@@,
+10043738,16,string,.?AVofstream@@,
+100438e8,16,string,.?AVtype_info@@,
+10047272,21,TerminatedCString,GetWindowsDirectoryA,
+1004728a,13,TerminatedCString,FreeResource,
+1004729a,13,TerminatedCString,LockResource,
+100472aa,13,TerminatedCString,LoadResource,
+100472ba,14,TerminatedCString,FindResourceA,
+100472ca,15,TerminatedCString,SizeofResource,
+100472da,13,TerminatedCString,KERNEL32.dll,
+100472e8,11,TerminatedCString,USER32.dll,
+100472f4,10,TerminatedCString,GDI32.dll,
+10047300,10,TerminatedCString,RtlUnwind,
+1004730c,9,TerminatedCString,HeapFree,
+10047318,10,TerminatedCString,HeapAlloc,
+10047324,16,TerminatedCString,GetCommandLineA,
+10047336,15,TerminatedCString,GetProcAddress,
+10047348,17,TerminatedCString,GetModuleHandleA,
+1004735c,11,TerminatedCString,GetVersion,
+1004736a,19,TerminatedCString,GetCurrentThreadId,
+10047380,12,TerminatedCString,TlsSetValue,
+1004738e,9,TerminatedCString,TlsAlloc,
+1004739a,8,TerminatedCString,TlsFree,
+100473a4,13,TerminatedCString,SetLastError,
+100473b4,12,TerminatedCString,TlsGetValue,
+100473c2,13,TerminatedCString,GetLastError,
+100473d2,26,TerminatedCString,InitializeCriticalSection,
+100473ee,22,TerminatedCString,DeleteCriticalSection,
+10047406,21,TerminatedCString,EnterCriticalSection,
+1004741e,21,TerminatedCString,LeaveCriticalSection,
+10047436,12,TerminatedCString,CloseHandle,
+10047444,10,TerminatedCString,WriteFile,
+10047450,9,TerminatedCString,ReadFile,
+1004745c,15,TerminatedCString,SetFilePointer,
+1004746e,15,TerminatedCString,SetHandleCount,
+10047480,12,TerminatedCString,GetFileType,
+1004748e,13,TerminatedCString,GetStdHandle,
+1004749e,16,TerminatedCString,GetStartupInfoA,
+100474b0,11,TerminatedCString,HeapCreate,
+100474be,12,TerminatedCString,HeapDestroy,
+100474cc,15,TerminatedCString,RaiseException,
+100474de,12,TerminatedCString,ExitProcess,
+100474ec,17,TerminatedCString,TerminateProcess,
+10047500,18,TerminatedCString,GetCurrentProcess,
+10047514,19,TerminatedCString,GetModuleFileNameA,
+1004752a,10,TerminatedCString,GetCPInfo,
+10047536,7,TerminatedCString,GetACP,
+10047540,9,TerminatedCString,GetOEMCP,
+1004754c,24,TerminatedCString,FreeEnvironmentStringsA,
+10047566,20,TerminatedCString,MultiByteToWideChar,
+1004757c,22,TerminatedCString,GetEnvironmentStrings,
+10047594,24,TerminatedCString,FreeEnvironmentStringsW,
+100475ae,23,TerminatedCString,GetEnvironmentStringsW,
+100475c8,20,TerminatedCString,WideCharToMultiByte,
+100475de,28,TerminatedCString,SetUnhandledExceptionFilter,
+100475fc,13,TerminatedCString,IsBadReadPtr,
+1004760c,14,TerminatedCString,IsBadWritePtr,
+1004761c,13,TerminatedCString,IsBadCodePtr,
+1004762c,12,TerminatedCString,CreateFileA,
+1004763a,13,TerminatedCString,SetStdHandle,
+1004764a,15,TerminatedCString,GetStringTypeA,
+1004765c,15,TerminatedCString,GetStringTypeW,
+1004766e,13,TerminatedCString,LoadLibraryA,
+1004767e,13,TerminatedCString,LCMapStringA,
+1004768e,13,TerminatedCString,LCMapStringW,
+1004769e,13,TerminatedCString,SetEndOfFile,
+100476ae,17,TerminatedCString,FlushFileBuffers,
+100476c2,12,TerminatedCString,HeapReAlloc,
+100476d0,9,TerminatedCString,HeapSize,
+100476dc,15,TerminatedCString,GetLocaleInfoA,
+100476ee,15,TerminatedCString,GetLocaleInfoW,
+1005b492,30,TerminatedUnicode,StringFileInfo,
+1005b4b6,18,TerminatedUnicode,040904b0,
+1005b4ce,18,TerminatedUnicode,Comments,
+1005b4e0,80,TerminatedUnicode,"www.medialab.com, requires AlphaMania 2",
+1005b536,24,TerminatedUnicode,CompanyName,
+1005b550,42,TerminatedUnicode,"As Is Software, Inc.",
+1005b582,32,TerminatedUnicode,FileDescription,
+1005b5a4,30,TerminatedUnicode,Effector Set I,
+1005b5ca,24,TerminatedUnicode,FileVersion,
+1005b5e4,22,TerminatedUnicode,"1, 0, 4, 0",
+1005b602,26,TerminatedUnicode,InternalName,
+1005b61c,30,TerminatedUnicode,Effector Set I,
+1005b642,30,TerminatedUnicode,LegalCopyright,
+1005b660,34,TerminatedUnicode,Copyright © 1997,
+1005b68a,34,TerminatedUnicode,OriginalFilename,
+1005b6ac,38,TerminatedUnicode,Effector Set I.x32,
+1005b6da,24,TerminatedUnicode,ProductName,
+1005b6f4,72,TerminatedUnicode,"As Is Software, Inc. Effector Set I",
+1005b742,30,TerminatedUnicode,ProductVersion,
+1005b760,22,TerminatedUnicode,"1, 0, 4, 0",
+1005b77e,24,TerminatedUnicode,VarFileInfo,
+1005b79e,24,TerminatedUnicode,Translation,
+1005b7bc,2,PascalUnicode,,
+1005b7be,4,PascalUnicode,k,
+1005b7c2,2,PascalUnicode,,
+1005b7c4,2,PascalUnicode,,
+1005b7c6,2,PascalUnicode,,
+1005b7c8,2,PascalUnicode,,
+1005b7ca,2,PascalUnicode,,
+1005b7cc,2,PascalUnicode,,
+1005b7ce,2,PascalUnicode,,
+1005b7d0,2,PascalUnicode,,
+1005b7d2,2,PascalUnicode,,
+1005b7d4,2,PascalUnicode,,
+1005b7d6,2,PascalUnicode,,
+1005b7d8,2,PascalUnicode,,
+1005b7da,2,PascalUnicode,,
+1005b7dc,2,PascalUnicode,,

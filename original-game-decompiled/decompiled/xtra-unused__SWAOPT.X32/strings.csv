@@ -1,0 +1,439 @@
+address,length,type,value,referenced_from_functions
+100152a8,6,string,IsTNT,1000bb30
+100152b0,13,string,kernel32.dll,1000bb30
+1001534f,21,string,?GetCurrentThread,
+10015364,22,string,SetThreadAffinityMask,1000cf60
+1001537c,18,string,GetCurrentProcess,1000cf60
+10015390,23,string,GetProcessAffinityMask,1000cf60
+100153a8,9,string,KERNEL32,1000cf60
+100153ca,12,unicode,null),1000d730
+100153d9,6,string,null),1000d730
+1001543c,16,string,runtime error ,
+10015450,16,string,"TLOSS error
+",
+10015460,16,string,"SING error
+",
+10015470,16,string,"DOMAIN error
+",
+10015480,56,string,"R6027
+- not enough space for lowio initialization
+",
+100154b8,56,string,"R6026
+- not enough space for stdio initialization
+",
+100154f0,40,string,"R6025
+- pure virtual function call
+",
+10015518,56,string,"R6024
+- not enough space for _onexit/atexit table
+",
+10015550,44,string,"R6019
+- unable to open console device
+",
+1001557c,36,string,"R6018
+- unexpected heap error
+",
+100155a0,48,string,"R6017
+- unexpected multithread lock error
+",
+100155d0,44,string,"R6016
+- not enough space for thread data
+",
+100155fc,36,string,"
+abnormal program termination
+",
+10015620,44,string,"R6009
+- not enough space for environment
+",1000ee50;100191dc
+1001564c,44,string,"R6008
+- not enough space for arguments
+",
+10015678,40,string,"R6002
+- floating point not loaded
+",
+100156a0,37,string,Microsoft Visual C++ Runtime Library,1000ee50
+100156cc,28,string,"Runtime Error!
+
+Program: ",1000ee50
+100156ec,24,string,<program name unknown>,1000ee50
+10015704,19,string,GetLastActivePopup,10010660
+10015718,16,string,GetActiveWindow,10010660
+10015728,12,string,MessageBoxA,10010660
+10015734,11,string,user32.dll,10010660
+10015744,8,string,LC_TIME,1001984c
+1001574c,11,string,LC_NUMERIC,10019840
+10015758,12,string,LC_MONETARY,10019834
+10015764,9,string,LC_CTYPE,10019828
+10015770,11,string,LC_COLLATE,1001981c
+1001577c,8,string,LC_ALL,
+100157a8,16,string,united-states,
+100157b8,16,string,united-kingdom,
+100157c8,16,string,united states,
+100157d8,16,string,united kingdom,
+100157ec,8,string,turkey,
+10015800,12,string,switzerland,
+1001580c,8,string,sweden,
+1001581c,8,string,spain,
+10015824,12,string,south-korea,
+10015830,12,string,south korea,
+10015840,12,string,singapore,
+1001584c,8,string,russia,
+10015858,12,string,pr-china,
+10015864,12,string,pr china,
+10015870,12,string,portugal,
+1001587c,8,string,poland,
+10015890,8,string,norway,
+10015898,12,string,new-zealand,
+100158a4,12,string,new zealand,
+100158b0,12,string,netherlands,
+100158bc,8,string,mexico,
+100158c8,8,string,korea,
+100158d0,8,string,japan,
+100158d8,8,string,italy,
+100158e4,8,string,ireland,
+100158ec,8,string,iceland,
+100158f4,8,string,hungary,
+100158fc,12,string,hong-kong,
+10015908,12,string,hong kong,
+10015914,8,string,holland,
+10015920,8,string,greece,
+10015928,16,string,great britain,
+1001593c,8,string,germany,
+10015948,8,string,france,
+10015950,8,string,finland,
+10015958,8,string,england,
+10015964,8,string,denmark,
+10015974,8,string,china,
+10015980,8,string,canada,
+1001598c,8,string,britain,
+100159a0,8,string,belgium,
+100159b0,8,string,austria,
+100159b8,12,string,australia,
+100159c8,8,string,america,
+100159dc,8,string,turkish,
+100159e8,8,string,swiss,
+100159f0,8,string,swedish,
+100159fc,16,string,spanish-modern,
+10015a0c,16,string,spanish-mexican,
+10015a1c,8,string,spanish,
+10015a30,8,string,russian,
+10015a44,24,string,portuguese-brazilian,
+10015a5c,12,string,portuguese,
+10015a68,8,string,polish,
+10015a74,20,string,norwegian-nynorsk,
+10015a88,20,string,norwegian-bokmal,
+10015a9c,12,string,norwegian,
+10015ab8,8,string,korean,
+10015ac8,12,string,japanese,
+10015ad8,16,string,italian-swiss,
+10015ae8,8,string,italian,
+10015af8,16,string,irish-english,
+10015b08,12,string,icelandic,
+10015b14,12,string,hungarian,
+10015b24,8,string,greek,
+10015b2c,16,string,german-swiss,
+10015b3c,16,string,german-austrian,
+10015b4c,8,string,german,
+10015b58,16,string,french-swiss,
+10015b68,16,string,french-canadian,
+10015b78,16,string,french-belgian,
+10015b88,8,string,french,
+10015b9c,8,string,finnish,
+10015bc0,12,string,english-usa,
+10015bcc,12,string,english-us,
+10015bd8,12,string,english-uk,
+10015be4,12,string,english-nz,
+10015bf0,12,string,english-ire,
+10015bfc,12,string,english-can,
+10015c08,12,string,english-aus,
+10015c14,20,string,english-american,
+10015c28,8,string,english,
+10015c40,16,string,dutch-belgian,
+10015c50,8,string,dutch,
+10015c64,8,string,danish,
+10015c84,20,string,chinese-traditional,
+10015c98,20,string,chinese-singapore,
+10015cac,20,string,chinese-simplified,
+10015cc0,20,string,chinese-hongkong,
+10015cd4,8,string,chinese,
+10015ce4,12,string,canadian,
+10015cf0,8,string,belgian,
+10015cf8,12,string,australian,
+10015d04,20,string,american-english,
+10015d18,20,string,american english,
+10015d2c,12,string,american,
+10015d38,8,string,H:mm:ss,1001a3d8
+10015d40,20,string,"dddd, MMMM dd, yyyy",1001a3d4
+10015d54,7,string,M/d/yy,1001a3d0
+10015d64,9,string,December,1001a3c4
+10015d70,9,string,November,1001a3c0
+10015d7c,8,string,October,1001a3bc
+10015d84,10,string,September,1001a3b8
+10015d90,7,string,August,1001a3b4
+10015da8,6,string,April,1001a3a4
+10015db0,6,string,March,1001a3a0
+10015db8,9,string,February,1001a39c
+10015dc4,8,string,January,1001a398
+10015dfc,9,string,Saturday,1001a364
+10015e08,7,string,Friday,1001a360
+10015e10,9,string,Thursday,1001a35c
+10015e1c,10,string,Wednesday,1001a358
+10015e28,8,string,Tuesday,1001a354
+10015e30,7,string,Monday,1001a350
+10015e38,7,string,Sunday,1001a34c
+10015e60,24,string,SunMonTueWedThuFriSat,
+10015e78,40,string,JanFebMarAprMayJunJulAugSepOctNovDec,
+10017aaa,11,TerminatedCString,SWAOPT.x32,10017a5c
+10017ab5,16,TerminatedCString,DllCanUnloadNow,10017a8c
+10017ac5,16,TerminatedCString,DllGetClassForm,10017a90
+10017ad5,16,TerminatedCString,DllGetClassInfo,10017a94
+10017ae5,18,TerminatedCString,DllGetClassObject,10017a98
+10017af7,16,TerminatedCString,DllGetInterface,10017a9c
+10018030,19,string,Interface Missing!,10001165;100026c1;10003024;100031c3;10003511;10005790;100059f0;10006b60;100070a0;10007210;10007300;100074e0;10007850;10007aa0;10007e20;10008270;10008350;10008420;100085a0;100087f0;100089b0;10008a90;10008c10;10008cf0;10008fc0;10009120;100092c0;100093b0;10009510;10009af0;10009bf0;1000a960;1000aa60
+10018088,20,string,.?AVCMoaException@@,
+100180a8,24,string,.?AVCMoaBadException@@,
+100180c0,20,string,%02d:%02d:%02d:%03d,10002bcb
+100180e0,20,string,CMoaErrorMapStrings,100040a0;10018164
+100180f4,21,string,CMoaExceptionStrings,10003c70;100043a0;100044d0;10018160
+1001810c,19,string,CMoaExceptionNames,10004640;10004790;100049c0;10004bc0;10004d90;10004fa0;10005170;10005340;1001815c
+10018120,46,string,A Fatal Error has occurred. Click OK to Quit.,10004310;100148fc
+10018174,16,string,Not Initialized,100056e0;10005730;10014a88
+10018190,23,string,..\source\XSupport.cpp,100056e0;10005730
+100181b0,24,string,.?AVCMoaRuntimeError@@,
+100181c8,29,string,..\..\..\includes\MuiHelpr.h,10005790;100059f0;10006b60;100070a0;10007210;10007300;100074e0;10007850;10007aa0;10007e20;10008270;10008350;10008420;100085a0;100087f0;100089b0;10008a90;10008c10;10008cf0;10008fc0;10009120;100092c0;100093b0;10009510;10009af0;10009bf0;1000a960
+100181e8,18,string,..\source\new.cpp,10005790
+10018208,28,string,.?AVCMoaMemoryException@@,
+10018224,23,string,..\source\PropHelp.cpp,10006b60
+10018248,28,string,.?AVCMoaMmValueMismatch@@,
+10018270,24,string,.?AVCMoaLogicError@@,
+10018290,28,string,.?AVCMoaInvalidArgument@@,
+100182ac,21,string,..\source\MMList.cpp,100074e0;10007aa0;10007e20;100080c0
+100182d0,24,string,.?AVCMoaUnImplemented@@,
+100182e8,7,string,getPos,10007aa0
+100182f0,9,string,deleteAt,10007e20
+100182fc,22,string,..\source\MMValue.cpp,10008f00
+10018314,7,string,String,10008fc0
+1001831c,6,string,Value,10009120
+10018324,6,string,Float,100093b0
+1001832c,8,string,Integer,10009510
+10018334,31,string,** Error! Can't find string **,10009690;10018354
+10018360,21,string,..\source\MsgMap.cpp,10009690
+10018378,23,string,..\source\MSymCnvt.cpp,100098d0;10009af0;10009bf0
+10018398,24,string,.?AVCMoaOutOfRange@@,
+100183b0,8,string,bottom,
+100183bc,8,string,centerV,
+100183c4,8,string,centerH,
+100183cc,12,string,lockSize,
+100183d8,16,string,lockPosition,
+100183e8,12,string,layoutStyle,
+100183f4,8,string,member,
+100183fc,16,string,windowResized,
+1001840c,16,string,windowZoomed,
+1001841c,16,string,windowClosed,
+1001842c,16,string,windowOpening,
+1001843c,12,string,itemClicked,
+10018448,12,string,itemChanged,
+10018454,8,string,movable,
+10018464,8,string,message,
+1001846c,8,string,buttons,
+10018474,12,string,RetryCancel,
+10018488,12,string,YesNoCancel,
+10018494,20,string,AbortRetryIgnore,
+100184a8,12,string,OkCancel,
+100184b8,8,string,error,
+100184c0,12,string,question,
+100184cc,8,string,caution,
+100184e4,12,string,bitmapIcon,
+100184f0,16,string,toggleButton,
+10018500,12,string,pushButton,
+1001850c,20,string,cancelPushButton,
+10018520,20,string,defaultPushButton,
+10018534,16,string,FloatSliderH,
+10018544,16,string,IntegerSliderH,
+10018554,8,string,label,
+1001855c,12,string,GroupVEnd,
+10018568,12,string,GroupVBegin,
+10018574,12,string,GroupHEnd,
+10018580,12,string,GroupHBegin,
+1001858c,12,string,WindowEnd,
+10018598,12,string,WindowBegin,
+100185a4,12,string,editText,
+100185b0,12,string,PopupList,
+100185bc,12,string,radioButton,
+100185c8,12,string,checkBox,
+100185d4,8,string,bitmap,
+100185dc,12,string,dividerH,
+100185e8,12,string,dividerV,
+100185fc,12,string,UNSUPPORTED,
+10018608,16,string,windowItemList,
+10018618,16,string,windowPropList,
+10018628,8,string,enabled,
+10018644,8,string,title,
+1001864c,12,string,attributes,
+10018658,8,string,widget,
+10018660,8,string,canZoom,
+10018668,12,string,closeBox,
+10018674,12,string,toolTips,
+10018680,8,string,modal,
+10018688,12,string,yPosition,
+10018694,12,string,xPosition,
+100186a8,12,string,callback,
+100186c4,16,string,defaultWidget,
+100186d4,8,string,alert,
+100186dc,8,string,palette,
+100186e4,12,string,dialogUnit,
+100186f0,8,string,pixel,
+10018700,8,string,width,
+10018708,8,string,height,
+10018710,8,string,tipsOff,
+10018718,8,string,tipsOn,
+10018738,16,string,acceleration,
+10018750,12,string,increment,
+10018764,12,string,hscrollbar,
+10018770,12,string,vscrollbar,
+10018784,8,string,value,
+1001878c,8,string,ticks,
+10018794,8,string,cramped,
+1001879c,8,string,default,
+100187a4,8,string,center,
+100187ac,8,string,right,
+100187bc,12,string,underline,
+100187c8,8,string,italic,
+100187d8,8,string,large,
+100187e8,8,string,normal,
+100187f0,12,string,editStyle,
+100187fc,12,string,sliderStyle,
+10018808,12,string,popupStyle,
+10018814,12,string,valueList,
+10018820,12,string,valueRange,
+1001882c,12,string,textAlign,
+10018838,12,string,textStyle,
+10018844,12,string,textSize,
+10018db0,6,string,Popup,1000a590
+10018db8,23,string,..\source\MuiHelpr.cpp,1000aa60
+10018dd8,16,string,.?AVtype_info@@,
+1001c296,12,TerminatedCString,LoadStringA,
+1001c2a4,12,TerminatedCString,MessageBoxA,
+1001c2b0,11,TerminatedCString,USER32.dll,
+1001c2be,17,TerminatedCString,GetOpenFileNameA,
+1001c2d2,21,TerminatedCString,CommDlgExtendedError,
+1001c2e8,13,TerminatedCString,comdlg32.dll,
+1001c2f8,12,TerminatedCString,GlobalAlloc,
+1001c306,11,TerminatedCString,GlobalFree,
+1001c314,13,TerminatedCString,FreeResource,
+1001c324,13,TerminatedCString,LockResource,
+1001c334,13,TerminatedCString,LoadResource,
+1001c344,14,TerminatedCString,FindResourceA,
+1001c354,10,TerminatedCString,RtlUnwind,
+1001c360,15,TerminatedCString,RaiseException,
+1001c372,16,TerminatedCString,GetCommandLineA,
+1001c384,15,TerminatedCString,GetProcAddress,
+1001c396,17,TerminatedCString,GetModuleHandleA,
+1001c3aa,11,TerminatedCString,GetVersion,
+1001c3b8,26,TerminatedCString,InitializeCriticalSection,
+1001c3d4,22,TerminatedCString,DeleteCriticalSection,
+1001c3ec,21,TerminatedCString,EnterCriticalSection,
+1001c404,21,TerminatedCString,LeaveCriticalSection,
+1001c41c,12,TerminatedCString,ExitProcess,
+1001c42a,9,TerminatedCString,HeapFree,
+1001c436,19,TerminatedCString,GetCurrentThreadId,
+1001c44c,12,TerminatedCString,TlsSetValue,
+1001c45a,9,TerminatedCString,TlsAlloc,
+1001c466,8,TerminatedCString,TlsFree,
+1001c470,13,TerminatedCString,SetLastError,
+1001c480,12,TerminatedCString,TlsGetValue,
+1001c48e,13,TerminatedCString,GetLastError,
+1001c49e,28,TerminatedCString,SetUnhandledExceptionFilter,
+1001c4bc,17,TerminatedCString,TerminateProcess,
+1001c4d0,18,TerminatedCString,GetCurrentProcess,
+1001c4e4,11,TerminatedCString,HeapCreate,
+1001c4f2,12,TerminatedCString,HeapDestroy,
+1001c500,15,TerminatedCString,SetHandleCount,
+1001c512,12,TerminatedCString,GetFileType,
+1001c520,13,TerminatedCString,GetStdHandle,
+1001c530,16,TerminatedCString,GetStartupInfoA,
+1001c542,19,TerminatedCString,GetModuleFileNameA,
+1001c558,10,TerminatedCString,GetCPInfo,
+1001c564,7,TerminatedCString,GetACP,
+1001c56e,9,TerminatedCString,GetOEMCP,
+1001c57a,24,TerminatedCString,FreeEnvironmentStringsA,
+1001c594,20,TerminatedCString,MultiByteToWideChar,
+1001c5aa,22,TerminatedCString,GetEnvironmentStrings,
+1001c5c2,24,TerminatedCString,FreeEnvironmentStringsW,
+1001c5dc,23,TerminatedCString,GetEnvironmentStringsW,
+1001c5f6,20,TerminatedCString,WideCharToMultiByte,
+1001c60c,10,TerminatedCString,WriteFile,
+1001c618,10,TerminatedCString,HeapAlloc,
+1001c624,13,TerminatedCString,IsBadReadPtr,
+1001c634,14,TerminatedCString,IsBadWritePtr,
+1001c644,13,TerminatedCString,IsBadCodePtr,
+1001c654,15,TerminatedCString,SetFilePointer,
+1001c666,13,TerminatedCString,LoadLibraryA,
+1001c676,12,TerminatedCString,HeapReAlloc,
+1001c684,9,TerminatedCString,HeapSize,
+1001c690,15,TerminatedCString,GetStringTypeA,
+1001c6a2,15,TerminatedCString,GetStringTypeW,
+1001c6b4,13,TerminatedCString,LCMapStringA,
+1001c6c4,13,TerminatedCString,LCMapStringW,
+1001c6d4,13,TerminatedCString,SetStdHandle,
+1001c6e4,17,TerminatedCString,FlushFileBuffers,
+1001c6f8,12,TerminatedCString,CloseHandle,
+1001c706,15,TerminatedCString,GetLocaleInfoA,
+1001c718,15,TerminatedCString,GetLocaleInfoW,
+1001c728,13,TerminatedCString,KERNEL32.dll,
+1001c736,10,TerminatedCString,GDI32.dll,
+1001d132,30,TerminatedUnicode,StringFileInfo,
+1001d156,18,TerminatedUnicode,040904b0,
+1001d16e,24,TerminatedUnicode,CompanyName,
+1001d188,34,TerminatedUnicode,"Macromedia, Inc.",
+1001d1b2,32,TerminatedUnicode,FileDescription,
+1001d1d4,56,TerminatedUnicode,Macromedia SWA Options Xtra,
+1001d212,24,TerminatedUnicode,FileVersion,
+1001d22c,16,TerminatedUnicode,6.0r153,
+1001d242,26,TerminatedUnicode,InternalName,
+1001d25c,14,TerminatedUnicode,SWAOPT,
+1001d272,30,TerminatedUnicode,LegalCopyright,
+1001d290,78,TerminatedUnicode,"Copyright © 1985-1997 Macromedia, Inc.",
+1001d2e6,32,TerminatedUnicode,LegalTrademarks,
+1001d308,100,TerminatedUnicode,Director® is a registered trademark of Macromedia,
+1001d372,34,TerminatedUnicode,OriginalFilename,
+1001d394,22,TerminatedUnicode,SWAOPT.X32,
+1001d3b2,24,TerminatedUnicode,ProductName,
+1001d3cc,70,TerminatedUnicode,Macromedia Shockwave Audio Options,
+1001d41a,30,TerminatedUnicode,ProductVersion,
+1001d438,8,TerminatedUnicode,6.0,
+1001d446,24,TerminatedUnicode,VarFileInfo,
+1001d466,24,TerminatedUnicode,Translation,
+1001d484,2,PascalUnicode,,
+1001d486,54,PascalUnicode,SWA Cast Member Properties,
+1001d4bc,10,PascalUnicode,Play,
+1001d4c6,20,PascalUnicode,Duration:,
+1001d4da,20,PascalUnicode,Bit Rate:,
+1001d4ee,26,PascalUnicode,Sample Rate:,
+1001d508,22,PascalUnicode,Bit Depth:,
+1001d51e,24,PascalUnicode,Ch. Format:,
+1001d536,28,PascalUnicode,Link Address:,
+1001d552,16,PascalUnicode,Volume:,
+1001d562,30,PascalUnicode,Sound Channel:,
+1001d580,28,PascalUnicode,Preload Time:,
+1001d59c,8,PascalUnicode,Any,
+1001d5a4,6,PascalUnicode,OK,
+1001d5aa,20,PascalUnicode,Browse...,
+1001d5be,14,PascalUnicode,Cancel,
+1001d5cc,58,PascalUnicode,"Untyped exception occurred!
+",
+1001d606,16,PascalUnicode,%d kbps,
+1001d616,14,PascalUnicode,%d bit,
+1001d624,10,PascalUnicode,Mono,
+1001d62e,14,PascalUnicode,Stereo,
+1001d63c,12,PascalUnicode,%d Hz,
+1001d648,10,PascalUnicode,Stop,
+1001d652,28,PascalUnicode,Open SWA Link,
+1001d66e,88,PascalUnicode,SWA Files (*.SWA) *.SWA All Files (*.*) *.*,
+1001d6c6,2,PascalUnicode,,
+1001d6c8,2,PascalUnicode,,
+1001d6ca,2,PascalUnicode,,
+1001d6cc,2,PascalUnicode,,
+1001d6ce,2,PascalUnicode,,
+1001d6d0,2,PascalUnicode,,
+1001d6d2,2,PascalUnicode,,

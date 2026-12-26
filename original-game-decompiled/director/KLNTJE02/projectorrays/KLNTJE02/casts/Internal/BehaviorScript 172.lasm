@@ -1,0 +1,8 @@
+on exitFrame
+  [  0] pushcons 0 .............................. <"kloon5z">
+  [  2] pusharglistnoret 1 ...................... <"kloon5z">
+  [  4] extcall 4 ............................... puppetSound("kloon5z")
+  [  6] pusharglistnoret 0 ...................... <>
+  [  8] extcall 6 ............................... updateStage()
+  [ 10] ret
+end

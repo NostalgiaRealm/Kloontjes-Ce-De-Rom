@@ -1,0 +1,121 @@
+address,length,type,value,referenced_from_functions
+1000700c,12,string,MOA_DEBUG,10001210
+10007030,8,string,version,100018b0;10007028
+1000703c,14,string,preprocessing,10001810;100018b0;10007024
+1000704c,8,string,quality,10001810;100018b0;10007020
+10007058,8,string,bitRate,10001810;100018b0;1000701c
+10007064,8,string,enabled,10001810;100018b0;10007018
+10007070,14,string,SWAConfigData,10001810;100018b0
+10007080,12,string,SWACNFG.INI,10001810;100018b0
+10007094,14,string,alwaysEnabled,10001a10
+100070a4,18,string,displayNameString,10001a10
+100070bc,32,string,Shockwave for Audio Settings...,10001a10
+10007b68,40,string,"R6002
+- floating point not loaded
+",
+10007b90,42,string,"R6008
+- not enough space for arguments
+",100034fc;10007d64
+10007bbc,44,string,"R6009
+- not enough space for environment
+",100034fc;10007d6c
+10007be8,36,string,"
+abnormal program termination
+",
+10007c0c,44,string,"R6016
+- not enough space for thread data
+",
+10007c38,48,string,"R6017
+- unexpected multithread lock error
+",
+10007c68,36,string,"R6018
+- unexpected heap error
+",
+10007c8c,44,string,"R6019
+- unable to open console device
+",
+10007cb8,52,string,"R6024
+- not enough space for _onexit/atexit table",
+10007cec,40,string,"R6025
+- pure virtual function call
+",
+10007d14,16,string,"DOMAIN error
+",
+10007d24,16,string,"SING error
+",
+10007d34,16,string,"TLOSS error
+",
+10007d48,16,string,runtime error ,
+1000919e,22,TerminatedCString,GetPrivateProfileIntA,
+100091b6,27,TerminatedCString,WritePrivateProfileStringA,
+100091d2,13,TerminatedCString,KERNEL32.dll,
+100091e2,12,TerminatedCString,MessageBoxA,
+100091f0,16,TerminatedCString,GetActiveWindow,
+10009202,11,TerminatedCString,wvsprintfA,
+10009210,10,TerminatedCString,wsprintfA,
+1000921c,13,TerminatedCString,SendMessageA,
+1000922c,11,TerminatedCString,GetDlgItem,
+1000923a,19,TerminatedCString,IsDlgButtonChecked,
+10009250,13,TerminatedCString,EnableWindow,
+10009260,15,TerminatedCString,CheckDlgButton,
+10009272,10,TerminatedCString,EndDialog,
+1000927e,11,TerminatedCString,MoveWindow,
+1000928c,14,TerminatedCString,GetWindowRect,
+1000929c,17,TerminatedCString,GetSystemMetrics,
+100092ae,11,TerminatedCString,USER32.dll,
+100092bc,22,TerminatedCString,GetEnvironmentStrings,
+100092d4,16,TerminatedCString,GetCommandLineA,
+100092e6,11,TerminatedCString,GetVersion,
+100092f4,12,TerminatedCString,ExitProcess,
+10009302,19,TerminatedCString,GetCurrentThreadId,
+10009318,12,TerminatedCString,TlsSetValue,
+10009326,9,TerminatedCString,TlsAlloc,
+10009332,8,TerminatedCString,TlsFree,
+1000933c,12,TerminatedCString,TlsGetValue,
+1000934a,17,TerminatedCString,GetCurrentThread,
+1000935e,12,TerminatedCString,VirtualFree,
+1000936c,13,TerminatedCString,VirtualAlloc,
+1000937c,19,TerminatedCString,GetModuleFileNameA,
+10009392,7,TerminatedCString,GetACP,
+1000939c,9,TerminatedCString,GetOEMCP,
+100093a8,10,TerminatedCString,GetCPInfo,
+100093b4,13,TerminatedCString,GetStdHandle,
+100093c4,12,TerminatedCString,GetFileType,
+100093d2,16,TerminatedCString,GetStartupInfoA,
+100093e4,10,TerminatedCString,WriteFile,
+100093f0,26,TerminatedCString,InitializeCriticalSection,
+1000940c,22,TerminatedCString,DeleteCriticalSection,
+10009424,21,TerminatedCString,EnterCriticalSection,
+1000943c,21,TerminatedCString,LeaveCriticalSection,
+10009454,14,TerminatedCString,FatalAppExitA,
+10009464,25,TerminatedCString,UnhandledExceptionFilter,
+10009480,13,TerminatedCString,GetLastError,
+1000a05a,13,TerminatedCString,BEEPTOOL.x32,1000a00c
+1000a067,16,TerminatedCString,DllCanUnloadNow,1000a03c
+1000a077,16,TerminatedCString,DllGetClassForm,1000a040
+1000a087,16,TerminatedCString,DllGetClassInfo,1000a044
+1000a097,18,TerminatedCString,DllGetClassObject,1000a048
+1000a0a9,16,TerminatedCString,DllGetInterface,1000a04c
+1000b4de,30,TerminatedUnicode,StringFileInfo,
+1000b502,18,TerminatedUnicode,040904b0,
+1000b51a,24,TerminatedUnicode,CompanyName,
+1000b534,34,TerminatedUnicode,"Macromedia, Inc.",
+1000b55e,32,TerminatedUnicode,FileDescription,
+1000b580,36,TerminatedUnicode,SWA Settings Xtra,
+1000b5aa,24,TerminatedUnicode,FileVersion,
+1000b5c4,8,TerminatedUnicode,6.0,
+1000b5d2,26,TerminatedUnicode,InternalName,
+1000b5ec,64,TerminatedUnicode,Director SWA Settings Tool Xtra,
+1000b632,30,TerminatedUnicode,LegalCopyright,
+1000b650,78,TerminatedUnicode,"Copyright © 1996-1997 Macromedia, Inc.",
+1000b6a6,32,TerminatedUnicode,LegalTrademarks,
+1000b6c8,100,TerminatedUnicode,Director® is a registered trademark of Macromedia,
+1000b732,34,TerminatedUnicode,OriginalFilename,
+1000b754,26,TerminatedUnicode,SWASttng.x32,
+1000b776,24,TerminatedUnicode,ProductName,
+1000b790,18,TerminatedUnicode,SWASttng,
+1000b7aa,30,TerminatedUnicode,ProductVersion,
+1000b7c8,22,TerminatedUnicode,"6, 0, 0, 0",
+1000b7e6,24,TerminatedUnicode,VarFileInfo,
+1000b806,24,TerminatedUnicode,Translation,
+1000b824,480,string,PADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPAD,

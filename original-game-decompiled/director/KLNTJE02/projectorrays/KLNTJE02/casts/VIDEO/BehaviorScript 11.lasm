@@ -1,0 +1,11 @@
+on exitFrame
+  [  0] pushcons 0 .............................. <"granmas">
+  [  2] pusharglist 1 ........................... <"granmas">
+  [  4] extcall 2 ............................... <member "granmas">
+  [  6] pusharglistnoret 1 ...................... <member "granmas">
+  [  8] extcall 1 ............................... unloadMember(member "granmas")
+  [ 10] pushint8 1356 ........................... <1356>
+  [ 13] pusharglistnoret 1 ...................... <1356>
+  [ 15] extcall 3 ............................... go(1356)
+  [ 17] ret
+end

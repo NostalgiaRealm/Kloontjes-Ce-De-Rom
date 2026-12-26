@@ -1,0 +1,17 @@
+on exitFrame
+  unloadMovie("DOOLHOF1.dir")
+  unloadMovie("DOOLHOF2.dir")
+  unloadMovie("DOOLHOF3.dir")
+  unloadMovie("DOOLHOF4.dir")
+  unloadMovie("MEMORY1.DIR")
+  unloadMovie("MEM_IVO.DIR")
+  unloadMovie("MEM_IVO2.DIR")
+  unloadMovie("SAP.DIR")
+  unloadMovie("SJIEK.DIR")
+  unloadMovie("RIDDERGR.DIR")
+  unloadMovie("stripb.dir")
+  unloadMovie("mak1.dir")
+  unloadMovie("moeilijk.dir")
+  unloadMovie("kleurpl.dir")
+  unloadMovie("puzzel.dir")
+end

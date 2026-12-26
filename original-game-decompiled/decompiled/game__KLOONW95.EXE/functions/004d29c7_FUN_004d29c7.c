@@ -1,0 +1,22 @@
+
+/* ==== FUN_004d29c7 @ 004d29c7 ==== 
+ * signature: undefined __stdcall FUN_004d29c7(int * param_1, int * param_2, undefined4 param_3, undefined4 param_4, undefined4 param_5, undefined4 param_6, ushort param_7, int * param_8, int * param_9, int * param_10)
+ * body: 004d29c7-004d2a17
+ */
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+void FUN_004d29c7(int *param_1,int *param_2,undefined4 param_3,undefined4 param_4,undefined4 param_5
+                 ,undefined4 param_6,ushort param_7,int *param_8,int *param_9,int *param_10)
+
+{
+  _DAT_005367d0 = param_5;
+  DAT_005367d8 = 0;
+  _DAT_005367d4 = param_6;
+  _DAT_005367e0 = param_3;
+  _DAT_005367e4 = param_4;
+  FUN_004d28d3(param_1,param_2,param_3,param_4,param_5,param_6,param_7,param_8,param_9,param_10);
+  return;
+}
+
+

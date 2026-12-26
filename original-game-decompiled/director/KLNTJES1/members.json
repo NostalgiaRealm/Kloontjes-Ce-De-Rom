@@ -1,0 +1,63 @@
+[
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "HLvOLb1",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   0,
+   0,
+   640,
+   480
+  ],
+  "width": 640,
+  "height": 480,
+  "regY": 240,
+  "regX": 320,
+  "pitch": 640,
+  "depth": 8,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "82800000000001e0028000000c00baffbaff00f001400008ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 1,
+  "section": 22,
+  "castOffset": 9510,
+  "children": [
+   "BITD:23@0x5654",
+   "THUM:25@0x4c7c6"
+  ]
+ },
+ {
+  "type": "script",
+  "typeId": 11,
+  "name": "",
+  "scriptId": 1,
+  "flags": 0,
+  "scriptText": "on exitFrame\r   go to 1 of movie \"KLNTJEST.DIR\"\rend",
+  "scriptType": "score",
+  "specHex": "0001",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 2,
+  "section": 45,
+  "castOffset": 9614,
+  "children": []
+ },
+ {
+  "type": "transition",
+  "typeId": 14,
+  "name": "",
+  "scriptId": 0,
+  "specHex": "000133020258",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 3,
+  "section": 47,
+  "castOffset": 9832,
+  "children": []
+ }
+]

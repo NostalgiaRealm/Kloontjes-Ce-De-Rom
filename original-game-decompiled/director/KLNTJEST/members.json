@@ -1,0 +1,244 @@
+[
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "HLvOLb1",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   0,
+   0,
+   640,
+   480
+  ],
+  "width": 640,
+  "height": 480,
+  "regY": 240,
+  "regX": 320,
+  "pitch": 640,
+  "depth": 8,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "82800000000001e0028000000c00baffbaff00f001400008ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 1,
+  "section": 22,
+  "castOffset": 7742,
+  "children": [
+   "BITD:23@0x5a98",
+   "THUM:25@0x2e84"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "HLvOLb2",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   0,
+   0,
+   640,
+   480
+  ],
+  "width": 640,
+  "height": 480,
+  "regY": 240,
+  "regX": 320,
+  "pitch": 640,
+  "depth": 8,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "82800000000001e0028000000c00baffbaff00f001400008ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 2,
+  "section": 26,
+  "castOffset": 7846,
+  "children": [
+   "BITD:27@0x4cc02",
+   "THUM:29@0xbd4e0"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "HLvOLb3",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   475,
+   227,
+   532,
+   350
+  ],
+  "width": 57,
+  "height": 123,
+  "regY": 240,
+  "regX": 320,
+  "pitch": 58,
+  "depth": 8,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "803a00e301db015e0214000011009d00950100f001400008ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 3,
+  "section": 30,
+  "castOffset": 7950,
+  "children": [
+   "BITD:31@0x95338"
+  ]
+ },
+ {
+  "type": "transition",
+  "typeId": 14,
+  "name": "",
+  "scriptId": 0,
+  "specHex": "000133020226",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 4,
+  "section": 33,
+  "castOffset": 8054,
+  "children": []
+ },
+ {
+  "type": "sound",
+  "typeId": 6,
+  "name": "Duurdlng",
+  "scriptId": 0,
+  "flags": 16,
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 5,
+  "section": 35,
+  "castOffset": 8080,
+  "children": [
+   "snd :37@0xbe658",
+   "sndH:39@0x96f1e",
+   "sndS:40@0x9708a"
+  ]
+ },
+ {
+  "type": "richText",
+  "typeId": 12,
+  "name": "",
+  "scriptId": 0,
+  "flags": 0,
+  "specHex": "00000000002e027e000000000022027e01000000000c002e00000000ffffffffffff",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 6,
+  "section": 41,
+  "castOffset": 8236,
+  "children": [
+   "RTE0:42@0x4f40",
+   "RTE1:43@0x54a0",
+   "RTE2:44@0xc0128"
+  ]
+ },
+ {
+  "type": "script",
+  "typeId": 11,
+  "name": "",
+  "scriptId": 1,
+  "flags": 0,
+  "scriptText": "on exitFrame\r  set the searchPath = [\"c:\\KLOONTJE\",\"d:\\KLOONTJE\",\"e:\\KLOONTJE\",\"f:\\KLOONTJE\",\"g:\\KLOONTJE\",\"h:\\KLOONTJE\",\"i:\\KLOONTJE\",\"j:\\KLOONTJE\",\"k:\\KLOONTJE\",\"l:\\KLOONTJE\",\"m:\\KLOONTJE\",\"n:\\KLOONTJE\"]\r  go to frame 1 of movie \"KLNTJE00.DIR\"\rend",
+  "scriptType": "score",
+  "specHex": "0001",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 7,
+  "section": 45,
+  "castOffset": 8384,
+  "children": []
+ },
+ {
+  "type": "script",
+  "typeId": 11,
+  "name": "",
+  "scriptId": 2,
+  "flags": 0,
+  "scriptText": "on exitFrame\r  preLoadMovie \"KLNTJE00.DIR\"\rend",
+  "scriptType": "score",
+  "specHex": "0001",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 8,
+  "section": 46,
+  "castOffset": 8800,
+  "children": []
+ },
+ {
+  "type": "text",
+  "typeId": 3,
+  "name": "",
+  "scriptId": 0,
+  "rect": [
+   0,
+   0,
+   327,
+   84
+  ],
+  "specHex": "000000000000ffffffffffff00000000000000540147005400000054",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 9,
+  "section": 52,
+  "castOffset": 9012,
+  "children": [
+   "STXT:53@0xc4380"
+  ]
+ },
+ {
+  "type": "script",
+  "typeId": 11,
+  "name": "",
+  "scriptId": 3,
+  "flags": 0,
+  "scriptText": "on exitFrame\r    set the searchPath = [\"c:\\KLOONTJE\",\"d:\\KLOONTJE\",\"e:\\KLOONTJE\",\"f:\\KLOONTJE\",\"g:\\KLOONTJE\",\"h:\\KLOONTJE\",\"i:\\KLOONTJE\",\"j:\\KLOONTJE\",\"k:\\KLOONTJE\",\"l:\\KLOONTJE\",\"m:\\KLOONTJE\",\"n:\\KLOONTJE\"]\r  play frame 1 of movie \"KLNTJE00.DIR\"\rend",
+  "scriptType": "score",
+  "specHex": "0001",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 10,
+  "section": 54,
+  "castOffset": 9060,
+  "children": []
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "",
+  "scriptId": 0,
+  "rect": [
+   103,
+   262,
+   109,
+   265
+  ],
+  "width": 6,
+  "height": 3,
+  "regY": 263,
+  "regX": 106,
+  "pitch": 12,
+  "depth": 16,
+  "updateFlags": 0,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "800c010600670109006d00000d00c00021000107006a0010ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 11,
+  "section": 72,
+  "castOffset": 9476,
+  "children": [
+   "BITD:73@0x2c48"
+  ]
+ }
+]

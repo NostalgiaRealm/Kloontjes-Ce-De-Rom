@@ -1,0 +1,176 @@
+address,length,type,value,referenced_from_functions
+1000da58,6,string,IsTNT,10004c60
+1000da60,13,string,kernel32.dll,10004c60
+1000daf4,16,string,runtime error ,
+1000db08,16,string,"TLOSS error
+",
+1000db18,16,string,"SING error
+",
+1000db28,16,string,"DOMAIN error
+",
+1000db38,56,string,"R6027
+- not enough space for lowio initialization
+",
+1000db70,56,string,"R6026
+- not enough space for stdio initialization
+",
+1000dba8,40,string,"R6025
+- pure virtual function call
+",
+1000dbd0,56,string,"R6024
+- not enough space for _onexit/atexit table
+",
+1000dc08,44,string,"R6019
+- unable to open console device
+",
+1000dc34,36,string,"R6018
+- unexpected heap error
+",
+1000dc58,48,string,"R6017
+- unexpected multithread lock error
+",
+1000dc88,44,string,"R6016
+- not enough space for thread data
+",
+1000dcb4,36,string,"
+abnormal program termination
+",
+1000dcd8,44,string,"R6009
+- not enough space for environment
+",10006bc0;1000f944
+1000dd04,44,string,"R6008
+- not enough space for arguments
+",
+1000dd30,40,string,"R6002
+- floating point not loaded
+",
+1000dd58,37,string,Microsoft Visual C++ Runtime Library,10006bc0
+1000dd84,28,string,"Runtime Error!
+
+Program: ",10006bc0
+1000dda4,24,string,<program name unknown>,10006bc0
+1000ddd7,21,string,?GetCurrentThread,
+1000ddec,22,string,SetThreadAffinityMask,10006e20
+1000de04,18,string,GetCurrentProcess,10006e20
+1000de18,23,string,GetProcessAffinityMask,10006e20
+1000de30,9,string,KERNEL32,10006e20
+1000de52,12,unicode,null),10007590
+1000de61,6,string,null),10007590
+1000dec4,19,string,GetLastActivePopup,10009590
+1000ded8,16,string,GetActiveWindow,10009590
+1000dee8,12,string,MessageBoxA,10009590
+1000def4,11,string,user32.dll,10009590
+1000dfda,15,TerminatedCString,GIF Import.x32,1000df8c
+1000dfe9,16,TerminatedCString,DllCanUnloadNow,1000dfbc
+1000dff9,16,TerminatedCString,DllGetClassForm,1000dfc0
+1000e009,16,TerminatedCString,DllGetClassInfo,1000dfc4
+1000e019,18,TerminatedCString,DllGetClassObject,1000dfc8
+1000e02b,16,TerminatedCString,DllGetInterface,1000dfcc
+1000f030,24,string,PixelFormat_FrameNumber,10001514;100016de
+1000f048,20,string,PixelFormat_YOffset,10001514
+1000f05c,20,string,PixelFormat_XOffset,10001514
+1000f070,8,string,Frame 0,10001514
+1000f078,16,string,Agent_Animation,100017bd
+1000f088,20,string,UnderstoodReceptors,100017bd
+1000f09c,17,string,kMoaCfFormat_GIF,100017bd;10001ec0
+1000f0b0,7,string,Format,100017bd
+1000f0b8,14,string,MacScrapTypes,100017bd
+1000f0c8,10,string,image/gif,100017bd
+1000f0d4,9,string,MimeType,100017bd
+1000f0e0,9,string,GIFfGIF ,100017bd
+1000f0ec,10,string,FileTypes,100017bd
+1000f0f8,6,string,*.gif,100017bd
+1000f100,9,string,FileExts,100017bd
+1000f128,27,string,Premature end of JPEG file,1000d800
+1000f144,39,string,Image too wide for this implementation,1000d7fc
+1000f16c,35,string,Virtual array controller messed up,1000d7f8
+1000f190,42,string,Application transferred too few scanlines,1000d7f4
+1000f1bc,54,string,Write failed on temporary file --- out of disk space?,1000d7f0
+1000f1f4,30,string,Seek failed on temporary file,1000d7ec
+1000f214,30,string,Read failed on temporary file,1000d7e8
+1000f234,30,string,Insufficient memory (case %d),1000d7e4
+1000f254,28,string,Premature end of input file,1000d7e0
+1000f270,17,string,Empty input file,1000d7dc
+1000f284,38,string,"Too many color components: %d, max %d",1000d7d8
+1000f2ac,28,string,Suspension not allowed here,1000d7d4
+1000f2c8,27,string,Bogus virtual array access,1000d7d0
+1000f2e4,42,string,Improper call to JPEG library in state %d,1000d7cc
+1000f310,28,string,Invalid memory pool code %d,1000d7c8
+1000f32c,22,string,Bogus JPEG colorspace,1000d7c4
+1000f344,23,string,Bogus input colorspace,1000d7c0
+1000f35c,37,string,"MAX_ALLOC_CHUNK is wrong, please fix",1000d7bc
+1000f384,32,string,"ALIGN_TYPE is wrong, please fix",1000d7b8
+1000f3a8,6,string,%ld%c,10003949
+1000f3b0,8,string,JPEGMEM,10003949
+1000f9f8,6,string," 	-]",10008410
+100121c4,11,TerminatedCString,USER32.dll,
+100121d2,10,TerminatedCString,RtlUnwind,
+100121de,16,TerminatedCString,GetCommandLineA,
+100121f0,15,TerminatedCString,GetProcAddress,
+10012202,17,TerminatedCString,GetModuleHandleA,
+10012216,11,TerminatedCString,GetVersion,
+10012224,12,TerminatedCString,ExitProcess,
+10012232,17,TerminatedCString,TerminateProcess,
+10012246,18,TerminatedCString,GetCurrentProcess,
+1001225a,10,TerminatedCString,HeapAlloc,
+10012266,9,TerminatedCString,HeapFree,
+10012272,11,TerminatedCString,HeapCreate,
+10012280,12,TerminatedCString,HeapDestroy,
+1001228e,15,TerminatedCString,SetHandleCount,
+100122a0,12,TerminatedCString,GetFileType,
+100122ae,13,TerminatedCString,GetStdHandle,
+100122be,16,TerminatedCString,GetStartupInfoA,
+100122d0,19,TerminatedCString,GetModuleFileNameA,
+100122e6,10,TerminatedCString,GetCPInfo,
+100122f2,7,TerminatedCString,GetACP,
+100122fc,9,TerminatedCString,GetOEMCP,
+10012308,24,TerminatedCString,FreeEnvironmentStringsA,
+10012322,20,TerminatedCString,MultiByteToWideChar,
+10012338,22,TerminatedCString,GetEnvironmentStrings,
+10012350,24,TerminatedCString,FreeEnvironmentStringsW,
+1001236a,23,TerminatedCString,GetEnvironmentStringsW,
+10012384,20,TerminatedCString,WideCharToMultiByte,
+1001239a,10,TerminatedCString,WriteFile,
+100123a6,28,TerminatedCString,SetUnhandledExceptionFilter,
+100123c4,13,TerminatedCString,IsBadReadPtr,
+100123d4,14,TerminatedCString,IsBadWritePtr,
+100123e4,13,TerminatedCString,IsBadCodePtr,
+100123f4,13,TerminatedCString,LoadLibraryA,
+10012404,13,TerminatedCString,GetLastError,
+10012414,17,TerminatedCString,FlushFileBuffers,
+10012428,15,TerminatedCString,SetFilePointer,
+1001243a,15,TerminatedCString,CompareStringA,
+1001244c,15,TerminatedCString,CompareStringW,
+1001245e,24,TerminatedCString,SetEnvironmentVariableA,
+10012478,15,TerminatedCString,GetStringTypeA,
+1001248a,15,TerminatedCString,GetStringTypeW,
+1001249c,13,TerminatedCString,LCMapStringA,
+100124ac,13,TerminatedCString,LCMapStringW,
+100124bc,12,TerminatedCString,CloseHandle,
+100124ca,13,TerminatedCString,SetStdHandle,
+100124da,9,TerminatedCString,ReadFile,
+100124e6,12,TerminatedCString,HeapReAlloc,
+100124f4,9,TerminatedCString,HeapSize,
+100124fe,13,TerminatedCString,KERNEL32.dll,
+100130c2,30,TerminatedUnicode,StringFileInfo,
+100130e6,18,TerminatedUnicode,040904b0,
+100130fe,24,TerminatedUnicode,CompanyName,
+10013118,34,TerminatedUnicode,"Macromedia, Inc.",
+10013142,32,TerminatedUnicode,FileDescription,
+10013164,54,TerminatedUnicode,Macromedia GIF Import Xtra,
+100131a2,24,TerminatedUnicode,FileVersion,
+100131bc,12,TerminatedUnicode,1.2r1,
+100131ce,26,TerminatedUnicode,InternalName,
+100131e8,22,TerminatedUnicode,GIF Import,
+10013206,30,TerminatedUnicode,LegalCopyright,
+10013224,78,TerminatedUnicode,"Copyright © 1995-1997 Macromedia, Inc.",
+1001327a,32,TerminatedUnicode,LegalTrademarks,
+1001329c,100,TerminatedUnicode,Director® is a registered trademark of Macromedia,
+10013306,34,TerminatedUnicode,OriginalFilename,
+10013328,30,TerminatedUnicode,GIF Import.x32,
+1001334e,24,TerminatedUnicode,ProductName,
+10013368,40,TerminatedUnicode,Macromedia Director,
+10013396,30,TerminatedUnicode,ProductVersion,
+100133b4,8,TerminatedUnicode,6.0,
+100133c2,24,TerminatedUnicode,VarFileInfo,
+100133e2,24,TerminatedUnicode,Translation,

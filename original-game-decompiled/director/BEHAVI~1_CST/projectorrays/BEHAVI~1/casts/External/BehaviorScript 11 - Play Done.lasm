@@ -1,0 +1,88 @@
+property whichevent
+
+on initPlayDone me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] localcall 4 ............................. init(me)
+  [  6] ret
+end
+
+on mouseUp me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 6 .............................. <#mouseUp>
+  [  4] eq ...................................... <whichevent = #mouseUp>
+  [  5] jmpifz [ 14] ............................ if whichevent = #mouseUp then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 4 ............................. init(me)
+  [ 14] ret
+end
+
+on prepareFrame me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 7 .............................. <#prepareFrame>
+  [  4] eq ...................................... <whichevent = #prepareFrame>
+  [  5] jmpifz [ 14] ............................ if whichevent = #prepareFrame then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 4 ............................. init(me)
+  [ 14] ret
+end
+
+on exitFrame me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 0 .............................. <#exitFrame>
+  [  4] eq ...................................... <whichevent = #exitFrame>
+  [  5] jmpifz [ 14] ............................ if whichevent = #exitFrame then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 4 ............................. init(me)
+  [ 14] ret
+end
+
+on init me
+  [  0] pusharglistnoret 0 ...................... <>
+  [  2] extcall 76 .............................. playdone()
+  [  4] ret
+end
+
+on getPropertyDescriptionList
+  [  0] pushsymb 11 ............................. <#whichevent>
+  [  2] pushsymb 15 ............................. <#comment>
+  [  4] pushcons 0 .............................. <"Initializing Event:">
+  [  6] pushsymb 16 ............................. <#format>
+  [  8] pushsymb 19 ............................. <#symbol>
+  [ 10] pushsymb 20 ............................. <#range>
+  [ 12] pushsymb 6 .............................. <#mouseUp>
+  [ 14] pushsymb 7 .............................. <#prepareFrame>
+  [ 16] pushsymb 0 .............................. <#exitFrame>
+  [ 18] pushsymb 75 ............................. <#initPlayDone>
+  [ 20] pusharglist 4 ........................... <[#mouseUp, #prepareFrame, #exitFrame, #initPlayDone]>
+  [ 22] pushlist ................................ <[#mouseUp, #prepareFrame, #exitFrame, #initPlayDone]>
+  [ 23] pushsymb 18 ............................. <#default>
+  [ 25] pushsymb 6 .............................. <#mouseUp>
+  [ 27] pusharglist 8 ........................... <[#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initPlayDone], #default: #mouseUp]>
+  [ 29] pushproplist ............................ <[#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initPlayDone], #default: #mouseUp]>
+  [ 30] pusharglist 2 ........................... <[#whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initPlayDone], #default: #mouseUp]]>
+  [ 32] pushproplist ............................ <[#whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initPlayDone], #default: #mouseUp]]>
+  [ 33] setlocal 0 .............................. set p_list to [#whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #prepareFrame, #exitFrame, #initPlayDone], #default: #mouseUp]]
+  [ 35] getlocal 0 .............................. <p_list>
+  [ 37] pusharglistnoret 1 ...................... <p_list>
+  [ 39] extcall 4 ............................... return p_list
+  [ 41] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 8 .............................. <"Returns the Playback Head to the frame where a navigation behavior with the Play Mode parameter set to Play and Return was encountered.  If the current movie was opened with the Play Movie behavior, the original movie reappears.">
+  [  2] pushcons 16 ............................. <RETURN>
+  [  4] joinpadstr .............................. <"Returns the Playback Head to the frame where a navigation behavior with the Play Mode parameter set to Play and Return was encountered.  If the current movie was opened with the Play Movie behavior, the original movie reappears." && RETURN>
+  [  5] pushcons 24 ............................. <"PARAMETERS:">
+  [  7] joinstr ................................. <"Returns the Playback Head to the frame where a navigation behavior with the Play Mode parameter set to Play and Return was encountered.  If the current movie was opened with the Play Movie behavior, the original movie reappears." && RETURN & "PARAMETERS:">
+  [  8] pushcons 32 ............................. <RETURN>
+  [ 10] joinpadstr .............................. <"Returns the Playback Head to the frame where a navigation behavior with the Play Mode parameter set to Play and Return was encountered.  If the current movie was opened with the Play Movie behavior, the original movie reappears." && RETURN & "PARAMETERS:" && RETURN>
+  [ 11] pushcons 40 ............................. <"\xA5 Initializing Event - Specify the event that triggers the behavior.">
+  [ 13] joinstr ................................. <"Returns the Playback Head to the frame where a navigation behavior with the Play Mode parameter set to Play and Return was encountered.  If the current movie was opened with the Play Movie behavior, the original movie reappears." && RETURN & "PARAMETERS:" && RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior.">
+  [ 14] pusharglistnoret 1 ...................... <"Returns the Playback Head to the frame where a navigation behavior with the Play Mode parameter set to Play and Return was encountered.  If the current movie was opened with the Play Movie behavior, the original movie reappears." && RETURN & "PARAMETERS:" && RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior.">
+  [ 16] extcall 4 ............................... return "Returns the Playback Head to the frame where a navigation behavior with the Play Mode parameter set to Play and Return was encountered.  If the current movie was opened with the Play Movie behavior, the original movie reappears." && RETURN & "PARAMETERS:" && RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior."
+  [ 18] ret
+end

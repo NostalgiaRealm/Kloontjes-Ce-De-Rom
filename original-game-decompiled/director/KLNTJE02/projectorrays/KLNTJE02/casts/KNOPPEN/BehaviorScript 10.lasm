@@ -1,0 +1,11 @@
+on mouseUp
+  [  0] pushcons 0 .............................. <"granmas">
+  [  2] pusharglist 1 ........................... <"granmas">
+  [  4] extcall 6 ............................... <member "granmas">
+  [  6] pusharglistnoret 1 ...................... <member "granmas">
+  [  8] extcall 5 ............................... unloadMember(member "granmas")
+  [ 10] pushint8 1360 ........................... <1360>
+  [ 13] pusharglistnoret 1 ...................... <1360>
+  [ 15] extcall 2 ............................... go(1360)
+  [ 17] ret
+end

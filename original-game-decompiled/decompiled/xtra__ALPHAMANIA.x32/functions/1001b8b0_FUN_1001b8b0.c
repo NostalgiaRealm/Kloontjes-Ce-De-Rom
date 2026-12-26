@@ -1,0 +1,59 @@
+
+/* ==== FUN_1001b8b0 @ 1001b8b0 ==== 
+ * signature: undefined __thiscall FUN_1001b8b0(void * this, char * param_1)
+ * body: 1001b8b0-1001b924
+ */
+
+void __thiscall FUN_1001b8b0(void *this,char *param_1)
+
+{
+  char cVar1;
+  int iVar2;
+  uint uVar3;
+  uint uVar4;
+  char *pcVar5;
+  char *pcVar6;
+  int local_4;
+  
+  if (*(int *)((int)this + 4) != 0) {
+    FUN_1001fd20(*(void **)this,*(int *)((int)this + 4));
+  }
+  uVar3 = 0xffffffff;
+  pcVar5 = param_1;
+  do {
+    if (uVar3 == 0) break;
+    uVar3 = uVar3 - 1;
+    cVar1 = *pcVar5;
+    pcVar5 = pcVar5 + 1;
+  } while (cVar1 != '\0');
+  local_4 = 0;
+  iVar2 = FUN_1001fcf0(*(void **)this,~uVar3 + 2,&local_4);
+  *(int *)((int)this + 4) = iVar2;
+  if (local_4 == 0) {
+    uVar3 = 0xffffffff;
+    do {
+      pcVar5 = param_1;
+      if (uVar3 == 0) break;
+      uVar3 = uVar3 - 1;
+      pcVar5 = param_1 + 1;
+      cVar1 = *param_1;
+      param_1 = pcVar5;
+    } while (cVar1 != '\0');
+    uVar3 = ~uVar3;
+    pcVar5 = pcVar5 + -uVar3;
+    pcVar6 = *(char **)((int)this + 4);
+    for (uVar4 = uVar3 >> 2; uVar4 != 0; uVar4 = uVar4 - 1) {
+      *(undefined4 *)pcVar6 = *(undefined4 *)pcVar5;
+      pcVar5 = pcVar5 + 4;
+      pcVar6 = pcVar6 + 4;
+    }
+    for (uVar3 = uVar3 & 3; uVar3 != 0; uVar3 = uVar3 - 1) {
+      *pcVar6 = *pcVar5;
+      pcVar5 = pcVar5 + 1;
+      pcVar6 = pcVar6 + 1;
+    }
+  }
+  return;
+}
+
+

@@ -1,0 +1,28 @@
+
+/* ==== FUN_10008ae0 @ 10008ae0 ==== 
+ * signature: undefined __stdcall FUN_10008ae0(float * param_1, float * param_2, float * param_3, uint param_4, uint param_5, uint param_6, int param_7)
+ * body: 10008ae0-10008b38
+ */
+
+void FUN_10008ae0(float *param_1,float *param_2,float *param_3,uint param_4,uint param_5,
+                 uint param_6,int param_7)
+
+{
+  float fVar1;
+  float fVar2;
+  
+  if (0 < param_7) {
+    do {
+      fVar1 = *param_2;
+      fVar2 = *param_1;
+      param_1 = (float *)((int)param_1 + (param_4 & 0xfffffffc));
+      param_2 = (float *)((int)param_2 + (param_5 & 0xfffffffc));
+      *param_3 = fVar1 + fVar2;
+      param_3 = (float *)((int)param_3 + (param_6 & 0xfffffffc));
+      param_7 = param_7 + -1;
+    } while (param_7 != 0);
+  }
+  return;
+}
+
+

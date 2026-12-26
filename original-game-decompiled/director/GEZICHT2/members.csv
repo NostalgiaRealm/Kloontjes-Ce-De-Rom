@@ -1,0 +1,13 @@
+castLib,number,type,name,scriptType,scriptId,width,height,regX,regY,depth,palette,section,castOffset,children
+1,1,bitmap,perkament4,,0,111,120,320,240,8,-102,40,0x217da,BITD:44@0x26e70 THUM:105@0x3509a
+1,2,bitmap,perkament4,,0,117,120,554,224,8,-102,56,0x21844,BITD:60@0x29ae2 THUM:107@0x356c6
+1,3,bitmap,perkament4,,0,115,120,320,240,8,-102,47,0x218ae,BITD:31@0x2c8c2 THUM:24@0x35d44
+1,4,bitmap,perkament4,,0,112,120,320,240,8,-102,112,0x21918,BITD:85@0x2f652 THUM:28@0x363c2
+1,5,bitmap,perkament4,,0,112,119,320,240,8,-102,27,0x21982,BITD:115@0x323ba THUM:36@0x369ee
+1,6,bitmap,perkament4,,0,74,64,320,240,8,-102,51,0x219ec,BITD:55@0x19e12
+1,7,bitmap,perkament4,,0,75,67,320,240,8,-102,63,0x21a56,BITD:13@0x1aa52
+1,8,bitmap,perkament4,,0,75,71,320,240,8,-102,69,0x21ac0,BITD:72@0x1b7da
+1,9,bitmap,perkament4,,0,81,58,320,240,8,-102,78,0x21b2a,BITD:82@0x1c64c
+1,10,bitmap,,,0,34,27,1,-169,8,-102,80,0x21b94,BITD:81@0x1d2be
+1,11,bitmap,Klgz000,,0,15,13,594,272,8,-102,83,0x21bc4,BITD:84@0x1d5b4
+1,12,script,,score,1,,,,,,,79,0x21c2c,

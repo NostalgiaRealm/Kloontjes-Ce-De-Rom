@@ -1,0 +1,6 @@
+on mouseUp
+  [  0] pushsymb 1 .............................. <#next>
+  [  2] pusharglistnoret 1 ...................... <#next>
+  [  4] extcall 2 ............................... go(#next)
+  [  6] ret
+end

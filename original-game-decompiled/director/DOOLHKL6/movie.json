@@ -1,0 +1,53 @@
+{
+ "movie": "DOOLHKL6",
+ "file": "DOOLHKL6.DIR",
+ "codec": "MV93",
+ "config": {
+  "length": 84,
+  "fileVersion": 1223,
+  "stage": {
+   "top": 0,
+   "left": 0,
+   "bottom": 70,
+   "right": 80,
+   "width": 80,
+   "height": 70
+  },
+  "minMember": 1,
+  "maxMember": 42,
+  "stageColor": 0,
+  "bitDepth": 24,
+  "directorVersion": 1223,
+  "frameRate": 15,
+  "platform": 2,
+  "protection": 20337,
+  "checksum": 1051150312
+ },
+ "castLists": [
+  {
+   "name": "Internal",
+   "filePath": "",
+   "preload": 0
+  }
+ ],
+ "xtraStrings": [],
+ "chunkCounts": {
+  "BITD": 21,
+  "CAS*": 1,
+  "CASt": 21,
+  "Cinf": 1,
+  "DRCF": 1,
+  "FXmp": 1,
+  "KEY*": 1,
+  "MCsL": 1,
+  "RIFX": 1,
+  "Sord": 1,
+  "VWFI": 1,
+  "VWSC": 1,
+  "imap": 1,
+  "mmap": 1
+ },
+ "members": 21,
+ "scripts": 0,
+ "handlers": 0
+}

@@ -1,0 +1,27 @@
+
+/* ==== FUN_100121e6 @ 100121e6 ==== 
+ * signature: undefined4 __fastcall FUN_100121e6(int param_1)
+ * body: 100121e6-10012226
+ */
+
+/* WARNING: Globals starting with '_' overlap smaller symbols at the same address */
+
+undefined4 __fastcall FUN_100121e6(int param_1)
+
+{
+  if (DAT_1001972c != 0) {
+    if (*(int *)(param_1 + 0x78) == 0) {
+      *(int *)(param_1 + 0x78) = DAT_1001972c;
+    }
+    DAT_1001972c = 0;
+  }
+  if (*(int **)(param_1 + 0x78) == (int *)0x0) {
+    _DAT_10019728 = 0;
+  }
+  else {
+    (**(code **)(**(int **)(param_1 + 0x78) + 0x14))(0);
+  }
+  return 1;
+}
+
+

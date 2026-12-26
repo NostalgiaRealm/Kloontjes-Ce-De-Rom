@@ -1,0 +1,7 @@
+on exitFrame
+  [  0] pushint8 1 .............................. <1>
+  [  2] pushcons 0 .............................. <"kloon5z">
+  [  4] pusharglistnoret 2 ...................... <1, "kloon5z">
+  [  6] extcall 30 .............................. puppetSound(1, "kloon5z")
+  [  8] ret
+end

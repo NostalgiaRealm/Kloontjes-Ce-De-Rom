@@ -1,0 +1,397 @@
+property tracking, whichevent, allmembers, framerange, startframe, endframe, memberrange, startMember, endMember, amovie, movieName, preloadID, netaware, gettingall, gettingframes, gettingmembers, gettingmovie
+
+on beginSprite me
+  [  0] pushzero ................................ <0>
+  [  1] setprop 158 ............................. set gettingall to 0
+  [  3] pushzero ................................ <0>
+  [  4] setprop 159 ............................. set gettingframes to 0
+  [  6] pushzero ................................ <0>
+  [  7] setprop 160 ............................. set gettingmembers to 0
+  [  9] pushzero ................................ <0>
+  [ 10] setprop 161 ............................. set gettingmovie to 0
+  [ 12] ret
+end
+
+on init me
+  [  0] getprop 162 ............................. <tracking>
+  [  2] pushint8 2 .............................. <2>
+  [  4] nteq .................................... <tracking <> 2>
+  [  5] jmpifz [ 12] ............................ if tracking <> 2 then
+  [  8] pushint8 1 .............................. <1>
+  [ 10] setprop 162 ............................. set tracking to 1
+  [ 12] pusharglistnoret 0 ...................... <>
+  [ 14] localcall 2 ............................. do_it()
+  [ 16] ret
+end
+
+on do_it me
+  [  0] getprop 162 ............................. <tracking>
+  [  2] jmpifz [364] ............................ if tracking then
+  [  5] getprop 163 ............................. <allmembers>
+  [  7] pushint8 1 .............................. <1>
+  [  9] eq ...................................... <allmembers = 1>
+  [ 10] getprop 158 ............................. <gettingall>
+  [ 12] pushint8 2 .............................. <2>
+  [ 14] nteq .................................... <gettingall <> 2>
+  [ 15] and ..................................... <(allmembers = 1) and (gettingall <> 2)>
+  [ 16] getprop 164 ............................. <framerange>
+  [ 18] pushint8 1 .............................. <1>
+  [ 20] eq ...................................... <framerange = 1>
+  [ 21] getprop 159 ............................. <gettingframes>
+  [ 23] pushint8 2 .............................. <2>
+  [ 25] nteq .................................... <gettingframes <> 2>
+  [ 26] and ..................................... <(framerange = 1) and (gettingframes <> 2)>
+  [ 27] and ..................................... <(allmembers = 1) and (gettingall <> 2) and ((framerange = 1) and (gettingframes <> 2))>
+  [ 28] getprop 165 ............................. <memberrange>
+  [ 30] pushint8 1 .............................. <1>
+  [ 32] eq ...................................... <memberrange = 1>
+  [ 33] getprop 160 ............................. <gettingmembers>
+  [ 35] pushint8 2 .............................. <2>
+  [ 37] nteq .................................... <gettingmembers <> 2>
+  [ 38] and ..................................... <(memberrange = 1) and (gettingmembers <> 2)>
+  [ 39] and ..................................... <(allmembers = 1) and (gettingall <> 2) and ((framerange = 1) and (gettingframes <> 2)) and ((memberrange = 1) and (gettingmembers <> 2))>
+  [ 40] getprop 166 ............................. <amovie>
+  [ 42] pushint8 1 .............................. <1>
+  [ 44] eq ...................................... <amovie = 1>
+  [ 45] getprop 161 ............................. <gettingmovie>
+  [ 47] pushint8 2 .............................. <2>
+  [ 49] nteq .................................... <gettingmovie <> 2>
+  [ 50] and ..................................... <(amovie = 1) and (gettingmovie <> 2)>
+  [ 51] and ..................................... <(allmembers = 1) and (gettingall <> 2) and ((framerange = 1) and (gettingframes <> 2)) and ((memberrange = 1) and (gettingmembers <> 2)) and ((amovie = 1) and (gettingmovie <> 2))>
+  [ 52] jmpifz [360] ............................ if (allmembers = 1) and (gettingall <> 2) and ((framerange = 1) and (gettingframes <> 2)) and ((memberrange = 1) and (gettingmembers <> 2)) and ((amovie = 1) and (gettingmovie <> 2)) then / else
+  [ 55] getprop 167 ............................. <netaware>
+  [ 57] jmpifz [251] ............................ if netaware then / else
+  [ 60] getprop 163 ............................. <allmembers>
+  [ 62] jmpifz [100] ............................ if allmembers then
+  [ 65] pusharglist 0 ........................... <>
+  [ 67] extcall 168 ............................. <frameReady()>
+  [ 69] not ..................................... <not frameReady()>
+  [ 70] jmpifz [ 81] ............................ if not frameReady() then
+  [ 73] pusharglist 0 ........................... <>
+  [ 75] thebuiltin 2 ............................ <the frame>
+  [ 77] pusharglistnoret 1 ...................... <the frame>
+  [ 79] extcall 3 ............................... go(the frame)
+  [ 81] getprop 158 ............................. <gettingall>
+  [ 83] pushzero ................................ <0>
+  [ 84] eq ...................................... <gettingall = 0>
+  [ 85] jmpifz [100] ............................ if gettingall = 0 then
+  [ 88] pushint8 1 .............................. <1>
+  [ 90] setprop 158 ............................. set gettingall to 1
+  [ 92] pusharglistnoret 0 ...................... <>
+  [ 94] extcall 169 ............................. preLoad()
+  [ 96] pushint8 2 .............................. <2>
+  [ 98] setprop 158 ............................. set gettingall to 2
+  [100] getprop 164 ............................. <framerange>
+  [102] jmpifz [148] ............................ if framerange then
+  [105] getprop 170 ............................. <startframe>
+  [107] getprop 171 ............................. <endframe>
+  [109] pusharglist 2 ........................... <startframe, endframe>
+  [111] extcall 168 ............................. <frameReady(startframe, endframe)>
+  [113] not ..................................... <not frameReady(startframe, endframe)>
+  [114] jmpifz [125] ............................ if not frameReady(startframe, endframe) then
+  [117] pusharglist 0 ........................... <>
+  [119] thebuiltin 2 ............................ <the frame>
+  [121] pusharglistnoret 1 ...................... <the frame>
+  [123] extcall 3 ............................... go(the frame)
+  [125] getprop 159 ............................. <gettingframes>
+  [127] pushzero ................................ <0>
+  [128] eq ...................................... <gettingframes = 0>
+  [129] jmpifz [148] ............................ if gettingframes = 0 then
+  [132] pushint8 1 .............................. <1>
+  [134] setprop 159 ............................. set gettingframes to 1
+  [136] getprop 170 ............................. <startframe>
+  [138] getprop 171 ............................. <endframe>
+  [140] pusharglistnoret 2 ...................... <startframe, endframe>
+  [142] extcall 169 ............................. preLoad(startframe, endframe)
+  [144] pushint8 2 .............................. <2>
+  [146] setprop 159 ............................. set gettingframes to 2
+  [148] getprop 165 ............................. <memberrange>
+  [150] jmpifz [196] ............................ if memberrange then
+  [153] getprop 173 ............................. <startMember>
+  [155] getprop 174 ............................. <endMember>
+  [157] pusharglist 2 ........................... <startMember, endMember>
+  [159] extcall 172 ............................. <mediaReady(startMember, endMember)>
+  [161] not ..................................... <not mediaReady(startMember, endMember)>
+  [162] jmpifz [173] ............................ if not mediaReady(startMember, endMember) then
+  [165] pusharglist 0 ........................... <>
+  [167] thebuiltin 2 ............................ <the frame>
+  [169] pusharglistnoret 1 ...................... <the frame>
+  [171] extcall 3 ............................... go(the frame)
+  [173] getprop 160 ............................. <gettingmembers>
+  [175] pushzero ................................ <0>
+  [176] eq ...................................... <gettingmembers = 0>
+  [177] jmpifz [196] ............................ if gettingmembers = 0 then
+  [180] pushint8 1 .............................. <1>
+  [182] setprop 160 ............................. set gettingmembers to 1
+  [184] getprop 173 ............................. <startMember>
+  [186] getprop 174 ............................. <endMember>
+  [188] pusharglistnoret 2 ...................... <startMember, endMember>
+  [190] extcall 175 ............................. preloadMember(startMember, endMember)
+  [192] pushint8 2 .............................. <2>
+  [194] setprop 160 ............................. set gettingmembers to 2
+  [196] getprop 166 ............................. <amovie>
+  [198] jmpifz [248] ............................ if amovie then
+  [201] getprop 161 ............................. <gettingmovie>
+  [203] pushzero ................................ <0>
+  [204] eq ...................................... <gettingmovie = 0>
+  [205] jmpifz [220] ............................ if gettingmovie = 0 then
+  [208] getprop 32 .............................. <movieName>
+  [210] pusharglist 1 ........................... <movieName>
+  [212] extcall 177 ............................. <preloadNetThing(movieName)>
+  [214] setprop 176 ............................. set preloadID to preloadNetThing(movieName)
+  [216] pushint8 1 .............................. <1>
+  [218] setprop 161 ............................. set gettingmovie to 1
+  [220] getprop 176 ............................. <preloadID>
+  [222] pusharglist 1 ........................... <preloadID>
+  [224] extcall 178 ............................. <netDone(preloadID)>
+  [226] not ..................................... <not netDone(preloadID)>
+  [227] jmpifz [238] ............................ if not netDone(preloadID) then
+  [230] pusharglist 0 ........................... <>
+  [232] thebuiltin 2 ............................ <the frame>
+  [234] pusharglistnoret 1 ...................... <the frame>
+  [236] extcall 3 ............................... go(the frame)
+  [238] getprop 32 .............................. <movieName>
+  [240] pusharglistnoret 1 ...................... <movieName>
+  [242] extcall 179 ............................. preLoadMovie(movieName)
+  [244] pushint8 2 .............................. <2>
+  [246] setprop 161 ............................. set gettingmovie to 2
+  [248] jmp [357]
+  [251] getprop 163 ............................. <allmembers>
+  [253] jmpifz [275] ............................ if allmembers then
+  [256] getprop 158 ............................. <gettingall>
+  [258] pushzero ................................ <0>
+  [259] eq ...................................... <gettingall = 0>
+  [260] jmpifz [275] ............................ if gettingall = 0 then
+  [263] pushint8 1 .............................. <1>
+  [265] setprop 158 ............................. set gettingall to 1
+  [267] pusharglistnoret 0 ...................... <>
+  [269] extcall 169 ............................. preLoad()
+  [271] pushint8 2 .............................. <2>
+  [273] setprop 158 ............................. set gettingall to 2
+  [275] getprop 164 ............................. <framerange>
+  [277] jmpifz [303] ............................ if framerange then
+  [280] getprop 159 ............................. <gettingframes>
+  [282] pushzero ................................ <0>
+  [283] eq ...................................... <gettingframes = 0>
+  [284] jmpifz [303] ............................ if gettingframes = 0 then
+  [287] pushint8 1 .............................. <1>
+  [289] setprop 159 ............................. set gettingframes to 1
+  [291] getprop 170 ............................. <startframe>
+  [293] getprop 171 ............................. <endframe>
+  [295] pusharglistnoret 2 ...................... <startframe, endframe>
+  [297] extcall 169 ............................. preLoad(startframe, endframe)
+  [299] pushint8 2 .............................. <2>
+  [301] setprop 159 ............................. set gettingframes to 2
+  [303] getprop 165 ............................. <memberrange>
+  [305] jmpifz [331] ............................ if memberrange then
+  [308] getprop 160 ............................. <gettingmembers>
+  [310] pushzero ................................ <0>
+  [311] eq ...................................... <gettingmembers = 0>
+  [312] jmpifz [331] ............................ if gettingmembers = 0 then
+  [315] pushint8 1 .............................. <1>
+  [317] setprop 160 ............................. set gettingmembers to 1
+  [319] getprop 173 ............................. <startMember>
+  [321] getprop 174 ............................. <endMember>
+  [323] pusharglistnoret 2 ...................... <startMember, endMember>
+  [325] extcall 175 ............................. preloadMember(startMember, endMember)
+  [327] pushint8 2 .............................. <2>
+  [329] setprop 160 ............................. set gettingmembers to 2
+  [331] getprop 166 ............................. <amovie>
+  [333] jmpifz [357] ............................ if amovie then
+  [336] getprop 161 ............................. <gettingmovie>
+  [338] pushzero ................................ <0>
+  [339] eq ...................................... <gettingmovie = 0>
+  [340] jmpifz [357] ............................ if gettingmovie = 0 then
+  [343] pushint8 1 .............................. <1>
+  [345] setprop 161 ............................. set gettingmovie to 1
+  [347] getprop 32 .............................. <movieName>
+  [349] pusharglistnoret 1 ...................... <movieName>
+  [351] extcall 179 ............................. preLoadMovie(movieName)
+  [353] pushint8 2 .............................. <2>
+  [355] setprop 161 ............................. set gettingmovie to 2
+  [357] jmp [364]
+  [360] pushint8 2 .............................. <2>
+  [362] setprop 162 ............................. set tracking to 2
+  [364] ret
+end
+
+on initPreLoad me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] localcall 1 ............................. init(me)
+  [  6] ret
+end
+
+on mouseUp me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 6 .............................. <#mouseUp>
+  [  4] eq ...................................... <whichevent = #mouseUp>
+  [  5] jmpifz [ 14] ............................ if whichevent = #mouseUp then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 1 ............................. init(me)
+  [ 14] ret
+end
+
+on prepareFrame me
+  [  0] getprop 11 .............................. <whichevent>
+  [  2] pushsymb 7 .............................. <#prepareFrame>
+  [  4] eq ...................................... <whichevent = #prepareFrame>
+  [  5] jmpifz [ 14] ............................ if whichevent = #prepareFrame then
+  [  8] getparam 0 .............................. <me>
+  [ 10] pusharglistnoret 1 ...................... <me>
+  [ 12] localcall 1 ............................. init(me)
+  [ 14] ret
+end
+
+on getPropertyDescriptionList
+  [  0] pushsymb 11 ............................. <#whichevent>
+  [  2] pushsymb 15 ............................. <#comment>
+  [  4] pushcons 0 .............................. <"Initializing Event:">
+  [  6] pushsymb 16 ............................. <#format>
+  [  8] pushsymb 19 ............................. <#symbol>
+  [ 10] pushsymb 20 ............................. <#range>
+  [ 12] pushsymb 6 .............................. <#mouseUp>
+  [ 14] pushsymb 78 ............................. <#mouseDown>
+  [ 16] pushsymb 7 .............................. <#prepareFrame>
+  [ 18] pushsymb 79 ............................. <#enterFrame>
+  [ 20] pushsymb 0 .............................. <#exitFrame>
+  [ 22] pusharglist 5 ........................... <[#mouseUp, #mouseDown, #prepareFrame, #enterFrame, #exitFrame]>
+  [ 24] pushlist ................................ <[#mouseUp, #mouseDown, #prepareFrame, #enterFrame, #exitFrame]>
+  [ 25] pushsymb 18 ............................. <#default>
+  [ 27] pushsymb 6 .............................. <#mouseUp>
+  [ 29] pusharglist 8 ........................... <[#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #mouseDown, #prepareFrame, #enterFrame, #exitFrame], #default: #mouseUp]>
+  [ 31] pushproplist ............................ <[#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #mouseDown, #prepareFrame, #enterFrame, #exitFrame], #default: #mouseUp]>
+  [ 32] pushsymb 163 ............................ <#allmembers>
+  [ 34] pushsymb 15 ............................. <#comment>
+  [ 36] pushcons 8 .............................. <"All Members:">
+  [ 38] pushsymb 16 ............................. <#format>
+  [ 40] pushsymb 72 ............................. <#boolean>
+  [ 42] pushsymb 18 ............................. <#default>
+  [ 44] pushzero ................................ <0>
+  [ 45] pusharglist 6 ........................... <[#comment: "All Members:", #format: #boolean, #default: 0]>
+  [ 47] pushproplist ............................ <[#comment: "All Members:", #format: #boolean, #default: 0]>
+  [ 48] pushsymb 164 ............................ <#framerange>
+  [ 50] pushsymb 15 ............................. <#comment>
+  [ 52] pushcons 16 ............................. <"Frame Range:">
+  [ 54] pushsymb 16 ............................. <#format>
+  [ 56] pushsymb 72 ............................. <#boolean>
+  [ 58] pushsymb 18 ............................. <#default>
+  [ 60] pushzero ................................ <0>
+  [ 61] pusharglist 6 ........................... <[#comment: "Frame Range:", #format: #boolean, #default: 0]>
+  [ 63] pushproplist ............................ <[#comment: "Frame Range:", #format: #boolean, #default: 0]>
+  [ 64] pushsymb 170 ............................ <#startframe>
+  [ 66] pushsymb 15 ............................. <#comment>
+  [ 68] pushcons 24 ............................. <"Start Frame:">
+  [ 70] pushsymb 16 ............................. <#format>
+  [ 72] pushsymb 17 ............................. <#integer>
+  [ 74] pushsymb 18 ............................. <#default>
+  [ 76] pushzero ................................ <0>
+  [ 77] pusharglist 6 ........................... <[#comment: "Start Frame:", #format: #integer, #default: 0]>
+  [ 79] pushproplist ............................ <[#comment: "Start Frame:", #format: #integer, #default: 0]>
+  [ 80] pushsymb 171 ............................ <#endframe>
+  [ 82] pushsymb 15 ............................. <#comment>
+  [ 84] pushcons 32 ............................. <"End Frame:">
+  [ 86] pushsymb 16 ............................. <#format>
+  [ 88] pushsymb 17 ............................. <#integer>
+  [ 90] pushsymb 18 ............................. <#default>
+  [ 92] pushzero ................................ <0>
+  [ 93] pusharglist 6 ........................... <[#comment: "End Frame:", #format: #integer, #default: 0]>
+  [ 95] pushproplist ............................ <[#comment: "End Frame:", #format: #integer, #default: 0]>
+  [ 96] pushsymb 165 ............................ <#memberrange>
+  [ 98] pushsymb 15 ............................. <#comment>
+  [100] pushcons 40 ............................. <"Member Range:">
+  [102] pushsymb 16 ............................. <#format>
+  [104] pushsymb 72 ............................. <#boolean>
+  [106] pushsymb 18 ............................. <#default>
+  [108] pushzero ................................ <0>
+  [109] pusharglist 6 ........................... <[#comment: "Member Range:", #format: #boolean, #default: 0]>
+  [111] pushproplist ............................ <[#comment: "Member Range:", #format: #boolean, #default: 0]>
+  [112] pushsymb 173 ............................ <#startMember>
+  [114] pushsymb 15 ............................. <#comment>
+  [116] pushcons 48 ............................. <"Start Member:">
+  [118] pushsymb 16 ............................. <#format>
+  [120] pushsymb 124 ............................ <#member>
+  [122] pushsymb 18 ............................. <#default>
+  [124] pushint8 1 .............................. <1>
+  [126] pusharglist 1 ........................... <1>
+  [128] extcall 124 ............................. <member 1>
+  [130] pusharglist 6 ........................... <[#comment: "Start Member:", #format: #member, #default: member 1]>
+  [132] pushproplist ............................ <[#comment: "Start Member:", #format: #member, #default: member 1]>
+  [133] pushsymb 174 ............................ <#endMember>
+  [135] pushsymb 15 ............................. <#comment>
+  [137] pushcons 56 ............................. <"End Member:">
+  [139] pushsymb 16 ............................. <#format>
+  [141] pushsymb 124 ............................ <#member>
+  [143] pushsymb 18 ............................. <#default>
+  [145] pushint8 1 .............................. <1>
+  [147] pusharglist 1 ........................... <1>
+  [149] extcall 124 ............................. <member 1>
+  [151] pusharglist 6 ........................... <[#comment: "End Member:", #format: #member, #default: member 1]>
+  [153] pushproplist ............................ <[#comment: "End Member:", #format: #member, #default: member 1]>
+  [154] pushsymb 166 ............................ <#amovie>
+  [156] pushsymb 15 ............................. <#comment>
+  [158] pushcons 64 ............................. <"Preload Movie:">
+  [160] pushsymb 16 ............................. <#format>
+  [162] pushsymb 72 ............................. <#boolean>
+  [164] pushsymb 18 ............................. <#default>
+  [166] pushzero ................................ <0>
+  [167] pusharglist 6 ........................... <[#comment: "Preload Movie:", #format: #boolean, #default: 0]>
+  [169] pushproplist ............................ <[#comment: "Preload Movie:", #format: #boolean, #default: 0]>
+  [170] pushsymb 32 ............................. <#movieName>
+  [172] pushsymb 15 ............................. <#comment>
+  [174] pushcons 72 ............................. <"Movie Name:">
+  [176] pushsymb 16 ............................. <#format>
+  [178] pushsymb 35 ............................. <#string>
+  [180] pushsymb 18 ............................. <#default>
+  [182] pushcons 80 ............................. <EMPTY>
+  [184] pusharglist 6 ........................... <[#comment: "Movie Name:", #format: #string, #default: EMPTY]>
+  [186] pushproplist ............................ <[#comment: "Movie Name:", #format: #string, #default: EMPTY]>
+  [187] pushsymb 167 ............................ <#netaware>
+  [189] pushsymb 15 ............................. <#comment>
+  [191] pushcons 88 ............................. <"Internet Aware:">
+  [193] pushsymb 16 ............................. <#format>
+  [195] pushsymb 72 ............................. <#boolean>
+  [197] pushsymb 18 ............................. <#default>
+  [199] pushzero ................................ <0>
+  [200] pusharglist 6 ........................... <[#comment: "Internet Aware:", #format: #boolean, #default: 0]>
+  [202] pushproplist ............................ <[#comment: "Internet Aware:", #format: #boolean, #default: 0]>
+  [203] pusharglist 22 .......................... <[#whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #mouseDown, #prepareFrame, #enterFrame, #exitFrame], #default: #mouseUp], #allmembers: [#comment: "All Members:", #format: #boolean, #default: 0], #framerange: [#comment: "Frame Range:", #format: #boolean, #default: 0], #startframe: [#comment: "Start Frame:", #format: #integer, #default: 0], #endframe: [#comment: "End Frame:", #format: #integer, #default: 0], #memberrange: [#comment: "Member Range:", #format: #boolean, #default: 0], #startMember: [#comment: "Start Member:", #format: #member, #default: member 1], #endMember: [#comment: "End Member:", #format: #member, #default: member 1], #amovie: [#comment: "Preload Movie:", #format: #boolean, #default: 0], #movieName: [#comment: "Movie Name:", #format: #string, #default: EMPTY], #netaware: [#comment: "Internet Aware:", #format: #boolean, #default: 0]]>
+  [205] pushproplist ............................ <[#whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #mouseDown, #prepareFrame, #enterFrame, #exitFrame], #default: #mouseUp], #allmembers: [#comment: "All Members:", #format: #boolean, #default: 0], #framerange: [#comment: "Frame Range:", #format: #boolean, #default: 0], #startframe: [#comment: "Start Frame:", #format: #integer, #default: 0], #endframe: [#comment: "End Frame:", #format: #integer, #default: 0], #memberrange: [#comment: "Member Range:", #format: #boolean, #default: 0], #startMember: [#comment: "Start Member:", #format: #member, #default: member 1], #endMember: [#comment: "End Member:", #format: #member, #default: member 1], #amovie: [#comment: "Preload Movie:", #format: #boolean, #default: 0], #movieName: [#comment: "Movie Name:", #format: #string, #default: EMPTY], #netaware: [#comment: "Internet Aware:", #format: #boolean, #default: 0]]>
+  [206] setlocal 0 .............................. set p_list to [#whichevent: [#comment: "Initializing Event:", #format: #symbol, #range: [#mouseUp, #mouseDown, #prepareFrame, #enterFrame, #exitFrame], #default: #mouseUp], #allmembers: [#comment: "All Members:", #format: #boolean, #default: 0], #framerange: [#comment: "Frame Range:", #format: #boolean, #default: 0], #startframe: [#comment: "Start Frame:", #format: #integer, #default: 0], #endframe: [#comment: "End Frame:", #format: #integer, #default: 0], #memberrange: [#comment: "Member Range:", #format: #boolean, #default: 0], #startMember: [#comment: "Start Member:", #format: #member, #default: member 1], #endMember: [#comment: "End Member:", #format: #member, #default: member 1], #amovie: [#comment: "Preload Movie:", #format: #boolean, #default: 0], #movieName: [#comment: "Movie Name:", #format: #string, #default: EMPTY], #netaware: [#comment: "Internet Aware:", #format: #boolean, #default: 0]]
+  [208] getlocal 0 .............................. <p_list>
+  [210] pusharglistnoret 1 ...................... <p_list>
+  [212] extcall 4 ............................... return p_list
+  [214] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 96 ............................. <"Loads cast members into RAM so they are instantly available to the movie. Define what to preload by specifying a range of cast members in a cast or frames in the score. The behavior can also load all the cast members in a different movie. If the Internet Aware parameter is turned on, the behavior checks the network cache to make sure the media is on the local disk before it is loaded into RAM.  ">
+  [  2] pushcons 104 ............................ <RETURN>
+  [  4] joinstr ................................. <"Loads cast members into RAM so they are instantly available to the movie. Define what to preload by specifying a range of cast members in a cast or frames in the score. The behavior can also load all the cast members in a different movie. If the Internet Aware parameter is turned on, the behavior checks the network cache to make sure the media is on the local disk before it is loaded into RAM.  " & RETURN>
+  [  5] pushcons 112 ............................ <"PARAMETERS:">
+  [  7] joinstr ................................. <"Loads cast members into RAM so they are instantly available to the movie. Define what to preload by specifying a range of cast members in a cast or frames in the score. The behavior can also load all the cast members in a different movie. If the Internet Aware parameter is turned on, the behavior checks the network cache to make sure the media is on the local disk before it is loaded into RAM.  " & RETURN & "PARAMETERS:">
+  [  8] pushcons 120 ............................ <RETURN>
+  [ 10] joinstr ................................. <"Loads cast members into RAM so they are instantly available to the movie. Define what to preload by specifying a range of cast members in a cast or frames in the score. The behavior can also load all the cast members in a different movie. If the Internet Aware parameter is turned on, the behavior checks the network cache to make sure the media is on the local disk before it is loaded into RAM.  " & RETURN & "PARAMETERS:" & RETURN>
+  [ 11] pushcons 128 ............................ <"\xA5 Initializing Event - Specify the event that triggers the behavior. & RETURN & \"\xA5 All Members - Choose this option to load all cast members in the current movie starting at the current frame.">
+  [ 13] joinstr ................................. <"Loads cast members into RAM so they are instantly available to the movie. Define what to preload by specifying a range of cast members in a cast or frames in the score. The behavior can also load all the cast members in a different movie. If the Internet Aware parameter is turned on, the behavior checks the network cache to make sure the media is on the local disk before it is loaded into RAM.  " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior. & RETURN & \"\xA5 All Members - Choose this option to load all cast members in the current movie starting at the current frame.">
+  [ 14] pushcons 136 ............................ <RETURN>
+  [ 16] joinstr ................................. <"Loads cast members into RAM so they are instantly available to the movie. Define what to preload by specifying a range of cast members in a cast or frames in the score. The behavior can also load all the cast members in a different movie. If the Internet Aware parameter is turned on, the behavior checks the network cache to make sure the media is on the local disk before it is loaded into RAM.  " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior. & RETURN & \"\xA5 All Members - Choose this option to load all cast members in the current movie starting at the current frame." & RETURN>
+  [ 17] pushcons 144 ............................ <"\xA5 Frame Range - Turn this option on and define a range of frames to load. Enter the start and end frames of the range in the appropriate boxes.">
+  [ 19] joinstr ................................. <"Loads cast members into RAM so they are instantly available to the movie. Define what to preload by specifying a range of cast members in a cast or frames in the score. The behavior can also load all the cast members in a different movie. If the Internet Aware parameter is turned on, the behavior checks the network cache to make sure the media is on the local disk before it is loaded into RAM.  " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior. & RETURN & \"\xA5 All Members - Choose this option to load all cast members in the current movie starting at the current frame." & RETURN & "\xA5 Frame Range - Turn this option on and define a range of frames to load. Enter the start and end frames of the range in the appropriate boxes.">
+  [ 20] pushcons 152 ............................ <RETURN>
+  [ 22] joinstr ................................. <"Loads cast members into RAM so they are instantly available to the movie. Define what to preload by specifying a range of cast members in a cast or frames in the score. The behavior can also load all the cast members in a different movie. If the Internet Aware parameter is turned on, the behavior checks the network cache to make sure the media is on the local disk before it is loaded into RAM.  " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior. & RETURN & \"\xA5 All Members - Choose this option to load all cast members in the current movie starting at the current frame." & RETURN & "\xA5 Frame Range - Turn this option on and define a range of frames to load. Enter the start and end frames of the range in the appropriate boxes." & RETURN>
+  [ 23] pushcons 160 ............................ <"\xA5 Member Range  - Turn this option on and define a range of cast members within a cast. Choose the first and last cast members to load from the pop-ups.">
+  [ 25] joinstr ................................. <"Loads cast members into RAM so they are instantly available to the movie. Define what to preload by specifying a range of cast members in a cast or frames in the score. The behavior can also load all the cast members in a different movie. If the Internet Aware parameter is turned on, the behavior checks the network cache to make sure the media is on the local disk before it is loaded into RAM.  " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior. & RETURN & \"\xA5 All Members - Choose this option to load all cast members in the current movie starting at the current frame." & RETURN & "\xA5 Frame Range - Turn this option on and define a range of frames to load. Enter the start and end frames of the range in the appropriate boxes." & RETURN & "\xA5 Member Range  - Turn this option on and define a range of cast members within a cast. Choose the first and last cast members to load from the pop-ups.">
+  [ 26] pushcons 168 ............................ <RETURN>
+  [ 28] joinstr ................................. <"Loads cast members into RAM so they are instantly available to the movie. Define what to preload by specifying a range of cast members in a cast or frames in the score. The behavior can also load all the cast members in a different movie. If the Internet Aware parameter is turned on, the behavior checks the network cache to make sure the media is on the local disk before it is loaded into RAM.  " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior. & RETURN & \"\xA5 All Members - Choose this option to load all cast members in the current movie starting at the current frame." & RETURN & "\xA5 Frame Range - Turn this option on and define a range of frames to load. Enter the start and end frames of the range in the appropriate boxes." & RETURN & "\xA5 Member Range  - Turn this option on and define a range of cast members within a cast. Choose the first and last cast members to load from the pop-ups." & RETURN>
+  [ 29] pushcons 176 ............................ <"\xA5 Preload Movie - Turn this option on and enter the name of a Director movie in Movie Name. All the cast members in the movie are loaded. Use this parameter to reduce delays when switching to a different movie.">
+  [ 31] joinstr ................................. <"Loads cast members into RAM so they are instantly available to the movie. Define what to preload by specifying a range of cast members in a cast or frames in the score. The behavior can also load all the cast members in a different movie. If the Internet Aware parameter is turned on, the behavior checks the network cache to make sure the media is on the local disk before it is loaded into RAM.  " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior. & RETURN & \"\xA5 All Members - Choose this option to load all cast members in the current movie starting at the current frame." & RETURN & "\xA5 Frame Range - Turn this option on and define a range of frames to load. Enter the start and end frames of the range in the appropriate boxes." & RETURN & "\xA5 Member Range  - Turn this option on and define a range of cast members within a cast. Choose the first and last cast members to load from the pop-ups." & RETURN & "\xA5 Preload Movie - Turn this option on and enter the name of a Director movie in Movie Name. All the cast members in the movie are loaded. Use this parameter to reduce delays when switching to a different movie.">
+  [ 32] pushcons 184 ............................ <RETURN>
+  [ 34] joinstr ................................. <"Loads cast members into RAM so they are instantly available to the movie. Define what to preload by specifying a range of cast members in a cast or frames in the score. The behavior can also load all the cast members in a different movie. If the Internet Aware parameter is turned on, the behavior checks the network cache to make sure the media is on the local disk before it is loaded into RAM.  " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior. & RETURN & \"\xA5 All Members - Choose this option to load all cast members in the current movie starting at the current frame." & RETURN & "\xA5 Frame Range - Turn this option on and define a range of frames to load. Enter the start and end frames of the range in the appropriate boxes." & RETURN & "\xA5 Member Range  - Turn this option on and define a range of cast members within a cast. Choose the first and last cast members to load from the pop-ups." & RETURN & "\xA5 Preload Movie - Turn this option on and enter the name of a Director movie in Movie Name. All the cast members in the movie are loaded. Use this parameter to reduce delays when switching to a different movie." & RETURN>
+  [ 35] pushcons 192 ............................ <"\xA5 Internet Aware - Turn this option on to make Director check the network cache to make sure the media is on the local disk before preloading.">
+  [ 37] joinstr ................................. <"Loads cast members into RAM so they are instantly available to the movie. Define what to preload by specifying a range of cast members in a cast or frames in the score. The behavior can also load all the cast members in a different movie. If the Internet Aware parameter is turned on, the behavior checks the network cache to make sure the media is on the local disk before it is loaded into RAM.  " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior. & RETURN & \"\xA5 All Members - Choose this option to load all cast members in the current movie starting at the current frame." & RETURN & "\xA5 Frame Range - Turn this option on and define a range of frames to load. Enter the start and end frames of the range in the appropriate boxes." & RETURN & "\xA5 Member Range  - Turn this option on and define a range of cast members within a cast. Choose the first and last cast members to load from the pop-ups." & RETURN & "\xA5 Preload Movie - Turn this option on and enter the name of a Director movie in Movie Name. All the cast members in the movie are loaded. Use this parameter to reduce delays when switching to a different movie." & RETURN & "\xA5 Internet Aware - Turn this option on to make Director check the network cache to make sure the media is on the local disk before preloading.">
+  [ 38] pusharglistnoret 1 ...................... <"Loads cast members into RAM so they are instantly available to the movie. Define what to preload by specifying a range of cast members in a cast or frames in the score. The behavior can also load all the cast members in a different movie. If the Internet Aware parameter is turned on, the behavior checks the network cache to make sure the media is on the local disk before it is loaded into RAM.  " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior. & RETURN & \"\xA5 All Members - Choose this option to load all cast members in the current movie starting at the current frame." & RETURN & "\xA5 Frame Range - Turn this option on and define a range of frames to load. Enter the start and end frames of the range in the appropriate boxes." & RETURN & "\xA5 Member Range  - Turn this option on and define a range of cast members within a cast. Choose the first and last cast members to load from the pop-ups." & RETURN & "\xA5 Preload Movie - Turn this option on and enter the name of a Director movie in Movie Name. All the cast members in the movie are loaded. Use this parameter to reduce delays when switching to a different movie." & RETURN & "\xA5 Internet Aware - Turn this option on to make Director check the network cache to make sure the media is on the local disk before preloading.">
+  [ 40] extcall 4 ............................... return "Loads cast members into RAM so they are instantly available to the movie. Define what to preload by specifying a range of cast members in a cast or frames in the score. The behavior can also load all the cast members in a different movie. If the Internet Aware parameter is turned on, the behavior checks the network cache to make sure the media is on the local disk before it is loaded into RAM.  " & RETURN & "PARAMETERS:" & RETURN & "\xA5 Initializing Event - Specify the event that triggers the behavior. & RETURN & \"\xA5 All Members - Choose this option to load all cast members in the current movie starting at the current frame." & RETURN & "\xA5 Frame Range - Turn this option on and define a range of frames to load. Enter the start and end frames of the range in the appropriate boxes." & RETURN & "\xA5 Member Range  - Turn this option on and define a range of cast members within a cast. Choose the first and last cast members to load from the pop-ups." & RETURN & "\xA5 Preload Movie - Turn this option on and enter the name of a Director movie in Movie Name. All the cast members in the movie are loaded. Use this parameter to reduce delays when switching to a different movie." & RETURN & "\xA5 Internet Aware - Turn this option on to make Director check the network cache to make sure the media is on the local disk before preloading."
+  [ 42] ret
+end

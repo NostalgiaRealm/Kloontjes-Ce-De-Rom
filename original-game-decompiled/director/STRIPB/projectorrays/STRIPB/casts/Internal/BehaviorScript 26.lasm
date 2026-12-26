@@ -1,0 +1,6 @@
+on exitFrame
+  [  0] pushcons 0 .............................. <"PAG16">
+  [  2] pusharglistnoret 1 ...................... <"PAG16">
+  [  4] extcall 1 ............................... go("PAG16")
+  [  6] ret
+end

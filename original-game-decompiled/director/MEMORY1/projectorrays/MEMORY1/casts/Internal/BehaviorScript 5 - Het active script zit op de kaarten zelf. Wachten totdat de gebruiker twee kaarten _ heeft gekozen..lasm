@@ -1,0 +1,20 @@
+on exitFrame
+  [  0] getglobal 22 ............................ <flip_result>
+  [  2] pushcons 0 .............................. <"waiting">
+  [  4] nteq .................................... <flip_result <> "waiting">
+  [  5] jmpifz [ 22] ............................ if flip_result <> "waiting" then
+  [  8] pusharglistnoret 0 ...................... <>
+  [ 10] extcall 27 .............................. startTimer()
+  [ 12] pushint8 1 .............................. <1>
+  [ 14] pusharglist 1 ........................... <1>
+  [ 16] extcall 39 .............................. <marker(1)>
+  [ 18] pusharglistnoret 1 ...................... <marker(1)>
+  [ 20] extcall 40 .............................. go(marker(1))
+  [ 22] pusharglistnoret 0 ...................... <>
+  [ 24] extcall 41 .............................. updateStage()
+  [ 26] pusharglist 0 ........................... <>
+  [ 28] thebuiltin 42 ........................... <the frame>
+  [ 30] pusharglistnoret 1 ...................... <the frame>
+  [ 32] extcall 40 .............................. go(the frame)
+  [ 34] ret
+end

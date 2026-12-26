@@ -1,0 +1,653 @@
+[
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "KLDHc10000",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   55,
+   34,
+   76,
+   71
+  ],
+  "width": 21,
+  "height": 37,
+  "regY": 50,
+  "regX": 65,
+  "pitch": 22,
+  "depth": 8,
+  "updateFlags": 8,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "8016002200370047004c00001300dcfff1ff003200410808ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 1,
+  "section": 13,
+  "castOffset": 11326,
+  "children": [
+   "BITD:20@0x4e734"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "KLDHc10001",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   52,
+   34,
+   76,
+   71
+  ],
+  "width": 24,
+  "height": 37,
+  "regY": 50,
+  "regX": 65,
+  "pitch": 24,
+  "depth": 8,
+  "updateFlags": 8,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "8018002200340047004c00000e00dcffeeff003200410808ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 2,
+  "section": 23,
+  "castOffset": 11432,
+  "children": [
+   "BITD:25@0x4e9b6"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "KLDHc10002",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   48,
+   35,
+   76,
+   71
+  ],
+  "width": 28,
+  "height": 36,
+  "regY": 50,
+  "regX": 65,
+  "pitch": 28,
+  "depth": 8,
+  "updateFlags": 8,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "801c002300300047004c00000f00ddffeaff003200410808ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 3,
+  "section": 75,
+  "castOffset": 11538,
+  "children": [
+   "BITD:79@0x4ec4a"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "KLDHc10003",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   44,
+   35,
+   76,
+   72
+  ],
+  "width": 32,
+  "height": 37,
+  "regY": 50,
+  "regX": 65,
+  "pitch": 32,
+  "depth": 8,
+  "updateFlags": 8,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "80200023002c0048004c00000f00ddffe6ff003200410808ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 4,
+  "section": 87,
+  "castOffset": 11644,
+  "children": [
+   "BITD:91@0x4eefa"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "KLDHc10004",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   41,
+   35,
+   77,
+   72
+  ],
+  "width": 36,
+  "height": 37,
+  "regY": 50,
+  "regX": 65,
+  "pitch": 36,
+  "depth": 8,
+  "updateFlags": 8,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "8024002300290048004d00000f00ddffe3ff003200410808ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 5,
+  "section": 99,
+  "castOffset": 11750,
+  "children": [
+   "BITD:103@0x4f1f2"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "KLDHc10005",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   40,
+   35,
+   76,
+   71
+  ],
+  "width": 36,
+  "height": 36,
+  "regY": 50,
+  "regX": 65,
+  "pitch": 36,
+  "depth": 8,
+  "updateFlags": 8,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "8024002300280047004c00001100ddffe2ff003200410808ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 6,
+  "section": 111,
+  "castOffset": 11856,
+  "children": [
+   "BITD:114@0x4f516"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "KLDHc10006",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   39,
+   34,
+   76,
+   71
+  ],
+  "width": 37,
+  "height": 37,
+  "regY": 50,
+  "regX": 65,
+  "pitch": 38,
+  "depth": 8,
+  "updateFlags": 8,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "8026002200270047004c00000f00dcffe1ff003200410808ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 7,
+  "section": 118,
+  "castOffset": 11962,
+  "children": [
+   "BITD:119@0x4f85a"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "KLDHc10007",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   39,
+   33,
+   77,
+   71
+  ],
+  "width": 38,
+  "height": 38,
+  "regY": 50,
+  "regX": 65,
+  "pitch": 38,
+  "depth": 8,
+  "updateFlags": 8,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "8026002100270047004d00001000dbffe1ff003200410808ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 8,
+  "section": 123,
+  "castOffset": 12068,
+  "children": [
+   "BITD:126@0x4fbbe"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "KLDHc10008",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   39,
+   33,
+   77,
+   71
+  ],
+  "width": 38,
+  "height": 38,
+  "regY": 50,
+  "regX": 65,
+  "pitch": 38,
+  "depth": 8,
+  "updateFlags": 8,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "8026002100270047004d00001000dbffe1ff003200410808ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 9,
+  "section": 130,
+  "castOffset": 12174,
+  "children": [
+   "BITD:131@0x4ff36"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "KLDHc10009",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   39,
+   33,
+   76,
+   71
+  ],
+  "width": 37,
+  "height": 38,
+  "regY": 50,
+  "regX": 65,
+  "pitch": 38,
+  "depth": 8,
+  "updateFlags": 8,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "8026002100270047004c00001200dbffe1ff003200410808ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 10,
+  "section": 134,
+  "castOffset": 12280,
+  "children": [
+   "BITD:135@0x502b0"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "KLDHc10010",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   39,
+   32,
+   76,
+   70
+  ],
+  "width": 37,
+  "height": 38,
+  "regY": 50,
+  "regX": 65,
+  "pitch": 38,
+  "depth": 8,
+  "updateFlags": 8,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "8026002000270046004c00001100daffe1ff003200410808ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 11,
+  "section": 142,
+  "castOffset": 12386,
+  "children": [
+   "BITD:146@0x50628"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "KLDHc10011",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   38,
+   31,
+   77,
+   70
+  ],
+  "width": 39,
+  "height": 39,
+  "regY": 50,
+  "regX": 65,
+  "pitch": 40,
+  "depth": 8,
+  "updateFlags": 8,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "8028001f00260046004d00000e00d9ffe0ff003200410808ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 12,
+  "section": 154,
+  "castOffset": 12492,
+  "children": [
+   "BITD:158@0x509ae"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "KLDHc10012",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   38,
+   31,
+   76,
+   69
+  ],
+  "width": 38,
+  "height": 38,
+  "regY": 50,
+  "regX": 65,
+  "pitch": 38,
+  "depth": 8,
+  "updateFlags": 8,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "8026001f00260045004c00001200d9ffe0ff003200410808ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 13,
+  "section": 166,
+  "castOffset": 12598,
+  "children": [
+   "BITD:170@0x50d40"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "KLDHc10013",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   39,
+   30,
+   77,
+   69
+  ],
+  "width": 38,
+  "height": 39,
+  "regY": 50,
+  "regX": 65,
+  "pitch": 38,
+  "depth": 8,
+  "updateFlags": 8,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "8026001e00270045004d00001100d8ffe1ff003200410808ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 14,
+  "section": 178,
+  "castOffset": 12704,
+  "children": [
+   "BITD:182@0x510ca"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "KLDHc10014",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   39,
+   30,
+   76,
+   68
+  ],
+  "width": 37,
+  "height": 38,
+  "regY": 50,
+  "regX": 65,
+  "pitch": 38,
+  "depth": 8,
+  "updateFlags": 8,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "8026001e00270044004c00000f00d8ffe1ff003200410808ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 15,
+  "section": 210,
+  "castOffset": 12810,
+  "children": [
+   "BITD:398@0x51456"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "KLDHc10015",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   39,
+   29,
+   76,
+   68
+  ],
+  "width": 37,
+  "height": 39,
+  "regY": 50,
+  "regX": 65,
+  "pitch": 38,
+  "depth": 8,
+  "updateFlags": 8,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "8026001d00270044004c00001000d7ffe1ff003200410808ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 16,
+  "section": 400,
+  "castOffset": 12916,
+  "children": [
+   "BITD:401@0x517da"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "KLDHc10016",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   39,
+   28,
+   77,
+   67
+  ],
+  "width": 38,
+  "height": 39,
+  "regY": 50,
+  "regX": 65,
+  "pitch": 38,
+  "depth": 8,
+  "updateFlags": 8,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "8026001c00270043004d00001100d6ffe1ff003200410808ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 17,
+  "section": 403,
+  "castOffset": 13022,
+  "children": [
+   "BITD:404@0x51b5e"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "KLDHc10017",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   39,
+   27,
+   76,
+   66
+  ],
+  "width": 37,
+  "height": 39,
+  "regY": 50,
+  "regX": 65,
+  "pitch": 38,
+  "depth": 8,
+  "updateFlags": 8,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "8026001b00270042004c00001300d5ffe1ff003200410808ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 18,
+  "section": 406,
+  "castOffset": 13128,
+  "children": [
+   "BITD:407@0x51ed6"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "KLDHc10018",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   39,
+   28,
+   77,
+   66
+  ],
+  "width": 38,
+  "height": 38,
+  "regY": 50,
+  "regX": 65,
+  "pitch": 38,
+  "depth": 8,
+  "updateFlags": 8,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "8026001c00270042004d00001300d6ffe1ff003200410808ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 19,
+  "section": 409,
+  "castOffset": 13234,
+  "children": [
+   "BITD:410@0x52252"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "KLDHc10019",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   39,
+   28,
+   76,
+   65
+  ],
+  "width": 37,
+  "height": 37,
+  "regY": 50,
+  "regX": 65,
+  "pitch": 38,
+  "depth": 8,
+  "updateFlags": 8,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "8026001c00270041004c00001000d6ffe1ff003200410808ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 20,
+  "section": 412,
+  "castOffset": 13340,
+  "children": [
+   "BITD:413@0x525b6"
+  ]
+ },
+ {
+  "type": "bitmap",
+  "typeId": 1,
+  "name": "KLDHc10020",
+  "scriptId": 0,
+  "flags": 0,
+  "rect": [
+   39,
+   27,
+   76,
+   64
+  ],
+  "width": 37,
+  "height": 37,
+  "regY": 50,
+  "regX": 65,
+  "pitch": 38,
+  "depth": 8,
+  "updateFlags": 8,
+  "paletteCastLib": -1,
+  "palette": -102,
+  "specHex": "8026001b00270040004c00001000d5ffe1ff003200410808ffffff9b",
+  "castLib": 1,
+  "castLibId": 1024,
+  "number": 21,
+  "section": 415,
+  "castOffset": 13446,
+  "children": [
+   "BITD:416@0x5291a"
+  ]
+ }
+]

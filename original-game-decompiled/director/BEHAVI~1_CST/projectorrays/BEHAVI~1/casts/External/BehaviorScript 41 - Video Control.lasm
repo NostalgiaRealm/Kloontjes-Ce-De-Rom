@@ -1,0 +1,113 @@
+property videoSprite, VideoCommand
+
+on InitVidControl me
+  [  0] getparam 0 .............................. <me>
+  [  2] getobjprop 269 .......................... <the VideoCommand of me>
+  [  5] peek 0 .................................. case the VideoCommand of me of
+  [  7] pushsymb 14 ............................. <#play>
+  [  9] eq
+  [ 10] jmpifz [ 27] ............................ (case) #play:
+  [ 13] getparam 0 .............................. <me>
+  [ 15] getobjprop 267 .......................... <the videoSprite of me>
+  [ 18] pushint8 1 .............................. <1>
+  [ 20] pushint8 15 ............................. <15>
+  [ 22] set 6 ................................... set the movieRate of sprite the videoSprite of me to 1
+  [ 24] jmp [100]
+  [ 27] peek 0
+  [ 29] pushsymb 270 ............................ <#pause>
+  [ 32] eq
+  [ 33] jmpifz [ 49] ............................ (case) #pause:
+  [ 36] getparam 0 .............................. <me>
+  [ 38] getobjprop 267 .......................... <the videoSprite of me>
+  [ 41] pushzero ................................ <0>
+  [ 42] pushint8 15 ............................. <15>
+  [ 44] set 6 ................................... set the movieRate of sprite the videoSprite of me to 0
+  [ 46] jmp [100]
+  [ 49] peek 0
+  [ 51] pushsymb 271 ............................ <#stop>
+  [ 54] eq
+  [ 55] jmpifz [ 81] ............................ (case) #stop:
+  [ 58] getparam 0 .............................. <me>
+  [ 60] getobjprop 267 .......................... <the videoSprite of me>
+  [ 63] pushzero ................................ <0>
+  [ 64] pushint8 15 ............................. <15>
+  [ 66] set 6 ................................... set the movieRate of sprite the videoSprite of me to 0
+  [ 68] getparam 0 .............................. <me>
+  [ 70] getobjprop 267 .......................... <the videoSprite of me>
+  [ 73] pushzero ................................ <0>
+  [ 74] pushint8 16 ............................. <16>
+  [ 76] set 6 ................................... set the movieTime of sprite the videoSprite of me to 0
+  [ 78] jmp [100]
+  [ 81] peek 0
+  [ 83] pushsymb 272 ............................ <#Rewind>
+  [ 86] eq
+  [ 87] jmpifz [100] ............................ (case) #Rewind:
+  [ 90] getparam 0 .............................. <me>
+  [ 92] getobjprop 267 .......................... <the videoSprite of me>
+  [ 95] pushzero ................................ <0>
+  [ 96] pushint8 16 ............................. <16>
+  [ 98] set 6 ................................... set the movieTime of sprite the videoSprite of me to 0
+  [100] pop 1 ................................... end case
+  [102] ret
+end
+
+on mouseUp me
+  [  0] getparam 0 .............................. <me>
+  [  2] pusharglistnoret 1 ...................... <me>
+  [  4] localcall 0 ............................. InitVidControl(me)
+  [  6] ret
+end
+
+on getPropertyDescriptionList
+  [  0] pushsymb 269 ............................ <#VideoCommand>
+  [  3] pushsymb 15 ............................. <#comment>
+  [  5] pushcons 0 .............................. <"Command:">
+  [  7] pushsymb 16 ............................. <#format>
+  [  9] pushsymb 19 ............................. <#symbol>
+  [ 11] pushsymb 20 ............................. <#range>
+  [ 13] pushsymb 14 ............................. <#play>
+  [ 15] pushsymb 270 ............................ <#pause>
+  [ 18] pushsymb 271 ............................ <#stop>
+  [ 21] pushsymb 272 ............................ <#Rewind>
+  [ 24] pusharglist 4 ........................... <[#play, #pause, #stop, #Rewind]>
+  [ 26] pushlist ................................ <[#play, #pause, #stop, #Rewind]>
+  [ 27] pushsymb 18 ............................. <#default>
+  [ 29] pushsymb 14 ............................. <#play>
+  [ 31] pusharglist 8 ........................... <[#comment: "Command:", #format: #symbol, #range: [#play, #pause, #stop, #Rewind], #default: #play]>
+  [ 33] pushproplist ............................ <[#comment: "Command:", #format: #symbol, #range: [#play, #pause, #stop, #Rewind], #default: #play]>
+  [ 34] pushsymb 267 ............................ <#videoSprite>
+  [ 37] pushsymb 15 ............................. <#comment>
+  [ 39] pushcons 8 .............................. <"Video Sprite Channel:">
+  [ 41] pushsymb 16 ............................. <#format>
+  [ 43] pushsymb 17 ............................. <#integer>
+  [ 45] pushsymb 18 ............................. <#default>
+  [ 47] pushint8 1 .............................. <1>
+  [ 49] pusharglist 6 ........................... <[#comment: "Video Sprite Channel:", #format: #integer, #default: 1]>
+  [ 51] pushproplist ............................ <[#comment: "Video Sprite Channel:", #format: #integer, #default: 1]>
+  [ 52] pusharglist 4 ........................... <[#VideoCommand: [#comment: "Command:", #format: #symbol, #range: [#play, #pause, #stop, #Rewind], #default: #play], #videoSprite: [#comment: "Video Sprite Channel:", #format: #integer, #default: 1]]>
+  [ 54] pushproplist ............................ <[#VideoCommand: [#comment: "Command:", #format: #symbol, #range: [#play, #pause, #stop, #Rewind], #default: #play], #videoSprite: [#comment: "Video Sprite Channel:", #format: #integer, #default: 1]]>
+  [ 55] setlocal 0 .............................. set p_list to [#VideoCommand: [#comment: "Command:", #format: #symbol, #range: [#play, #pause, #stop, #Rewind], #default: #play], #videoSprite: [#comment: "Video Sprite Channel:", #format: #integer, #default: 1]]
+  [ 57] getlocal 0 .............................. <p_list>
+  [ 59] pusharglistnoret 1 ...................... <p_list>
+  [ 61] extcall 4 ............................... return p_list
+  [ 63] ret
+end
+
+on getBehaviorDescription
+  [  0] pushcons 16 ............................. <"Provides Play, Pause, Stop, or Rewind controls for a digital video sprite.">
+  [  2] pushcons 24 ............................. <RETURN>
+  [  4] joinstr ................................. <"Provides Play, Pause, Stop, or Rewind controls for a digital video sprite." & RETURN>
+  [  5] pushcons 32 ............................. <"PARAMETERS:">
+  [  7] joinstr ................................. <"Provides Play, Pause, Stop, or Rewind controls for a digital video sprite." & RETURN & "PARAMETERS:">
+  [  8] pushcons 40 ............................. <RETURN>
+  [ 10] joinstr ................................. <"Provides Play, Pause, Stop, or Rewind controls for a digital video sprite." & RETURN & "PARAMETERS:" & RETURN>
+  [ 11] pushcons 48 ............................. <"\xA5 Command - Choose the video playback command to invoke ( Play, Pause, Stop, Rewind ).">
+  [ 13] joinstr ................................. <"Provides Play, Pause, Stop, or Rewind controls for a digital video sprite." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Command - Choose the video playback command to invoke ( Play, Pause, Stop, Rewind ).">
+  [ 14] pushcons 56 ............................. <RETURN>
+  [ 16] joinstr ................................. <"Provides Play, Pause, Stop, or Rewind controls for a digital video sprite." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Command - Choose the video playback command to invoke ( Play, Pause, Stop, Rewind )." & RETURN>
+  [ 17] pushcons 64 ............................. <"\xA5 Sprite - Enter the number of sprite channel in which video is displayed.">
+  [ 19] joinstr ................................. <"Provides Play, Pause, Stop, or Rewind controls for a digital video sprite." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Command - Choose the video playback command to invoke ( Play, Pause, Stop, Rewind )." & RETURN & "\xA5 Sprite - Enter the number of sprite channel in which video is displayed.">
+  [ 20] pusharglistnoret 1 ...................... <"Provides Play, Pause, Stop, or Rewind controls for a digital video sprite." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Command - Choose the video playback command to invoke ( Play, Pause, Stop, Rewind )." & RETURN & "\xA5 Sprite - Enter the number of sprite channel in which video is displayed.">
+  [ 22] extcall 4 ............................... return "Provides Play, Pause, Stop, or Rewind controls for a digital video sprite." & RETURN & "PARAMETERS:" & RETURN & "\xA5 Command - Choose the video playback command to invoke ( Play, Pause, Stop, Rewind )." & RETURN & "\xA5 Sprite - Enter the number of sprite channel in which video is displayed."
+  [ 24] ret
+end

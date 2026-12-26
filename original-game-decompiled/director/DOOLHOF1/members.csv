@@ -1,0 +1,130 @@
+castLib,number,type,name,scriptType,scriptId,width,height,regX,regY,depth,palette,section,castOffset,children
+1,1,bitmap,Doolhof3,,0,640,480,320,240,8,-102,19,0x2f72,BITD:20@0x17788 THUM:22@0x9410
+1,2,bitmap,Doolhof3,,0,78,95,320,240,8,-102,100,0x2fda,BITD:103@0x6185e
+1,3,bitmap,KLDHa10004,,0,39,22,65,50,8,-102,105,0x3042,BITD:75@0x35ae0e
+1,4,bitmap,KLDHa10004,,0,22,40,65,50,8,-102,82,0x30ac,BITD:80@0x2ff9a8
+1,5,bitmap,KLDHa10004,,0,39,22,65,50,8,-102,79,0x3116,BITD:77@0x2e6514
+1,6,bitmap,KLDHa10004,,0,22,40,65,50,8,-102,117,0x3180,BITD:118@0x31b7e2
+1,7,bitmap,PIJL omhoog,,0,13,34,267,170,32,-102,134,0x31ea,BITD:133@0x2e6752
+1,8,bitmap,PIJL rechts,,0,33,13,267,170,32,-102,63,0x3256,BITD:24@0x2ffc34
+1,9,bitmap,PIJL beneden,,0,13,34,267,170,32,-102,56,0x32c2,BITD:163@0x31ba68
+1,10,bitmap,PIJL links,,0,33,13,267,170,32,-102,247,0x332e,BITD:245@0x35b04c
+1,11,text,,,0,,,,,,,52,0x3398,STXT:53@0x3ae0b8
+1,12,text,,,0,,,,,,,51,0x3422,STXT:43@0x3ae0e4
+1,13,text,,,0,,,,,,,28,0x34ac,STXT:12@0x3ae110
+1,14,text,,,0,,,,,,,54,0x3536,STXT:27@0x3ae13c
+1,15,text,,,0,,,,,,,23,0x35c0,STXT:15@0x3ae168
+1,16,text,,,0,,,,,,,21,0x364a,STXT:18@0x3ae194
+1,17,text,,,0,,,,,,,33,0x36d4,STXT:35@0x3ae1c0
+1,18,text,,,0,,,,,,,37,0x375e,STXT:39@0x3ae1ec
+1,19,text,,,0,,,,,,,6,0x37e8,STXT:50@0x3ae218
+1,20,text,,,0,,,,,,,69,0x3872,STXT:70@0x3ae244
+1,21,script,,score,1,,,,,,,108,0x38fc,
+1,22,script,,score,2,,,,,,,109,0x39d8,
+1,23,script,,score,3,,,,,,,110,0x3ab6,
+1,24,shape,,,0,,,,,,,112,0x3b78,
+1,25,script,,score,4,,,,,,,113,0x3b9e,
+1,26,script,,score,5,,,,,,,114,0x3c5e,
+1,27,shape,,,0,,,,,,,115,0x3d20,
+1,28,script,,score,6,,,,,,,116,0x3d46,
+1,29,script,,score,7,,,,,,,122,0x3e06,
+1,30,shape,,,0,,,,,,,123,0x3ec8,
+1,31,script,,score,8,,,,,,,125,0x3eee,
+1,32,script,,score,9,,,,,,,129,0x3fae,
+1,33,shape,,,0,,,,,,,131,0x4070,
+1,34,script,,score,10,,,,,,,140,0x4096,
+1,35,script,,score,11,,,,,,,143,0x4156,
+1,36,script,,score,12,,,,,,,144,0x4218,
+1,37,bitmap,Doolhof3,,0,53,108,320,240,8,-102,146,0x42d8,BITD:147@0x3816e8
+1,38,script,,score,13,,,,,,,150,0x4340,
+1,39,shape,,,0,,,,,,,106,0x4408,
+1,40,script,,score,14,,,,,,,98,0x442e,
+1,41,script,,score,15,,,,,,,152,0x44ee,
+1,42,script,,score,16,,,,,,,121,0x45b0,
+1,43,script,,score,17,,,,,,,48,0x461a,
+1,44,shape,,,0,,,,,,,57,0x4684,
+1,45,script,,score,18,,,,,,,58,0x46aa,
+1,46,shape,,,0,,,,,,,136,0x476a,
+1,47,script,,score,19,,,,,,,255,0x4790,
+1,48,script,,score,20,,,,,,,259,0x4850,
+1,49,shape,,,0,,,,,,,29,0x4912,
+1,50,script,,score,21,,,,,,,30,0x4938,
+1,51,script,,score,22,,,,,,,44,0x49fa,
+1,52,shape,,,0,,,,,,,101,0x4abc,
+1,53,script,,score,23,,,,,,,153,0x4ae2,
+1,54,shape,,,0,,,,,,,155,0x4ba2,
+1,55,script,,score,24,,,,,,,160,0x4bc8,
+1,56,script,,score,25,,,,,,,157,0x4c8a,
+1,57,script,,score,26,,,,,,,120,0x4d4c,
+1,58,movie,Klkos6,,0,,,,,,,354,0x4e1a,
+1,59,script,,score,27,,,,,,,356,0x4e94,
+1,60,script,,score,28,,,,,,,317,0x4f74,
+1,65,movie,Klkos6,,0,,,,,,,357,0x5056,
+1,66,bitmap,KLKOS0005,,0,168,113,160,120,8,-102,359,0x50d0,BITD:361@0x13108 THUM:363@0x165b4
+1,67,sound,Stil,,0,,,,,,,707,0x513a,snd :414@0x8f26 sndH:334@0x61b340 sndS:403@0x62764c
+2,1,movie,DOOLHKL1,,0,,,,,,,212,0x6766,
+2,2,movie,DOOLHKL2,,0,,,,,,,93,0x67e4,
+2,3,movie,DOOLHKL3,,0,,,,,,,175,0x6862,
+2,4,movie,DOOLHKL4,,0,,,,,,,231,0x68e0,
+2,5,movie,DOOLHKL5,,0,,,,,,,165,0x695e,
+2,6,movie,DOOLHKL6,,0,,,,,,,197,0x69dc,
+2,7,movie,DOOLHKL7,,0,,,,,,,198,0x6a5a,
+2,8,movie,DOOLHKL8,,0,,,,,,,179,0x6ad8,
+2,9,movie,DOOLHKL9,,0,,,,,,,200,0x6b56,
+2,10,movie,DOOLHK10,,0,,,,,,,246,0x6bd4,
+2,11,movie,DOOLHK11,,0,,,,,,,248,0x6c52,
+2,12,movie,DOOLHK12,,0,,,,,,,250,0x6cd0,
+2,13,movie,DANSEN,,0,,,,,,,249,0x6d4e,
+2,14,script,,score,1,,,,,,,38,0x6dc8,
+2,15,script,,score,2,,,,,,,382,0x6e8c,
+3,1,sound,INTRO18,,0,,,,,,,252,0x7290,snd :254@0x3ae280 sndH:256@0x3ae290 sndS:257@0x3ae3fc
+3,2,sound,Kloon5,,0,,,,,,,258,0x732a,snd :260@0x62344 sndH:223@0x62354 sndS:262@0x624c0
+3,3,sound,lach1,,0,,,,,,,74,0x73c4,snd :158@0x3bee1c sndH:186@0x3bee2c sndS:84@0x3bef98
+3,4,sound,kleink1,,0,,,,,,,46,0x745c,snd :299@0x8f42
+3,5,sound,kleink2,,0,,,,,,,119,0x74ca,snd :148@0x8f3a
+3,6,sound,kloon5z,,0,,,,,,,453,0x7538,snd :394@0x8ef0 sndH:561@0x920e sndS:553@0x62d8b4
+3,22,sound,beetjel,,0,,,,,,,16,0x75d2,snd :398@0x2e6998 sndH:441@0x2e69a8 sndS:145@0x2e6b14
+3,23,sound,beetjel1,,0,,,,,,,190,0x766c,snd :187@0x2ffcfe sndH:384@0x2ffd0e sndS:380@0x2ffe7a
+3,24,sound,beetjel2,,0,,,,,,,372,0x7708,snd :269@0x31bcae sndH:272@0x31bcbe sndS:31@0x31be2a
+3,25,sound,diesnel,,0,,,,,,,261,0x77a4,snd :99@0x33830a sndH:236@0x33831a sndS:386@0x338486
+3,26,sound,doorspl,,0,,,,,,,378,0x783e,snd :297@0x3d4cd4 sndH:368@0x3d4ce4 sndS:360@0x3d4e50
+3,27,sound,draaien,,0,,,,,,,291,0x78d8,snd :305@0x34892a sndH:216@0x34893a sndS:87@0x348aa6
+3,28,sound,duurdlng,,0,,,,,,,404,0x7972,snd :374@0x35b116 sndH:128@0x35b126 sndS:540@0x35b292
+3,31,sound,halo2,,0,,,,,,,195,0x7a0e,snd :202@0x2de590 sndH:410@0x2de5a0 sndS:402@0x2de70c
+3,32,sound,hierbbn,,0,,,,,,,416,0x7aa6,snd :422@0x3e8424 sndH:428@0x3e8434 sndS:420@0x3e85a0
+3,33,sound,hierbik,,0,,,,,,,434,0x7b40,snd :238@0x3f4b34 sndH:526@0x3f4b44 sndS:525@0x3f4cb0
+3,34,sound,hierbvn,,0,,,,,,,528,0x7bda,snd :530@0x41cdca sndH:532@0x41cdda sndS:531@0x41cf46
+3,35,sound,inknoop,,0,,,,,,,533,0x7c74,snd :535@0x42a4f4 sndH:285@0x42a504 sndS:543@0x42a670
+3,36,sound,koekkoek,,0,,,,,,,541,0x7d0e,snd :244@0x44688e sndH:448@0x44689e sndS:449@0x446a0a
+3,37,sound,lacha,,0,,,,,,,477,0x7daa,snd :523@0x38244e sndH:479@0x38245e sndS:480@0x3825ca
+3,38,sound,lachb,,0,,,,,,,446,0x7e42,snd :521@0x463ffe sndH:452@0x46400e sndS:515@0x46417a
+3,39,sound,lachc,,0,,,,,,,522,0x7eda,snd :467@0x46ae58 sndH:473@0x46ae68 sndS:482@0x46afd4
+3,40,sound,lachd,,0,,,,,,,471,0x7f72,snd :475@0x47b436 sndH:489@0x47b446 sndS:450@0x47b5b2
+3,41,sound,lache,,0,,,,,,,490,0x800a,snd :506@0x48d1de sndH:253@0x48d1ee sndS:437@0x48d35a
+3,42,sound,lachf,,0,,,,,,,481,0x80a2,snd :514@0x497568 sndH:501@0x497578 sndS:500@0x4976e4
+3,43,sound,lachg,,0,,,,,,,498,0x813a,snd :455@0x49e252 sndH:494@0x49e262 sndS:460@0x49e3ce
+3,44,sound,lachh,,0,,,,,,,493,0x81d2,snd :458@0x4a9984 sndH:461@0x4a9994 sndS:502@0x4a9b00
+3,45,sound,lachi,,0,,,,,,,278,0x826a,snd :459@0x4b2c76 sndH:178@0x4b2c86 sndS:466@0x4b2df2
+3,46,sound,lachj,,0,,,,,,,454,0x8302,snd :470@0x4bc030 sndH:517@0x4bc040 sndS:508@0x4bc1ac
+3,47,sound,lachk,,0,,,,,,,505,0x839a,snd :495@0x4ccdbe sndH:519@0x4ccdce sndS:485@0x4ccf3a
+3,48,sound,lachl,,0,,,,,,,486,0x8432,snd :512@0x4dbd9a sndH:511@0x4dbdaa sndS:492@0x4dbf16
+3,49,sound,lachm,,0,,,,,,,487,0x84ca,snd :491@0x4e54d2 sndH:483@0x4e54e2 sndS:279@0x4e564e
+3,50,sound,lachn,,0,,,,,,,280,0x8562,snd :507@0x4fde02 sndH:509@0x4fde12 sndS:45@0x4fdf7e
+3,51,sound,lacho,,0,,,,,,,229,0x85fa,snd :81@0x50e79a sndH:25@0x50e7aa sndS:137@0x50e916
+3,52,sound,lachp,,0,,,,,,,60,0x8692,snd :124@0x51c4c6 sndH:211@0x51c4d6 sndS:88@0x51c642
+3,53,sound,lachq,,0,,,,,,,78,0x872a,snd :277@0x2cba48 sndH:71@0x2cba58 sndS:283@0x2cbbc4
+3,54,sound,lachr,,0,,,,,,,184,0x87c2,snd :538@0x52a900 sndH:550@0x52a910 sndS:551@0x52aa7c
+3,55,sound,naarbvn,,0,,,,,,,552,0x885a,snd :554@0x539544 sndH:556@0x539554 sndS:557@0x5396c0
+3,56,sound,naarlnks,,0,,,,,,,558,0x88f4,snd :560@0x5423b6 sndH:562@0x5423c6 sndS:563@0x542532
+3,57,sound,naarondr,,0,,,,,,,564,0x8990,snd :566@0x54db14 sndH:568@0x54db24 sndS:569@0x54dc90
+3,58,sound,naarrts,,0,,,,,,,570,0x8a2c,snd :572@0x55a5e0 sndH:574@0x55a5f0 sndS:575@0x55a75c
+3,59,sound,nietzhr,,0,,,,,,,576,0x8ac6,snd :578@0x5673cc sndH:580@0x5673dc sndS:581@0x567548
+3,60,sound,oeps,,0,,,,,,,582,0x8b60,snd :584@0x57be44 sndH:586@0x57be54 sndS:587@0x57bfc0
+3,61,sound,ohoho,,0,,,,,,,588,0x8bf8,snd :590@0x39d63c sndH:592@0x39d64c sndS:593@0x39d7b8
+3,62,sound,ohoho1,,0,,,,,,,594,0x8c90,snd :596@0x5803ba sndH:598@0x5803ca sndS:599@0x580536
+3,63,sound,oo,,0,,,,,,,600,0x8d2a,snd :602@0x589594 sndH:604@0x5895a4 sndS:605@0x589710
+3,64,sound,opschhr,,0,,,,,,,606,0x8dc0,snd :608@0x5928ec sndH:610@0x5928fc sndS:611@0x592a68
+3,65,sound,sssst,,0,,,,,,,612,0x8f4a,snd :614@0x5aedce sndH:616@0x5aedde sndS:617@0x5aef4a
+3,66,sound,wakkerw,,0,,,,,,,618,0x8fe2,snd :620@0x5d5900 sndH:622@0x5d5910 sndS:623@0x5d5a7c
+3,67,sound,weetjeb,,0,,,,,,,624,0x907c,snd :626@0x5ed1bc sndH:628@0x5ed1cc sndS:629@0x5ed338
+3,68,sound,yoepie,,0,,,,,,,630,0x9116,snd :632@0x3942ee sndH:634@0x3942fe sndS:635@0x39446a

@@ -1,0 +1,491 @@
+address,length,type,value,referenced_from_functions
+1002d4e0,6,string,IsTNT,10020410
+1002d4e8,13,string,kernel32.dll,10020410
+1002d50f,29,string,?IsProcessorFeaturePresent,
+1002d52c,9,string,KERNEL32,10021730
+1002d58c,16,string,runtime error ,
+1002d5a0,16,string,"TLOSS error
+",
+1002d5b0,16,string,"SING error
+",
+1002d5c0,16,string,"DOMAIN error
+",
+1002d5d0,40,string,"R6028
+- unable to initialize heap
+",
+1002d5f8,56,string,"R6027
+- not enough space for lowio initialization
+",
+1002d630,56,string,"R6026
+- not enough space for stdio initialization
+",
+1002d668,40,string,"R6025
+- pure virtual function call
+",
+1002d690,56,string,"R6024
+- not enough space for _onexit/atexit table
+",
+1002d6c8,44,string,"R6019
+- unable to open console device
+",
+1002d6f4,36,string,"R6018
+- unexpected heap error
+",
+1002d718,48,string,"R6017
+- unexpected multithread lock error
+",
+1002d748,44,string,"R6016
+- not enough space for thread data
+",
+1002d774,36,string,"
+abnormal program termination
+",
+1002d798,44,string,"R6009
+- not enough space for environment
+",10023c90;10031334
+1002d7c4,44,string,"R6008
+- not enough space for arguments
+",
+1002d7f0,40,string,"R6002
+- floating point not loaded
+",
+1002d818,37,string,Microsoft Visual C++ Runtime Library,10023c90
+1002d844,28,string,"Runtime Error!
+
+Program: ",10023c90
+1002d864,24,string,<program name unknown>,10023c90
+1002d88e,12,unicode,null),10023ff0
+1002d89d,6,string,null),10023ff0
+1002d970,19,string,GetLastActivePopup,100276f0
+1002d984,16,string,GetActiveWindow,100276f0
+1002d994,12,string,MessageBoxA,100276f0
+1002d9a0,11,string,user32.dll,100276f0
+1002d9d0,8,string,LC_TIME,10032254
+1002d9d8,11,string,LC_NUMERIC,10032248
+1002d9e4,12,string,LC_MONETARY,1003223c
+1002d9f0,9,string,LC_CTYPE,10032230
+1002d9fc,11,string,LC_COLLATE,10032224
+1002da08,8,string,LC_ALL,
+1002da94,8,string,floor,
+1002db10,16,string,united-states,
+1002db20,16,string,united-kingdom,
+1002db30,16,string,united states,
+1002db40,16,string,united kingdom,
+1002db54,8,string,turkey,
+1002db68,12,string,switzerland,
+1002db74,8,string,sweden,
+1002db84,8,string,spain,
+1002db8c,12,string,south-korea,
+1002db98,12,string,south korea,
+1002dba8,12,string,singapore,
+1002dbb4,8,string,russia,
+1002dbc0,12,string,pr-china,
+1002dbcc,12,string,pr china,
+1002dbd8,12,string,portugal,
+1002dbe4,8,string,poland,
+1002dbf8,8,string,norway,
+1002dc00,12,string,new-zealand,
+1002dc0c,12,string,new zealand,
+1002dc18,12,string,netherlands,
+1002dc24,8,string,mexico,
+1002dc30,8,string,korea,
+1002dc38,8,string,japan,
+1002dc40,8,string,italy,
+1002dc4c,8,string,ireland,
+1002dc54,8,string,iceland,
+1002dc5c,8,string,hungary,
+1002dc64,12,string,hong-kong,
+1002dc70,12,string,hong kong,
+1002dc7c,8,string,holland,
+1002dc88,8,string,greece,
+1002dc90,16,string,great britain,
+1002dca4,8,string,germany,
+1002dcb0,8,string,france,
+1002dcb8,8,string,finland,
+1002dcc0,8,string,england,
+1002dccc,8,string,denmark,
+1002dcdc,8,string,china,
+1002dce8,8,string,canada,
+1002dcf4,8,string,britain,
+1002dd08,8,string,belgium,
+1002dd18,8,string,austria,
+1002dd20,12,string,australia,
+1002dd30,8,string,america,
+1002dd44,8,string,turkish,
+1002dd50,8,string,swiss,
+1002dd58,8,string,swedish,
+1002dd64,16,string,spanish-modern,
+1002dd74,16,string,spanish-mexican,
+1002dd84,8,string,spanish,
+1002dd98,8,string,russian,
+1002ddac,24,string,portuguese-brazilian,
+1002ddc4,12,string,portuguese,
+1002ddd0,8,string,polish,
+1002dddc,20,string,norwegian-nynorsk,
+1002ddf0,20,string,norwegian-bokmal,
+1002de04,12,string,norwegian,
+1002de20,8,string,korean,
+1002de30,12,string,japanese,
+1002de40,16,string,italian-swiss,
+1002de50,8,string,italian,
+1002de60,16,string,irish-english,
+1002de70,12,string,icelandic,
+1002de7c,12,string,hungarian,
+1002de8c,8,string,greek,
+1002de94,16,string,german-swiss,
+1002dea4,16,string,german-austrian,
+1002deb4,8,string,german,
+1002dec0,16,string,french-swiss,
+1002ded0,16,string,french-canadian,
+1002dee0,16,string,french-belgian,
+1002def0,8,string,french,
+1002df04,8,string,finnish,
+1002df28,12,string,english-usa,
+1002df34,12,string,english-us,
+1002df40,12,string,english-uk,
+1002df4c,12,string,english-nz,
+1002df58,12,string,english-ire,
+1002df64,12,string,english-can,
+1002df70,12,string,english-aus,
+1002df7c,20,string,english-american,
+1002df90,8,string,english,
+1002dfa8,16,string,dutch-belgian,
+1002dfb8,8,string,dutch,
+1002dfcc,8,string,danish,
+1002dfec,20,string,chinese-traditional,
+1002e000,20,string,chinese-singapore,
+1002e014,20,string,chinese-simplified,
+1002e028,20,string,chinese-hongkong,
+1002e03c,8,string,chinese,
+1002e04c,12,string,canadian,
+1002e058,8,string,belgian,
+1002e060,12,string,australian,
+1002e06c,20,string,american-english,
+1002e080,20,string,american english,
+1002e094,12,string,american,
+1002e0b8,8,string,H:mm:ss,10032d98
+1002e0c0,20,string,"dddd, MMMM dd, yyyy",10032d94
+1002e0d4,7,string,M/d/yy,10032d90
+1002e0e4,9,string,December,10032d84
+1002e0f0,9,string,November,10032d80
+1002e0fc,8,string,October,10032d7c
+1002e104,10,string,September,10032d78
+1002e110,7,string,August,10032d74
+1002e128,6,string,April,10032d64
+1002e130,6,string,March,10032d60
+1002e138,9,string,February,10032d5c
+1002e144,8,string,January,10032d58
+1002e17c,9,string,Saturday,10032d24
+1002e188,7,string,Friday,10032d20
+1002e190,9,string,Thursday,10032d1c
+1002e19c,10,string,Wednesday,10032d18
+1002e1a8,8,string,Tuesday,10032d14
+1002e1b0,7,string,Monday,10032d10
+1002e1b8,7,string,Sunday,10032d0c
+1002e1e0,24,string,SunMonTueWedThuFriSat,
+1002e1f8,40,string,JanFebMarAprMayJunJulAugSepOctNovDec,
+1002e31a,11,TerminatedCString,MIXPNG.x32,1002e2cc
+1002e325,16,TerminatedCString,DllCanUnloadNow,1002e2fc
+1002e335,16,TerminatedCString,DllGetClassForm,1002e300
+1002e345,16,TerminatedCString,DllGetClassInfo,1002e304
+1002e355,18,TerminatedCString,DllGetClassObject,1002e308
+1002e367,16,TerminatedCString,DllGetInterface,1002e30c
+1002f034,9,string,OutOfMem,10001030
+1002f050,6,string,HasUI,10002700
+1002f058,18,string,ProvidedReceptors,10002700
+1002f06c,20,string,UnderstoodReceptors,10002700
+1002f080,9,string,FileExts,10002700
+1002f08c,6,string,*.png,10002700
+1002f094,14,string,MacScrapTypes,10002700
+1002f0a4,10,string,FileTypes,10002700
+1002f0b8,12,string,FileCreator,10002700
+1002f0cc,7,string,Format,10002700
+1002f0d4,17,string,kMoaCfFormat_PNG,10002700;10003160
+1002f0f4,23,string,PixelFormat_Interlaced,10003410;100035f0;10003740
+1002f10c,25,string,PixelFormat_BitsPerPixel,10003410;100035f0;10003740
+1002f1b4,18,string,"libpng error: %s
+",10005557
+1002f1c8,20,string,"libpng warning: %s
+",1000558a
+1002f1ef,65,string,"
+IHDRIDATIENDPLTEgAMAsBITcHRMtRNSbKGDhISTtEXtzTXtpHYsoFFstIME",
+1002f2f0,27,string,Call to NULL read function,100058e0
+1002f30c,11,string,Read Error,10005923
+1002f318,29,string,Incompatible libpng versions,100059c0
+1002f338,26,string,Different libpng versions,100059c0
+1002f354,6,string,1.0.4,100059c0
+1002f35c,18,string,zlib memory error,100059c0
+1002f370,19,string,zlib version error,100059c0
+1002f384,19,string,Unknown zlib error,100059c0
+1002f398,6,string,1.0.4,10005bef
+1002f3a0,12,string,zlib memory,10005bef
+1002f3ac,13,string,zlib version,10005bef
+1002f3bc,19,string,Unknown zlib error,10005bef
+1002f3d0,15,string,Not a PNG file,10005d58
+1002f3e0,39,string,PNG file corrupted by ASCII conversion,10005d58
+1002f408,25,string,Missing IHDR before IDAT,10005d58
+1002f424,25,string,Missing PLTE before IDAT,10005d58
+1002f440,17,string,No image in file,100062f1
+1002f454,47,string,Invalid chunk type 0x%02X 0x%02X 0x%02X 0x%02X,100062f1
+1002f484,32,string,Unknown critical chunk %c%c%c%c,100062f1
+1002f4a4,14,string,Bad CRC value,100062f1
+1002f4b4,33,string,Invalid attempt to read row data,10006399
+1002f4d8,14,string,Bad CRC value,10006399
+1002f4e8,27,string,Not enough IDATs for image,10006399
+1002f504,22,string,Extra compressed data,10006399
+1002f51c,20,string,Decompression error,10006399
+1002f530,14,string,Bad CRC value,10006c63
+1002f540,24,string,Invalid IHDR after IDAT,10006c63
+1002f558,24,string,Invalid PLTE after IDAT,10006c63
+1002f570,24,string,Invalid gAMA after IDAT,10006c63
+1002f588,24,string,Invalid sBIT after IDAT,10006c63
+1002f5a0,24,string,Invalid cHRM after IDAT,10006c63
+1002f5b8,24,string,Invalid tRNS after IDAT,10006c63
+1002f5d0,24,string,Invalid bKGD after IDAT,10006c63
+1002f5e8,24,string,Invalid hIST after IDAT,10006c63
+1002f600,22,string,Too many IDAT's found,10006c63
+1002f618,24,string,Invalid pHYs after IDAT,10006c63
+1002f630,24,string,Invalid oFFs after IDAT,10006c63
+1002f648,19,string,Invalid chunk type,10006c63
+1002f65c,23,string,Unknown critical chunk,10006c63
+1002f674,14,string,Bad CRC value,10006c63
+1002f6a8,44,string,"Valid palette required for paletted images
+",1000e7e0
+1002f6d4,27,string,No IDATs written into file,1000eb7e
+1002f6f0,29,string,Incompatible libpng versions,1000ed64
+1002f710,26,string,Different libpng versions,1000ed64
+1002f72c,11,string,zlib error,1000f363
+1002f738,39,string,Unknown custom row filter for method 0,1000f65e
+1002f760,38,string,Can't to add up filter after starting,1000f65e
+1002f788,40,string,Can't add average filter after starting,1000f65e
+1002f7b0,38,string,Can't add Paeth filter after starting,1000f65e
+1002f7d8,29,string,Unknown custom filter method,1000f65e
+1002f7f8,49,string,Only compression windows <= 32k supported by PNG,1000f9c6
+1002f82c,46,string,Only compression method 8 is supported by PNG,1000f9fc
+1002f85c,28,string,Call to NULL write function,1000fa40
+1002f878,12,string,Write Error,1000fa83
+1002f884,14,string,Out of Memory,1000fc25
+1002f894,14,string,Out of Memory,1000fcb0
+1002f8a4,16,string,Out of Memory 7,1000fd0b
+1002f8b4,6,string,1.0.4,1000fedb
+1002f8bc,27,string,unknown compression method,100100a0
+1002f8d8,20,string,invalid window size,100100a0
+1002f8ec,23,string,incorrect header check,100100a0
+1002f904,16,string,need dictionary,100100a0
+1002f914,21,string,incorrect data check,100100a0
+1002f930,26,string,Error decoding zTXt chunk,10011d8a
+1002f94c,18,string,Out of place IHDR,10010a85
+1002f960,19,string,Invalid IHDR chunk,10010a85
+1002f974,27,string,Invalid image size in IHDR,10010a85
+1002f990,26,string,Invalid bit depth in IHDR,10010a85
+1002f9ac,27,string,Invalid color type in IHDR,10010a85
+1002f9c8,53,string,Invalid color type and bit depth combination in IHDR,10010a85
+1002fa00,41,string,Invalid color type and bit depth in IHDR,10010a85
+1002fa2c,33,string,Invalid interlace method in IHDR,10010a85
+1002fa50,35,string,Invalid compression method in IHDR,10010a85
+1002fa74,30,string,Invalid filter method in IHDR,10010a85
+1002fa94,25,string,Missing IHDR before PLTE,10010dcc
+1002fab0,14,string,Multiple PLTE,10010dcc
+1002fac0,22,string,Invalid palette chunk,10010dcc
+1002fad8,22,string,Invalid palette chunk,10010dcc
+1002faf0,25,string,Missing IHDR before gAMA,10010f5e
+1002fb0c,24,string,Out of place gAMA chunk,10010f5e
+1002fb24,28,string,Incorrect gAMA chunk length,10010f5e
+1002fb40,25,string,Missing IHDR before sBIT,10011057
+1002fb5c,24,string,Out of place sBIT chunk,10011057
+1002fb74,28,string,Incorrect sBIT chunk length,10011057
+1002fb90,25,string,Missing IHDR before sBIT,100111be
+1002fbac,25,string,Missing PLTE before cHRM,100111be
+1002fbc8,28,string,Incorrect cHRM chunk length,100111be
+1002fbe4,25,string,Missing IHDR before tRNS,10011471
+1002fc00,25,string,Missing PLTE before tRNS,10011471
+1002fc1c,28,string,Incorrect tRNS chunk length,10011471
+1002fc38,28,string,Incorrect tRNS chunk length,10011471
+1002fc54,28,string,Incorrect tRNS chunk length,10011471
+1002fc70,42,string,tRNS chunk not allowed with alpha channel,10011471
+1002fc9c,25,string,Missing IHDR before bKGD,100116f3
+1002fcb8,25,string,Missing PLTE before bKGD,100116f3
+1002fcd4,28,string,Incorrect bKGD chunk length,100116f3
+1002fcf0,25,string,Missing IHDR before hIST,10011967
+1002fd0c,25,string,Missing PLTE before hIST,10011967
+1002fd28,28,string,Incorrect hIST chunk length,10011967
+1002fd44,25,string,Missing IHDR before pHYS,10011aad
+1002fd60,28,string,Incorrect pHYs chunk length,10011aad
+1002fd7c,25,string,Missing IHDR before oFFs,10011b63
+1002fd98,28,string,Incorrect oFFs chunk length,10011b63
+1002fdb4,25,string,Missing IHDR before tIME,10011c19
+1002fdd0,28,string,Incorrect tIME chunk length,10011c19
+1002fdec,25,string,Missing IHDR before tEXt,10011ccf
+1002fe08,25,string,Missing IHDR before zTXt,10011d8a
+1002fe24,23,string,Zero length zTXt chunk,10011d8a
+1002fe3c,30,string,Unknown zTXt compression type,10011d8a
+1002fe5c,25,string,zTXt decompression error,10011d8a
+1002fe78,25,string,Bad adaptive filter type,10012a50
+1002fe94,14,string,Bad CRC value,10012d88
+1002fea4,22,string,Not enough image data,10012d88
+1002febc,22,string,Extra compressed data,10012d88
+1002fed4,20,string,Decompression Error,10012d88
+1002fee8,22,string,Extra compressed data,10012d88
+1002ff00,23,string,Extra compression data,10012d88
+1002ff18,38,string,Invalid bit depth for grayscale image,100137d2
+1002ff40,32,string,Invalid bit depth for RGB image,100137d2
+1002ff60,37,string,Invalid bit depth for paletted image,100137d2
+1002ff88,44,string,Invalid bit depth for grayscale+alpha image,100137d2
+1002ffb4,33,string,Invalid bit depth for RGBA image,100137d2
+1002ffd8,35,string,Invalid image color type specified,100137d2
+1002fffc,35,string,Invalid compression type specified,100137d2
+10030020,30,string,Invalid filter type specified,100137d2
+10030040,33,string,Invalid interlace type specified,100137d2
+10030064,6,string,1.0.4,100137d2
+1003006c,36,string,Invalid number of colors in palette,10013cc7
+10030090,36,string,Invalid number of colors in palette,10013cc7
+100300b4,29,string,Invalid sBIT depth specified,10013e7f
+100300d4,29,string,Invalid sBIT depth specified,10013e7f
+100300f4,29,string,Invalid sBIT depth specified,10013e7f
+10030114,35,string,Invalid cHRM white point specified,10014046
+10030138,33,string,Invalid cHRM red point specified,10014046
+1003015c,35,string,Invalid cHRM green point specified,10014046
+10030180,34,string,Invalid cHRM blue point specified,10014046
+100301a4,47,string,Invalid number of transparent colors specified,10014397
+100301d4,40,string,Can't write tRNS with and alpha channel,10014397
+100301fc,33,string,Invalid background palette index,100144b2
+10030220,46,string,Invalid number of histogram entries specified,100145b3
+10030250,28,string,Invalid text keyword length,10014665
+1003026c,49,string,"Text keyword length restricted to 80 characters
+",10014665
+100302a0,28,string,Invalid text keyword length,10014732
+100302bc,49,string,"Text keyword length restricted to 80 characters
+",10014732
+100302f0,42,string,"Only type 0 compression allowed for text
+",10014732
+1003031c,11,string,zlib error,10014732
+10030328,11,string,zlib error,10014732
+10030334,38,string,Unrecognized unit type for pHYs chunk,10014c17
+1003035c,38,string,Unrecognized unit type for oFFs chunk,10014c7d
+10030384,38,string,Invalid time specified for tIME chunk,10014ce3
+100303ac,11,string,zlib error,100150c0
+100303b8,11,string,zlib error,10015de2
+100303c8,56,string, deflate 1.0.4 Copyright 1995-1996 Jean-loup Gailly ,
+10030478,6,string,1.0.4,10016930
+100304cc,19,string,invalid block type,10018b25
+100304e0,29,string,invalid stored block lengths,10018b25
+10030500,36,string,too many length or distance symbols,10018b25
+10030524,26,string,invalid bit length repeat,10018b25
+10030540,16,string,need dictionary,100305c8
+10030550,11,string,stream end,100305cc
+10030560,11,string,file error,100305d4
+1003056c,13,string,stream error,1001718a;100305d8
+1003057c,12,string,data error,
+10030588,20,string,insufficient memory,10016930;100305e0
+1003059c,13,string,buffer error,1001718a;100305e4
+100305ac,21,string,incompatible version,100305e8
+100305f0,6,string,1.0.4,1001a110
+10030798,48,string, inflate 1.0.4 Copyright 1995-1996 Mark Adler ,
+100309bc,40,string,oversubscribed dynamic bit lengths tree,1001e456
+100309e4,36,string,incomplete dynamic bit lengths tree,1001e456
+10030a08,35,string,oversubscribed literal/length tree,1001e4d5
+10030a2c,31,string,incomplete literal/length tree,1001e4d5
+10030a4c,35,string,oversubscribed literal/length tree,1001e4d5
+10030a70,31,string,incomplete literal/length tree,1001e4d5
+10030a90,28,string,invalid literal/length code,1001e924
+10030aac,22,string,invalid distance code,1001e924
+10030b0c,22,string,invalid distance code,1001f7f0
+10030b24,28,string,invalid literal/length code,1001f7f0
+100372b2,10,TerminatedCString,EndDialog,
+100372be,19,TerminatedCString,IsDlgButtonChecked,
+100372d4,10,TerminatedCString,GetWindow,
+100372e0,15,TerminatedCString,CheckDlgButton,
+100372f2,17,TerminatedCString,CheckRadioButton,
+10037306,13,TerminatedCString,SetWindowPos,
+10037316,10,TerminatedCString,ReleaseDC,
+10037322,6,TerminatedCString,GetDC,
+1003732a,14,TerminatedCString,GetWindowRect,
+1003733a,16,TerminatedCString,DialogBoxParamA,
+1003734a,11,TerminatedCString,USER32.dll,
+10037358,14,TerminatedCString,GetDeviceCaps,
+10037366,10,TerminatedCString,GDI32.dll,
+10037372,10,TerminatedCString,RtlUnwind,
+1003737e,13,TerminatedCString,GetLastError,
+1003738e,12,TerminatedCString,DeleteFileA,
+1003739c,16,TerminatedCString,GetCommandLineA,
+100373ae,15,TerminatedCString,GetProcAddress,
+100373c0,17,TerminatedCString,GetModuleHandleA,
+100373d4,11,TerminatedCString,GetVersion,
+100373e2,10,TerminatedCString,HeapAlloc,
+100373ee,9,TerminatedCString,HeapFree,
+100373fa,12,TerminatedCString,HeapReAlloc,
+10037408,26,TerminatedCString,InitializeCriticalSection,
+10037424,22,TerminatedCString,DeleteCriticalSection,
+1003743c,21,TerminatedCString,EnterCriticalSection,
+10037454,21,TerminatedCString,LeaveCriticalSection,
+1003746c,12,TerminatedCString,ExitProcess,
+1003747a,19,TerminatedCString,GetCurrentThreadId,
+10037490,12,TerminatedCString,TlsSetValue,
+1003749e,9,TerminatedCString,TlsAlloc,
+100374aa,8,TerminatedCString,TlsFree,
+100374b4,13,TerminatedCString,SetLastError,
+100374c4,12,TerminatedCString,TlsGetValue,
+100374d2,12,TerminatedCString,CloseHandle,
+100374e0,17,TerminatedCString,TerminateProcess,
+100374f4,18,TerminatedCString,GetCurrentProcess,
+10037508,12,TerminatedCString,HeapDestroy,
+10037516,11,TerminatedCString,HeapCreate,
+10037524,12,TerminatedCString,VirtualFree,
+10037532,15,TerminatedCString,SetHandleCount,
+10037544,12,TerminatedCString,GetFileType,
+10037552,13,TerminatedCString,GetStdHandle,
+10037562,16,TerminatedCString,GetStartupInfoA,
+10037574,19,TerminatedCString,GetModuleFileNameA,
+1003758a,10,TerminatedCString,GetCPInfo,
+10037596,7,TerminatedCString,GetACP,
+100375a0,9,TerminatedCString,GetOEMCP,
+100375ac,24,TerminatedCString,FreeEnvironmentStringsA,
+100375c6,20,TerminatedCString,MultiByteToWideChar,
+100375dc,22,TerminatedCString,GetEnvironmentStrings,
+100375f4,24,TerminatedCString,FreeEnvironmentStringsW,
+1003760e,23,TerminatedCString,GetEnvironmentStringsW,
+10037628,20,TerminatedCString,WideCharToMultiByte,
+1003763e,10,TerminatedCString,WriteFile,
+1003764a,9,TerminatedCString,ReadFile,
+10037656,17,TerminatedCString,FlushFileBuffers,
+1003766a,13,TerminatedCString,VirtualAlloc,
+1003767a,28,TerminatedCString,SetUnhandledExceptionFilter,
+10037698,13,TerminatedCString,IsBadReadPtr,
+100376a8,14,TerminatedCString,IsBadWritePtr,
+100376b8,13,TerminatedCString,IsBadCodePtr,
+100376c8,13,TerminatedCString,SetStdHandle,
+100376d8,12,TerminatedCString,CreateFileA,
+100376e6,13,TerminatedCString,LoadLibraryA,
+100376f6,15,TerminatedCString,SetFilePointer,
+10037708,15,TerminatedCString,GetStringTypeA,
+1003771a,15,TerminatedCString,GetStringTypeW,
+1003772c,13,TerminatedCString,LCMapStringA,
+1003773c,13,TerminatedCString,LCMapStringW,
+1003774c,13,TerminatedCString,SetEndOfFile,
+1003775c,15,TerminatedCString,RaiseException,
+1003776e,9,TerminatedCString,HeapSize,
+1003777a,15,TerminatedCString,GetLocaleInfoA,
+1003778c,15,TerminatedCString,GetLocaleInfoW,
+1003779c,13,TerminatedCString,KERNEL32.dll,
+10038366,30,TerminatedUnicode,StringFileInfo,
+1003838a,18,TerminatedUnicode,040904b0,
+100383a2,24,TerminatedUnicode,CompanyName,
+100383bc,34,TerminatedUnicode,"Macromedia, Inc.",
+100383e6,32,TerminatedUnicode,FileDescription,
+10038408,36,TerminatedUnicode,PNG Import Export,
+10038432,24,TerminatedUnicode,FileVersion,
+1003844c,12,TerminatedUnicode,1.0.9,
+1003845e,26,TerminatedUnicode,InternalName,
+10038478,36,TerminatedUnicode,PNG Import Export,
+100384a2,30,TerminatedUnicode,LegalCopyright,
+100384c0,110,TerminatedUnicode,"Copyright © 1996 Macromedia, Inc. All rights reserved.",
+10038536,32,TerminatedUnicode,LegalTrademarks,
+10038558,110,TerminatedUnicode,"Copyright © 1996, Macromedia Inc. All rights reserved.",
+100385ce,34,TerminatedUnicode,OriginalFilename,
+100385f0,44,TerminatedUnicode,PNG Import Export.x32,
+10038622,24,TerminatedUnicode,ProductName,
+1003863c,38,TerminatedUnicode,Macromedia Studios,
+1003866a,30,TerminatedUnicode,ProductVersion,
+10038688,12,TerminatedUnicode,1.0.9,
+1003869a,24,TerminatedUnicode,VarFileInfo,
+100386ba,24,TerminatedUnicode,Translation,

@@ -1,0 +1,54 @@
+{
+ "movie": "MUIS3X",
+ "file": "Muis3x.dir",
+ "codec": "MV93",
+ "config": {
+  "length": 84,
+  "fileVersion": 1223,
+  "stage": {
+   "top": 0,
+   "left": 0,
+   "bottom": 100,
+   "right": 192,
+   "width": 192,
+   "height": 100
+  },
+  "minMember": 1,
+  "maxMember": 42,
+  "stageColor": 0,
+  "bitDepth": 16,
+  "directorVersion": 1223,
+  "frameRate": 15,
+  "platform": 2,
+  "protection": 13118,
+  "checksum": 2267369898
+ },
+ "castLists": [
+  {
+   "name": "Internal",
+   "filePath": "",
+   "preload": 0
+  }
+ ],
+ "xtraStrings": [],
+ "chunkCounts": {
+  "BITD": 29,
+  "CAS*": 1,
+  "CASt": 29,
+  "Cinf": 1,
+  "DRCF": 1,
+  "FXmp": 1,
+  "KEY*": 1,
+  "MCsL": 1,
+  "RIFX": 1,
+  "Sord": 1,
+  "THUM": 1,
+  "VWFI": 1,
+  "VWSC": 1,
+  "imap": 1,
+  "mmap": 1
+ },
+ "members": 29,
+ "scripts": 0,
+ "handlers": 0
+}

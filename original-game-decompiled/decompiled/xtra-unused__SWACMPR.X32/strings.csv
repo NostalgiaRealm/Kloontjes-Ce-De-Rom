@@ -1,0 +1,316 @@
+address,length,type,value,referenced_from_functions
+10021768,6,string,IsTNT,10019540
+10021770,16,string,kernel32.dll,10019540
+10021782,12,unicode,null),10019860
+10021791,6,string,null),10019860
+1002180f,29,string,?IsProcessorFeaturePresent,
+1002182c,9,string,KERNEL32,1001a820
+10021880,16,string,runtime error ,
+10021894,16,string,"TLOSS error
+",
+100218a4,16,string,"SING error
+",
+100218b4,16,string,"DOMAIN error
+",
+100218c4,40,string,"R6028
+- unable to initialize heap
+",
+100218ec,56,string,"R6027
+- not enough space for lowio initialization
+",
+10021924,56,string,"R6026
+- not enough space for stdio initialization
+",
+1002195c,40,string,"R6025
+- pure virtual function call
+",
+10021984,56,string,"R6024
+- not enough space for _onexit/atexit table
+",
+100219bc,44,string,"R6019
+- unable to open console device
+",
+100219e8,36,string,"R6018
+- unexpected heap error
+",
+10021a0c,48,string,"R6017
+- unexpected multithread lock error
+",
+10021a3c,44,string,"R6016
+- not enough space for thread data
+",
+10021a68,36,string,"
+abnormal program termination
+",
+10021a8c,44,string,"R6009
+- not enough space for environment
+",1001c470;1003406c
+10021ab8,44,string,"R6008
+- not enough space for arguments
+",
+10021ae4,40,string,"R6002
+- floating point not loaded
+",
+10021b0c,37,string,Microsoft Visual C++ Runtime Library,1001c470
+10021b38,28,string,"Runtime Error!
+
+Program: ",1001c470
+10021b58,24,string,<program name unknown>,1001c470
+10021b87,21,string,?GetLastActivePopup,
+10021b9c,16,string,GetActiveWindow,1001ea50
+10021bac,12,string,MessageBoxA,1001ea50
+10021bb8,11,string,user32.dll,1001ea50
+10021c4c,8,string,floor,
+10021d3a,12,TerminatedCString,SNDCMPR.x32,10021cec
+10021d46,16,TerminatedCString,DllCanUnloadNow,10021d1c
+10021d56,16,TerminatedCString,DllGetClassForm,10021d20
+10021d66,16,TerminatedCString,DllGetClassInfo,10021d24
+10021d76,18,TerminatedCString,DllGetClassObject,10021d28
+10021d88,16,TerminatedCString,DllGetInterface,10021d2c
+10022344,32,string,%ld not an ISO MPEG1/2 bitrate,
+10022364,24,string,Can't write AIFF file,
+1002237c,24,string,Can't write WAVE file,
+10022394,24,string,Can't write SND file,
+100223ac,52,string,Out of memory in read or write time signal function,
+100223e0,28,string,Internal downsampling error,
+100223fc,36,string,Can't close time signal input file,
+10022420,44,string,Can't read from time signal input file %s,
+1002244c,24,string,Unknown file mode %s,
+10022464,36,string,Too many files (%i) in IO-channel,
+10022488,56,string,Can't open time signal input file %s with file mode %s,
+100224c0,32,string,IO-channel number %i too big!,
+100224e0,44,string,resulting downsampling factor not supported,
+1002250c,52,string,sampling rate %ld does not fit with recognized rate,
+10022540,36,string,Invalid nummer of snd channels: %i,
+10022564,32,string,(SND) File includes no PCM data,
+10022584,24,string,Not a valid snd file,
+1002259c,28,string,Missing aiff 'SSND' spec.,
+100225b8,24,string,Invalid aiff parameter,
+100225d0,80,string,(AIFF) Don't support sample resolution of %i bits (need 16 bit audio samples),
+10022620,36,string,Invalid nummer of aiff channels: %i,
+10022644,36,string,(AIFC) File includes no PCM data,
+10022668,28,string,Missing aiff 'COMM' spec.,
+10022684,40,string,Can't support this aifc file version,
+100226ac,28,string,Missing aiff 'FVER' spec.,
+100226c8,24,string,Not a valid aiff file,
+100226e0,28,string,Missing wave 'data' spec.,
+100226fc,24,string,Invalid wave parameter,
+10022714,80,string,(WAVE) Don't support sample resolution of %i bits (need 16 bit audio samples),
+10022764,36,string,Invalid nummer of wave channels: %i,
+10022788,32,string,Wave file includes no PCM data,
+100227a8,28,string,Missing wave 'fmt'  spec.,
+100227c4,24,string,Not a valid riff file,
+100227dc,60,string,small amount of bits available for the huffman encoder: %d,
+10022818,64,string,negativ amount of bits available for the huffman encoder: %d,
+10022858,84,string,maximum of the quantised values is %d which is bigger than the allowed maximum %d,
+100228ac,20,string,(negative bitsum,
+100228c0,32,string,(unknown sub-division-mode: %u,
+100228e0,44,string,(huffcode fullsearch counts more bits: %u,
+1002290c,52,string,(huffenc_kernel_quads) value > 1 in count1 region,
+10022940,56,string,(huffenc_kernel_pairs) quantized value to big for table,
+10022978,72,string,bitstream packer: word length exceeds thecurrently implemented maximum,
+100229c0,64,string,bitstream packer: word is longer than corresponding length info,
+10022a00,48,string,bitstream encoder: wrong huffman code bitsum,
+10022a30,44,string,bitstream encoder: wrong scalefactor bitsum,
+10022a5c,24,string,unknown mpeg1 mode: %u,
+10022a74,32,string,unknown sampling frequency: %lu,
+10022a94,40,string,unknown bitrate index    bitrate: %lu,
+10022abc,32,string,invalid segment split requested,
+10022adc,36,string,too many segments in bit-assembling,
+10022b00,24,string,dynamic part too long,
+10022b18,24,string,backpointer too large,
+10022b30,36,string,global gain exceeds maximum range,
+10022b54,40,string,last bitstream part not byte alligned,
+10022b7c,32,string,mc side-info not byte alligned,
+10022b9c,36,string,ancillary data length not correct,
+10022bc0,28,string,dynpart length not correct,
+10022bdc,24,string,crc length not correct,
+10022bf4,24,string,si length not correct,
+10022c0c,28,string,header length not correct,
+10022c28,28,string,Negative bit-reservoir: %i,
+10022c44,32,string,To many channels specified: %i,
+10022c64,48,string,Bitrate not within the ISO-specifications: %lu,
+10022c94,52,string,Error during limiting pre-calculated MPEG1 bits %li,
+10022cc8,32,string,missing %li bits to distribute,
+10022ce8,40,string,more minbits than available bits: %lu,
+10022d10,44,string,Samplingrate not supported by MPEG-1: %lu,
+10022d3c,32,string,Unknown common iteration mode,
+10022d5c,72,string,No parameter set found for:  bitrate %lu  sampling-rate %lu  mode %lu,
+10022da4,28,string,Unknown mode specified: %lu,
+10022dc0,36,string,Sampling rate not implemented: %lu,
+10022de4,52,string,Only two channels possible with packed stereo: (%i),
+10022e18,44,string,Unimplemented debug output requested: %s,
+10022e44,32,string,Unknown DSP->DSP frame type: %i,
+10022e64,52,string,Syncword search: invalid word-length specified: %i,
+10022e98,28,string,No syncword found till EOF,
+10022eb4,40,string,Could not write complete output frame,
+10022edc,44,string,Invalid output-word-length specified: %i,
+10022f08,56,string,Output frame doesn't start with a correct syncword: %ul,
+10022f40,40,string,Invalid input-word-length specified: %i,
+10022f68,40,string,No valid syncword in input frame: %ul,
+10022f90,40,string,Invalid input word lenght specified: %i,
+10022fb8,44,string,Unknown multi-channel channel number: %i,
+10022fe4,48,string,%d channels not allowed -- mono or stereo only,
+10023014,32,string,%ld is not an ISO sampling rate,
+10023034,44,string,Too many argumnets in configuration file,
+10023060,40,string,Too few argumnets in configuration file,
+10023088,44,string,Error opening configuration data file %s,
+100230b4,40,string,Error during writing loops debug info,
+100230dc,40,string,Error during writing hybrid debug info,
+10023104,56,string,Problem reading the first frame that is to be encoded,
+1002313c,52,string,Could not jump over %ld number of frames due to EOF,
+10023170,32,string,EOF during trigger delay %ld,
+10023190,60,string,No value greater or equal trigger value %ld found till EOF,
+100231cc,60,string,Error during writing reconstructed time signal output file,
+10023208,52,string,Error during writing loops-output data output file,
+1002323c,48,string,Error during writing hybrid data output file,
+1002326c,56,string,Error during writing psychoacoustic data output file,
+100232a4,44,string,Error during writing bitstream output file,
+100232d0,72,string,Error during reading psychoacoustic ratio output file or EOF reached,
+10023318,56,string,Error during writing psychoacoustic ratio output file,
+10023350,44,string,EOF reached during frame input buffer fill,
+1002337c,52,string,EOF reached during time signal input buffer fill,
+100233b0,40,string,Can't open time signal output file %s,
+100233d8,44,string,Can't open loops-out-data output file %s,
+10023404,44,string,Can't open hybrid-out-data output file %s,
+10023430,44,string,Can't open psych-out-data output file %s,
+1002345c,36,string,Can't open bitstream output file %s,
+10023480,32,string,Can't open psych ratio file %s,
+100234a0,36,string,Can't open psych parameter file %s,
+100234c4,48,string,ancillary data rate and file name must be given,
+100234f4,40,string,Can't open ancillary data input file %s,
+1002351c,40,string,Can't open loops-out-data input file %s,
+10023544,41,string,Can't open hybrid-out-data input file %s,10004d70;100235d4
+10023570,40,string,Can't open psych-out-data input file %s,
+10023598,40,string,Can't open time signal input file %s,
+10023960,21,string,NO_MESSAGE_AVAILABLE,10004d70
+10023978,62,string,"
+Unknown error type Error 0x%x    Frame #%8li   Granule #%1i
+",10004db0
+100239b8,37,string,"
+
+error_memory full: wrap around !!!",10004db0
+100239e0,54,string,"Recoverable Error 0x%x    Frame #%8li   Granule #%1i
+",10004db0
+10023a18,51,string,"New-Sync Error 0x%x    Frame #%8li   Granule #%1i
+",10004db0
+10023a50,48,string,"Fatal Error 0x%x    Frame #%8li   Granule #%1i
+",10004db0
+10024370,8,string,version,
+10024378,14,string,preprocessing,10007b10;100243b4
+10024388,8,string,quality,10007b10;100243b0
+10024390,8,string,bitRate,10007b10;100243ac
+10024398,8,string,enabled,10007b10;100243a8
+100243d0,13,string,xsndcmpr.xyx,10007bc0;10007c20
+100243e8,9,string,DirTypes,10006cc0;10008510
+100243f4,14,string,CompressLevel,10006cc0
+10024404,6,string,Speed,10006cc0
+10024414,14,string,SWAConfigData,10007b10
+10024424,12,string,SWACNFG.INI,10007b10
+100250f0,38,string,"fastcpy(): 'dest' pointer misaligned
+",10008a20
+10025118,37,string,"fastcpy(): 'scr' pointer misaligned
+",10008a20
+10025140,39,string,"fastcpy2(): 'dest' pointer misaligned
+",10008a70
+10025168,38,string,"fastcpy2(): 'scr' pointer misaligned
+",10008a70
+1002fc43,61,string,">This intensity stereo mode is currently not supported !
+",
+100323a7,65,string,"?
+ Warning: Width of skale factor band to low (do loop error)",
+100323e8,39,string,"
+ Warning: shifterg and shiftthr > 0 ",10014630
+10032410,45,string,"
+ Please check oothr in preechocontrol (%g)",10014800
+10032440,44,string,"
+ Please check othr in preechocontrol (%g)",10014800
+100791ce,22,TerminatedCString,GetPrivateProfileIntA,
+100791e6,12,TerminatedCString,CreateFileA,
+100791f4,15,TerminatedCString,SetFilePointer,
+10079206,12,TerminatedCString,DeleteFileA,
+10079214,12,TerminatedCString,CloseHandle,
+10079222,10,TerminatedCString,WriteFile,
+1007922e,12,TerminatedCString,GlobalAlloc,
+1007923c,11,TerminatedCString,GlobalFree,
+1007924a,9,TerminatedCString,ReadFile,
+10079254,13,TerminatedCString,KERNEL32.dll,
+10079264,12,TerminatedCString,LoadStringA,
+10079270,11,TerminatedCString,USER32.dll,
+1007927e,12,TerminatedCString,ExitProcess,
+1007928c,17,TerminatedCString,TerminateProcess,
+100792a0,18,TerminatedCString,GetCurrentProcess,
+100792b4,13,TerminatedCString,GetLastError,
+100792c4,22,TerminatedCString,SetConsoleCtrlHandler,
+100792dc,10,TerminatedCString,RtlUnwind,
+100792e8,10,TerminatedCString,HeapAlloc,
+100792f4,9,TerminatedCString,HeapFree,
+10079300,16,TerminatedCString,GetCommandLineA,
+10079312,15,TerminatedCString,GetProcAddress,
+10079324,17,TerminatedCString,GetModuleHandleA,
+10079338,11,TerminatedCString,GetVersion,
+10079346,15,TerminatedCString,SetHandleCount,
+10079358,12,TerminatedCString,GetFileType,
+10079366,13,TerminatedCString,GetStdHandle,
+10079376,16,TerminatedCString,GetStartupInfoA,
+10079388,12,TerminatedCString,HeapDestroy,
+10079396,11,TerminatedCString,HeapCreate,
+100793a4,12,TerminatedCString,VirtualFree,
+100793b2,13,TerminatedCString,VirtualAlloc,
+100793c2,19,TerminatedCString,GetModuleFileNameA,
+100793d8,10,TerminatedCString,GetCPInfo,
+100793e4,7,TerminatedCString,GetACP,
+100793ee,9,TerminatedCString,GetOEMCP,
+100793fa,24,TerminatedCString,FreeEnvironmentStringsA,
+10079414,20,TerminatedCString,MultiByteToWideChar,
+1007942a,22,TerminatedCString,GetEnvironmentStrings,
+10079442,24,TerminatedCString,FreeEnvironmentStringsW,
+1007945c,23,TerminatedCString,GetEnvironmentStringsW,
+10079476,20,TerminatedCString,WideCharToMultiByte,
+1007948c,17,TerminatedCString,FlushFileBuffers,
+100794a0,13,TerminatedCString,SetStdHandle,
+100794b0,13,TerminatedCString,LoadLibraryA,
+100794c0,15,TerminatedCString,GetStringTypeA,
+100794d2,15,TerminatedCString,GetStringTypeW,
+100794e4,13,TerminatedCString,LCMapStringA,
+100794f4,13,TerminatedCString,LCMapStringW,
+10079504,15,TerminatedCString,RaiseException,
+1007a0e8,2,PascalUnicode,,
+1007a0ea,2,PascalUnicode,,
+1007a0ec,2,PascalUnicode,,
+1007a0ee,2,PascalUnicode,,
+1007a0f0,40,PascalUnicode,SWA Compressor Xtra,10006cc0
+1007a118,210,PascalUnicode,"SWA Decompressor Xtra from Macromedia, Inc.  (http://www.macromedia.com, contact support@macromedia.com)",100085d0
+1007a1ea,2,PascalUnicode,,
+1007a1ec,2,PascalUnicode,,
+1007a1ee,2,PascalUnicode,,
+1007a1f0,2,PascalUnicode,,
+1007a1f2,2,PascalUnicode,,
+1007a1f4,2,PascalUnicode,,
+1007a1f6,2,PascalUnicode,,
+1007a1f8,2,PascalUnicode,,
+1007a1fa,2,PascalUnicode,,
+1007a1fc,2,PascalUnicode,,
+1007a262,30,TerminatedUnicode,StringFileInfo,
+1007a286,18,TerminatedUnicode,040904b0,
+1007a29e,24,TerminatedUnicode,CompanyName,
+1007a2b8,34,TerminatedUnicode,"Macromedia, Inc.",
+1007a2e2,32,TerminatedUnicode,FileDescription,
+1007a304,64,TerminatedUnicode,Macromedia SWA Compression Xtra,
+1007a34a,24,TerminatedUnicode,FileVersion,
+1007a364,8,TerminatedUnicode,6.0,
+1007a372,26,TerminatedUnicode,InternalName,
+1007a38c,16,TerminatedUnicode,SWACmpr,
+1007a3a2,30,TerminatedUnicode,LegalCopyright,
+1007a3c0,68,TerminatedUnicode,"Copyright © 1997 Macromedia, Inc.",
+1007a40a,32,TerminatedUnicode,LegalTrademarks,
+1007a42c,100,TerminatedUnicode,Director® is a registered trademark of Macromedia,
+1007a496,34,TerminatedUnicode,OriginalFilename,
+1007a4b8,24,TerminatedUnicode,SWACmpr.x32,
+1007a4d6,24,TerminatedUnicode,ProductName,
+1007a4f0,54,TerminatedUnicode,Macromedia Shockwave Audio,
+1007a52e,30,TerminatedUnicode,ProductVersion,
+1007a54c,8,TerminatedUnicode,6.0,
+1007a55a,24,TerminatedUnicode,VarFileInfo,
+1007a57a,24,TerminatedUnicode,Translation,
+1007a59c,104,string,PADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADDINGXXPADDINGPADD,

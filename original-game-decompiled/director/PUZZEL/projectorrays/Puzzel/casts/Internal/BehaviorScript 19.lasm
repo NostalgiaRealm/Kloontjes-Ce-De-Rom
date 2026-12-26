@@ -1,0 +1,6 @@
+on mouseUp
+  [  0] pushcons 0 .............................. <"start6">
+  [  2] pusharglistnoret 1 ...................... <"start6">
+  [  4] extcall 21 .............................. go("start6")
+  [  6] ret
+end

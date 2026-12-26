@@ -1,0 +1,24 @@
+on mouseUp
+  [  0] getglobal 18 ............................ <move_pencil>
+  [  2] pushcons 0 .............................. <"no">
+  [  4] eq ...................................... <move_pencil = "no">
+  [  5] getglobal 13 ............................ <what_pencil>
+  [  7] pushzero ................................ <0>
+  [  8] nteq .................................... <what_pencil <> 0>
+  [  9] and ..................................... <(move_pencil = "no") and (what_pencil <> 0)>
+  [ 10] jmpifz [ 39] ............................ if (move_pencil = "no") and (what_pencil <> 0) then
+  [ 13] pusharglist 0 ........................... <>
+  [ 15] thebuiltin 71 ........................... <the clickOn>
+  [ 17] setglobal 17 ............................ set what_part to the clickOn
+  [ 19] pusharglist 0 ........................... <>
+  [ 21] thebuiltin 54 ........................... <the mouseH>
+  [ 23] pusharglist 0 ........................... <>
+  [ 25] thebuiltin 55 ........................... <the mouseV>
+  [ 27] pusharglist 2 ........................... <the mouseH, the mouseV>
+  [ 29] extcall 37 .............................. <point(the mouseH, the mouseV)>
+  [ 31] pusharglistnoret 1 ...................... <point(the mouseH, the mouseV)>
+  [ 33] extcall 31 .............................. Make_Path(point(the mouseH, the mouseV))
+  [ 35] pushcons 8 .............................. <"yes">
+  [ 37] setglobal 18 ............................ set move_pencil to "yes"
+  [ 39] ret
+end

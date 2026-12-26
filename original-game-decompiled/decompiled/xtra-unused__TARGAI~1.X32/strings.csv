@@ -1,0 +1,147 @@
+address,length,type,value,referenced_from_functions
+100083e0,6,string,IsTNT,10005390
+100083e8,13,string,kernel32.dll,10005390
+10008470,16,string,runtime error ,
+10008484,16,string,"TLOSS error
+",
+10008494,16,string,"SING error
+",
+100084a4,16,string,"DOMAIN error
+",
+100084b4,56,string,"R6027
+- not enough space for lowio initialization
+",
+100084ec,56,string,"R6026
+- not enough space for stdio initialization
+",
+10008524,40,string,"R6025
+- pure virtual function call
+",
+1000854c,56,string,"R6024
+- not enough space for _onexit/atexit table
+",
+10008584,44,string,"R6019
+- unable to open console device
+",
+100085b0,36,string,"R6018
+- unexpected heap error
+",
+100085d4,48,string,"R6017
+- unexpected multithread lock error
+",
+10008604,44,string,"R6016
+- not enough space for thread data
+",
+10008630,36,string,"
+abnormal program termination
+",
+10008654,44,string,"R6009
+- not enough space for environment
+",10006da0;100094ac
+10008680,44,string,"R6008
+- not enough space for arguments
+",
+100086ac,40,string,"R6002
+- floating point not loaded
+",
+100086d4,37,string,Microsoft Visual C++ Runtime Library,10006da0
+10008700,28,string,"Runtime Error!
+
+Program: ",10006da0
+10008720,24,string,<program name unknown>,10006da0
+10008738,19,string,GetLastActivePopup,100072e0
+1000874c,16,string,GetActiveWindow,100072e0
+1000875c,12,string,MessageBoxA,100072e0
+10008768,11,string,user32.dll,100072e0
+10008780,56,string,"Macromedia TARGA Xtra Library (c) Macromedia, Inc. 1996",
+1000883a,24,TerminatedCString,Targa Import Export.x32,100087ec
+10008852,16,TerminatedCString,DllCanUnloadNow,1000881c
+10008862,16,TerminatedCString,DllGetClassForm,10008820
+10008872,16,TerminatedCString,DllGetClassInfo,10008824
+10008882,18,TerminatedCString,DllGetClassObject,10008828
+10008894,16,TerminatedCString,DllGetInterface,1000882c
+10009038,24,string,PixelFormat_Compression,10001da0;10001e60;10001f20;10002280
+10009050,25,string,PixelFormat_BitsPerPixel,10001da0;10001e60;10001f20;10002280
+1000906c,17,string,kMoaCfFormat_TGA,10002c50;100031e0
+10009080,20,string,UnderstoodReceptors,100031e0
+10009094,6,string,HasUI,100031e0
+1000909c,18,string,ProvidedReceptors,100031e0
+100090b0,7,string,Format,100031e0
+100090b8,14,string,MacScrapTypes,100031e0
+100090c8,10,string,image/tga,100031e0
+100090d4,9,string,MimeType,100031e0
+100090e8,10,string,FileTypes,100031e0
+100090f4,6,string,*.tga,100031e0
+100090fc,9,string,FileExts,100031e0
+10009108,6,string,Targa,100031e0
+10009118,40,string,Please write GetErrorString method...,100033c0
+100091c4,20,string,TRUEVISION-XFILE.,100039c0
+1000a1ca,13,TerminatedCString,SetWindowPos,
+1000a1da,10,TerminatedCString,ReleaseDC,
+1000a1e6,6,TerminatedCString,GetDC,
+1000a1ee,14,TerminatedCString,GetWindowRect,
+1000a1fe,10,TerminatedCString,EndDialog,
+1000a20a,19,TerminatedCString,IsDlgButtonChecked,
+1000a220,17,TerminatedCString,CheckRadioButton,
+1000a234,10,TerminatedCString,GetWindow,
+1000a240,15,TerminatedCString,CheckDlgButton,
+1000a252,16,TerminatedCString,DialogBoxParamA,
+1000a262,11,TerminatedCString,USER32.dll,
+1000a270,14,TerminatedCString,GetDeviceCaps,
+1000a27e,10,TerminatedCString,GDI32.dll,
+1000a28a,10,TerminatedCString,RtlUnwind,
+1000a296,16,TerminatedCString,GetCommandLineA,
+1000a2a8,15,TerminatedCString,GetProcAddress,
+1000a2ba,17,TerminatedCString,GetModuleHandleA,
+1000a2ce,11,TerminatedCString,GetVersion,
+1000a2dc,9,TerminatedCString,HeapFree,
+1000a2e8,10,TerminatedCString,HeapAlloc,
+1000a2f4,12,TerminatedCString,ExitProcess,
+1000a302,17,TerminatedCString,TerminateProcess,
+1000a316,18,TerminatedCString,GetCurrentProcess,
+1000a32a,11,TerminatedCString,HeapCreate,
+1000a338,12,TerminatedCString,HeapDestroy,
+1000a346,15,TerminatedCString,SetHandleCount,
+1000a358,12,TerminatedCString,GetFileType,
+1000a366,13,TerminatedCString,GetStdHandle,
+1000a376,16,TerminatedCString,GetStartupInfoA,
+1000a388,19,TerminatedCString,GetModuleFileNameA,
+1000a39e,10,TerminatedCString,GetCPInfo,
+1000a3aa,7,TerminatedCString,GetACP,
+1000a3b4,9,TerminatedCString,GetOEMCP,
+1000a3c0,24,TerminatedCString,FreeEnvironmentStringsA,
+1000a3da,22,TerminatedCString,GetEnvironmentStrings,
+1000a3f2,24,TerminatedCString,FreeEnvironmentStringsW,
+1000a40c,23,TerminatedCString,GetEnvironmentStringsW,
+1000a426,20,TerminatedCString,WideCharToMultiByte,
+1000a43c,10,TerminatedCString,WriteFile,
+1000a448,28,TerminatedCString,SetUnhandledExceptionFilter,
+1000a466,13,TerminatedCString,IsBadReadPtr,
+1000a476,14,TerminatedCString,IsBadWritePtr,
+1000a486,13,TerminatedCString,IsBadCodePtr,
+1000a496,13,TerminatedCString,LoadLibraryA,
+1000a4a6,12,TerminatedCString,HeapReAlloc,
+1000a4b4,9,TerminatedCString,HeapSize,
+1000a4be,13,TerminatedCString,KERNEL32.dll,
+1000b2ae,30,TerminatedUnicode,StringFileInfo,
+1000b2d2,18,TerminatedUnicode,040904b0,
+1000b2ea,24,TerminatedUnicode,CompanyName,
+1000b304,22,TerminatedUnicode,Macromedia,
+1000b322,32,TerminatedUnicode,FileDescription,
+1000b344,52,TerminatedUnicode,Macromedia Studios ® Xtra,
+1000b37e,24,TerminatedUnicode,FileVersion,
+1000b398,12,TerminatedUnicode,1.0.0,
+1000b3aa,26,TerminatedUnicode,InternalName,
+1000b3c4,48,TerminatedUnicode,Targa Import Export.x32,
+1000b3fa,30,TerminatedUnicode,LegalCopyright,
+1000b418,100,TerminatedUnicode,Copyright © Macromedia 1996. All rights reserved.,
+1000b482,32,TerminatedUnicode,LegalTrademarks,
+1000b4a4,102,TerminatedUnicode,Macromedia Studios ® is a trademark of Macromedia.,
+1000b512,34,TerminatedUnicode,OriginalFilename,
+1000b534,48,TerminatedUnicode,Targa Import Export.x32,
+1000b56a,24,TerminatedUnicode,ProductName,
+1000b584,38,TerminatedUnicode,Macromedia Studios,
+1000b5b2,30,TerminatedUnicode,ProductVersion,
+1000b5d0,12,TerminatedUnicode,1.0.0,
+1000b5e2,24,TerminatedUnicode,VarFileInfo,
+1000b602,24,TerminatedUnicode,Translation,

@@ -1,0 +1,74 @@
+{
+ "movie": "KLEURPL",
+ "file": "Kleurpl.dir",
+ "codec": "MV93",
+ "config": {
+  "length": 84,
+  "fileVersion": 1223,
+  "stage": {
+   "top": 0,
+   "left": 0,
+   "bottom": 480,
+   "right": 640,
+   "width": 640,
+   "height": 480
+  },
+  "minMember": 1,
+  "maxMember": 73,
+  "stageColor": 184,
+  "bitDepth": 16,
+  "directorVersion": 1223,
+  "frameRate": 15,
+  "platform": 2,
+  "protection": 8790,
+  "checksum": 2866596670
+ },
+ "castLists": [
+  {
+   "name": "Internal",
+   "filePath": "",
+   "preload": 0
+  },
+  {
+   "name": "KLKOS",
+   "filePath": "E:\\KLOONTJE\\KLKOS.cst",
+   "preload": 0
+  }
+ ],
+ "xtraStrings": [
+  "AlphaMania 2.0 Mac FAT [k]",
+  "MIX32.X32",
+  "Sound Import Export.x32"
+ ],
+ "chunkCounts": {
+  "BITD": 2,
+  "CAS*": 1,
+  "CASt": 49,
+  "Cinf": 1,
+  "DRCF": 1,
+  "FXmp": 1,
+  "Fmap": 1,
+  "KEY*": 1,
+  "Lctx": 1,
+  "Lnam": 1,
+  "Lscr": 9,
+  "MCsL": 1,
+  "RIFX": 1,
+  "SCRF": 1,
+  "STXT": 2,
+  "Sord": 1,
+  "THUM": 2,
+  "VWFI": 1,
+  "VWSC": 1,
+  "XMED": 34,
+  "XTRl": 1,
+  "imap": 1,
+  "mmap": 1,
+  "snd ": 1,
+  "sndH": 1,
+  "sndS": 1
+ },
+ "members": 49,
+ "scripts": 9,
+ "handlers": 9
+}

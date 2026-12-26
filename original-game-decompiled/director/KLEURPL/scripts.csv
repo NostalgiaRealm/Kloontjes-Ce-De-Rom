@@ -1,0 +1,10 @@
+castLib,script,member,memberName,scriptType,lscrSection,lscrFileOffset,length,handlers,properties,globals
+1,1,1,Colorize,movie,157,0x8270,752,1,,
+1,2,2,Make_Path,movie,158,0x8568,546,1,,
+1,3,3,,score,159,0x8792,302,1,,
+1,4,4,,score,160,0x88c8,426,1,,
+1,5,5,,score,149,0x8a7a,244,1,,
+1,6,6,,score,114,0x8b76,180,1,,
+1,7,7,Dit script ,score,128,0x8c32,226,1,,
+1,8,8,Dit script moet op de krijtjes komen,score,185,0x8d1c,224,1,,
+1,9,12,,score,187,0x8e04,176,1,,

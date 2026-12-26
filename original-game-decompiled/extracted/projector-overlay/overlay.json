@@ -1,0 +1,311 @@
+{
+ "source": "KLOONW95.EXE",
+ "source_sha256": "eaa0176074ae654d7f9049fdeb846cba4bc31e994c6b2d01c13d3adfeeaa444f",
+ "source_size": 1999203,
+ "overlay_offset": 1253888,
+ "appl_offset": 1493547,
+ "appl_len": 505652,
+ "header_fields": {
+  "f2": 4294967202,
+  "f3": 20,
+  "f4": 0,
+  "stage": [
+   640,
+   480
+  ],
+  "count": 5,
+  "f7": 2
+ },
+ "table": [
+  {
+   "index": 0,
+   "header_offset": "0x132220",
+   "offset": 1256520,
+   "length": 548,
+   "name": "asifont",
+   "ext": "map",
+   "filename": "asifont.map"
+  },
+  {
+   "index": 1,
+   "header_offset": "0x132428",
+   "offset": 1257068,
+   "length": 11597,
+   "name": "asiport",
+   "ext": "rsr",
+   "filename": "asiport.rsr"
+  },
+  {
+   "index": 2,
+   "header_offset": "0x132630",
+   "offset": 1268665,
+   "length": 137842,
+   "name": "projectr",
+   "ext": "rsr",
+   "filename": "projectr.rsr"
+  },
+  {
+   "index": 3,
+   "header_offset": "0x132838",
+   "offset": 1406507,
+   "length": 63488,
+   "name": "xobglu16",
+   "ext": "dll",
+   "filename": "xobglu16.dll"
+  },
+  {
+   "index": 4,
+   "header_offset": "0x132a40",
+   "offset": 1469995,
+   "length": 23552,
+   "name": "xobglu32",
+   "ext": "dll",
+   "filename": "xobglu32.dll"
+  }
+ ],
+ "appl_mmap": [
+  {
+   "index": 0,
+   "fourcc": "RIFX",
+   "len": 505644,
+   "offset": 1493547
+  },
+  {
+   "index": 1,
+   "fourcc": "imap",
+   "len": 24,
+   "offset": 1493559
+  },
+  {
+   "index": 2,
+   "fourcc": "mmap",
+   "len": 224,
+   "offset": 1493591
+  },
+  {
+   "index": 3,
+   "fourcc": "List",
+   "len": 60,
+   "offset": 1493823
+  },
+  {
+   "index": 4,
+   "fourcc": "Dict",
+   "len": 386,
+   "offset": 1493891
+  },
+  {
+   "index": 5,
+   "fourcc": "File",
+   "len": 55366,
+   "offset": 1494285
+  },
+  {
+   "index": 6,
+   "fourcc": "File",
+   "len": 48905,
+   "offset": 1549659
+  },
+  {
+   "index": 7,
+   "fourcc": "File",
+   "len": 37348,
+   "offset": 1598573
+  },
+  {
+   "index": 8,
+   "fourcc": "File",
+   "len": 50102,
+   "offset": 1635929
+  },
+  {
+   "index": 9,
+   "fourcc": "File",
+   "len": 313152,
+   "offset": 1686039
+  }
+ ],
+ "parts": [
+  {
+   "file": "pj95_header.bin",
+   "size": 2632,
+   "sha256": "914330a4d1bf71339d89df458b95be0b32cae8ce8b30f2dac906674875c1d375",
+   "file_offset": 1253888,
+   "note": "PJ95 header and embedded-file table"
+  },
+  {
+   "file": "asifont.map",
+   "size": 548,
+   "sha256": "c7d15cdb999f81d2fbe6599ef33b695928b607009749a02825b2d3732f07779b",
+   "file_offset": 1256520,
+   "table": {
+    "index": 0,
+    "header_offset": "0x132220",
+    "offset": 1256520,
+    "length": 548,
+    "name": "asifont",
+    "ext": "map",
+    "filename": "asifont.map"
+   }
+  },
+  {
+   "file": "asiport.rsr",
+   "size": 11597,
+   "sha256": "5f970e1a23c3334de1b31176f09f9049f2e78015a1d31cdfd4ad63845390f5a4",
+   "file_offset": 1257068,
+   "table": {
+    "index": 1,
+    "header_offset": "0x132428",
+    "offset": 1257068,
+    "length": 11597,
+    "name": "asiport",
+    "ext": "rsr",
+    "filename": "asiport.rsr"
+   }
+  },
+  {
+   "file": "projectr.rsr",
+   "size": 137842,
+   "sha256": "9c229007dc056ac614752705c8c31a0ad53204c0c09afc4c860e9c6e9cb4f59a",
+   "file_offset": 1268665,
+   "table": {
+    "index": 2,
+    "header_offset": "0x132630",
+    "offset": 1268665,
+    "length": 137842,
+    "name": "projectr",
+    "ext": "rsr",
+    "filename": "projectr.rsr"
+   }
+  },
+  {
+   "file": "xobglu16.dll",
+   "size": 63488,
+   "sha256": "894919a6b437c29f31938cf85e6b5442930f2182d99dc134dd303959599a52cd",
+   "file_offset": 1406507,
+   "table": {
+    "index": 3,
+    "header_offset": "0x132838",
+    "offset": 1406507,
+    "length": 63488,
+    "name": "xobglu16",
+    "ext": "dll",
+    "filename": "xobglu16.dll"
+   }
+  },
+  {
+   "file": "xobglu32.dll",
+   "size": 23552,
+   "sha256": "42d6b465ba221beaf0b950ed3558c72488a77687622242ae80d8ff40a86e7115",
+   "file_offset": 1469995,
+   "table": {
+    "index": 4,
+    "header_offset": "0x132a40",
+    "offset": 1469995,
+    "length": 23552,
+    "name": "xobglu32",
+    "ext": "dll",
+    "filename": "xobglu32.dll"
+   }
+  },
+  {
+   "file": "appl_map.XFIR",
+   "size": 505652,
+   "sha256": "d9b83650a61f79c173f0d0b0f2565c7dc0d188b612fff6d91904bae354e88db1",
+   "file_offset": 1493547,
+   "note": "whole APPL RIFX container (imap, mmap, List, Dict, File) as stored"
+  },
+  {
+   "file": "appl_Dict.bin",
+   "size": 386,
+   "sha256": "7e01c597216bb2779e10ccc290cff171d923c14e7a5f2af714831482180bdc75",
+   "file_offset": 1493899,
+   "note": "APPL Dict: names of embedded files",
+   "strings": [
+    "7D:\\MMEDIA\\MACROMED\\DIRECT60\\Xtras\\MIX Readers\\MIX32.X32",
+    "ED:\\MMEDIA\\MACROMED\\DIRECT60\\Xtras\\MIX Readers\\Sound Import Export.x32",
+    ";D:\\MMEDIA\\MACROMED\\DIRECT60\\Xtras\\Media Support\\SWASTRM.X32",
+    "<D:\\MMEDIA\\MACROMED\\DIRECT60\\Xtras\\Media Support\\SWADCMPR.X32",
+    "E:\\KLOONTJE\\KlntjeS1.dir"
+   ]
+  },
+  {
+   "file": "MIX32.X32.packed",
+   "size": 55374,
+   "sha256": "696d7f322778949e30fceb18fda0fdaf2a275eee1650f242643c51bd5be10567",
+   "file_offset": 1494285,
+   "note": "embedded Xtra exactly as stored"
+  },
+  {
+   "file": "MIX32.X32",
+   "size": 119296,
+   "sha256": "11f036df4ba5bc863a7450d8e02a8e5b0375721030276b8de6660a9928ae3814",
+   "file_offset": 1494285,
+   "note": "DERIVED: the Xtra DLL, zlib-inflated from chunk XTdf; the projector unpacks it to the temp folder"
+  },
+  {
+   "file": "Sound Import Export.x32.packed",
+   "size": 48913,
+   "sha256": "58f8133454dd60165683b30de935ea4d8e790cbda5fdea22ebdf711945b8cdfd",
+   "file_offset": 1549659,
+   "note": "embedded Xtra exactly as stored"
+  },
+  {
+   "file": "Sound Import Export.x32",
+   "size": 114176,
+   "sha256": "0f4064d5a686f8dcfc40943a6d64631caa8d91d1f2773e4d7957128c13749363",
+   "file_offset": 1549659,
+   "note": "DERIVED: the Xtra DLL, zlib-inflated from chunk XTdf; the projector unpacks it to the temp folder"
+  },
+  {
+   "file": "SWASTRM.X32.packed",
+   "size": 37356,
+   "sha256": "653a6b6e445be549b4dcaeb1dae10700896f2a0300074b8f4a36154b1eb13185",
+   "file_offset": 1598573,
+   "note": "embedded Xtra exactly as stored"
+  },
+  {
+   "file": "SWASTRM.X32",
+   "size": 73728,
+   "sha256": "5e80dc503644641b478a7ab0b3396662532987a7f93efb76f0252f0ec255c387",
+   "file_offset": 1598573,
+   "note": "DERIVED: the Xtra DLL, zlib-inflated from chunk XTdf; the projector unpacks it to the temp folder"
+  },
+  {
+   "file": "SWADCMPR.X32.packed",
+   "size": 50110,
+   "sha256": "f5a4a5a00cd9120814c63f694cb8e49d224083a218cc342893afc97bcb850bf1",
+   "file_offset": 1635929,
+   "note": "embedded Xtra exactly as stored"
+  },
+  {
+   "file": "SWADCMPR.X32",
+   "size": 93184,
+   "sha256": "d74a7513e2d38969dbffbff47e432a6357b2a103bcb8a52b7099d8be2e45091c",
+   "file_offset": 1635929,
+   "note": "DERIVED: the Xtra DLL, zlib-inflated from chunk XTdf; the projector unpacks it to the temp folder"
+  },
+  {
+   "file": "KlntjeS1.dir.raw",
+   "size": 313160,
+   "sha256": "a1016fef60075fd12963ca537e274ab88c93028d0849a419b05ffe5e60df8e32",
+   "file_offset": 1686039,
+   "note": "embedded movie exactly as stored; its imap/mmap offsets are absolute offsets into the projector"
+  },
+  {
+   "file": "KlntjeS1.dir",
+   "size": 313160,
+   "sha256": "d54981d572bb758acb7cb9269ff7bd7c7a1711cd29261361d3fa177fafbc677b",
+   "file_offset": 1686039,
+   "note": "DERIVED: same bytes with the imap/mmap offsets rebased to 0 so standalone tools can read it"
+  },
+  {
+   "file": "KLOONW95_pe_image.exe",
+   "size": 1253888,
+   "sha256": "445024d502cc3f3e76ce8cae7ddb2fb5e667d792390bf9a9562d648edc37dc98",
+   "file_offset": 0,
+   "note": "PE image without overlay (what the loader maps)"
+  }
+ ],
+ "tail_after_appl": 4
+}

@@ -1,0 +1,25 @@
+
+/* ==== FUN_10002450 @ 10002450 ==== 
+ * signature: undefined4 __stdcall FUN_10002450(int * param_1, undefined4 * param_2)
+ * body: 10002450-100024a3
+ */
+
+/* WARNING: Removing unreachable block (ram,0x10002482) */
+
+undefined4 FUN_10002450(int *param_1,undefined4 *param_2)
+
+{
+  undefined4 *puVar1;
+  undefined4 local_4;
+  
+  local_4 = 0;
+  thunk_FUN_100024c0();
+  puVar1 = thunk_FUN_1000bd60(param_1,0xc,(undefined4 *)thunk_FUN_10002810);
+  if (puVar1 == (undefined4 *)0x0) {
+    local_4 = 0x80040002;
+  }
+  *param_2 = puVar1;
+  return local_4;
+}
+
+

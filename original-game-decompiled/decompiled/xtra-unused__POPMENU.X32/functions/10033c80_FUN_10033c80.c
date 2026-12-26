@@ -1,0 +1,36 @@
+
+/* ==== FUN_10033c80 @ 10033c80 ==== 
+ * signature: undefined __stdcall FUN_10033c80(void)
+ * body: 10033c80-10033cc8
+ * unreachable code after a no-return call, not in this C (see unreachable_after_noreturn.csv, disassembly.asm): 10033cfa-10033cfa
+ */
+
+void FUN_10033c80(void)
+
+{
+  _ptiddata p_Var1;
+  undefined4 *unaff_FS_OFFSET;
+  undefined4 uStack_14;
+  code *pcStack_10;
+  undefined *puStack_c;
+  undefined4 local_8;
+  
+  uStack_14 = *unaff_FS_OFFSET;
+  puStack_c = &DAT_10039f10;
+  pcStack_10 = FUN_10033de4;
+  *unaff_FS_OFFSET = &uStack_14;
+  local_8 = 0;
+  p_Var1 = __getptd();
+  if (p_Var1->_tpxcptinfoptrs != (void *)0x0) {
+    local_8 = 1;
+    p_Var1 = __getptd();
+    (*p_Var1->_tpxcptinfoptrs)();
+    FUN_10033ce2();
+    return;
+  }
+  local_8 = 0xffffffff;
+                    /* WARNING: Subroutine does not return */
+  _abort();
+}
+
+

@@ -1,0 +1,62 @@
+{
+ "movie": "RIDDERGR",
+ "file": "RIDDERGR.DIR",
+ "codec": "MV93",
+ "config": {
+  "length": 84,
+  "fileVersion": 1223,
+  "stage": {
+   "top": 0,
+   "left": 0,
+   "bottom": 480,
+   "right": 640,
+   "width": 640,
+   "height": 480
+  },
+  "minMember": 2,
+  "maxMember": 67,
+  "stageColor": 0,
+  "bitDepth": 16,
+  "directorVersion": 1223,
+  "frameRate": 15,
+  "platform": 2,
+  "protection": 17239,
+  "checksum": 3344610828
+ },
+ "castLists": [
+  {
+   "name": "Internal",
+   "filePath": "",
+   "preload": 0
+  }
+ ],
+ "xtraStrings": [],
+ "chunkCounts": {
+  "BITD": 39,
+  "CAS*": 1,
+  "CASt": 66,
+  "Cinf": 1,
+  "DRCF": 1,
+  "FXmp": 1,
+  "KEY*": 1,
+  "Lctx": 1,
+  "Lnam": 1,
+  "Lscr": 13,
+  "MCsL": 1,
+  "RIFX": 1,
+  "SCVW": 1,
+  "Sord": 1,
+  "THUM": 25,
+  "VWFI": 1,
+  "VWLB": 1,
+  "VWSC": 1,
+  "imap": 1,
+  "mmap": 1,
+  "snd ": 11,
+  "sndH": 11,
+  "sndS": 11
+ },
+ "members": 66,
+ "scripts": 13,
+ "handlers": 13
+}

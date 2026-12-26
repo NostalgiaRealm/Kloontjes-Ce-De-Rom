@@ -1,0 +1,57 @@
+{
+ "movie": "KLKOS2",
+ "file": "KLKOS2.DIR",
+ "codec": "MV93",
+ "config": {
+  "length": 84,
+  "fileVersion": 1223,
+  "stage": {
+   "top": 0,
+   "left": 0,
+   "bottom": 140,
+   "right": 192,
+   "width": 192,
+   "height": 140
+  },
+  "minMember": 1,
+  "maxMember": 81,
+  "stageColor": 0,
+  "bitDepth": 16,
+  "directorVersion": 1223,
+  "frameRate": 15,
+  "platform": 2,
+  "protection": 28792,
+  "checksum": 528074534
+ },
+ "castLists": [
+  {
+   "name": "Internal",
+   "filePath": "",
+   "preload": 0
+  }
+ ],
+ "xtraStrings": [],
+ "chunkCounts": {
+  "BITD": 12,
+  "CAS*": 1,
+  "CASt": 13,
+  "Cinf": 1,
+  "DRCF": 1,
+  "FXmp": 1,
+  "KEY*": 1,
+  "Lctx": 1,
+  "Lnam": 1,
+  "Lscr": 1,
+  "MCsL": 1,
+  "RIFX": 1,
+  "Sord": 1,
+  "THUM": 12,
+  "VWFI": 1,
+  "VWSC": 1,
+  "imap": 1,
+  "mmap": 1
+ },
+ "members": 13,
+ "scripts": 1,
+ "handlers": 1
+}

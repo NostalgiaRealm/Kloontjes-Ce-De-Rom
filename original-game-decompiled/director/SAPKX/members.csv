@@ -1,0 +1,105 @@
+castLib,number,type,name,scriptType,scriptId,width,height,regX,regY,depth,palette,section,castOffset,children
+1,1,bitmap,Stilrg,,0,640,480,320,240,32,-102,19,0xe2d240,BITD:20@0x8816f0 THUM:22@0xe54568
+1,2,bitmap,Stilsj,,0,640,480,320,240,32,-102,23,0xe2d2a6,BITD:24@0x171f4 THUM:26@0xe54e24
+1,3,richText,Sjiek Rap,,0,,,,,,,11,0xe2d30c,RTE0:13@0x9644ce RTE1:18@0x964ff0 RTE2:16@0x9656c8
+1,4,sound,Kloon7,,0,,,,,,,33,0xe2d3ac,snd :35@0x96ec3a sndH:37@0x96ec4a sndS:38@0x96edb6
+1,5,sound,Kloon8,,0,,,,,,,401,0xe2d446,snd :81@0xfa240 sndH:404@0xfa250 sndS:398@0xfa3bc
+1,6,sound,Kloon7a,,0,,,,,,,489,0xe2d4e0,snd :394@0x49423a sndH:490@0x49424a sndS:491@0x4943b6
+1,7,bitmap,3,,0,394,297,320,240,8,-102,28,0xe2d57a,BITD:498@0xe3f068 THUM:32@0xe556e0
+1,9,bitmap,,,0,18,18,-161,19,16,-102,56,0xe2d5dc,BITD:58@0xdfd480
+1,10,richText,Sjiek Rap,,0,,,,,,,21,0xe2d60c,RTE0:25@0xdfd55a RTE1:59@0xdfe13c RTE2:29@0xdfe814
+1,11,richText,Sjiek Rap,,0,,,,,,,423,0xe2d6ac,RTE0:424@0x83a6d6 RTE1:425@0x83ab54 RTE2:426@0x83ab68
+1,12,richText,Sjiek Rap,,0,,,,,,,427,0xe2d74c,RTE0:428@0x83b2fa RTE1:429@0x83b7cc RTE2:430@0x83b7e0
+1,13,bitmap,3,,0,62,50,320,240,8,-102,453,0xe2d7ec,BITD:454@0x841a0a
+1,14,richText,Sjiek Rap,,0,,,,,,,47,0xe2d84e,RTE0:48@0x80a916 RTE1:49@0x80addc RTE2:50@0x80ae00
+1,15,richText,Sjiek Rap,,0,,,,,,,97,0xe2d8ee,RTE0:98@0x80c06c RTE1:64@0x80c56e RTE2:57@0x80c592
+1,16,richText,Sjiek Rap,,0,,,,,,,67,0xe2d98e,RTE0:34@0x80d7fe RTE1:60@0x80dca8 RTE2:69@0x80dcc2
+1,17,richText,Sjiek Rap,,0,,,,,,,99,0xe2da2e,RTE0:100@0x80e91a RTE1:101@0x80ee18 RTE2:61@0x80ee32
+1,18,richText,Sjiek Rap,,0,,,,,,,70,0xe2dace,RTE0:71@0x80fa8a RTE1:6@0x80ff3e RTE2:46@0x80ff62
+1,19,richText,Sjiek Rap,,0,,,,,,,52,0xe2db6e,RTE0:51@0x81125c RTE1:53@0x811760 RTE2:54@0x811784
+1,20,richText,Sjiek Rap,,0,,,,,,,15,0xe2dc0e,RTE0:62@0x812a7e RTE1:45@0x812f38 RTE2:63@0x812f62
+1,21,richText,Sjiek Rap,,0,,,,,,,31,0xe2dcae,RTE0:102@0x814418 RTE1:87@0x81495e RTE2:103@0x814988
+1,22,richText,Sjiek Rap,,0,,,,,,,72,0xe2dd4e,RTE0:73@0x815e3e RTE1:74@0x8162f4 RTE2:75@0x81631a
+1,23,richText,Sjiek Rap,,0,,,,,,,85,0xe2ddee,RTE0:86@0x817704 RTE1:106@0x817c0e RTE2:107@0x817c34
+1,24,richText,Sjiek Rap,,0,,,,,,,76,0xe2de8e,RTE0:77@0x81901e RTE1:78@0x8194cc RTE2:79@0x8194ea
+1,25,richText,Sjiek Rap,,0,,,,,,,27,0xe2df2e,RTE0:88@0x81a37a RTE1:90@0x81a87c RTE2:89@0x81a89a
+1,26,richText,Sjiek Rap,,0,,,,,,,92,0xe2dfce,RTE0:91@0x81b72a RTE1:93@0x81bbcc RTE2:108@0x81bbe2
+1,27,richText,Sjiek Rap,,0,,,,,,,109,0xe2e06e,RTE0:110@0x81c590 RTE1:111@0x81ca86 RTE2:112@0x81ca9c
+1,28,richText,Sjiek Rap,,0,,,,,,,113,0xe2e10e,RTE0:114@0x81d44a RTE1:115@0x81d8fa RTE2:116@0x81d918
+1,29,richText,Sjiek Rap,,0,,,,,,,117,0xe2e1ae,RTE0:118@0x81e954 RTE1:119@0x81ee58 RTE2:120@0x81ee76
+1,30,richText,Sjiek Rap,,0,,,,,,,121,0xe2e24e,RTE0:122@0x81feb2 RTE1:123@0x82036a RTE2:124@0x820392
+1,31,richText,Sjiek Rap,,0,,,,,,,125,0xe2e2ee,RTE0:126@0x821a5e RTE1:127@0x821f6a RTE2:128@0x821f92
+1,32,richText,Sjiek Rap,,0,,,,,,,129,0xe2e38e,RTE0:130@0x82365e RTE1:131@0x823b0c RTE2:132@0x823b28
+1,33,richText,Sjiek Rap,,0,,,,,,,133,0xe2e42e,RTE0:134@0x82490e RTE1:135@0x824e0c RTE2:136@0x824e28
+1,34,richText,Sjiek Rap,,0,,,,,,,137,0xe2e4ce,RTE0:138@0x825c0e RTE1:139@0x8260b8 RTE2:140@0x8260d2
+1,35,richText,Sjiek Rap,,0,,,,,,,141,0xe2e56e,RTE0:142@0x826cbc RTE1:143@0x8271ba RTE2:144@0x8271d4
+1,36,richText,Sjiek Rap,,0,,,,,,,145,0xe2e60e,RTE0:146@0x827dbe RTE1:147@0x828278 RTE2:148@0x8282a0
+1,37,richText,Sjiek Rap,,0,,,,,,,149,0xe2e6ae,RTE0:150@0x829766 RTE1:151@0x829c74 RTE2:152@0x829c9c
+1,38,richText,Sjiek Rap,,0,,,,,,,153,0xe2e74e,RTE0:154@0x82b162 RTE1:155@0x82b616 RTE2:156@0x82b63a
+1,39,richText,Sjiek Rap,,0,,,,,,,157,0xe2e7ee,RTE0:158@0x82c770 RTE1:159@0x82cc76 RTE2:160@0x82cc9a
+1,40,richText,Sjiek Rap,,0,,,,,,,161,0xe2e88e,RTE0:162@0x82ddd0 RTE1:163@0x82e27c RTE2:164@0x82e296
+1,41,richText,Sjiek Rap,,0,,,,,,,165,0xe2e92e,RTE0:166@0x82ef26 RTE1:167@0x82f422 RTE2:168@0x82f43c
+1,42,richText,Sjiek Rap,,0,,,,,,,169,0xe2e9ce,RTE0:170@0x8300cc RTE1:171@0x83057c RTE2:172@0x83059a
+1,43,richText,Sjiek Rap,,0,,,,,,,173,0xe2ea6e,RTE0:174@0x8314c8 RTE1:175@0x8319ba RTE2:176@0x8319d8
+1,44,richText,Sjiek Rap,,0,,,,,,,177,0xe2eb0e,RTE0:178@0x832906 RTE1:179@0x832db4 RTE2:180@0x832dd0
+1,45,richText,Sjiek Rap,,0,,,,,,,181,0xe2ebae,RTE0:182@0x833bd8 RTE1:183@0x8340da RTE2:184@0x8340f6
+1,46,richText,Sjiek Rap,,0,,,,,,,185,0xe2ec4e,RTE0:186@0x834efe RTE1:187@0x8353b8 RTE2:188@0x8353e0
+1,47,richText,Sjiek Rap,,0,,,,,,,189,0xe2ecee,RTE0:190@0x836a74 RTE1:191@0x836f7e RTE2:192@0x836fa6
+1,48,richText,Sjiek Rap,,0,,,,,,,193,0xe2ed8e,RTE0:194@0x83863a RTE1:195@0x838ae4 RTE2:196@0x838afc
+1,49,richText,Sjiek Rap,,0,,,,,,,197,0xe2ee2e,RTE0:198@0x839660 RTE1:199@0x839b5a RTE2:200@0x839b72
+1,50,richText,Sjiek Rap,,0,,,,,,,201,0xe2eece,RTE0:202@0x83bf72 RTE1:203@0x83c42c RTE2:204@0x83c456
+1,51,richText,Sjiek Rap,,0,,,,,,,205,0xe2ef6e,RTE0:206@0x83da1c RTE1:207@0x83df28 RTE2:208@0x83df52
+1,52,richText,Sjiek Rap,,0,,,,,,,209,0xe2f00e,RTE0:210@0x83f518 RTE1:211@0x83f9c2 RTE2:212@0x83f9dc
+1,53,richText,Sjiek Rap,,0,,,,,,,213,0xe2f0ae,RTE0:214@0x840768 RTE1:215@0x840c64 RTE2:216@0x840c7e
+1,54,richText,Sjiek Rap,,0,,,,,,,217,0xe2f14e,RTE0:218@0x844d5a RTE1:219@0x845210 RTE2:220@0x845234
+1,55,richText,Sjiek Rap,,0,,,,,,,221,0xe2f1ee,RTE0:222@0x8464a0 RTE1:223@0x8469aa RTE2:224@0x8469ce
+1,56,richText,Sjiek Rap,,0,,,,,,,225,0xe2f28e,RTE0:226@0x84bcb6 RTE1:227@0x84c16c RTE2:228@0x84c192
+1,57,richText,Sjiek Rap,,0,,,,,,,229,0xe2f32e,RTE0:230@0x84d586 RTE1:231@0x84da90 RTE2:232@0x84dab6
+1,58,richText,Sjiek Rap,,0,,,,,,,233,0xe2f3ce,RTE0:234@0x84eeaa RTE1:235@0x84f35c RTE2:236@0x84f37e
+1,59,richText,Sjiek Rap,,0,,,,,,,237,0xe2f46e,RTE0:238@0x8507a6 RTE1:239@0x850cac RTE2:240@0x850cce
+1,60,richText,Sjiek Rap,,0,,,,,,,241,0xe2f50e,RTE0:242@0x8520f6 RTE1:243@0x852592 RTE2:244@0x8525a4
+1,61,richText,Sjiek Rap,,0,,,,,,,245,0xe2f5ae,RTE0:246@0x852d2c RTE1:247@0x85321c RTE2:248@0x85322e
+1,62,richText,Sjiek Rap,,0,,,,,,,249,0xe2f64e,RTE0:250@0x8539b6 RTE1:251@0x853e64 RTE2:252@0x853e82
+1,63,richText,Sjiek Rap,,0,,,,,,,253,0xe2f6ee,RTE0:254@0x854b44 RTE1:255@0x855046 RTE2:256@0x855064
+1,64,richText,Sjiek Rap,,0,,,,,,,257,0xe2f78e,RTE0:258@0x855d26 RTE1:259@0x8561d4 RTE2:260@0x8561f0
+1,65,richText,Sjiek Rap,,0,,,,,,,261,0xe2f82e,RTE0:262@0x85707c RTE1:263@0x85757e RTE2:264@0x85759a
+1,66,richText,Sjiek Rap,,0,,,,,,,265,0xe2f8ce,RTE0:266@0x858426 RTE1:267@0x8588d6 RTE2:268@0x8588f6
+1,67,richText,Sjiek Rap,,0,,,,,,,269,0xe2f96e,RTE0:270@0x859792 RTE1:271@0x859c94 RTE2:272@0x859cb4
+1,68,richText,Sjiek Rap,,0,,,,,,,273,0xe2fa0e,RTE0:274@0x85ab50 RTE1:275@0x85b000 RTE2:276@0x85b020
+1,69,richText,Sjiek Rap,,0,,,,,,,277,0xe2faae,RTE0:278@0x85bf6c RTE1:279@0x85c46e RTE2:280@0x85c48e
+1,70,richText,Sjiek Rap,,0,,,,,,,281,0xe2fb4e,RTE0:282@0x85d3da RTE1:283@0x85d88a RTE2:284@0x85d8aa
+1,71,richText,Sjiek Rap,,0,,,,,,,285,0xe2fbee,RTE0:286@0x85e8a2 RTE1:287@0x85eda6 RTE2:288@0x85edc6
+1,72,richText,Sjiek Rap,,0,,,,,,,289,0xe2fc8e,RTE0:290@0x85fdbe RTE1:291@0x86026a RTE2:292@0x860286
+1,73,richText,Sjiek Rap,,0,,,,,,,293,0xe2fd2e,RTE0:294@0x860f62 RTE1:295@0x861462 RTE2:296@0x86147e
+1,74,richText,Sjiek Rap,,0,,,,,,,297,0xe2fdce,RTE0:298@0x86215a RTE1:299@0x86260a RTE2:300@0x862628
+1,75,richText,Sjiek Rap,,0,,,,,,,301,0xe2fe6e,RTE0:302@0x8635fe RTE1:303@0x863b02 RTE2:304@0x863b20
+1,76,richText,Sjiek Rap,,0,,,,,,,305,0xe2ff0e,RTE0:306@0x864af6 RTE1:307@0x864fa0 RTE2:308@0x864fba
+1,77,richText,Sjiek Rap,,0,,,,,,,309,0xe2ffae,RTE0:310@0x865ba4 RTE1:311@0x8660a2 RTE2:312@0x8660bc
+1,78,richText,Sjiek Rap,,0,,,,,,,313,0xe3004e,RTE0:314@0x866ca6 RTE1:315@0x86715c RTE2:316@0x867180
+1,79,richText,Sjiek Rap,,0,,,,,,,317,0xe300ee,RTE0:318@0x8684f4 RTE1:319@0x8689fe RTE2:320@0x868a22
+1,80,richText,Sjiek Rap,,0,,,,,,,321,0xe3018e,RTE0:322@0x869d96 RTE1:323@0x86a24c RTE2:324@0x86a272
+1,81,richText,Sjiek Rap,,0,,,,,,,325,0xe3022e,RTE0:326@0x86b690 RTE1:327@0x86bb98 RTE2:328@0x86bbbe
+1,82,richText,Sjiek Rap,,0,,,,,,,329,0xe302ce,RTE0:330@0x86cfdc RTE1:331@0x86d48a RTE2:332@0x86d4a8
+1,83,richText,Sjiek Rap,,0,,,,,,,333,0xe3036e,RTE0:334@0x86e330 RTE1:335@0x86e832 RTE2:336@0x86e850
+1,84,richText,Sjiek Rap,,0,,,,,,,337,0xe3040e,RTE0:338@0x86f6d8 RTE1:339@0x86fb90 RTE2:340@0x86fbb8
+1,85,richText,Sjiek Rap,,0,,,,,,,341,0xe304ae,RTE0:342@0x871068 RTE1:343@0x871574 RTE2:344@0x87159c
+1,86,richText,Sjiek Rap,,0,,,,,,,345,0xe3054e,RTE0:346@0x872a4c RTE1:347@0x872f0c RTE2:348@0x872f3a
+1,87,richText,Sjiek Rap,,0,,,,,,,349,0xe305ee,RTE0:350@0x87482e RTE1:351@0x874d3e RTE2:352@0x874d6c
+1,88,richText,Sjiek Rap,,0,,,,,,,353,0xe3068e,RTE0:354@0x876660 RTE1:355@0x876b02 RTE2:356@0x876b18
+1,89,richText,Sjiek Rap,,0,,,,,,,357,0xe3072e,RTE0:358@0x877500 RTE1:359@0x8779f6 RTE2:360@0x877a0c
+1,90,richText,Sjiek Rap,,0,,,,,,,361,0xe307ce,RTE0:362@0x8783f4 RTE1:363@0x8788a8 RTE2:364@0x8788cc
+1,91,richText,Sjiek Rap,,0,,,,,,,365,0xe3086e,RTE0:366@0x879a6c RTE1:367@0x879f74 RTE2:368@0x879f98
+1,92,richText,Sjiek Rap,,0,,,,,,,369,0xe3090e,RTE0:370@0x87b138 RTE1:371@0x87b5d4 RTE2:372@0x87b5e4
+1,93,richText,Sjiek Rap,,0,,,,,,,373,0xe309ae,RTE0:374@0x87bb7c RTE1:375@0x87c06c RTE2:376@0x87c07c
+1,94,richText,Sjiek Rap,,0,,,,,,,377,0xe30a4e,RTE0:378@0x87c614 RTE1:379@0x87cac8 RTE2:380@0x87caea
+1,95,richText,Sjiek Rap,,0,,,,,,,381,0xe30aee,RTE0:382@0x87dd5e RTE1:383@0x87e266 RTE2:384@0x87e288
+1,96,richText,Sjiek Rap,,0,,,,,,,385,0xe30b8e,RTE0:386@0x87f4fc RTE1:387@0x87f9aa RTE2:388@0x87f9c6
+1,97,richText,Sjiek Rap,,0,,,,,,,389,0xe30c2e,RTE0:390@0x8805cc RTE1:391@0x880ace RTE2:392@0x880aea
+1,98,bitmap,3,,0,62,50,320,240,8,-102,96,0xe30cce,BITD:530@0x844136
+1,99,bitmap,3,,0,63,51,320,240,8,-102,432,0xe30d30,BITD:433@0x847c3a
+1,100,bitmap,3,,0,63,51,320,240,8,-102,537,0xe30d92,BITD:534@0x84965e
+1,101,bitmap,3,,0,63,51,320,240,8,-102,539,0xe30df4,BITD:436@0x84a326
+1,102,bitmap,3,,0,63,51,320,240,8,-102,437,0xe30e56,BITD:440@0x84afee
+1,106,bitmap,3,,0,92,47,320,240,8,-102,431,0xe30eb8,BITD:441@0x84262e
+1,107,bitmap,3,,0,93,50,320,240,8,-102,444,0xe30f1a,BITD:446@0x843378
+1,108,bitmap,3,,0,92,49,320,240,8,-102,447,0xe30f7c,BITD:449@0x848902

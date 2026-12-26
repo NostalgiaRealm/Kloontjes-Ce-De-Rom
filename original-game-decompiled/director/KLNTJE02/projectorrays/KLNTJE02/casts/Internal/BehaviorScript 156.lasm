@@ -1,0 +1,7 @@
+on mouseUp
+  [  0] pushint8 1 .............................. <1>
+  [  2] pushcons 0 .............................. <"RIDDERGR.DIR">
+  [  4] pusharglistnoret 2 ...................... <1, "RIDDERGR.DIR">
+  [  6] extcall 1 ............................... go(1, "RIDDERGR.DIR")
+  [  8] ret
+end
