@@ -50,3 +50,18 @@ electron-builder's `afterPack` step compares every packaged game file with `dist
 ## Building from the source alone
 
 A clone of tag `v1.0.0` in a new folder, with `npm ci` and `capstone` in a new Python environment: the site is byte for byte the published one. It was then served from another address, in a subfolder, without the isolation headers (`coi-sw.js` adds them), and `tools/check-visit.mjs --url` passed 8 of 8 in Chromium.
+
+## Live website
+
+26 December 2026, signed out, on https://games.nostalgiarealm.com/kloontje/:
+
+| Check | Result |
+|---|---|
+| `tools/site-check.mjs`: types, gzip, isolation, ranges, all 224 disc files | 326 of 326. `kloontje.wasm` is 2.0 MB with gzip; the disc files are not compressed |
+| Shared cache check (a missing file and a range past the end, with and without gzip) on a script, the module, a table, a movie and a film | all passed: one `Cache-Control: no-store`, no `Expires`, the right body encoding |
+| `tools/check-visit.mjs --url`: opening, room, maze 1, jigsaw, reload | 8 of 8 in Chromium, Firefox and WebKit |
+| `tools/check-installed.mjs --url` | 9 of 9 in Chrome 159 and Firefox 162 |
+| Card on Ready to Play in English, Dutch, Spanish and German; its Play link opens the game | passed |
+| All files of the GitHub and GitLab releases downloaded | every SHA-256 as in `SHA256SUMS.txt` |
+
+This was the first release, so no returning player existed to follow across the switch.

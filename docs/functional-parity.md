@@ -59,6 +59,10 @@ The disc files stay as they are. The host replaces lines of a script while it is
 
 The original shows whole Director frames at 15 a second and the port shows exactly those. Nothing is drawn between two steps, so the check for flicker halfway a step does not apply. The page draws at the speed of the display.
 
+## Live website
+
+The published site, the card and the release files were checked on 26 December 2026: [validation.md](validation.md#live-website).
+
 ## Editions
 
 Only the Dutch release is known. The search of 26 December 2026 covered GitHub, GitLab, the Internet Archive and the web. Codeberg refused the search (429) and was not covered.
