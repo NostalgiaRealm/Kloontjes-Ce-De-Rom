@@ -45,7 +45,7 @@ node tools/site-check.mjs --url https://example.org/kloontje/
 
 ## Hosts that limit requests
 
-On `429` or `503` all downloads wait together, for the `Retry-After` time or 1 to 30 seconds. The page says so and the game stands still meanwhile. After the last try the page names the file and offers a button; nothing is lost. Status, `Content-Range` and length of every answer are checked, so an error page is never used as game data. Numbers: [functional-parity.md](functional-parity.md#request-limits).
+On `429` or `503` all downloads wait together, for the `Retry-After` time or 1 to 30 seconds. The page says so and the game stands still meanwhile. After the last try the page names the file and offers a button; nothing is lost. Status, `Content-Range` and length of every answer are checked, so an error page is never used as game data. Numbers: [validation.md](validation.md#request-limits).
 
 ## Updates
 
