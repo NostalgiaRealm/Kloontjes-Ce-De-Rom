@@ -8,11 +8,14 @@
 // The switch is deploy/deploy-site.sh with KLOONTJE_DEPLOY_LOCAL, the same rsync steps as the live deploy.
 //   --live URL --phase before|after: the same profiles around the real switch.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { execFileSync, spawn } from 'node:child_process';
 import { ROOT, openPlayer, results, opt, sleep } from './lib/player.mjs';
 
-const engine = opt('browser', 'chromium'), port = Number(opt('port', 8480)), OUT = path.resolve(ROOT, opt('out', 'work/upgrade/' + engine));
+const engine = opt('browser', 'chromium'), port = Number(opt('port', 8480));
+// Playwright's WebKit does not start with a profile below a path with accents, as this checkout's
+const OUT = path.resolve(ROOT, opt('out', engine === 'webkit' ? path.join(os.homedir(), '.cache/kloontje/upgrade-webkit') : 'work/upgrade/' + engine));
 const { check, log, finish } = results('upgrade ' + engine);
 const VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version;
 fs.rmSync(OUT, { recursive: true, force: true });

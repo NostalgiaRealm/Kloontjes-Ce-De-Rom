@@ -80,21 +80,25 @@ try {
   await page.goto(`http://127.0.0.1:${PORT}/?debug`);
   await page.waitForFunction(() => crossOriginIsolated && !document.getElementById('play').disabled, null, { timeout: 120000 });
   await page.click('#play');
-  const val = (e) => page.evaluate((x) => __game.value(x), e);
+  // the game answers nothing while it waits for the player to press retry: give up after 3 s
+  const val = (e) => Promise.race([page.evaluate((x) => __game.value(x), e), sleep(3000).then(() => null)]);
   const at = async (movie, from, to, ms, skip) => { const end = Date.now() + ms; while (Date.now() < end) { const v = String(await val('the frame && the movieName') ?? ''), f = parseInt(v); if (v.toUpperCase().includes(movie) && f >= from && f <= to) return true; const s = await st(); if (skip && s.talk && !s.skip) await page.keyboard.press('KeyE'); await sleep(200); } console.log('  now', await val('the frame && the movieName')); return false; };
   const box = await page.locator('#screen').boundingBox();
   const click = async (n) => { const [l, t, rr, b] = (await val(`the left of sprite ${n} && the top of sprite ${n} && the right of sprite ${n} && the bottom of sprite ${n}`)).split(' ').map(Number), info = await page.evaluate(() => __perf.info()); const px = box.x + (info.scene.x + (l + rr) / 2 * info.scene.w / 640) * box.width / info.canvas[0], py = box.y + (info.scene.y + (t + b) / 2 * info.scene.h / 480) * box.height / info.canvas[1]; await page.mouse.move(px, py, { steps: 3 }); await sleep(200); await page.mouse.down(); await sleep(100); await page.mouse.up(); };
   check('the first page', await at('KLNTJE00', 3, 3, 180000, true), `${T()} s`); mark('first page');
   await click(50); check('the room', await at('KLNTJE02', 1355, 1360, 240000, true), `${T()} s`); mark('room'); await sleep(500);
   if (refuseOnce) refuseAll = true;
-  await click(41); if (!refuseOnce) { check('the maze menu', await at('KLNTJE02', 1475, 1490, 60000), `${T()} s`); } else await at('KLNTJE02', 1475, 1490, 8000);
-  await click(2);
+  await click(41);
   if (refuseOnce) {
+    // the menu, or the maze behind it, needs a file: whichever comes first makes the page ask
+    const menu = await at('KLNTJE02', 1475, 1490, 8000);
+    if (menu) await click(2);
     const offered = await page.waitForFunction(() => !document.getElementById('net-retry').hidden, null, { timeout: 150000 }).then(() => true, () => false);
     check('when every request is refused the page names the file and offers a retry', offered, JSON.stringify(await banner()));
     refuseAll = false;
     await page.click('#net-retry');
-  }
+    if (!menu) { await at('KLNTJE02', 1475, 1490, 60000); await click(2); }
+  } else { check('the maze menu', await at('KLNTJE02', 1475, 1490, 60000), `${T()} s`); await click(2); }
   check('maze 1 opens', await at('DOOLHOF1', 78, 120, 240000), `${T()} s`); mark('maze 1');
   await sleep(300); await click(4); check('maze 1: a turn is taken', await at('DOOLHOF1', 121, 240, 60000), `${T()} s`);
   await click(120); check('back in the maze menu', await at('KLNTJE02', 1475, 1490, 240000, true), `${T()} s`);

@@ -1,14 +1,74 @@
 # Kloontje's Cé Dé-Rom (1998, PC) port
 
-Guide for any AI or developer working in this folder. It was seeded on 26 December 2026 when the specification was written. No implementation exists yet. Keep it current as the project grows.
+The Dutch 1998 CD-ROM runs in the browser and as a desktop app. A build-time recompiler translates the original Director 6.0 projector `KLOONW95.EXE` and eight Xtras from x86 to WebAssembly. The projector runs the original Lingo, casts, films and sounds from the unchanged disc files. Full specification: [docs/request.txt](docs/request.txt).
 
-- [docs/request.txt](docs/request.txt) is the full specification. Read it first.
-- The original disc images are in `/mnt/Storage/Cloud/YouTube/Games/Kloontje's Cé Dé-Rom (1998, PC)/`. They are read-only. Reusable tools go in its `Tools/` subfolder.
-- The closest finished ports are `/home/rick/Documents/Rebuilds/Grote Groene Muizen - Kolder Keuken (1997, PC)/` (Director 5) and `/home/rick/Documents/Rebuilds/RedCat Kleuter - In de Supermarkt (2000, PC)/` (Director 6.5), which translate a Director projector to WebAssembly. Copy from them and leave those checkouts unchanged.
-- Planned targets: https://games.nostalgiarealm.com/kloontje/, GitHub `NostalgiaRealm/Kloontjes-Ce-De-Rom` and GitLab `Nostalgia_Realm/Kloontjes-Ce-De-Rom`.
-- Edition: Dutch, the only one known.
+## Execution path
 
-Replace this list with the architecture, entry points, directories, files to edit or regenerate, build, run, check and release commands, controller mapping, what was tested, reused code with revisions.
+`public/index.html` → `source/web/main.js` (page: picture, sound, input, settings) → `source/web/worker.js` (game thread) → `source/host/` (Win32 functions in JavaScript) → `public/game/kloontje.wasm` (translated program) → `disc/KLNTJEST.DIR` → `KLNTJE00` (first page) → `KLNTJE01` (presentation) → `KLNTJE02` (the room and all menus) → the other movies.
+
+| Path | Content |
+|---|---|
+| `source/web/` | page and game thread; `texts.js` all port texts (nl, en); `dev.js` developer section; `fetch-gate.js` downloads and request limits |
+| `source/host/` | kernel32, user32, gdi32, winmm, films (`mci.js`, `avi.js`), files; `fixes.js` corrections; `score.js` with the generated `score-map.js` |
+| `tools/recomp/` | the recompiler; output `public/game/` (generated, not tracked) |
+| `original-game-decompiled/` | the decompilation. Start with its `LLM_GUIDE.md` |
+| `original-game-decompiled/original/disc/` | the extracted disc, input of every build |
+| `docs/screens.json`, `docs/screens/`, `docs/behavior/` | the comparison with the original |
+| `electron/`, `desktop/`, `electron-builder.json` | desktop apps |
+| `deploy/` | website, release files, server setup |
+| `dist/`, `release/`, `work/` | generated or scratch, not tracked |
+
+Edit `source/`, `public/index.html`, `tools/`, `deploy/`, `docs/about-*.txt` (the information text). Regenerate `public/game/` with `npm run recompile` after a change in `tools/recomp/`, `source/host/score-map.js` with `tools/make-score-map.py`, `docs/screens.json` with `tools/make-screen-list.mjs`, `MANIFEST.csv` and the tables of the coverage report with `original-game-decompiled/scripts/make_reports.py`.
+
+Code that writes to `screen.pixels` must call `markDirty`, because the page draws only what changed.
+
+## Commands
+
+Start everything that can make sound through `/home/rick/Documents/Work/Ports/references/quiet-audio/quiet-audio`. Checks need Playwright (`PLAYWRIGHT_DIR`, default `../A2 Racer 4/node_modules`) and `npm run serve` (port 8095). Add `--browser firefox` or `webkit` where a check runs in a browser.
+
+| Task | Command |
+|---|---|
+| Recompile, build, serve | `npm run recompile:local`, `npm run build:link`, `npm run serve` |
+| Corrections | `node tools/check-fixes.mjs` |
+| Representative play-through | `node tools/check-visit.mjs`; `--whole` plays the opening without skipping |
+| Walk through one movie | `node tools/run-headless.mjs --fresh 1 --quiet --seconds 640 --out work/explore --play tools/explore-cases.mjs:DOOLHOF1` |
+| Controller, F9 and skipping, settings | `node tools/check-controls.mjs pad`, `overlay`, `settings` |
+| Screens and behavior | `node tools/screen-cases.mjs port`, then `node tools/screens.mjs check docs/screens.json` |
+| Sound | record `tools/check-sound.mjs original` and `port` with `quiet-audio --record`, then `python3 -I tools/check-sound.py ORIGINAL.wav PORT.wav 22` |
+| Speed and memory | `node tools/measure.mjs` |
+| Request limit, update | `node tools/check-rate-limit.mjs --limit 12`, `node tools/check-upgrade.mjs [--old DIR]` |
+| Installed Chrome and Firefox | `node tools/check-installed.mjs chrome`, `firefox` (`--url` for the live site) |
+| Android | `node tools/check-android.mjs --serial emulator-5596` |
+| Desktop | `xvfb-run -a node tools/check-desktop.mjs`, `tools/check-wine.sh RELEASE_DIR OUT_DIR [VERSION] [setup or zip]` |
+| Original in Wine | `tools/original/start.sh`, `steer.sh` |
+| Release files, website | `deploy/package-release.sh` (after tagging), `KLOONTJE_SITE_HOST=SERVER deploy/deploy-site.sh` |
+
+In the page, `__game.state()`, `__game.value("the frame")` and `__game.lingo("go(1, \"SAP.DIR\")")` read and steer the running game. `value()` never answers while the game is paused or waits for a download. `__perf.start()` and `__perf.stop()` measure the picture rate. Details: [docs/validation.md](docs/validation.md).
+
+Run the focused checks in Chromium, Firefox and WebKit on the first working build and again on the release build. The folder name holds spaces, an apostrophe and accents: pass paths to `sh -c` as arguments, never inside the text.
+
+## Controller
+
+Sticks: pointer. D-pad: next object, sliders. A / Cross: click and drag. B / Circle: back (the leave animal). X / Square: skip. Start: pause and settings. Hold Select / View: hide or show the added buttons. No console version is known and the original has no vibration, so the port has none.
+
+## Timing
+
+The tempo is 15 frames a second and most of the score waits for sound. The clock is real time (`worker.js`). The page draws at display speed, independent of the game. No picture is drawn between two steps, so the check for flicker halfway a step does not apply.
+
+## Tested
+
+The opening, the room, maze 1 and the six-piece jigsaw to their ends with exit and relaunch. Everything else was opened, compared on pictures or partly played. The full list and the differences are in [docs/functional-parity.md](docs/functional-parity.md). Never claim full parity.
+
+## Reused code
+
+From Grote Groene Muizen - Kolder Keuken (commit 17a37271, 1.0.0 of 26 December 2026): recompiler, Win32 host, page, Electron wrapper, deploy scripts and checks, adapted to Director 6.0, true colour, C++ exceptions, more Xtras and linked films. Parts of it came from RedCat Kleuter - In de Supermarkt, Maisy's Playhouse, A2 Racer 4 and Barbie Paardrijclub. `tools/screens.mjs` comes from Rick's Game-Port-Prompts. Each file names its source. ProjectorRays (MPL-2.0) and Comic Relief (OFL 1.1) are credited in the README.
+
+## Publication
+
+- Site: https://games.nostalgiarealm.com/kloontje/ ([docs/hosting.md](docs/hosting.md)). Card: https://www.nostalgiarealm.com/ready-to-play/, from the theme's `inc/games.json` and `assets/images/games/kloontje.jpg`. Keep the card on a sharp picture of real play and check it signed out.
+- GitHub `NostalgiaRealm/Kloontjes-Ce-De-Rom`, GitLab `Nostalgia_Realm/Kloontjes-Ce-De-Rom`, branch `main`, tags `v<version>`. Steps: [docs/releases/README.md](docs/releases/README.md).
+- Original disc and reusable scripts: `/mnt/Storage/Cloud/YouTube/Games/Kloontje's Cé Dé-Rom (1998, PC)/` (read-only, scripts in `Tools/`).
+- Editions: only the Dutch one is known.
 
 ## Working rules
 

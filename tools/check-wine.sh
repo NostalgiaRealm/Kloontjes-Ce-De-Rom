@@ -18,8 +18,8 @@ part=${4:-all}; disp=:91; port=9250; [ "$part" != zip ] || { disp=:92; port=9251
 if command -v distrobox-host-exec >/dev/null && [ -e /run/.containerenv ]; then H() { distrobox-host-exec "$@"; }; else H() { "$@"; }; fi
 W() { local pfx=$1; shift; H env -i PATH=/usr/local/bin:/usr/bin:/bin HOME="$HOME" DISPLAY=$disp WAYLAND_DISPLAY=/nonexistent WINEPREFIX="$pfx" WINEDEBUG=-all \
   WINEDLLOVERRIDES='winepulse.drv,winealsa.drv,wineoss.drv=d;mscoree,mshtml=' "$@"; }
-H sh -c "Xvfb $disp -screen 0 1280x900x24 -nolisten tcp >/dev/null 2>&1 & echo \$! > '$out/xvfb.pid'"
-trap 'H sh -c "kill \$(cat \"$out/xvfb.pid\") 2>/dev/null" || true' EXIT
+H sh -c 'test ! -e "/tmp/.X11-unix/X${1#:}" || exit 3; Xvfb "$1" -screen 0 1280x900x24 -nolisten tcp >/dev/null 2>&1 & echo $! > "$2"' _ "$disp" "$out/xvfb.pid" || { echo "display $disp is in use" >&2; exit 1; }
+trap 'H sh -c "kill \"\$(cat \"\$1\")\"" _ "$out/xvfb.pid" 2>/dev/null || true' EXIT
 sleep 2
 home_reg=$(stat -c %Y "$HOME/.wine/system.reg" 2>/dev/null || echo none)
 guard() { # the user's own prefix must stay untouched
