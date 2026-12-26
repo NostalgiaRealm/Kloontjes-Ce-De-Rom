@@ -1,7 +1,7 @@
 // Page side of the port: presents the game thread's 640x480 frame buffer, plays the wave
 // device and feeds pointer, keyboard, touch and controller input into the shared input ring.
 // No game logic runs here. See docs/recompiler.md.
-import { fetchOk, onServerBusy, HttpError } from './fetch-gate.js';
+import { fetchOk, bytesOf, jsonOf, onServerBusy, HttpError } from './fetch-gate.js';
 import { TEXTS } from './texts.js';
 import { createDevTools } from './dev.js';
 
@@ -694,9 +694,9 @@ netRetry.addEventListener('click', () => {
   if (ctrl) { Atomics.add(ctrl, CTRL.RETRY, 1); Atomics.notify(ctrl, CTRL.RETRY); }
 });
 /** A page download through the gate; on failure the player can retry (resolves when it worked). */
-function pageFetch(url) {
+function pageFetch(url, read) {
   return new Promise((resolve, reject) => {
-    const go = () => fetchOk(url).then(resolve, (e) => {
+    const go = () => fetchOk(url, read).then(resolve, (e) => {
       if (!(e instanceof HttpError)) { reject(e); return; }
       showNet({ state: 'failed', url: e.url, status: e.status });
       netRetryFn = go;
@@ -715,7 +715,7 @@ async function startGame() {
   pixels = new Uint32Array(new SharedArrayBuffer(SW * SH * 4));   // B G R 0
   command = new Uint16Array(new SharedArrayBuffer(16384));
   lastFrame = -1;
-  const manifest = await (await pageFetch(gameUrl + 'files.json')).json();
+  const manifest = await pageFetch(gameUrl + 'files.json', jsonOf);
   currentMovie = '';
   worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
   worker.onmessage = onWorkerMessage;
@@ -746,7 +746,7 @@ function toggleSettings(force) {
 }
 async function showHelp() {
   $('settings').hidden = true;
-  try { $('help-text').textContent = await (await fetchOk(`${gameUrl}about-${ui.lang}.txt`)).text(); } catch (e) { $('help-text').textContent = T.failed('about', e.message); }
+  try { $('help-text').textContent = new TextDecoder().decode(await fetchOk(`${gameUrl}about-${ui.lang}.txt`, bytesOf())); } catch (e) { $('help-text').textContent = T.failed('about', e.message); }
   $('help').hidden = false;
 }
 function syncControls() {
