@@ -12,7 +12,7 @@ import { createGame } from '../host/runtime.js';
 import { RangeReader } from '../host/vfs.js';
 import { syncGet, fetchOk, onServerBusy, gateCounts, HttpError } from './fetch-gate.js';
 
-const CTRL = { WAKE: 0, IN_WRITE: 1, IN_READ: 2, PAUSED: 3, FRAME: 4, STOP: 5, ANSWER: 6, SKIP: 9, TALK: 10, FILM: 11, TAP: 12, RETRY: 13, DEBUG: 14, LINGO: 15 };
+const CTRL = { WAKE: 0, IN_WRITE: 1, IN_READ: 2, PAUSED: 3, FRAME: 4, STOP: 5, ANSWER: 6, SKIP: 9, TALK: 10, FILM: 11, TAP: 12, RETRY: 13, DEBUG: 14, LINGO: 15, AREA: 40 };
 const RING = 256, REC = 6;
 let ctrl, ring, pixels, command;
 let t0 = 0, pausedTotal = 0, skipped = 0, skipping = false, gameRef = null;
@@ -144,6 +144,19 @@ const waitWake = (ms) => {
 // in all (both minus pauses would need the pause time; measure.mjs samples them in play).
 let idleMs = 0;
 const t0Load = performance.now();
+// What changed on the screen since the page last took it, in one word, so that the page converts and draws only that
+// part: bit 30, then top and bottom (9 bits each), left and right in steps of 16 pixels (6 bits each).
+const area = [640, 480, 0, 0];
+function publishArea() {
+  if (area[0] >= area[2] || area[1] >= area[3]) return;
+  let [x0, y0, x1, y1] = area; x0 = Math.max(0, x0) >> 4; x1 = (Math.min(640, x1) + 15) >> 4; y0 = Math.max(0, y0); y1 = Math.min(480, y1);
+  area[0] = 640; area[1] = 480; area[2] = area[3] = 0;
+  for (;;) {
+    const old = Atomics.load(ctrl, CTRL.AREA); let a = x0, b = y0, c = x1, d = y1;
+    if (old) { b = Math.min(b, old >> 21 & 511); d = Math.max(d, old >> 12 & 511); a = Math.min(a, old >> 6 & 63); c = Math.max(c, old & 63); }
+    if (Atomics.compareExchange(ctrl, CTRL.AREA, old, 1 << 30 | b << 21 | d << 12 | a << 6 | c) === old) return;
+  }
+}
 const publishLoad = () => { Atomics.store(ctrl, 30, Math.round(idleMs)); Atomics.store(ctrl, 31, Math.round(performance.now() - t0Load)); };
 
 // Every download of the game goes through one gate (fetch-gate.js): a host that refuses requests
@@ -309,8 +322,8 @@ async function start(init) {
     wake: () => {},
     screen: {
       width: 640, height: 480, pixels, palette: new Uint32Array(256),
-      markDirty: () => {},
-      present: () => { Atomics.add(ctrl, CTRL.FRAME, 1); presented++; },
+      markDirty: (x0, y0, x1, y1) => { if (x0 < area[0]) area[0] = x0; if (y0 < area[1]) area[1] = y0; if (x1 > area[2]) area[2] = x1; if (y1 > area[3]) area[3] = y1; },
+      present: () => { publishArea(); Atomics.add(ctrl, CTRL.FRAME, 1); presented++; },
       paletteChanged: () => { Atomics.add(ctrl, CTRL.FRAME, 1); },
     },
     input: {

@@ -63,6 +63,7 @@ export function installMci(m, host) {
   /** Draws the film's present picture on the screen, stretched to its rectangle when the two differ. */
   const paint = (d) => {
     const { film: f, x, y, w, h } = d, out = screen.pixels;
+    screen.markDirty(x, y, x + w, y + h);
     for (let r = Math.max(0, -y); r < h && y + r < SH; r++) {
       const from = Math.floor(r * f.height / h) * f.width;
       for (let c = Math.max(0, -x), o = ((y + r) * SW + x + c) * 4; c < w && x + c < SW; c++, o += 4) {

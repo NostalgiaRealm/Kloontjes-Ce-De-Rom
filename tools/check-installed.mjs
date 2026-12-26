@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The installed Google Chrome or Firefox of this computer instead of Playwright's builds: headless, muted, with its own
-// throwaway profile. Game 1 at level 1 won, its mouse, a named save; the browser is closed and started again; the save opens.
+// throwaway profile. Maze 1 and the six-piece jigsaw to their ends; the browser is closed and started again; the volume is kept.
 //   quiet-audio node tools/check-installed.mjs chrome|firefox [--url URL] [--out work/installed]
 // Chrome is driven over CDP. Firefox is driven over WebDriver BiDi, since Playwright only supports its own Firefox.
 import fs from 'node:fs';
@@ -9,7 +9,7 @@ import { spawn } from 'node:child_process';
 import { ROOT, pw, results, sleep, opt } from './lib/player.mjs';
 import { firstVisit, secondVisit, start } from './lib/desktop-play.mjs';
 
-const which = process.argv[2], url = opt('url', 'http://localhost:8094/'), out = path.resolve(ROOT, opt('out', 'work/installed'), which);
+const which = process.argv[2], url = opt('url', 'http://localhost:8095/'), out = path.resolve(ROOT, opt('out', 'work/installed'), which);
 const port = which === 'chrome' ? 9341 : 9342, profile = path.join(out, 'profile');
 const { check, log, finish } = results(which);
 fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(profile, { recursive: true });
@@ -71,7 +71,7 @@ for (const visit of [firstVisit, secondVisit]) {
     c = await (which === 'chrome' ? chrome() : firefox());
     await c.page.goto(url);
     const p = await start(c, out);
-    await visit(p, check, 'Muis 8');
+    await visit(p, check);
     check('no page errors', p.errors.length === 0, p.errors.join(' | ').slice(0, 300));
   } catch (e) { await c?.page.screenshot({ path: out + '/stuck.png' }).catch(() => {}); check(visit.name, false, e.message.slice(0, 300)); }
   await sleep(1000); await Promise.race([c?.close(), sleep(3000)]); await Promise.race([gone, sleep(8000)]);

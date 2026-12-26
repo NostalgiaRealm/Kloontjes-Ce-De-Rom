@@ -43,43 +43,34 @@ const judge = (name, rs, { version, old }) => {
 };
 const profile = (n) => path.join(OUT, 'profile-' + n);
 const open = async (n) => { const p = await openPlayer({ url, engine, profile: profile(n), out: OUT, log }); return p; };
-const frame = (p, test, ms = 60000) => p.untilValue('the frame', (v) => test(Number(v)), ms);
 const release = (p) => p.page.evaluate(() => /v\/([^/]+)\/src\/web\/main\.js/.exec([...document.scripts].map((s) => s.src).join(' '))[1]);
-const enter = async (p, name, [x, y], what, spoken = 1) => {   // a game opened again gives no introduction
-  await p.click(x, y); await p.until((s) => s.movie === name && (!spoken || s.talk === 1), 60000, name); check(what, true); await p.page.keyboard.press('KeyE'); await sleep(800); for (let k = 0; k < 10 && (await p.st()).movie !== 'MENU1'; k++) { await p.click(20, 463); await sleep(900); } await frame(p, (f) => f === 42); };
-const save = async (p, name) => { await p.click(20, 463); await p.until((s) => s.movie === 'EXIT', 30000, 'EXIT'); await sleep(2500); await p.click(362, 286); await sleep(800); await p.page.keyboard.type(name, { delay: 80 }); await p.page.keyboard.press('Enter'); await p.until((s) => /^CRED/.test(s.movie), 60000, 'credits'); await sleep(500); };
-const saved = (p) => p.page.evaluate(() => atob(localStorage.getItem('ggmkk.saves') || ''));
-const load = async (p, line = 0) => { await p.click(374, 287); await frame(p, (f) => f === 24 || f === 25); await sleep(500); await p.click(305, 233 + 24 * line); await frame(p, (f) => f === 42); };
+/** Opens a movie, waits for its frames, plays a moment, and goes back to the room with its leave button. */
+const part = async (p, movie, from, to, leave, what) => { await p.lingo(`go(1, "${movie}.DIR")`); await p.at_(movie, from, to, 60000); await sleep(2000); check(what, (await p.where()).movie === movie, JSON.stringify(await p.where())); await p.sprite(leave); for (let k = 0; k < 200 && (await p.where()).movie !== 'KLNTJE02'; k++) await sleep(150); await p.lingo('go(1354, "Klntje02.dir")'); await p.at_('KLNTJE02', 1355, 1360); };
+const volume = (p, v) => p.page.evaluate((x) => { const e = document.getElementById('s-vol'); e.value = x; e.dispatchEvent(new Event('input', { bubbles: true })); }, String(v));
+const kept = (p) => p.page.evaluate(() => JSON.parse(localStorage.getItem('kloontje.ui') || '{}').volume);
 try {
-  const a = await open('returning'); await a.boot(); await frame(a, (f) => f === 36);
-  check('the old build runs', await release(a) === oldVersion, oldVersion);
-  await a.page.evaluate(() => { const v = document.getElementById('s-vol'); v.value = '70'; v.dispatchEvent(new Event('input', { bubbles: true })); });
-  await a.click(330, 225); await frame(a, (f) => f === 42);
-  await enter(a, 'MOV07XX', [220, 321], 'returning, before: game 7 plays');
-  await save(a, 'Terug'); check('returning, before: a save is made', (await saved(a)).includes('Terug')); await a.close();
-  const b = await open('tab'); await b.boot(); await frame(b, (f) => f === 36); await b.click(328, 185); await frame(b, (f) => f === 42);
-  judge('before', phase(), {});
-  const one = path.join(SITE, 'disc/FILES/MENU1.DIR'), t0 = fs.statSync(one).mtimeMs;
+  const a = await open('returning'); await a.boot(); check('the old build runs', await release(a) === oldVersion, oldVersion);
+  await volume(a, 70); await part(a, 'DOOLHOF1', 78, 120, 120, 'returning, before: maze 1 plays'); check('returning, before: a setting is stored', await kept(a) === 70); await a.close();
+  const b = await open('tab'); await b.boot(); judge('before', phase(), {});
+  const one = path.join(SITE, 'disc/KLOONTJE/KLNTJE02.DIR'), t0 = fs.statSync(one).mtimeMs;
   execFileSync('bash', [path.join(ROOT, 'deploy/deploy-site.sh')], { encoding: 'utf8', env: { ...process.env, KLOONTJE_DEPLOY_LOCAL: SITE } });
   check('switch: both releases are on the site, disc files keep their validators', fs.existsSync(path.join(SITE, 'v', oldVersion)) && fs.existsSync(path.join(SITE, 'v', VERSION)) && fs.statSync(one).mtimeMs === t0);
-  await enter(b, 'MOV14XX', [422, 257], 'open tab: a game not opened before plays on the old code');
-  await save(b, 'Tabblad'); check('open tab: saves after the switch', (await saved(b)).includes('Tabblad'));
-  judge('open tab', phase(), { version: oldVersion, old: VERSION });
-  await b.boot(); check('open tab, reloaded: the new release', await release(b) === VERSION); await frame(b, (f) => f >= 12 && f < 18); await load(b); check('open tab, reloaded: its save opens', true); await b.close();
+  await part(b, 'DOOLHOF2', 76, 9999, 30, 'open tab: a maze not opened before plays on the old code');
+  await b.lingo('go(1390, "KLNTJE02.DIR")'); await sleep(1500); await b.sprite(41); await b.until((s) => s.film === 1, 60000, 'film'); await sleep(2500); check('open tab: a film not opened before plays', true);
+  await volume(b, 60); await sleep(300); check('open tab: settings are stored after the switch', await kept(b) === 60); judge('open tab', phase(), { version: oldVersion, old: VERSION });
+  await b.boot(); check('open tab, reloaded: the new release', await release(b) === VERSION); check('open tab, reloaded: its setting is kept', await kept(b) === 60); await b.close();
   judge('reloaded tab', phase(), { version: VERSION, old: oldVersion });
-  const c = await open('returning'); await c.boot(); check('returning: the new release', await release(c) === VERSION); await frame(c, (f) => f >= 12 && f < 18);
-  check('returning: settings kept', await c.page.evaluate(() => JSON.parse(localStorage.getItem('ggmkk.ui')).volume) === 70);
-  await load(c); check('returning: level 2 and progress kept', await c.value('gLevel') === '2' && (await c.value('gPlayedList')).includes('"Mov07xx.dir": 1'));
-  await enter(c, 'MOV13XX', [556, 280], 'returning: a game not opened before plays'); await save(c, 'Nieuw'); check('returning: saves again, both saves there', /Terug[^]*Nieuw|Nieuw[^]*Terug/.test(await saved(c))); await c.close();
+  const c = await open('returning'); await c.boot(); check('returning: the new release', await release(c) === VERSION); check('returning: settings kept', await kept(c) === 70);
+  await part(c, 'PUZZEL', 1, 99, 120, 'returning: the jigsaw, not opened before, plays'); await part(c, 'DOOLHOF1', 78, 120, 120, 'returning: maze 1 plays again'); await c.close();
   let rs = phase(); judge('returning', rs, { version: VERSION, old: oldVersion });
-  check('returning: no whole disc archive downloaded again', !rs.some((r) => r.status === 200 && /\.DIR$/i.test(rel(r))));
+  check('returning: no whole disc file downloaded again', !rs.some((r) => r.status === 200 && /\.(DIR|CST|AVI)$/i.test(rel(r))));
   // same bytes, other validators
-  const g7 = fs.readdirSync(path.join(SITE, 'disc/FILES')).find((f) => /^mov07xx\.dir$/i.test(f)); fs.utimesSync(path.join(SITE, 'disc/FILES', g7), 1.795e9, 1.795e9);
-  const d = await open('returning'); await d.boot(); await frame(d, (f) => f >= 12 && f < 18); await load(d, 0); await enter(d, 'MOV07XX', [220, 321], 'new validators, same bytes: game 7 plays', 0); await d.close();
+  const m1 = fs.readdirSync(path.join(SITE, 'disc/KLOONTJE')).find((f) => /^doolhof1\.dir$/i.test(f)); fs.utimesSync(path.join(SITE, 'disc/KLOONTJE', m1), 1.795e9, 1.795e9);
+  const d = await open('returning'); await d.boot(); await part(d, 'DOOLHOF1', 78, 120, 120, 'new validators, same bytes: maze 1 plays'); await d.close();
   rs = phase(); judge('new validators', rs, { version: VERSION, old: oldVersion });
-  for (const r of rs.filter((r) => rel(r).toLowerCase().includes('mov07xx')).slice(0, 6)) log('  ', JSON.stringify(r));
-  const e = await open('clean'); await e.boot(); await frame(e, (f) => f === 36); check('clean profile: first visit on the new release', await release(e) === VERSION); await e.close(); judge('clean', phase(), { version: VERSION, old: oldVersion });
-  check('no page errors', [a, b, c, d, e].every((p) => p.errors.length === 0));
+  for (const r of rs.filter((r) => rel(r).toLowerCase().includes('doolhof1')).slice(0, 6)) log('  ', JSON.stringify(r));
+  const e = await open('clean'); await e.boot(); check('clean profile: first visit on the new release', await release(e) === VERSION); await e.close(); judge('clean', phase(), { version: VERSION, old: oldVersion });
+  check('no page errors', [a, b, c, d, e].every((p) => p.errors.length === 0), [a, b, c, d, e].flatMap((p) => p.errors).join(' | ').slice(0, 200));
 } catch (err) { check('run', false, err.message.slice(0, 300)); }
 server.kill();
 finish(path.join(OUT, 'result.json'), { browser: engine, from: oldVersion, to: VERSION });

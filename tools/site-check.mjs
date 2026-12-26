@@ -52,7 +52,7 @@ for (let k = 0; k < list.length; k += 16) {
     n++;
   }));
 }
-for (const u of list.filter(([u]) => /\.(dir|smk)$/i.test(u)).slice(0, 4).map(([u]) => u)) {
+for (const u of list.filter(([u]) => /\.(dir|avi)$/i.test(u)).slice(0, 4).map(([u]) => u)) {
   const r = await fetch(new URL(u, base), { headers: { Range: 'bytes=100-199' } });
   const b = Buffer.from(await r.arrayBuffer());
   const want = fs.readFileSync(path.join(local, decodeURIComponent(u))).subarray(100, 200);
@@ -74,7 +74,7 @@ const errorOk = (r, what) => {
   ok(plain && plain.length > 0, `${what}: the body matches Content-Encoding ${r.h['content-encoding'] || 'none'}`);
 };
 const strict = !process.argv.includes('--plain-host');   // --plain-host: a simple server without the rules for error answers
-const code = rel.split('/game/')[0], samples = [`${code}/src/web/main.js`, `${code}/game/kloontje.wasm`, `${code}/game/files.json`, 'disc/FILES/MENU1.DIR', 'disc/SMACKX32.X32'];
+const code = rel.split('/game/')[0], samples = [`${code}/src/web/main.js`, `${code}/game/kloontje.wasm`, `${code}/game/files.json`, 'disc/KLOONTJE/KLNTJE02.DIR', 'disc/KLOONTJE/SAPMAS2.AVI'];
 for (const enc of ['identity', 'gzip']) {
   for (const f of samples) {
     const file = fs.readFileSync(path.join(local, f)), all = await raw(f, { 'Accept-Encoding': enc });

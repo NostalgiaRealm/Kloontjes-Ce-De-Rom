@@ -5,7 +5,7 @@ import { fetchOk, onServerBusy, HttpError } from './fetch-gate.js';
 import { TEXTS } from './texts.js';
 import { createDevTools } from './dev.js';
 
-const CTRL = { WAKE: 0, IN_WRITE: 1, IN_READ: 2, PAUSED: 3, FRAME: 4, STOP: 5, ANSWER: 6, SKIP: 9, TALK: 10, FILM: 11, TAP: 12, RETRY: 13, DEBUG: 14, LINGO: 15 };
+const CTRL = { WAKE: 0, IN_WRITE: 1, IN_READ: 2, PAUSED: 3, FRAME: 4, STOP: 5, ANSWER: 6, SKIP: 9, TALK: 10, FILM: 11, TAP: 12, RETRY: 13, DEBUG: 14, LINGO: 15, AREA: 40 };
 const RING = 256, REC = 6;
 const SW = 640, SH = 480;
 const $ = (id) => document.getElementById(id);
@@ -91,15 +91,27 @@ function layout() {
 function draw() {
   const f = Atomics.load(ctrl, CTRL.FRAME);
   if (f === lastFrame && !needRedraw) return false;
+  const all = needRedraw;                              // the canvas was resized or a display setting changed
   lastFrame = f;
   needRedraw = false;
-  const n = SW * SH;
-  for (let k = 0; k < n; k++) { const c = pixels[k]; frame32[k] = 0xFF000000 | (c & 0xFF) << 16 | c & 0xFF00 | c >> 16 & 0xFF; }
-  const t0 = performance.now();
-  srcCtx.putImageData(frame, 0, 0);
+  // the part of the picture that changed (worker.js, publishArea)
+  const t0 = performance.now(), w = Atomics.exchange(ctrl, CTRL.AREA, 0);
+  if (!w && !all) return false;
+  let x0 = 0, y0 = 0, x1 = SW, y1 = SH;
+  if (w && !all) { y0 = w >> 21 & 511; y1 = w >> 12 & 511; x0 = (w >> 6 & 63) << 4; x1 = (w & 63) << 4; }
+  for (let y = y0; y < y1; y++) for (let k = y * SW + x0, e = y * SW + x1; k < e; k++) { const c = pixels[k]; frame32[k] = 0xFF000000 | (c & 0xFF) << 16 | c & 0xFF00 | c >> 16 & 0xFF; }
+  srcCtx.putImageData(frame, 0, 0, x0, y0, x1 - x0, y1 - y0);
   ctx.imageSmoothingEnabled = ui.smooth === 'smooth';
-  if (scene.x > 0 || scene.y > 0) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, canvas.width, canvas.height); }
-  ctx.drawImage(src, scene.x, scene.y, scene.w, scene.h);
+  if (all) {
+    if (scene.x > 0 || scene.y > 0) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+    ctx.drawImage(src, scene.x, scene.y, scene.w, scene.h);
+  } else {                                             // whole canvas pixels, two game pixels wider for the smoothing
+    const kx = scene.w / SW, ky = scene.h / SH, l = Math.max(scene.x, Math.floor(scene.x + (x0 - 2) * kx)), t = Math.max(scene.y, Math.floor(scene.y + (y0 - 2) * ky));
+    const r = Math.min(scene.x + scene.w, Math.ceil(scene.x + (x1 + 2) * kx)), b = Math.min(scene.y + scene.h, Math.ceil(scene.y + (y1 + 2) * ky));
+    ctx.save(); ctx.beginPath(); ctx.rect(l, t, r - l, b - t); ctx.clip();
+    ctx.drawImage(src, scene.x, scene.y, scene.w, scene.h);
+    ctx.restore();
+  }
   if (perf.recording) perf.draws.push(performance.now() - t0);
   return true;
 }
@@ -698,6 +710,7 @@ async function startGame() {
   ensureAudio();
   statusEl.textContent = T.starting;
   ctrl = new Int32Array(new SharedArrayBuffer(64 * 4));
+  needRedraw = true;
   ring = new Int32Array(new SharedArrayBuffer(RING * REC * 4));
   pixels = new Uint32Array(new SharedArrayBuffer(SW * SH * 4));   // B G R 0
   command = new Uint16Array(new SharedArrayBuffer(16384));

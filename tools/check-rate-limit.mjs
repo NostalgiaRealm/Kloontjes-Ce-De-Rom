@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // The game on a web host with a request limit (docs/hosting.md, shared rule web-host-request-limits.md).
 // A local proxy in front of tools/serve.mjs answers 429 (or 503) to everything past --limit requests
-// in --window seconds. The game has to start, reach the kitchen, open game 7, skip its speech, go back and
-// save, with every cached file piece byte for byte the release file. Simulated limit only:
+// in --window seconds. The game has to start, reach the room, open maze 1, take a turn, go back, open a story and
+// keep a changed volume, with every cached file piece byte for byte the release file. Simulated limit only:
 // never run this against the live site.
 //   node tools/check-rate-limit.mjs [--limit 12] [--window 10] [--retry-after 0] [--status 429]
 //                                   [--refuse-once] [--browser chromium] [--json out.json]
 // --limit 0: no limit, only counts the requests (the cold-start and activity-change counts).
-// --refuse-once: after the menu, the proxy refuses everything until the page offers "Opnieuw
+// --refuse-once: in the room, the proxy refuses everything until the page offers "Opnieuw
 // proberen"; then it lets requests through and the test presses that button.
 import { createServer, request } from 'node:http';
 import { spawn } from 'node:child_process';
@@ -80,39 +80,27 @@ try {
   await page.goto(`http://127.0.0.1:${PORT}/?debug`);
   await page.waitForFunction(() => crossOriginIsolated && !document.getElementById('play').disabled, null, { timeout: 120000 });
   await page.click('#play');
-  const film = await until((s) => s.film === 1, 180000);
-  check('the first film starts', film, `${T()} s`);
   const val = (e) => page.evaluate((x) => __game.value(x), e);
-  const frame = async (n, ms) => { const end = Date.now() + ms; while (Date.now() < end) { if (Number(await val('the frame')) === n) return true; await sleep(200); } return false; };
+  const at = async (movie, from, to, ms, skip) => { const end = Date.now() + ms; while (Date.now() < end) { const v = await val('the frame && the movieName'), f = parseInt(v); if (v.toUpperCase().includes(movie) && f >= from && f <= to) return true; const s = await st(); if (skip && s.talk && !s.skip) await page.keyboard.press('KeyE'); await sleep(200); } console.log('  now', await val('the frame && the movieName')); return false; };
   const box = await page.locator('#screen').boundingBox();
-  const info = await page.evaluate(() => __perf.info());
-  const click = async (x, y) => { const px = box.x + (info.scene.x + x * info.scene.w / 640) * box.width / info.canvas[0], py = box.y + (info.scene.y + y * info.scene.h / 480) * box.height / info.canvas[1]; await page.mouse.move(px, py, { steps: 3 }); await sleep(200); await page.mouse.down(); await sleep(100); await page.mouse.up(); };
-  for (let k = 0; k < 200 && Number(await val('the frame')) < 36; k++) { if ((await st()).film === 1) await page.keyboard.press('KeyE'); await sleep(900); }
-  check('the level choice', await frame(36, 180000), `${T()} s`);
-  await click(328, 185);
-  check('the kitchen', await frame(42, 180000), `${T()} s`);
-  mark('kitchen');
+  const click = async (n) => { const [l, t, rr, b] = (await val(`the left of sprite ${n} && the top of sprite ${n} && the right of sprite ${n} && the bottom of sprite ${n}`)).split(' ').map(Number), info = await page.evaluate(() => __perf.info()); const px = box.x + (info.scene.x + (l + rr) / 2 * info.scene.w / 640) * box.width / info.canvas[0], py = box.y + (info.scene.y + (t + b) / 2 * info.scene.h / 480) * box.height / info.canvas[1]; await page.mouse.move(px, py, { steps: 3 }); await sleep(200); await page.mouse.down(); await sleep(100); await page.mouse.up(); };
+  check('the first page', await at('KLNTJE00', 3, 3, 180000, true), `${T()} s`); mark('first page');
+  await click(50); check('the room', await at('KLNTJE02', 1355, 1360, 240000, true), `${T()} s`); mark('room'); await sleep(500);
   if (refuseOnce) refuseAll = true;
-  await click(220, 321);                               // the oven door: game 7
+  await click(41); if (!refuseOnce) { check('the maze menu', await at('KLNTJE02', 1475, 1490, 60000), `${T()} s`); } else await at('KLNTJE02', 1475, 1490, 8000);
+  await click(2);
   if (refuseOnce) {
     const offered = await page.waitForFunction(() => !document.getElementById('net-retry').hidden, null, { timeout: 150000 }).then(() => true, () => false);
     check('when every request is refused the page names the file and offers a retry', offered, JSON.stringify(await banner()));
     refuseAll = false;
     await page.click('#net-retry');
   }
-  check('game 7 starts and speaks', await until((s) => s.movie === 'MOV07XX' && s.talk === 1, 240000), `${T()} s`);
-  mark('game 7');
-  await page.keyboard.press('KeyE');
-  check('its speech skips', await until((s) => s.skip === 1 || s.talk === 0, 8000));
-  await sleep(1500);
-  for (let k = 0; k < 8 && (await st()).movie !== 'MENU1'; k++) { await click(20, 463); await sleep(1500); }
-  check('back to the kitchen', await frame(42, 240000), `${T()} s`);
-  mark('kitchen again');
-  // leave and save: progress must survive a refusing server
-  await click(20, 463); await until((s) => s.movie === 'EXIT', 120000); await sleep(3000); await click(362, 286); await sleep(900);
-  await page.keyboard.type('Limiet', { delay: 80 }); await page.keyboard.press('Enter');
-  await until((s) => /^CRED/.test(s.movie), 120000);
-  check('the game is saved', await page.evaluate(() => (localStorage.getItem('ggmkk.saves') || '').length > 1000 && atob(localStorage.getItem('ggmkk.saves')).includes('Limiet')));
+  check('maze 1 opens', await at('DOOLHOF1', 78, 120, 240000), `${T()} s`); mark('maze 1');
+  await sleep(300); await click(4); check('maze 1: a turn is taken', await at('DOOLHOF1', 121, 240, 60000), `${T()} s`);
+  await click(120); check('back in the maze menu', await at('KLNTJE02', 1475, 1490, 240000, true), `${T()} s`);
+  await page.evaluate(() => __game.lingo('go(1, "SAP.DIR")')); check('a story opens', await at('SAP', 1, 999, 240000), `${T()} s`); mark('story'); await sleep(2500);
+  await page.evaluate(() => { const v = document.getElementById('s-vol'); v.value = '70'; v.dispatchEvent(new Event('input', { bubbles: true })); }); await sleep(500);
+  check('a setting is kept', await page.evaluate(() => JSON.parse(localStorage.getItem('kloontje.ui')).volume) === 70);
   const r = await page.evaluate(() => __game.blocks());
   let wrong = 0;
   for (const b of r.blocks) {
