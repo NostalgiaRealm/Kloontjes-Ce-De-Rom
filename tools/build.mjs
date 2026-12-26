@@ -48,6 +48,7 @@ if (plain) {
   const bundle = (entry) => esbuild.buildSync({ entryPoints: [path.join(ROOT, 'source/web', entry)], bundle: true, format: 'esm', target: 'es2022', write: false, legalComments: 'inline' }).outputFiles[0].contents;
   for (const f of ['main.js', 'worker.js']) { fs.mkdirSync(path.join(OUT, 'src/web'), { recursive: true }); fs.writeFileSync(path.join(OUT, 'src/web', f), bundle(f)); }
   cp(path.join(ROOT, 'source/web/style.css'), path.join(OUT, 'src/web/style.css'));
+  cpDir(path.join(ROOT, 'source/web/fonts'), path.join(OUT, 'src/web/fonts'));
   cp(path.join(ROOT, 'source/web/icon.png'), path.join(OUT, 'src/web/icon.png'));
 }
 

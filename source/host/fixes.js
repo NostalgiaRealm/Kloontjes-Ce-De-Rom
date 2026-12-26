@@ -6,30 +6,12 @@
 
 const room = 'set the visible of sprite 31 to TRUE\n  set the visible of sprite 32 to TRUE\n  set the visible of sprite 48 to TRUE\n';
 
-/** movie -> [member of the movie's own cast (or "castLib:member"), [[find, replacement, n], ...], what] */
+/** movie -> [member of the movie's own cast, [[find, replacement, n], ...], what] */
 export const FIXES = {
   KLNTJE01: [[54, [[/play frame 1350 of movie/, 'go to frame 1350 of movie']], 'the presentation does not leave itself on the play stack']],
   KLNTJE02: [[53, [[/(  updateStage\s*\n)/, '  ' + room + '$1']], 'the parts of the room that a visit to the films hides come back']],
   STRIPB: [[3, [[/play frame 1356 of movie/, 'go to frame 1356 of movie']], 'the comic does not leave itself on the play stack']],
   MEMORY1: [[6, [[/( *)Set_Memory_Double \("flip cards",the clickon\)/, '$1if the puppet of sprite (the clickOn) then Set_Memory_Double ("flip cards",the clickon)']], 'a pair that was found cannot be turned again']],
-  // The leave button (cast KLKOS, with its script) is on the disc, but this maze is the only one whose score leaves it
-  // out: the original has no way back before the end of the maze.
-  DOOLHOF3: [
-    ['4:2', [[/go to 2600/, 'puppetSprite 120, FALSE\n  go to 2600']], 'the leave button'],
-    [104, [[/go to 2600/, 'puppetSprite 120, FALSE\n  go to 2600']], 'the leave button goes away at the end of the maze'],
-  ],
-};
-
-// Runs once after the corrections of a movie: what a changed text alone cannot do.
-const AFTER = {
-  DOOLHOF3: `if the frame < 2600 then
-  puppetSprite 120, TRUE
-  set the member of sprite 120 to member 1 of castLib 4
-  set the ink of sprite 120 to 36
-  set the loc of sprite 120 to point(567, 418)
-  set the scriptInstanceList of sprite 120 to [new(script 2 of castLib 4)]
-  updateStage
-end if`,
 };
 
 /** The corrected text of a script; throws when the original text is not the expected one. */
@@ -81,7 +63,6 @@ export function installFixes(host) {
         if (fixes.strict && !d.compiles(text.replace(/\u00c2/g, '\u00ac'))) throw new Error(`fix ${movie} ${id}: Director cannot compile the new text`);
         fixes.applied.push(movie + ' ' + member);
       }
-      if (AFTER[movie]) d.run(AFTER[movie]);
       return true;
     },
   };

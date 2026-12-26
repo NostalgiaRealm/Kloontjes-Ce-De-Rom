@@ -1520,7 +1520,13 @@ export function installUser32(m, host) {
   m.api(U + 'SetClipboardData', 2, (f, h) => h);
   m.api(U + 'GetClipboardData', 1, () => 0);
   m.api(U + 'EnumClipboardFormats', 1, () => 0);
-  m.api(U + 'GetClipboardFormatNameA', 3, () => 0);
+  // Director's import of a linked picture recognises the file type by this name
+  m.api(U + 'GetClipboardFormatNameA', 3, (f, p, n) => {
+    const name = host.atomName((f & 0x3FFF) | (f & 0x3FFF ? 0 : 0xC000)) || host.atomName(f);
+    if (!name || f < 0xC000 || !n) return 0;
+    m.writeCStr(p, name, n);
+    return Math.min(name.length, n - 1);
+  });
   m.api(U + 'EnumWindows', 2, () => 1);
   m.api(U + 'CreateAcceleratorTableA', 2, (p, n) => {
     const list = [];

@@ -27,17 +27,15 @@ export function installScore(host) {
     /** The sprites that react to the mouse now: [left, top, right, bottom]. */
     spots: () => {
       const { movie, frame } = score.where(true), row = SCORE[movie] && find(SCORE[movie].btn, frame);
-      return [...(row ? row[3] : []), ...added(movie, frame)].map(rect).filter(Boolean);
+      return (row ? row[3] : []).map(rect).filter(Boolean);
     },
     /** The middle of the sprite that leads back, or null. */
     back: () => {
       const { movie, frame } = score.where(true), row = SCORE[movie] && find(SCORE[movie].btn, frame);
-      const n = added(movie, frame)[0] || (row && row[2]), r = n ? rect(n) : null;
+      const r = row && row[2] ? rect(row[2]) : null;
       return r ? [(r[0] + r[2]) >> 1, (r[1] + r[3]) >> 1] : null;
     },
   };
-  // the leave button that fixes.js adds to the third maze; it is not in the authored score
-  const added = (movie, frame) => (movie === 'DOOLHOF3' && frame < 2600 ? [120] : []);
   const rect = (n) => {
     const v = d.value(`the visible of sprite ${n} && the left of sprite ${n} && the top of sprite ${n} && the right of sprite ${n} && the bottom of sprite ${n} && the memberNum of sprite ${n}`).split(' ').map(Number);
     if (v[0] !== 1 || !(v[5] > 0)) return null;

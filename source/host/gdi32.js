@@ -976,7 +976,10 @@ export function installGdi32(m, host) {
     const src = dibFromPacked(dc, bmi, pBits, usage);
     // DIB source coordinates have their origin at the lower-left corner of the image.
     sx |= 0; sy |= 0; sw |= 0; sh |= 0;
-    const top = src.h - (sy + sh);
+    // An unscaled copy from (0, 0) of fewer lines than the DIB holds starts at its top line: the leave button of the
+    // songs (165×113 of 114 lines) is one line off with a black edge otherwise (docs/screens, song-giant).
+    const fromTop = !src.topDown && !sx && !sy && (w | 0) === sw && (h | 0) === sh && sh > 0 && sh < src.h;
+    const top = fromTop ? 0 : src.h - (sy + sh);
     stretch(dc, x, y, w, h, src, sx, top, sw, sh, rop, null);
     if (dc.surface.kind === 'screen') host.screen.present();
     return sh;
@@ -1214,7 +1217,29 @@ export function installGdi32(m, host) {
   m.api(G + 'GdiSetBatchLimit', 1, () => 20);
   m.api(G + 'CreateFontA', 14, (h, w, esc, ori, weight, italic, underline, strike, cs, op, cp, q, pf, face) => mkFont({ lfHeight: h | 0, height: h ? Math.abs(h | 0) : 16, cell: (h | 0) > 0, weight: weight || 400, italic: italic & 0xFF, underline: underline & 0xFF, pitch: pf & 0xFF, face: face ? m.cstr(face) || 'System' : 'System' }));
   m.api(G + 'GetTextFaceA', 3, (hdc, n, p) => { const dc = DC(hdc); if (!dc) return 0; const f = fontOf(dc).face; return p ? m.writeCStr(p, f, n) : f.length + 1; });
-  m.api(G + 'EnumFontsA', 4, () => 1);
+  // The fonts of a Windows 98 PC that the movies name (their font tables: Arial, Arial Black, Comic Sans MS, ...).
+  // Director looks each name up in this list and falls back to its system font for a name that is missing.
+  const FONTS = [['Arial', 4, 0x22], ['Arial Black', 4, 0x22], ['Comic Sans MS', 4, 0x42], ['Courier New', 4, 0x31], ['Impact', 4, 0x22], ['Times New Roman', 4, 0x12], ['Courier', 1, 0x31], ['MS Sans Serif', 1, 0x22], ['MS Serif', 1, 0x12], ['System', 1, 0x22]];
+  let enumBuffer = 0;
+  m.api(G + 'EnumFontsA', 4, (hdc, name, proc, lparam) => {
+    const want = name ? m.cstr(name).toLowerCase() : '';
+    const lf = enumBuffer || (enumBuffer = host.heap.alloc(60 + 56, true)), tm = lf + 60;
+    let r = 1;
+    for (const [face, type, pitch] of FONTS) {
+      if (want && face.toLowerCase() !== want) continue;
+      const v = host.text.metrics({ h: 'enum:' + face, height: 16, cell: false, weight: 400, italic: 0, pitch: pitch & 3, face });
+      u8.fill(0, lf, lf + 116);
+      const w32 = (a, x) => { u8[a] = x; u8[a + 1] = x >> 8; u8[a + 2] = x >> 16; u8[a + 3] = x >> 24; };
+      w32(lf, v.height); w32(lf + 4, v.aveWidth); w32(lf + 16, 400);
+      u8[lf + 24] = 3; u8[lf + 25] = 2; u8[lf + 26] = 1; u8[lf + 27] = pitch;
+      m.writeCStr(lf + 28, face, 32);
+      [v.height, v.ascent, v.descent, v.internalLeading, v.externalLeading, v.aveWidth, v.maxWidth, 400, 0, 96, 96].forEach((x, k) => w32(tm + k * 4, x));
+      u8[tm + 44] = 32; u8[tm + 45] = 255; u8[tm + 46] = 31; u8[tm + 47] = 32; u8[tm + 51] = (pitch & 0xF0) | (type === 4 ? 6 : 0) | (pitch & 1 ? 0 : 1);
+      r = m.call(proc, [lf, tm, type, lparam]);
+      if (!r) break;
+    }
+    return r;
+  });
   for (const [name, prop, def] of [['GetTextAlign', 'textAlign', 0], ['GetBkColor', 'bkColor', 0xFFFFFF], ['GetTextColor', 'textColor', 0], ['GetROP2', 'rop2', 13], ['GetStretchBltMode', 'stretchMode', 1]]) {
     m.api(G + name, 1, (hdc) => { const dc = DC(hdc); if (!dc) return 0; return dc[prop] === undefined ? def : dc[prop]; });
   }

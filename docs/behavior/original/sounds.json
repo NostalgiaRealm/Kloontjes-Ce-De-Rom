@@ -1,0 +1,21 @@
+{
+ "room": "1",
+ "mazes": "2",
+ "radio": "1",
+ "radio song 1": "2",
+ "stories": "1",
+ "clock": "2",
+ "maze 1": "1 2",
+ "maze 2": "1 2",
+ "maze 3": "1 2",
+ "maze 4": "1 2",
+ "story drink": "1",
+ "story chic": "1",
+ "story knight": "1",
+ "song giant": "2",
+ "song chic": "2",
+ "song drink": "2",
+ "comic": "2",
+ "make": "2",
+ "difficult": "2"
+}

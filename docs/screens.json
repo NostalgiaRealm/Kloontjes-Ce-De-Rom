@@ -1,0 +1,828 @@
+{
+ "reference": "KLOONW95.EXE of the 1998 disc in Wine at 640×480 in 24-bit colour, steered with Lingo (tools/original)",
+ "port": "the browser build in Playwright Chromium at 640×480 with sharp pixels, the port's own buttons hidden with F9 (tools/screen-cases.mjs port)",
+ "gamma": 1,
+ "screens": [
+  {
+   "id": "opening-text",
+   "source": "KLNTJE00.DIR",
+   "how": "start the program; the opening follows a click on the text page",
+   "reference": "screens/original/opening-text.png",
+   "port": "screens/port/opening-text.png"
+  },
+  {
+   "id": "opening-300",
+   "source": "KLNTJE00.DIR frame 300",
+   "how": "start the program; the opening follows a click on the text page",
+   "reference": "screens/original/opening-300.png",
+   "port": "screens/port/opening-300.png"
+  },
+  {
+   "id": "opening-700",
+   "source": "KLNTJE00.DIR frame 700",
+   "how": "start the program; the opening follows a click on the text page",
+   "reference": "screens/original/opening-700.png",
+   "port": "screens/port/opening-700.png"
+  },
+  {
+   "id": "opening-1040",
+   "source": "KLNTJE00.DIR frame 1040",
+   "how": "start the program; the opening follows a click on the text page",
+   "reference": "screens/original/opening-1040.png",
+   "port": "screens/port/opening-1040.png"
+  },
+  {
+   "id": "opening-1140",
+   "source": "KLNTJE00.DIR frame 1140",
+   "how": "start the program; the opening follows a click on the text page",
+   "reference": "screens/original/opening-1140.png",
+   "port": "screens/port/opening-1140.png"
+  },
+  {
+   "id": "opening-1240",
+   "source": "KLNTJE00.DIR frame 1240",
+   "how": "start the program; the opening follows a click on the text page",
+   "reference": "screens/original/opening-1240.png",
+   "port": "screens/port/opening-1240.png"
+  },
+  {
+   "id": "presentation-100",
+   "source": "KLNTJE01.DIR frame 100",
+   "how": "click the picture in the opening; the presentation follows",
+   "reference": "screens/original/presentation-100.png",
+   "port": "screens/port/presentation-100.png"
+  },
+  {
+   "id": "presentation-465",
+   "source": "KLNTJE01.DIR frame 465",
+   "how": "click the picture in the opening; the presentation follows",
+   "reference": "screens/original/presentation-465.png",
+   "port": "screens/port/presentation-465.png"
+  },
+  {
+   "id": "presentation-700",
+   "source": "KLNTJE01.DIR frame 700",
+   "how": "click the picture in the opening; the presentation follows",
+   "reference": "screens/original/presentation-700.png",
+   "port": "screens/port/presentation-700.png"
+  },
+  {
+   "id": "presentation-900",
+   "source": "KLNTJE01.DIR frame 900",
+   "how": "click the picture in the opening; the presentation follows",
+   "reference": "screens/original/presentation-900.png",
+   "port": "screens/port/presentation-900.png"
+  },
+  {
+   "id": "presentation-1130",
+   "source": "KLNTJE01.DIR frame 1130",
+   "how": "click the picture in the opening; the presentation follows",
+   "reference": "screens/original/presentation-1130.png",
+   "port": "screens/port/presentation-1130.png"
+  },
+  {
+   "id": "presentation-1300",
+   "source": "KLNTJE01.DIR frame 1300",
+   "how": "click the picture in the opening; the presentation follows",
+   "reference": "screens/original/presentation-1300.png",
+   "port": "screens/port/presentation-1300.png"
+  },
+  {
+   "id": "room",
+   "source": "KLNTJE02.DIR frames 1354 to 1370",
+   "how": "finish or skip the presentation",
+   "reference": "screens/original/room.png",
+   "port": "screens/port/room.png"
+  },
+  {
+   "id": "room-moving",
+   "source": "KLNTJE02.DIR frames 1354 to 1370",
+   "how": "finish or skip the presentation",
+   "reference": "screens/original/room-moving.png",
+   "port": "screens/port/room-moving.png"
+  },
+  {
+   "id": "films",
+   "source": "KLNTJE02.DIR frames 1383 to 1392",
+   "how": "click the film cabinet in the room",
+   "reference": "screens/original/films.png",
+   "port": "screens/port/films.png"
+  },
+  {
+   "id": "films-choice",
+   "source": "KLNTJE02.DIR frames 1383 to 1392",
+   "how": "click the film cabinet in the room",
+   "reference": "screens/original/films-choice.png",
+   "port": "screens/port/films-choice.png"
+  },
+  {
+   "id": "radio-knob",
+   "source": "KLNTJE02.DIR frames 1450 and 2093 to 2210",
+   "how": "click the radio in the room and choose a song",
+   "reference": "screens/original/radio-knob.png",
+   "port": "screens/port/radio-knob.png"
+  },
+  {
+   "id": "mazes",
+   "source": "KLNTJE02.DIR frames 1470 to 1490",
+   "how": "click the maze picture in the room",
+   "reference": "screens/original/mazes.png",
+   "port": "screens/port/mazes.png"
+  },
+  {
+   "id": "memory-menu",
+   "source": "KLNTJE02.DIR frames 1520 to 1539",
+   "how": "click the memory cards in the room",
+   "reference": "screens/original/memory-menu.png",
+   "port": "screens/port/memory-menu.png"
+  },
+  {
+   "id": "crafts",
+   "source": "KLNTJE02.DIR frames 1580 to 1616",
+   "how": "click the craft table in the room",
+   "reference": "screens/original/crafts.png",
+   "port": "screens/port/crafts.png"
+  },
+  {
+   "id": "crafts-all",
+   "source": "KLNTJE02.DIR frames 1580 to 1616",
+   "how": "click the craft table in the room",
+   "reference": "screens/original/crafts-all.png",
+   "port": "screens/port/crafts-all.png"
+  },
+  {
+   "id": "crafts-page",
+   "source": "KLNTJE02.DIR frames 1580 to 1616",
+   "how": "click the craft table in the room",
+   "reference": "screens/original/crafts-page.png",
+   "port": "screens/port/crafts-page.png"
+  },
+  {
+   "id": "soldier",
+   "source": "KLNTJE02.DIR frames 1620 to 1661",
+   "how": "click the soldier in the room",
+   "reference": "screens/original/soldier.png",
+   "port": "screens/port/soldier.png"
+  },
+  {
+   "id": "clock",
+   "source": "KLNTJE02.DIR frames 2010 to 2069",
+   "how": "click the clock in the room",
+   "reference": "screens/original/clock.png",
+   "port": "screens/port/clock.png"
+  },
+  {
+   "id": "radio",
+   "source": "KLNTJE02.DIR frames 1450 and 2093 to 2210",
+   "how": "click the radio in the room and choose a song",
+   "reference": "screens/original/radio.png",
+   "port": "screens/port/radio.png"
+  },
+  {
+   "id": "radio-1",
+   "source": "KLNTJE02.DIR frames 1450 and 2093 to 2210",
+   "how": "click the radio in the room and choose a song",
+   "reference": "screens/original/radio-1.png",
+   "port": "screens/port/radio-1.png"
+  },
+  {
+   "id": "radio-2",
+   "source": "KLNTJE02.DIR frames 1450 and 2093 to 2210",
+   "how": "click the radio in the room and choose a song",
+   "reference": "screens/original/radio-2.png",
+   "port": "screens/port/radio-2.png"
+  },
+  {
+   "id": "radio-3",
+   "source": "KLNTJE02.DIR frames 1450 and 2093 to 2210",
+   "how": "click the radio in the room and choose a song",
+   "reference": "screens/original/radio-3.png",
+   "port": "screens/port/radio-3.png"
+  },
+  {
+   "id": "radio-4",
+   "source": "KLNTJE02.DIR frames 1450 and 2093 to 2210",
+   "how": "click the radio in the room and choose a song",
+   "reference": "screens/original/radio-4.png",
+   "port": "screens/port/radio-4.png"
+  },
+  {
+   "id": "stories",
+   "source": "KLNTJE02.DIR, stories menu",
+   "how": "click the books or the microphone in the room",
+   "reference": "screens/original/stories.png",
+   "port": "screens/port/stories.png"
+  },
+  {
+   "id": "songs",
+   "source": "KLNTJE02.DIR, songs menu",
+   "how": "click the books or the microphone in the room",
+   "reference": "screens/original/songs.png",
+   "port": "screens/port/songs.png"
+  },
+  {
+   "id": "farewell",
+   "source": "KLNTJE02.DIR frames 1820 to 1990",
+   "how": "click the STOP donkey in the room",
+   "reference": "screens/original/farewell.png",
+   "port": "screens/port/farewell.png"
+  },
+  {
+   "id": "farewell-end",
+   "source": "KLNTJE02.DIR frames 1820 to 1990",
+   "how": "click the STOP donkey in the room",
+   "reference": "screens/original/farewell-end.png",
+   "port": "screens/port/farewell-end.png"
+  },
+  {
+   "id": "maze1-80",
+   "source": "DOOLHOF1.DIR frame 80",
+   "how": "choose the maze in the maze menu",
+   "reference": "screens/original/maze1-80.png",
+   "port": "screens/port/maze1-80.png"
+  },
+  {
+   "id": "maze1-197",
+   "source": "DOOLHOF1.DIR frame 197",
+   "how": "choose the maze in the maze menu",
+   "reference": "screens/original/maze1-197.png",
+   "port": "screens/port/maze1-197.png"
+  },
+  {
+   "id": "maze1-546",
+   "source": "DOOLHOF1.DIR frame 546",
+   "how": "choose the maze in the maze menu",
+   "reference": "screens/original/maze1-546.png",
+   "port": "screens/port/maze1-546.png"
+  },
+  {
+   "id": "maze1-1300",
+   "source": "DOOLHOF1.DIR frame 1300",
+   "how": "choose the maze in the maze menu",
+   "reference": "screens/original/maze1-1300.png",
+   "port": "screens/port/maze1-1300.png"
+  },
+  {
+   "id": "maze2-80",
+   "source": "DOOLHOF2.DIR frame 80",
+   "how": "choose the maze in the maze menu",
+   "reference": "screens/original/maze2-80.png",
+   "port": "screens/port/maze2-80.png"
+  },
+  {
+   "id": "maze2-407",
+   "source": "DOOLHOF2.DIR frame 407",
+   "how": "choose the maze in the maze menu",
+   "reference": "screens/original/maze2-407.png",
+   "port": "screens/port/maze2-407.png"
+  },
+  {
+   "id": "maze2-644",
+   "source": "DOOLHOF2.DIR frame 644",
+   "how": "choose the maze in the maze menu",
+   "reference": "screens/original/maze2-644.png",
+   "port": "screens/port/maze2-644.png"
+  },
+  {
+   "id": "maze2-2300",
+   "source": "DOOLHOF2.DIR frame 2300",
+   "how": "choose the maze in the maze menu",
+   "reference": "screens/original/maze2-2300.png",
+   "port": "screens/port/maze2-2300.png"
+  },
+  {
+   "id": "maze3-80",
+   "source": "DOOLHOF3.DIR frame 80",
+   "how": "choose the maze in the maze menu",
+   "reference": "screens/original/maze3-80.png",
+   "port": "screens/port/maze3-80.png"
+  },
+  {
+   "id": "maze3-242",
+   "source": "DOOLHOF3.DIR frame 242",
+   "how": "choose the maze in the maze menu",
+   "reference": "screens/original/maze3-242.png",
+   "port": "screens/port/maze3-242.png"
+  },
+  {
+   "id": "maze3-928",
+   "source": "DOOLHOF3.DIR frame 928",
+   "how": "choose the maze in the maze menu",
+   "reference": "screens/original/maze3-928.png",
+   "port": "screens/port/maze3-928.png"
+  },
+  {
+   "id": "maze3-2700",
+   "source": "DOOLHOF3.DIR frame 2700",
+   "how": "choose the maze in the maze menu",
+   "reference": "screens/original/maze3-2700.png",
+   "port": "screens/port/maze3-2700.png"
+  },
+  {
+   "id": "maze4-80",
+   "source": "DOOLHOF4.DIR frame 80",
+   "how": "choose the maze in the maze menu",
+   "reference": "screens/original/maze4-80.png",
+   "port": "screens/port/maze4-80.png"
+  },
+  {
+   "id": "maze4-170",
+   "source": "DOOLHOF4.DIR frame 170",
+   "how": "choose the maze in the maze menu",
+   "reference": "screens/original/maze4-170.png",
+   "port": "screens/port/maze4-170.png"
+  },
+  {
+   "id": "maze4-1000",
+   "source": "DOOLHOF4.DIR frame 1000",
+   "how": "choose the maze in the maze menu",
+   "reference": "screens/original/maze4-1000.png",
+   "port": "screens/port/maze4-1000.png"
+  },
+  {
+   "id": "maze4-1900",
+   "source": "DOOLHOF4.DIR frame 1900",
+   "how": "choose the maze in the maze menu",
+   "reference": "screens/original/maze4-1900.png",
+   "port": "screens/port/maze4-1900.png"
+  },
+  {
+   "id": "memory-cards",
+   "source": "MEMORY1.DIR",
+   "how": "choose the pairs game in the memory menu",
+   "reference": "screens/original/memory-cards.png",
+   "port": "screens/port/memory-cards.png"
+  },
+  {
+   "id": "memory-remember",
+   "source": "MEM_IVO.DIR",
+   "how": "choose the first remembering game in the memory menu",
+   "reference": "screens/original/memory-remember.png",
+   "port": "screens/port/memory-remember.png"
+  },
+  {
+   "id": "memory-remember-2",
+   "source": "MEM_IVO2.DIR frame 2",
+   "how": "choose the second remembering game in the memory menu",
+   "reference": "screens/original/memory-remember-2.png",
+   "port": "screens/port/memory-remember-2.png"
+  },
+  {
+   "id": "memory-remember-won",
+   "source": "MEM_IVO.DIR",
+   "how": "choose the first remembering game in the memory menu",
+   "reference": "screens/original/memory-remember-won.png",
+   "port": "screens/port/memory-remember-won.png"
+  },
+  {
+   "id": "jigsaw-menu",
+   "source": "PUZZEL.DIR",
+   "how": "choose the jigsaw in the room and a number of pieces",
+   "reference": "screens/original/jigsaw-menu.png",
+   "port": "screens/port/jigsaw-menu.png",
+   "difference": "The letters are drawn by the browser from its own font, without the smoothing of Wine; place, size, line height and colour are the same."
+  },
+  {
+   "id": "jigsaw-6",
+   "source": "PUZZEL.DIR frame 6",
+   "how": "choose the jigsaw in the room and a number of pieces",
+   "reference": "screens/original/jigsaw-6.png",
+   "port": "screens/port/jigsaw-6.png"
+  },
+  {
+   "id": "jigsaw-12",
+   "source": "PUZZEL.DIR frame 12",
+   "how": "choose the jigsaw in the room and a number of pieces",
+   "reference": "screens/original/jigsaw-12.png",
+   "port": "screens/port/jigsaw-12.png"
+  },
+  {
+   "id": "jigsaw-18",
+   "source": "PUZZEL.DIR frame 18",
+   "how": "choose the jigsaw in the room and a number of pieces",
+   "reference": "screens/original/jigsaw-18.png",
+   "port": "screens/port/jigsaw-18.png"
+  },
+  {
+   "id": "jigsaw-won",
+   "source": "PUZZEL.DIR",
+   "how": "choose the jigsaw in the room and a number of pieces",
+   "reference": "screens/original/jigsaw-won.png",
+   "port": "screens/port/jigsaw-won.png"
+  },
+  {
+   "id": "colouring",
+   "source": "KLEURPL.DIR",
+   "how": "choose the colouring page in the crafts menu",
+   "reference": "screens/original/colouring.png",
+   "port": "screens/port/colouring.png"
+  },
+  {
+   "id": "colouring-done",
+   "source": "KLEURPL.DIR",
+   "how": "choose the colouring page in the crafts menu",
+   "reference": "screens/original/colouring-done.png",
+   "port": "screens/port/colouring-done.png"
+  },
+  {
+   "id": "make-15",
+   "source": "MAK1.DIR frame 15",
+   "how": "choose an easy craft in the crafts menu",
+   "reference": "screens/original/make-15.png",
+   "port": "screens/port/make-15.png"
+  },
+  {
+   "id": "make-25",
+   "source": "MAK1.DIR frame 25",
+   "how": "choose an easy craft in the crafts menu",
+   "reference": "screens/original/make-25.png",
+   "port": "screens/port/make-25.png"
+  },
+  {
+   "id": "make-35",
+   "source": "MAK1.DIR frame 35",
+   "how": "choose an easy craft in the crafts menu",
+   "reference": "screens/original/make-35.png",
+   "port": "screens/port/make-35.png"
+  },
+  {
+   "id": "make-45",
+   "source": "MAK1.DIR frame 45",
+   "how": "choose an easy craft in the crafts menu",
+   "reference": "screens/original/make-45.png",
+   "port": "screens/port/make-45.png"
+  },
+  {
+   "id": "difficult-12",
+   "source": "MOEILIJK.DIR frame 12",
+   "how": "choose a difficult craft in the crafts menu",
+   "reference": "screens/original/difficult-12.png",
+   "port": "screens/port/difficult-12.png"
+  },
+  {
+   "id": "difficult-17",
+   "source": "MOEILIJK.DIR frame 17",
+   "how": "choose a difficult craft in the crafts menu",
+   "reference": "screens/original/difficult-17.png",
+   "port": "screens/port/difficult-17.png"
+  },
+  {
+   "id": "difficult-35",
+   "source": "MOEILIJK.DIR frame 35",
+   "how": "choose a difficult craft in the crafts menu",
+   "reference": "screens/original/difficult-35.png",
+   "port": "screens/port/difficult-35.png"
+  },
+  {
+   "id": "difficult-45",
+   "source": "MOEILIJK.DIR frame 45",
+   "how": "choose a difficult craft in the crafts menu",
+   "reference": "screens/original/difficult-45.png",
+   "port": "screens/port/difficult-45.png"
+  },
+  {
+   "id": "difficult-55",
+   "source": "MOEILIJK.DIR frame 55",
+   "how": "choose a difficult craft in the crafts menu",
+   "reference": "screens/original/difficult-55.png",
+   "port": "screens/port/difficult-55.png"
+  },
+  {
+   "id": "difficult-65",
+   "source": "MOEILIJK.DIR frame 65",
+   "how": "choose a difficult craft in the crafts menu",
+   "reference": "screens/original/difficult-65.png",
+   "port": "screens/port/difficult-65.png"
+  },
+  {
+   "id": "comic-13",
+   "source": "STRIPB.DIR frame 13",
+   "how": "click the comic book in the room and turn pages",
+   "reference": "screens/original/comic-13.png",
+   "port": "screens/port/comic-13.png"
+  },
+  {
+   "id": "comic-51",
+   "source": "STRIPB.DIR frame 51",
+   "how": "click the comic book in the room and turn pages",
+   "reference": "screens/original/comic-51.png",
+   "port": "screens/port/comic-51.png"
+  },
+  {
+   "id": "comic-159",
+   "source": "STRIPB.DIR frame 159",
+   "how": "click the comic book in the room and turn pages",
+   "reference": "screens/original/comic-159.png",
+   "port": "screens/port/comic-159.png"
+  },
+  {
+   "id": "comic-303",
+   "source": "STRIPB.DIR frame 303",
+   "how": "click the comic book in the room and turn pages",
+   "reference": "screens/original/comic-303.png",
+   "port": "screens/port/comic-303.png"
+  },
+  {
+   "id": "comic-447",
+   "source": "STRIPB.DIR frame 447",
+   "how": "click the comic book in the room and turn pages",
+   "reference": "screens/original/comic-447.png",
+   "port": "screens/port/comic-447.png"
+  },
+  {
+   "id": "comic-591",
+   "source": "STRIPB.DIR frame 591",
+   "how": "click the comic book in the room and turn pages",
+   "reference": "screens/original/comic-591.png",
+   "port": "screens/port/comic-591.png"
+  },
+  {
+   "id": "comic-663",
+   "source": "STRIPB.DIR frame 663",
+   "how": "click the comic book in the room and turn pages",
+   "reference": "screens/original/comic-663.png",
+   "port": "screens/port/comic-663.png"
+  },
+  {
+   "id": "story-drink-8",
+   "source": "SAP.DIR frame 8",
+   "how": "choose the story in the stories menu",
+   "reference": "screens/original/story-drink-8.png",
+   "port": "screens/port/story-drink-8.png"
+  },
+  {
+   "id": "story-chic-8",
+   "source": "SJIEK.DIR frame 8",
+   "how": "choose the story in the stories menu",
+   "reference": "screens/original/story-chic-8.png",
+   "port": "screens/port/story-chic-8.png"
+  },
+  {
+   "id": "story-knight-8",
+   "source": "RIDDERGR.DIR frame 8",
+   "how": "choose the story in the stories menu",
+   "reference": "screens/original/story-knight-8.png",
+   "port": "screens/port/story-knight-8.png"
+  },
+  {
+   "id": "story-drink-28",
+   "source": "SAP.DIR frame 28",
+   "how": "choose the story in the stories menu",
+   "reference": "screens/original/story-drink-28.png",
+   "port": "screens/port/story-drink-28.png"
+  },
+  {
+   "id": "story-chic-28",
+   "source": "SJIEK.DIR frame 28",
+   "how": "choose the story in the stories menu",
+   "reference": "screens/original/story-chic-28.png",
+   "port": "screens/port/story-chic-28.png"
+  },
+  {
+   "id": "story-knight-28",
+   "source": "RIDDERGR.DIR frame 28",
+   "how": "choose the story in the stories menu",
+   "reference": "screens/original/story-knight-28.png",
+   "port": "screens/port/story-knight-28.png"
+  },
+  {
+   "id": "story-drink-48",
+   "source": "SAP.DIR frame 48",
+   "how": "choose the story in the stories menu",
+   "reference": "screens/original/story-drink-48.png",
+   "port": "screens/port/story-drink-48.png"
+  },
+  {
+   "id": "story-chic-48",
+   "source": "SJIEK.DIR frame 48",
+   "how": "choose the story in the stories menu",
+   "reference": "screens/original/story-chic-48.png",
+   "port": "screens/port/story-chic-48.png"
+  },
+  {
+   "id": "story-knight-48",
+   "source": "RIDDERGR.DIR frame 48",
+   "how": "choose the story in the stories menu",
+   "reference": "screens/original/story-knight-48.png",
+   "port": "screens/port/story-knight-48.png"
+  },
+  {
+   "id": "story-drink-68",
+   "source": "SAP.DIR frame 68",
+   "how": "choose the story in the stories menu",
+   "reference": "screens/original/story-drink-68.png",
+   "port": "screens/port/story-drink-68.png"
+  },
+  {
+   "id": "story-chic-68",
+   "source": "SJIEK.DIR frame 68",
+   "how": "choose the story in the stories menu",
+   "reference": "screens/original/story-chic-68.png",
+   "port": "screens/port/story-chic-68.png"
+  },
+  {
+   "id": "story-knight-68",
+   "source": "RIDDERGR.DIR frame 68",
+   "how": "choose the story in the stories menu",
+   "reference": "screens/original/story-knight-68.png",
+   "port": "screens/port/story-knight-68.png"
+  },
+  {
+   "id": "song-giant-200",
+   "source": "KLNKO.DIR frame 200",
+   "how": "choose the song in the songs menu",
+   "reference": "screens/original/song-giant-200.png",
+   "port": "screens/port/song-giant-200.png"
+  },
+  {
+   "id": "song-chic-200",
+   "source": "SJIKO.DIR frame 200",
+   "how": "choose the song in the songs menu",
+   "reference": "screens/original/song-chic-200.png",
+   "port": "screens/port/song-chic-200.png"
+  },
+  {
+   "id": "song-drink-200",
+   "source": "SAPKO.DIR frame 200",
+   "how": "choose the song in the songs menu",
+   "reference": "screens/original/song-drink-200.png",
+   "port": "screens/port/song-drink-200.png"
+  },
+  {
+   "id": "song-giant-500",
+   "source": "KLNKO.DIR frame 500",
+   "how": "choose the song in the songs menu",
+   "reference": "screens/original/song-giant-500.png",
+   "port": "screens/port/song-giant-500.png",
+   "difference": "The letters are drawn by the browser from its own font, without the smoothing of Wine; place, size, line height and colour are the same."
+  },
+  {
+   "id": "song-chic-500",
+   "source": "SJIKO.DIR frame 500",
+   "how": "choose the song in the songs menu",
+   "reference": "screens/original/song-chic-500.png",
+   "port": "screens/port/song-chic-500.png"
+  },
+  {
+   "id": "song-drink-500",
+   "source": "SAPKO.DIR frame 500",
+   "how": "choose the song in the songs menu",
+   "reference": "screens/original/song-drink-500.png",
+   "port": "screens/port/song-drink-500.png"
+  },
+  {
+   "id": "song-giant-800",
+   "source": "KLNKO.DIR frame 800",
+   "how": "choose the song in the songs menu",
+   "reference": "screens/original/song-giant-800.png",
+   "port": "screens/port/song-giant-800.png",
+   "difference": "The letters are drawn by the browser from its own font, without the smoothing of Wine; place, size, line height and colour are the same."
+  },
+  {
+   "id": "song-chic-800",
+   "source": "SJIKO.DIR frame 800",
+   "how": "choose the song in the songs menu",
+   "reference": "screens/original/song-chic-800.png",
+   "port": "screens/port/song-chic-800.png"
+  },
+  {
+   "id": "song-drink-800",
+   "source": "SAPKO.DIR frame 800",
+   "how": "choose the song in the songs menu",
+   "reference": "screens/original/song-drink-800.png",
+   "port": "screens/port/song-drink-800.png"
+  }
+ ],
+ "replaced": [
+  {
+   "original": "GDI32 TextOutA, GetTextMetricsA, EnumFontsA and the Windows font mapper",
+   "port": "source/web/worker.js (text), source/host/gdi32.js",
+   "screens": [
+    "jigsaw-menu",
+    "song-giant-500",
+    "song-chic-500"
+   ]
+  },
+  {
+   "original": "GDI32 BitBlt, StretchDIBits, SetDIBitsToDevice and regions",
+   "port": "source/host/gdi32.js",
+   "screens": [
+    "room",
+    "song-giant-200",
+    "maze1-80"
+   ]
+  }
+ ],
+ "behavior": [
+  {
+   "id": "sounds",
+   "source": "the sound channels of the scores and the puppetSound calls",
+   "how": "open 19 parts and read for two seconds which sound channels are busy",
+   "reference": "behavior/original/sounds.json",
+   "port": "behavior/port/sounds.json"
+  },
+  {
+   "id": "ways-back",
+   "source": "the leave button (donkey, goat or cow) of 13 movies",
+   "how": "open the movie, click its leave button and read where the player ends",
+   "reference": "behavior/original/ways-back.json",
+   "port": "behavior/port/ways-back.json"
+  },
+  {
+   "id": "pairs",
+   "source": "MEMORY1.DIR behavior 6 and its movie scripts",
+   "how": "turn a wrong pair and then every right pair; the results, the counters and the new round were read",
+   "reference": "behavior/original/pairs.json",
+   "port": "behavior/port/pairs.json"
+  },
+  {
+   "id": "jigsaw",
+   "source": "PUZZEL.DIR, the drag behavior and the list \"lijst\"",
+   "how": "choose 6 pieces, drop one wrongly and then each in its place; the remaining pieces and the end were read",
+   "reference": "behavior/original/jigsaw.json",
+   "port": "behavior/port/jigsaw.json"
+  },
+  {
+   "id": "colouring",
+   "source": "KLEURPL.DIR, globals what_pencil, move_pencil and what_part",
+   "how": "choose a colour, click a part of the drawing and wait for the brush",
+   "reference": "behavior/original/colouring.json",
+   "port": "behavior/port/colouring.json"
+  }
+ ],
+ "cases": {
+  "first-start": [
+   "opening-text",
+   "opening-300"
+  ],
+  "every-menu": [
+   "room",
+   "films",
+   "films-choice",
+   "radio",
+   "mazes",
+   "memory-menu",
+   "crafts",
+   "stories",
+   "songs",
+   "jigsaw-menu"
+  ],
+  "settings": {
+   "none": "the original has no settings"
+  },
+  "in-game-menu": {
+   "none": "the original has no pause or Escape menu, only the leave button of each part"
+  },
+  "quit": [
+   "farewell",
+   "farewell-end"
+  ],
+  "failure": {
+   "none": "nothing can be lost: a dead end in a maze and a wrong pair or piece go back"
+  },
+  "result": [
+   "maze1-1300",
+   "maze2-2300",
+   "maze3-2700",
+   "maze4-1900",
+   "memory-remember-won",
+   "jigsaw-won"
+  ],
+  "finished-game": {
+   "none": "the game keeps no progress; every start is the same"
+  },
+  "reward": [
+   "jigsaw-won",
+   "memory-remember-won"
+  ],
+  "full-list": {
+   "none": "no list of the game has more rows than fit"
+  },
+  "longest-text": {
+   "none": "the player never types; the longest fixed texts are in opening-text and the songs"
+  },
+  "control-states": [
+   "colouring",
+   "colouring-done",
+   "crafts-all"
+  ],
+  "new-save": {
+   "none": "the original stores nothing: no save file, registry value or INI entry is written by its scripts"
+  },
+  "sounds": [
+   "sounds"
+  ],
+  "given-once": {
+   "none": "there are no prizes or payments"
+  },
+  "shop-and-locks": {
+   "none": "everything is open from the start"
+  },
+  "old-save": {
+   "none": "no saves exist, and this is the first release of the port"
+  },
+  "unused-files": {
+   "none": "the original program and scripts run unchanged in the port and open every file themselves. Files the scripts never ask for are listed in docs/hidden-content.md"
+  }
+ }
+}

@@ -17,6 +17,11 @@ out = {}
 for mv in MOVIES:
     movie = json.load(open(f'{sf.D}{mv}/movie.json')); names = [c['name'] for c in movie['castLists']]
     raw = {(l.lower(), int(k)): t for (l, k), t in sf.scripts(mv).items()}
+    # a cast in a file of its own (KLKOS.CST: the leave button of the mazes)
+    for c in movie['castLists']:
+        if c['filePath']:
+            stem = re.split(r'[\\\\/]', c['filePath'])[-1].split('.')[0].upper()
+            if os.path.isdir(f'{sf.D}{stem}_CST'): raw.update({(c['name'].lower(), int(k)): t for (l, k), t in sf.scripts(stem + '_CST').items()})
     def src(lib, num): return raw.get((names[lib - 1].lower(), num), '') if 0 < lib <= len(names) else ''
     fr = {f['frame']: f for f in json.load(open(f'{sf.D}{mv}/score.json'))['frames']}
     last = max(fr); rows = sf.frames(mv); go, btn, rest = {}, {}, set()
@@ -64,7 +69,7 @@ JUMP = {'KLNTJEST': [[1, 54, 'go(55)']],
         'KLNKO': [[1, 1004, 'go(1005)']], 'SJIKO': [[1, 1169, 'go(1170)']], 'SAPKO': [[1, 1549, 'go(1550)']]}
 STORY = {'SAP', 'SJIEK', 'RIDDERGR'}                    # a skip ends at the next page
 # the way out of a part, best first; the way out of the whole game (the room's STOP donkey) is not among them
-BACK = [r'go\((1355|1356|1491|1540|1600|1585|2090)\)', r'go\((85|96|930|1111|1480|680|55|50|70|1270|2230|1820|15)\)', r'Klntje02']
+BACK = [r'go\((1355|1356|1491|1540|1600|1585|2090)\)', r'go\((85|96|930|1111|1480|680|55|50|70|1270|2230|2600|1820|15)\)', r'Klntje02']
 NO_BACK = {'KLNTJE00', 'KLNTJE01'}
 js = {}
 for mv, o in out.items():

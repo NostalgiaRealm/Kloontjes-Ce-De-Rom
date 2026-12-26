@@ -185,7 +185,11 @@ self.netCounts = gateCounts;
 // --- text: canvas fonts stand in for the Windows font mapper --------------------------
 const textCanvas = new OffscreenCanvas(8, 8);
 const textCtx = textCanvas.getContext('2d', { willReadFrequently: true });
-const FACE = { 'system': 'Arial, Helvetica, sans-serif', 'ms sans serif': 'Arial, Helvetica, sans-serif', 'courier new': '"Courier New", Courier, monospace', 'courier': '"Courier New", Courier, monospace', 'arial': 'Arial, Helvetica, sans-serif', 'times new roman': '"Times New Roman", Times, serif', 'fixedsys': '"Courier New", monospace', 'terminal': '"Courier New", monospace' };
+const FACE = { 'comic sans ms': '"Kloontje Comic", "Comic Sans MS", cursive', 'arial black': '"Arial Black", Arial, Helvetica, sans-serif', 'system': 'Arial, Helvetica, sans-serif', 'ms sans serif': 'Arial, Helvetica, sans-serif', 'courier new': '"Courier New", Courier, monospace', 'courier': '"Courier New", Courier, monospace', 'arial': 'Arial, Helvetica, sans-serif', 'times new roman': '"Times New Roman", Times, serif', 'fixedsys': '"Courier New", monospace', 'terminal': '"Courier New", monospace' };
+// Comic Sans MS is on Windows and macOS; elsewhere Comic Relief, which has the same widths, is loaded.
+const loadFonts = () => Promise.all([['400', 'Comic Sans MS', 'Regular'], ['700', 'Comic Sans MS Bold', 'Bold']].map(async ([weight, local, name]) => {
+  try { self.fonts.add(await new FontFace('Kloontje Comic', `local("${local}"), url("${new URL(`fonts/ComicRelief-${name}.ttf`, import.meta.url)}")`, { weight }).load()); } catch (e) { log('font: ' + e.message); }
+}));
 // Ascent, descent and external leading of Windows' Arial at 9 to 36 px (GetTextMetrics), upright and italic: Director
 // sets its line height from them (FUN_00416930, FUN_00423eb0: ascent + descent + leading + 1).
 const ARIAL = ['9 3 0,10 3 0,11 3 0,12 3 0,13 3 0,13 3 0,14 3 0,15 3 1,15 4 1,17 4 1,18 4 1,19 4 1,19 5 1,20 5 1,21 5 1,21 6 1,23 5 1,25 6 1,26 6 1,26 6 1,27 6 1,28 7 1,28 7 1,29 7 1,31 7 1,32 7 1,32 8 1,33 8 1',
@@ -242,7 +246,7 @@ async function start(init) {
   const wasmBytes = await (await fetchStart(gameUrl + 'kloontje.wasm')).arrayBuffer();
   const meta = await (await fetchStart(gameUrl + 'kloontje.meta.json')).json();
   const codeMap = await (await fetchStart(gameUrl + 'kloontje.codemap.bin')).arrayBuffer();
-  const wasm = await WebAssembly.compile(wasmBytes);
+  const [wasm] = await Promise.all([WebAssembly.compile(wasmBytes), loadFonts()]);
   // The CD (E:), as on disc, unmodified. A file is fetched when the game first reads it, in pieces of 256 KB
   // (a block cache per file), and kept while there is room.
   // One budget for all files' cached pieces (CACHE_BYTES): the oldest pieces go first. The game
