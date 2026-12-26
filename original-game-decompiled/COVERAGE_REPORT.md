@@ -8,6 +8,7 @@ Counted on 26 December 2026 by `scripts/make_reports.py`. "Covered" means decomp
 
 | Module | Functions | Pseudocode | Assembly only | Instructions | Unclassed bytes |
 |---|--:|--:|--:|--:|--:|
+| `game16` `KLOONW31.EXE` | 7,458 | 7,457 | 1 | 448,597 | 205,223 |
 | `game` `KLOONW95.EXE` | 9,313 | 9,313 | 0 | 386,853 | 2,732 |
 | `projector-embedded` `xobglu16.dll` | 191 | 191 | 0 | 8,008 | 1,946 |
 | `projector-embedded` `xobglu32.dll` | 155 | 155 | 0 | 3,383 | 404 |
@@ -51,11 +52,11 @@ Counted on 26 December 2026 by `scripts/make_reports.py`. "Covered" means decomp
 | `xtra` `FXPACK.x32` | 1,473 | 1,473 | 0 | 76,082 | 5,000 |
 | `xtra` `Sound_Import_Export.x32` | 793 | 793 | 0 | 30,288 | 235 |
 | `xtra` `mix32.x32` | 860 | 860 | 0 | 32,431 | 31 |
-| **Total** | **46,046** | **46,045** | **1** | **1,396,555** | **97,689** |
+| **Total** | **53,504** | **53,502** | **2** | **1,845,152** | **302,912** |
 
 <!-- /native -->
 
-- **Not covered:** `KLOONW31.EXE`, the 16-bit projector. It is packed (OPTLOADER) and the unpacker written for Director 5 does not read it. Its folder holds only what could be read around the packed part. The port does not use it, and the 32-bit projector plays the same movies.
+- `KLOONW31.EXE`, the 16-bit projector, was unpacked first (`scripts/unpack_optloader.py`): 198 segments, each the size the file reserves for it. Segment 191 counts 16 relocations more than the file holds. Ghidra 12.1.4 cannot read entries in segments 128 and up, so the analysed copy leaves out 3 of them, listed in `inventory/kloonw31-entry-table.csv`. 205,223 bytes in its code segments could not be classed as code or data. The port does not use this program; the 32-bit projector plays the same movies.
 - "Unclassed bytes" are bytes in executable sections that Ghidra could not class as code or data, see each `code_gaps.csv`.
 - There are no symbols on the disc, so almost all functions keep placeholder names.
 

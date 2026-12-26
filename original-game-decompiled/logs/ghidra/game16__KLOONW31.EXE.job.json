@@ -3,13 +3,13 @@
  "input": "original/disc/KLOONTJE/KLOONW31.exe",
  "sha256": "3e7e1707781040d1cde9545e952c787604624dd9a346afa13819fbcf1d3f269a",
  "rc": 0,
- "seconds": 5.1,
+ "seconds": 239.5,
  "command": [
   "/home/rick/.local/bin/ghidra-headless",
   "/home/rick/Documents/Rebuilds/kloontje-ghidra-work/game16__KLOONW31.EXE",
   "analysis",
   "-import",
-  "/home/rick/Documents/Rebuilds/Kloontje's C\u00e9 D\u00e9-Rom (1998, PC)/original-game-decompiled/original/disc/KLOONTJE/KLOONW31.exe",
+  "/home/rick/Documents/Rebuilds/Kloontje's C\u00e9 D\u00e9-Rom (1998, PC)/original-game-decompiled/extracted/kloonw31/KLOONW31_for_ghidra.exe",
   "-overwrite",
   "-scriptPath",
   "/home/rick/Documents/Rebuilds/Kloontje's C\u00e9 D\u00e9-Rom (1998, PC)/original-game-decompiled/scripts/ghidra",
@@ -29,5 +29,28 @@
   "/home/rick/Documents/Rebuilds/Kloontje's C\u00e9 D\u00e9-Rom (1998, PC)/original-game-decompiled/decompiled/game16__KLOONW31.EXE",
   "1",
   "4"
- ]
+ ],
+ "summary": {
+  "program": "KLOONW31_for_ghidra.exe",
+  "language": "x86:LE:16:Protected Mode",
+  "compiler_spec": "default",
+  "image_base": "0000:0000",
+  "ghidra_version": "12.1.4",
+  "functions": 7458,
+  "decompiled": 7457,
+  "assembly_only": 1,
+  "retried": 1,
+  "decompiled_with_fallback_style": 0,
+  "strings": 673,
+  "instructions": 448597,
+  "executable_bytes": 1473501,
+  "executable_bytes_without_instructions": 219184,
+  "gap_padding_bytes": 7873,
+  "gap_defined_data_bytes": 2473,
+  "gap_ambiguous_bytes": 205223,
+  "instruction_bytes_outside_functions": 0,
+  "unreachable_after_noreturn_regions": 0,
+  "unreachable_after_noreturn_bytes": 0,
+  "error_bookmarks": 15
+ }
 }

@@ -1,0 +1,79 @@
+
+/* ==== FUN_15f8_1a5c @ 15f8:1a5c ==== 
+ * signature: undefined __cdecl16far FUN_15f8_1a5c(void)
+ * body: 15f8:1a5c-15f8:1f7c
+ */
+
+void __cdecl16far FUN_15f8_1a5c(void)
+
+{
+  FUN_12e0_0018((char *)0x16280781,0,&UNK_15f0_fe74,0x2b);
+  FUN_12e0_0018((char *)0x16280783,0,&UNK_15f0_fe7e,0x11f);
+  FUN_12e0_0018((char *)0x16280786,0,&UNK_15f0_fe94,0x70);
+  FUN_12e0_0018((char *)0x16280788,0,&UNK_15f0_ff1e,0x120);
+  FUN_12e0_0018((char *)0x1628078a,0,&UNK_15f0_ff68,0x121);
+  FUN_12e0_0018((char *)0x1628078c,0,&UNK_15f0_ffa4,0x15f);
+  FUN_12e0_0018((char *)0x1628078e,0,&UNK_15f8_0000,0x122);
+  FUN_12e0_0018((char *)0x16280790,0,&UNK_15f8_00b4,0x68);
+  FUN_12e0_0018((char *)0x16280792,0,&UNK_15f8_00ca,0x124);
+  FUN_12e0_0018((char *)0x16280794,0,&UNK_15f8_013c,0x125);
+  FUN_12e0_0018((char *)0x16280796,0,&UNK_15f8_0148,0x126);
+  FUN_12e0_0018((char *)0x16280798,0,&UNK_15f8_0200,0x127);
+  FUN_12e0_0018((char *)0x1628079a,0,&UNK_15f8_020e,0x128);
+  FUN_12e0_0018((char *)0x1628079c,0,&UNK_15f8_021a,0x129);
+  FUN_12e0_0018((char *)0x1628079e,0,&UNK_15f8_0226,0x12a);
+  FUN_12e0_0018((char *)0x162807a0,0,&UNK_15f0_c378,299);
+  FUN_12e0_0018((char *)0x162807a2,0,&UNK_15f0_c6ba,300);
+  FUN_12e0_0018((char *)0x162807a4,0,&UNK_15f8_e048,0x12d);
+  FUN_12e0_0018((char *)0x162807a6,0,&UNK_15f8_02a0,0x12e);
+  FUN_12e0_0018((char *)0x162807a8,0,&UNK_15f0_c370,0x12f);
+  FUN_12e0_0018((char *)0x162807aa,0,&UNK_15f0_c6c2,0x130);
+  FUN_12e0_0018((char *)0x162807ac,0,&UNK_15f8_02b6,0x131);
+  FUN_12e0_0018((char *)0x162807ae,0,FUN_15f8_032e,0x133);
+  FUN_12e0_0018((char *)0x162807b0,0,FUN_15f8_038c,0x134);
+  FUN_12e0_0018((char *)0x162807b2,0,FUN_15f8_03ea,0x135);
+  FUN_12e0_0018((char *)0x162807b4,0,&UNK_15f8_0416,0x136);
+  FUN_12e0_0018((char *)0x162807b6,0,&UNK_15f8_0526,0x137);
+  FUN_12e0_0018((char *)0x162807b8,0,&UNK_15f8_0652,0xe4);
+  FUN_12e0_0018((char *)0x162807ba,0,&UNK_15f8_0820,0x66);
+  FUN_12e0_0018((char *)0x162807bc,0,&UNK_15f8_082e,0x138);
+  FUN_12e0_0018((char *)0x162807be,0,&UNK_15f8_086a,0x67);
+  FUN_12e0_0018((char *)0x162807c0,0,&UNK_15f8_0874,0x139);
+  FUN_12e0_0018((char *)0x162807c2,0,&UNK_15f8_08b2,0x13a);
+  FUN_12e0_0018((char *)0x162807c4,0,&UNK_15f8_08b2,0x2b1);
+  FUN_12e0_0018((char *)0x162807c6,0,FUN_15f8_0b42,0x65);
+  FUN_12e0_0018((char *)0x162807c8,0,&UNK_15f8_0c0a,0x13c);
+  FUN_12e0_0018((char *)0x162807ca,0,&UNK_15f8_0d66,0x13d);
+  FUN_12e0_0018((char *)0x162807cc,0,&UNK_15f8_0df2,0x2c);
+  FUN_12e0_0018((char *)0x162807ce,0,FUN_15f8_0e60,0x2d);
+  FUN_12e0_0018((char *)0x162807d0,0,&UNK_15f8_0efe,0xe5);
+  FUN_12e0_0018((char *)0x162807d2,0,&UNK_15f8_0d52,0x13e);
+  FUN_12e0_0018((char *)0x162807d4,0,&UNK_15f8_0d5c,0x13f);
+  FUN_12e0_0018((char *)0x162807d6,0,&UNK_15f8_0faa,0x149);
+  FUN_12e0_0018((char *)0x162807d8,0,&UNK_15f8_1076,0x14a);
+  FUN_12e0_0018((char *)0x162807da,0,FUN_15f8_10a2,0x14b);
+  FUN_12e0_0018((char *)0x162807dc,0,FUN_15f8_10a2,0x2b0);
+  FUN_12e0_0018((char *)0x162807de,0,&UNK_15f8_113c,0x13b);
+  FUN_12e0_0018((char *)0x162807e0,0,&UNK_15f8_11be,0x1b0);
+  FUN_12e0_0018((char *)0x162807e2,0,&UNK_15f8_11c8,0x1b1);
+  FUN_12e0_0018((char *)0x162807e4,0,&UNK_15f8_123a,0x1ed);
+  FUN_12e0_0018((char *)0x162807e6,0,&UNK_15f8_1244,0x1f8);
+  FUN_12e0_0018((char *)0x162807e8,0,&UNK_15f8_1298,0x1f9);
+  FUN_12e0_0018((char *)0x162807ea,0,&UNK_15f8_1252,0x1fb);
+  FUN_12e0_0018((char *)0x162807ec,0,&UNK_15f8_1260,0x1fc);
+  FUN_12e0_0018((char *)0x162807ee,0,&UNK_15f8_126e,0x1fe);
+  FUN_12e0_0018((char *)0x162807f0,0,&UNK_15f8_127c,0x1fd);
+  FUN_12e0_0018((char *)0x162807f2,0,&UNK_15f8_128a,0x1fa);
+  FUN_12e0_0018((char *)0x162807f4,0,&UNK_15f8_12a6,0x20b);
+  FUN_12e0_0018((char *)0x162807f6,0,FUN_15f8_12f2,0x20c);
+  FUN_12e0_0018((char *)0x162807f8,0,FUN_15f8_133e,0x20d);
+  FUN_12e0_0018((char *)0x162807fc,0,&UNK_15f8_1350,0x29b);
+  FUN_12e0_0018((char *)0x162807fe,0,&UNK_15f8_13fa,0x29c);
+  FUN_12e0_0018((char *)0x16280800,0,&UNK_15f8_02a0,0x2b9);
+  FUN_12e0_0018((char *)0x16280802,0,&UNK_15f8_1652,0x2df);
+  FUN_12e0_0018((char *)0x16280804,0,&UNK_15f8_1894,0x2e0);
+  FUN_12e0_0018((char *)0x16280806,0,&UNK_15f8_1466,0x2b4);
+  return;
+}
+
+

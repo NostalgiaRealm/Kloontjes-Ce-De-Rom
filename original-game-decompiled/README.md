@@ -13,8 +13,8 @@ Static decompilation of `kloontjes-cede-rom.iso` (663,732,224 bytes, SHA-256 `7b
 
 | Folder | Content |
 |---|---|
+| `extracted/kloonw31/` | the 16-bit projector, unpacked |
 | `extracted/projector-overlay/` | parts appended to `KLOONW95.EXE`, among them the small start movie `KlntjeS1.dir`; the program without the overlay |
-| `extracted/kloonw31/` | what could be read from the 16-bit projector |
 | `inventory/` | `all_files.csv`, `modules.csv` (each program with role and version) |
 | `decompiled/<module>/` | `decompiled.c`, `functions/*.c`, assembly, functions, calls, strings, imports, `summary.json`. `xtra__` are Xtras that a movie asks for, `xtra-unused__` the rest of the authoring installation. The port also translates `SWASTRM` and `SWADCMPR` from the second group, because the projector carries them |
 | `director/<MOVIE>/` | `projectorrays/`, `members.csv/json`, `scripts.csv`, `handlers.csv`, `labels.csv`, `score.json`, `score_frames.csv`, `media/` |

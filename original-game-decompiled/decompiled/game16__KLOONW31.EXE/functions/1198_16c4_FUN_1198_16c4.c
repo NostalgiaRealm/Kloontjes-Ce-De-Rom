@@ -1,0 +1,174 @@
+
+/* ==== FUN_1198_16c4 @ 1198:16c4 ==== 
+ * signature: undefined __cdecl16far FUN_1198_16c4(void)
+ * body: 1198:16c4-1198:1a17
+ */
+
+void __cdecl16far FUN_1198_16c4(void)
+
+{
+  undefined2 uVar1;
+  undefined2 extraout_DX;
+  int iVar2;
+  int iVar3;
+  int iVar4;
+  undefined2 uVar5;
+  undefined2 uVar6;
+  undefined2 unaff_SS;
+  
+  uVar5 = DAT_1628_1fb8;
+  *(undefined4 *)0xea14 = 0;
+  *(undefined4 *)0xea18 = 0;
+  *(undefined4 *)0xea1c = 0;
+  *(undefined4 *)0xea20 = 0;
+  FUN_1068_03a2(1,(long *)&DAT_1628_2864,(uint *)&UINT_1628_1628);
+  DAT_1628_10ac = 0;
+  *(undefined1 *)((int)DAT_1628_2592 + 0x808) = 0;
+  *(undefined4 *)((int)*(undefined4 *)0x4660 + 0x2f28) = 0;
+  uVar5 = (undefined2)((ulong)*(undefined4 *)0x4660 >> 0x10);
+  iVar2 = (int)*(undefined4 *)0x4660;
+  *(undefined2 *)(iVar2 + 0x2f2e) = 0;
+  *(undefined2 *)(iVar2 + 0x2f2c) = 0;
+  uVar5 = (undefined2)((ulong)*(undefined4 *)0x4660 >> 0x10);
+  iVar2 = (int)*(undefined4 *)0x4660;
+  *(undefined2 *)(iVar2 + 0x2f32) = 0;
+  *(undefined2 *)(iVar2 + 0x2f30) = 0;
+  uVar5 = (undefined2)((ulong)*(undefined4 *)0x4660 >> 0x10);
+  iVar2 = (int)*(undefined4 *)0x4660;
+  *(undefined2 *)(iVar2 + 0x2f36) = 0;
+  *(undefined2 *)(iVar2 + 0x2f34) = 0;
+  uVar5 = (undefined2)((ulong)*(undefined4 *)0x4660 >> 0x10);
+  iVar2 = (int)*(undefined4 *)0x4660;
+  *(undefined2 *)(iVar2 + 0x2f3a) = 0;
+  *(undefined2 *)(iVar2 + 0x2f38) = 0;
+  uVar5 = (undefined2)((ulong)*(undefined4 *)0x4660 >> 0x10);
+  iVar2 = (int)*(undefined4 *)0x4660;
+  *(undefined2 *)(iVar2 + 0x2f3e) = 0;
+  *(undefined2 *)(iVar2 + 0x2f3c) = 0;
+  uVar5 = (undefined2)((ulong)*(undefined4 *)0x4660 >> 0x10);
+  iVar2 = (int)*(undefined4 *)0x4660;
+  *(undefined2 *)(iVar2 + 0x2f42) = 0;
+  *(undefined2 *)(iVar2 + 0x2f40) = 0;
+  uVar5 = (undefined2)((ulong)*(undefined4 *)0x4660 >> 0x10);
+  iVar2 = (int)*(undefined4 *)0x4660;
+  *(undefined2 *)(iVar2 + 0x2f46) = 0;
+  *(undefined2 *)(iVar2 + 0x2f44) = 0;
+  uVar5 = (undefined2)((ulong)*(undefined4 *)0x4660 >> 0x10);
+  iVar2 = (int)*(undefined4 *)0x4660;
+  *(undefined2 *)(iVar2 + 0x2f0a) = 0;
+  *(undefined2 *)(iVar2 + 0x2f08) = 0;
+  uVar5 = (undefined2)((ulong)*(undefined4 *)0x4660 >> 0x10);
+  iVar2 = (int)*(undefined4 *)0x4660;
+  *(undefined2 *)(iVar2 + 0x2f0e) = 0;
+  *(undefined2 *)(iVar2 + 0x2f0c) = 0;
+  uVar5 = (undefined2)((ulong)*(undefined4 *)0x4660 >> 0x10);
+  iVar2 = (int)*(undefined4 *)0x4660;
+  *(undefined2 *)(iVar2 + 0x2f12) = 0;
+  *(undefined2 *)(iVar2 + 0x2f10) = 0;
+  uVar5 = (undefined2)((ulong)*(undefined4 *)0x4660 >> 0x10);
+  iVar2 = (int)*(undefined4 *)0x4660;
+  *(undefined2 *)(iVar2 + 0x2f16) = 0;
+  *(undefined2 *)(iVar2 + 0x2f14) = 0;
+  uVar5 = (undefined2)((ulong)*(undefined4 *)0x4660 >> 0x10);
+  iVar2 = (int)*(undefined4 *)0x4660;
+  *(undefined2 *)(iVar2 + 0x2f1a) = 0;
+  *(undefined2 *)(iVar2 + 0x2f18) = 0;
+  uVar5 = (undefined2)((ulong)*(undefined4 *)0x4660 >> 0x10);
+  iVar2 = (int)*(undefined4 *)0x4660;
+  *(undefined2 *)(iVar2 + 0x2f1e) = 0;
+  *(undefined2 *)(iVar2 + 0x2f1c) = 0;
+  uVar5 = (undefined2)((ulong)*(undefined4 *)0x4660 >> 0x10);
+  iVar2 = (int)*(undefined4 *)0x4660;
+  *(undefined2 *)(iVar2 + 0x2f22) = 0;
+  *(undefined2 *)(iVar2 + 0x2f20) = 0;
+  uVar5 = (undefined2)((ulong)*(undefined4 *)0x4660 >> 0x10);
+  iVar2 = (int)*(undefined4 *)0x4660;
+  *(undefined2 *)(iVar2 + 0x2f26) = 0;
+  *(undefined2 *)(iVar2 + 0x2f24) = 0;
+  uVar5 = (undefined2)((ulong)*(undefined4 *)0x4660 >> 0x10);
+  iVar2 = (int)*(undefined4 *)0x4660;
+  *(undefined2 *)(iVar2 + 0x2efa) = 0;
+  *(undefined2 *)(iVar2 + 0x2ef8) = 0;
+  uVar5 = (undefined2)((ulong)*(undefined4 *)0x4660 >> 0x10);
+  iVar2 = (int)*(undefined4 *)0x4660;
+  *(undefined2 *)(iVar2 + 0x2efe) = 0;
+  *(undefined2 *)(iVar2 + 0x2efc) = 0;
+  uVar5 = (undefined2)((ulong)*(undefined4 *)0x4660 >> 0x10);
+  iVar2 = (int)*(undefined4 *)0x4660;
+  *(undefined2 *)(iVar2 + 0x2f02) = 0;
+  *(undefined2 *)(iVar2 + 0x2f00) = 0;
+  uVar5 = (undefined2)((ulong)*(undefined4 *)0x4660 >> 0x10);
+  iVar2 = (int)*(undefined4 *)0x4660;
+  *(undefined2 *)(iVar2 + 0x2f06) = 0;
+  *(undefined2 *)(iVar2 + 0x2f04) = 0;
+  FUN_15d0_db84(CONCAT22((int)((ulong)*(undefined4 *)0x4660 >> 0x10),
+                         (int)*(undefined4 *)0x4660 + 0x2f48));
+  *(undefined4 *)((int)*(undefined4 *)0x4660 + 0x543a) = 0;
+  uVar5 = (undefined2)((ulong)*(undefined4 *)0x4660 >> 0x10);
+  iVar2 = (int)*(undefined4 *)0x4660;
+  *(undefined2 *)(iVar2 + 0x5440) = 0;
+  *(undefined2 *)(iVar2 + 0x543e) = 0;
+  uVar5 = (undefined2)((ulong)*(undefined4 *)0x4660 >> 0x10);
+  iVar2 = (int)*(undefined4 *)0x4660;
+  *(undefined2 *)(iVar2 + 0x5444) = 0;
+  *(undefined2 *)(iVar2 + 0x5442) = 0;
+  uVar5 = (undefined2)((ulong)*(undefined4 *)0x4660 >> 0x10);
+  iVar2 = (int)*(undefined4 *)0x4660;
+  *(undefined2 *)(iVar2 + 0x5448) = 0;
+  *(undefined2 *)(iVar2 + 0x5446) = 0;
+  iVar4 = 0xc;
+  *(undefined1 *)((int)*(undefined4 *)0x4660 + 0x5f34) = 0;
+  iVar2 = 0x18;
+  do {
+    *(undefined2 *)(iVar2 + (int)DAT_1620_4660 + 0x5142) = 0x8000;
+    iVar3 = (int)DAT_1620_4660 + iVar4;
+    iVar4 = iVar4 + 2;
+    *(undefined2 *)(iVar3 + 0x532e) = 0;
+    iVar2 = iVar2 + 4;
+  } while (iVar2 < 0x1f5);
+  *(undefined2 *)((int)*(undefined4 *)0x4660 + 0x5f20) = 0;
+  *(undefined2 *)((int)*(undefined4 *)&DAT_1628_2592 + 0x8a) = 0xfffe;
+  iVar2 = 0x54;
+  *(undefined1 *)((int)*(undefined4 *)&DAT_1628_2592 + 0x7e5) = 0;
+  do {
+    *(undefined2 *)((int)*(undefined4 *)&DAT_1628_2592 + iVar2 + 0xce) = 0;
+    *(undefined2 *)((int)*(undefined4 *)&DAT_1628_2592 + iVar2 + 0xd2) = 0;
+    *(undefined2 *)((int)*(undefined4 *)&DAT_1628_2592 + iVar2 + 0xd6) = 0;
+    *(undefined4 *)((int)*(undefined4 *)&DAT_1628_2592 + iVar2 + 0xd8) = 0;
+    iVar2 = iVar2 + 0xe;
+  } while (iVar2 < 0x6d7);
+  *(undefined2 *)((int)*(undefined4 *)&DAT_1628_2592 + 0xce) = 0xffff;
+  *(undefined2 *)((int)*(undefined4 *)&DAT_1628_2592 + 0xd2) = 0;
+  *(undefined1 *)((int)*(undefined4 *)&DAT_1628_2592 + 0x7e1) = 0;
+  uVar5 = (undefined2)((ulong)*(undefined4 *)&DAT_1628_2592 >> 0x10);
+  iVar2 = (int)*(undefined4 *)&DAT_1628_2592;
+  *(undefined2 *)(iVar2 + 0xc0) = 0;
+  *(undefined2 *)(iVar2 + 0xbe) = 0;
+  uVar5 = (undefined2)((ulong)*(undefined4 *)&DAT_1628_2592 >> 0x10);
+  iVar2 = (int)*(undefined4 *)&DAT_1628_2592;
+  *(undefined2 *)(iVar2 + 0xc4) = 0;
+  *(undefined2 *)(iVar2 + 0xc2) = 0;
+  uVar5 = (undefined2)((ulong)*(undefined4 *)&DAT_1628_2592 >> 0x10);
+  iVar2 = (int)*(undefined4 *)&DAT_1628_2592;
+  *(undefined2 *)(iVar2 + 200) = 0;
+  *(undefined2 *)(iVar2 + 0xc6) = 0;
+  uVar5 = (undefined2)((ulong)*(undefined4 *)&DAT_1628_2592 >> 0x10);
+  iVar2 = (int)*(undefined4 *)&DAT_1628_2592;
+  *(undefined2 *)(iVar2 + 0xcc) = 0;
+  *(undefined2 *)(iVar2 + 0xca) = 0;
+  *(undefined1 *)((int)*(undefined4 *)&DAT_1628_2592 + 0x7e0) = 1;
+  *(undefined2 *)((int)*(undefined4 *)&DAT_1628_2592 + 0xba) = 0;
+  *(undefined2 *)((int)*(undefined4 *)&DAT_1628_2592 + 0xbc) = 0x7fff;
+  uVar5 = extraout_DX;
+  uVar1 = FUN_1010_03a0();
+  uVar6 = (undefined2)((ulong)*(undefined4 *)&DAT_1628_2592 >> 0x10);
+  iVar2 = (int)*(undefined4 *)&DAT_1628_2592;
+  *(undefined2 *)(iVar2 + 0xae) = uVar1;
+  *(undefined2 *)(iVar2 + 0xb0) = uVar5;
+  FUN_1610_3848();
+  *(undefined2 *)((int)*(undefined4 *)&DAT_1628_2592 + 0x7b6) = 0;
+  *(undefined4 *)((int)*(undefined4 *)&DAT_1628_2592 + 0x7bc) = 0;
+  return;
+}
+
+

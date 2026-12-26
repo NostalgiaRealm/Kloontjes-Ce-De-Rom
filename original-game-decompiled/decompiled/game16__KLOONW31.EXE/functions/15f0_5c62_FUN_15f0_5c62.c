@@ -1,0 +1,32 @@
+
+/* ==== FUN_15f0_5c62 @ 15f0:5c62 ==== 
+ * signature: undefined __stdcall16far FUN_15f0_5c62(undefined4 * param_1)
+ * body: 15f0:5c62-15f0:5cba
+ */
+
+void __stdcall16far FUN_15f0_5c62(undefined4 *param_1)
+
+{
+  uint uVar1;
+  undefined2 unaff_SS;
+  int local_6 [2];
+  
+  if (*(int *)0xbcc2 == 1) {
+    *param_1 = 8;
+    *(undefined2 *)((undefined4 *)param_1 + 1) = 0x1c9;
+  }
+  else {
+    uVar1 = FUN_11c0_0bd4((ulong *)CONCAT22(unaff_SS,local_6),8,2);
+    if ((char)uVar1 == '\0') {
+      return;
+    }
+    if ((local_6[0] != 0x1c7) && (local_6[0] != 0x1c9)) {
+      return;
+    }
+    *(undefined2 *)((undefined4 *)param_1 + 1) = 1;
+  }
+  *(undefined2 *)((int)(undefined4 *)param_1 + 6) = 0;
+  return;
+}
+
+

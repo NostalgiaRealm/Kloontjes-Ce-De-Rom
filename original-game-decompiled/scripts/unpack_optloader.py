@@ -3,7 +3,7 @@
 
 KLOONW31.EXE is such a file: segment 1 is the loader, every other segment is
     u16 relocation count, LZ stream, packed relocations
-The LZ stream is decoded by the loader's own routine (segment 1:0031) in an x86 emulator; nothing is run on
+The LZ stream is decoded by the loader's own routine (segment 1:0031 or 1:0034) in an x86 emulator; nothing is run on
 the host. The relocations are written back as ordinary NE records, so the result is a plain NE file for
 Ghidra. The result is for analysis only and leaves out the Director data behind the program.
 
@@ -43,19 +43,29 @@ def emulate(start, stop, code, data, ds, es, si, di):
     return uc, si, di
 
 
-uc, _, end = emulate(0x1C9, 0x1E5, loader + bytes(0x2000 - len(loader)), None, 0x2000, 0x2000, 0, 0)
+# Two versions of the loader: the one of Director 5 (MMATHS16.EXE of Kolder Keuken) and that of Director 6. Per version:
+# start and end of its own unpacking, the LZ routine, the tables and the store routines (type, additive).
+if loader[0x18] == 0x30:
+    START, STOP, LZ, TABLE, KINDS = 0x1C9, 0x1E5, 0x31, 0x900, (0x7CC, 0x7F0, 0x830, 0x884)
+    STORE = {0x8A8: (0, 0), 0x8AC: (0, 4), 0x8B0: (2, 0), 0x8C7: (2, 4), 0x8CD: (3, 0), 0x8E3: (3, 4), 0x8B2: (5, 0), 0x8C9: (5, 4)}
+else:
+    assert loader[0x18] == 0x33, 'another version of the loader'
+    START, STOP, LZ, TABLE, KINDS = 0x1D9, 0x1F5, 0x34, 0x998, (0x85F, 0x883, 0x8C6, 0x91D)
+    STORE = {0x941: (0, 0), 0x945: (0, 4), 0x949: (2, 0), 0x960: (2, 4), 0x966: (3, 0), 0x97C: (3, 4), 0x94B: (5, 0), 0x962: (5, 4)}
+uc, _, end = emulate(START, STOP, loader + bytes(0x2000 - len(loader)), None, 0x2000, 0x2000, 0, 0)
 stage2 = bytes(uc.mem_read(0x20000, end))
-kinds = struct.unpack_from('<4H', stage2, 0x900)
-assert kinds == (0x7CC, 0x7F0, 0x830, 0x884), kinds
-# store routine -> (NE source type, additive)
-STORE = {0x8A8: (0, 0), 0x8AC: (0, 4), 0x8B0: (2, 0), 0x8C7: (2, 4), 0x8CD: (3, 0), 0x8E3: (3, 4), 0x8B2: (5, 0), 0x8C9: (5, 4)}
-stores = struct.unpack_from('<8H', stage2, 0x908)
+kinds = struct.unpack_from('<4H', stage2, TABLE)
+assert kinds == KINDS, kinds
+stores = struct.unpack_from('<8H', stage2, TABLE + 8)
 
 
 def relocations(d, p, count):
     """The packed relocations at d[p:], as (source type, flags, offset, target 1, target 2)."""
     out = []
     while count > 0:
+        if p >= len(d) - 1:                      # segment 191 of KLOONW31.EXE counts 96 and holds 80
+            print('%d relocations counted but not in the file' % count)
+            return out, p
         al, n = d[p], d[p + 1]
         p += 2
         count -= n
@@ -99,7 +109,7 @@ for i, (sector, length, flags, minalloc) in enumerate(seg):
         data, rel = stage2, []
     else:
         count = struct.unpack_from('<H', raw, 0)[0]
-        uc, si, size = emulate(0x31, 0x1E5, stage2 + bytes(0x2000 - len(stage2)), raw, 0x4000, 0x6000, 2, 0)
+        uc, si, size = emulate(LZ, STOP, stage2 + bytes(0x2000 - len(stage2)), raw, 0x4000, 0x6000, 2, 0)
         data = bytes(uc.mem_read(0x60000, size))
         rel, p = relocations(raw, si, count)
         assert len(raw) - p < 2, (i + 1, p, len(raw))

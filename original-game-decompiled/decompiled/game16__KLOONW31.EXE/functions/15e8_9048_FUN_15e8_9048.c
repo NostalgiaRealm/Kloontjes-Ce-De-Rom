@@ -1,0 +1,52 @@
+
+/* ==== FUN_15e8_9048 @ 15e8:9048 ==== 
+ * signature: undefined __cdecl16far FUN_15e8_9048(void)
+ * body: 15e8:9048-15e8:9269
+ */
+
+void __cdecl16far FUN_15e8_9048(void)
+
+{
+  FUN_15e8_8608(0x1620aef0,0xdd);
+  FUN_15e8_8608(0x1620aef6,0xce);
+  FUN_15e8_8608(0x1620aefc,0xcf);
+  FUN_15e8_8608(0x1620af02,0xd0);
+  FUN_15e8_8608(0x1620af08,0x1bc);
+  FUN_15e8_8608(0x1620af0e,0xd1);
+  FUN_15e8_8608(0x1620af20,0x142);
+  FUN_15e8_8608(0x1620af14,0x141);
+  FUN_15e8_8608(0x1620af2c,0x143);
+  FUN_15e8_8608(0x1620af2c,0x144);
+  FUN_15e8_8608(0x1620af2c,0x145);
+  FUN_15e8_8608(0x1620af38,0x1bb);
+  FUN_15e8_8608(0x1620af50,0xf3);
+  FUN_15e8_8608(0x1620af56,0x147);
+  FUN_15e8_8608(0x1620af5c,0x146);
+  FUN_15e8_8608(0x1620af62,0xf4);
+  FUN_15e8_8608(0x1620afc8,0x1b2);
+  FUN_15e8_8608(0x1620afce,0x1a9);
+  FUN_15e8_8608(0x1620afda,0x1a7);
+  FUN_15e8_8608(0x1620afe0,0x2e5);
+  FUN_15e8_8608(0x1620afe6,0x1e5);
+  FUN_15e8_8608(0x1620af68,0xe7);
+  FUN_15e8_8608(0x1620af6e,0xe8);
+  FUN_15e8_8608(0x1620af74,0xe9);
+  FUN_15e8_8608(0x1620af7a,0x1eb);
+  FUN_15e8_8608(0x1620af80,0xeb);
+  FUN_15e8_8608(0x1620af86,0xec);
+  FUN_15e8_8608(0x1620af8c,0xed);
+  FUN_15e8_8608(0x1620af92,0xee);
+  FUN_15e8_8608(0x1620af98,0xea);
+  FUN_15e8_8608(0x1620af9e,0xef);
+  FUN_15e8_8608(0x1620afa4,0xf0);
+  FUN_15e8_8608(0x1620afaa,0x40);
+  FUN_15e8_8608(0x1620afb0,0xf1);
+  FUN_15e8_8608(0x1620afb6,0xf6);
+  FUN_15e8_8608(0x1620afbc,0x159);
+  FUN_15e8_8608(0x1620afc2,0x158);
+  FUN_15e8_8608(0x1620afec,0x11c);
+  FUN_15e8_8608(0x1620afd4,0x1a8);
+  return;
+}
+
+

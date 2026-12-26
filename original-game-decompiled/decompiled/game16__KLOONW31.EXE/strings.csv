@@ -1,0 +1,791 @@
+address,length,type,value,referenced_from_functions
+1000:0183,75,string,"OPTLOADER - Copyright (C) 1993-95 Symantec Corporation
+All Rights Reserved",
+1000:0a0a,32,string,OPTLOAD -- Error loading module,
+1000:0a2a,23,string,OPTLOAD -- Cannot Open,
+1588:0000,18,string,DllGetClassObject,
+1588:0012,16,string,DllGetInterface,
+1588:0022,16,string,DllGetClassForm,
+1588:0032,16,string,DllCanUnloadNow,
+1588:0042,16,string,DllGetClassInfo,
+1588:0052,14,string,XtraClassInfo,
+1590:2174,8,string,DirSpec,
+1590:217c,17,string,_rt_FileDictList,
+1590:218e,10,string,FileName,
+1590:219e,7,string,OsType,
+1590:21a6,24,string,FileHasXtraEntriesAdded,
+1590:21be,16,string,_rt_KeepInCache,
+1590:21ce,18,string,_rt_XtraDictList,
+1590:21e0,30,string,_rt_CalledRegisterOnceThisRun,
+1590:21fe,19,string,AlwaysCallRegister,
+1590:2212,12,string,_rt_XtraRef,
+1590:221e,22,string,_rt_NeedsRegistration,
+1590:2234,16,string,_rt_RegDictList,
+1590:2244,8,string,ClassID,
+1590:224c,12,string,InterfaceID,
+1590:2258,18,string,_rt_SavedInstance,
+1590:226a,18,string,MoaCacheWin16_32,
+1590:227c,23,string,XtraLoadControlOptions,
+1618:a48a,10,string,MOA_DEBUG,
+1618:a494,16,string,DllGetMojoHook,
+1620:0000,18,string,kMoaCfFormat_PICT,
+1620:0012,18,string,kMoaCfFormat_BMP,
+1620:0030,21,string, AEProcessAppleEvent,
+1620:0046,198,string,FCMMfnifserFsrevNWORFPWV#tpW#ttT#tpSWVMMFCRDFCWV*SACLTWVMFWVBLWVIFWVCSWVRCWVTULCTUYSTXTSdroSatdT#muN#KcsNCImctWVPMZSOTUADTIBICWVFRCSDIHL dnsUNMCHTAPYEKHIUMMbtcaelitllit#CCAtrlAFRPWNPOWTESWFRPRMide,
+1620:010e,14,string,Dir_Dgv_Class,
+1620:09de,155,string,DELOTAWVVEWVIBWVIVOMTTUBPAHSIRCSSTXTvoom dnsTCIPTULClaPCJBOXWVCSWVCSICWVTPGRBLWVRCIPnrTCDEMXTXET0ETRSETROSALHdnsSdnstpucMideNGRCTESSDirector 6.0 OLE Scrap,15c0:8e62;15c0:90d4
+1620:0a7a,20,string,Director 6.0 Action,
+1620:0a8e,19,string,Director 6.0 Event,
+1620:0aa2,23,string,Director 6.0 Behaviour,
+1620:0aba,19,string,Director 6.0 Movie,
+1620:0ace,20,string,Director 6.0 Button,
+1620:0ae2,19,string,Director 6.0 Shape,
+1620:0af6,20,string,Director 6.0 Script,
+1620:0b0a,30,string,Director 6.0 Field Castmember,
+1620:0b28,28,string,Director 6.0 Digital Video,
+1620:0b44,20,string,Director 6.0 Sound,
+1620:0b58,18,string,Director 6.0 Pict,
+1620:0b6a,22,string,Director 6.0 Palette,
+1620:0b80,29,string,Director 6.0 Palette segment,
+1620:0b9e,22,string,Director 6.0 XObject,
+1620:0bb4,20,string,Director 6.0 Score,
+1620:0bc8,18,string,Director 6.0 Cast,
+1620:0bda,22,string,Director 6.0 CastInfo,
+1620:0bf0,24,string,Director 6.0 Reg Point,
+1620:0c08,20,string,Director 6.0 Labels,
+1620:0c1c,28,string,Director 6.0 Picture Frame,
+1620:0c38,24,string,Director 6.0 Transition,
+1620:0c50,29,string,Director 6.0 Xtra CastMember,
+1620:0c6e,26,string,Director 6.0 Text String,
+1620:0c88,29,string,Director 6.0 Text Castmember,
+1620:0ca6,23,string,Director 6.0 Text Info,
+1620:0cbe,26,string,Director 6.0 Bitmap Info,
+1620:0cd8,26,string,Director 6.0 Sound Header,
+1620:0cf2,27,string,Director 6.0 Sound Samples,
+1620:0d0e,24,string,Director 6.0 Cue Points,
+1620:0d26,28,string,Director 6.0 Editable Media,
+1620:0d42,26,string,Director 6.0 Score Region,
+1620:0d5c,22,string,Director 6.0 Set Data,
+1620:19aa,14,string,"
+Player.EXE",
+1620:19ca,42,string,ASIGlobl.c::SetSoundVol() not implemented,
+1620:19f4,44,string,ASIGlobl.c::GetSoundVol() not implemented,
+1620:1a20,9,string,FontInfo,
+1620:1a29,12,string,ASIFONT.FON,
+1620:1a35,12,string,ASIFONT.FON,
+1620:1a41,16,string,ASIMainWndClass,
+1620:1a51,15,string,ASISubWndClass,
+1620:1a60,18,string,ASISubMDIWndClass,
+1620:1a72,12,string,ASIPORT.RSR,
+1620:1a7e,10,string,ASI_wFlag,
+1620:1a88,16,string,ToolHelp.DLL,
+1620:1b21,16,string,ASIMainWndClass,
+1620:1b31,15,string,ASISubWndClass,
+1620:1b40,17,string,MMDialogWndClass,
+1620:1b51,18,string,ASISubMDIWndClass,
+1620:1b63,16,string,ASIMainWndClass,
+1620:1b73,10,string,mdiclient,
+1620:1b7d,16,string,ASIMainWndClass,
+1620:1b8d,9,string,SubAlloc,
+1620:1b96,18,string,DIBToScreenMethod,
+1620:1ba8,9,string,Graphics,
+1620:1bb1,16,string,ASIMainWndClass,
+1620:1bc1,15,string,ASISubWndClass,
+1620:1bd0,18,string,ASISubMDIWndClass,
+1620:1be2,12,string,ASIPORT.RSR,
+1620:1bee,10,string,Graphics,
+1620:1e12,18,string,ASISubMDIWndClass,
+1620:1e24,17,string,MMDialogWndClass,
+1620:1e35,15,string,ASISubWndClass,
+1620:1e44,16,string,ASIMainWndClass,
+1620:1e60,9,string,glossary,
+1620:1e69,11,string,procedures,
+1620:1e74,9,string,Director,
+1620:1e7d,71,string,"Director could not lauch Windows Help.
+Try closing some application",
+1620:1ed0,13,string,mmsystem.dll,
+1620:1edd,15,string,mciSendCommand,
+1620:1eec,14,string,mciSendString,
+1620:1efa,18,string,mciGetErrorString,
+1620:1f0c,12,string,msvideo.dll,
+1620:1f18,19,string,ICGetDisplayFormat,
+1620:1f2b,9,string,AVIVideo,
+1620:1f34,24,string,VideoForWindowsVersion,
+1620:1f4c,30,string,Macromedia Composition Engine,
+1620:1f6a,22,string,Macromedia Director,
+1620:1f80,11,string,PlusCursor,
+1620:1f8b,19,string,InverseArrowCursor,
+1620:1f9e,23,string, unknown byteswap type,
+1620:2ed0,10,string,Unknown-1,
+1620:2eda,10,string,Unknown-2,
+1620:2ee4,10,string,Unknown-3,
+1620:2eee,10,string,Unknown-4,
+1620:2f20,17,string,kMoaCfFormat_snd,
+1620:2f31,18,string,kMoaCfFormat_WAVE,
+1620:2f43,18,string,kMoaCfFormat_WAVE,
+1620:2f55,18,string,kMoaCfFormat_WAVE,
+1620:2f67,17,string,kMoaCfFormat_SWA,
+1620:2f78,17,string,kMoaCfFormat_snd,
+1620:2f89,17,string,kMoaCfFormat_snd,
+1620:2f9a,18,string,kMoaCfFormat_snd,
+1620:3000,76,string,*YEKFCRDFCWVlRTXdroS*SACtSACxtcLmanLCSWVrcsLpamFBLWVLTWVMFWVIFWVLsCMfniC,
+1620:3150,10,string,scrollbar,
+1620:315a,10,string,combobox,
+1620:34b0,12,string,ComboBox,
+1620:8408,18,string,kMoaCfFormat_PICT,
+1620:841a,17,string,kMoaCfFormat_PCD,
+1620:842b,17,string,kMoaCfFormat_PCX,
+1620:843c,17,string,kMoaCfFormat_EPS,
+1620:844d,17,string,kMoaCfFormat_WMF,
+1620:8472,18,string,kMoaCfFormat_PICT,
+1620:8800,17,string,SpoolBufferAlloc,
+1620:8811,18,string,HighSpoolBufferMs,
+1620:8823,17,string,LowSpoolBufferMs,
+1620:8834,17,string,SpoolBufferCount,
+1620:8845,13,string,MACROMIX.DLL,
+1620:8852,12,string,SoundLevel0,15d8:0d02
+1620:885e,13,string,MACROMIX.DLL,15d8:0d02
+1620:886b,12,string,MacroMix_01,
+1620:8877,19,string,wave_SessionCreate,
+1620:888a,12,string,MacroMix_01,
+1620:8896,19,string,wave_SessionCreate,
+1620:88a9,12,string,MacroMix_02,
+1620:88b5,20,string,wave_SessionDispose,
+1620:88c9,12,string,MacroMix_03,
+1620:88d5,27,string,wave_SessionGetNumChannels,
+1620:88f0,12,string,MacroMix_04,
+1620:88fc,21,string,wave_SessionActivate,
+1620:8911,12,string,MacroMix_05,
+1620:891d,25,string,wave_SessionSetAttribute,
+1620:8936,12,string,MacroMix_06,
+1620:8942,25,string,wave_SessionGetAttribute,
+1620:895b,12,string,MacroMix_07,
+1620:8967,18,string,wave_BufferCreate,
+1620:8979,12,string,MacroMix_08,
+1620:8985,19,string,wave_BufferDispose,
+1620:8998,12,string,MacroMix_09,
+1620:89a4,16,string,wave_BufferPlay,
+1620:89b4,12,string,MacroMix_10,
+1620:89c0,21,string,wave_BufferGetStatus,
+1620:89d5,12,string,MacroMix_27,
+1620:89e1,24,string,wave_ChannelGetPlayTime,
+1620:89f9,12,string,MacroMix_11,
+1620:8a05,17,string,wave_ChannelOpen,
+1620:8a16,12,string,MacroMix_12,
+1620:8a22,18,string,wave_ChannelClose,
+1620:8a34,12,string,MacroMix_13,
+1620:8a40,18,string,wave_ChannelFlush,
+1620:8a52,12,string,MacroMix_14,
+1620:8a5e,22,string,wave_ChannelBreakLoop,
+1620:8a74,12,string,MacroMix_15,
+1620:8a80,17,string,wave_ChannelBusy,
+1620:8a91,12,string,MacroMix_16,
+1620:8a9d,18,string,wave_ChannelPause,
+1620:8aaf,12,string,MacroMix_17,
+1620:8abb,20,string,wave_ChannelRestart,
+1620:8acf,12,string,MacroMix_18,
+1620:8adb,22,string,wave_ChannelSetVolume,
+1620:8af1,12,string,MacroMix_19,
+1620:8afd,22,string,wave_ChannelGetVolume,
+1620:8b13,12,string,MacroMix_20,
+1620:8b1f,21,string,wave_MasterSetVolume,
+1620:8b34,12,string,MacroMix_21,
+1620:8b40,21,string,wave_MasterGetVolume,
+1620:8b55,12,string,MacroMix_22,
+1620:8b61,13,string,wave_Service,
+1620:8b6e,12,string,MacroMix_23,
+1620:8b7a,10,string,wave_Pump,
+1620:8b84,12,string,MacroMix_24,
+1620:8b90,16,string,wave_GetVersion,
+1620:8ba0,12,string,MacroMix_25,
+1620:8bac,17,string,wave_GetModuleID,
+1620:8bbd,12,string,MacroMix_26,
+1620:8bc9,23,string,wave_SetCallerInstance,
+1620:8be0,12,string,ComboBox,
+1620:8c10,25,string,SoundEdit Cue Point Data,15d8:3032
+1620:8c29,27,string,SoundEdit Cue Point Data,
+1620:8c88,10,string,Projector,
+1620:8c92,10,string,Director,
+1620:8cb0,10,string,actorType,
+1620:8cba,18,string,displayNameString,
+1620:8ccc,13,string,symbolString,
+1620:8cd9,22,string,displayCategoryString,
+1620:8cef,10,string,assetCaps,
+1620:8cf9,13,string,symbolString,
+1620:8d06,13,string,symbolString,
+1620:8d13,10,string,actorType,
+1620:8d1d,22,string,displayCategoryString,
+1620:8d33,18,string,displayNameString,
+1620:8d45,18,string,displayNameString,
+1620:8d57,18,string,displayNameString,
+1620:8d69,10,string,assetCaps,
+1620:8d73,10,string,assetCaps,
+1620:8d7d,15,string,transitionCaps,
+1620:8d8c,22,string,transitionDefaultArea,
+1620:8da2,27,string,transitionDefaultChunkSize,
+1620:8dbd,27,string,transitionDefaultDuration,
+1620:9a86,14,string,TIMERCOUNT,
+1620:9ab8,12,string,FFIACFIA,
+1620:9ac4,16,string,FFIADSSFlifs,
+1620:a97e,10,string,DirTypes,
+1620:a990,16,string," we have data
+",
+1620:aaa6,9,string,Untitled,
+1620:ab20,19,string,invalid block type,
+1620:ab33,29,string,invalid stored block lengths,
+1620:ab50,36,string,too many length or distance symbols,
+1620:ab74,28,string,invalid bit length repeat,
+1620:ab90,28,string,invalid literal/length code,
+1620:abac,24,string,invalid distance code,
+1620:abd0,22,string,invalid distance code,
+1620:abe6,30,string,invalid literal/length code,
+1620:ac10,27,string,unknown compression method,
+1620:ac2b,20,string,invalid window size,
+1620:ac3f,21,string,invalid reserved bit,
+1620:ac54,23,string,incorrect header check,
+1620:ac6b,21,string,incorrect data check,
+1620:ac80,40,string,oversubscribed dynamic bit lengths tree,
+1620:aca8,36,string,incomplete dynamic bit lengths tree,
+1620:accc,35,string,oversubscribed literal/length tree,
+1620:acef,31,string,incomplete literal/length tree,
+1620:ad0e,35,string,oversubscribed literal/length tree,
+1620:ad31,31,string,incomplete literal/length tree,
+1620:ad92,11,string,%s(%u): %s,
+1620:ad9d,19,string,Assertion Failed,
+1620:adbc,10,string,sLanguage,
+1620:adc6,10,string,sCurrency,
+1620:add0,9,string,iNegCurr,
+1620:add9,10,string,sThousand,
+1620:ade3,9,string,sDecimal,
+1620:adec,11,string,sShortDate,
+1620:adf7,10,string,sLongDate,
+1620:ae01,19,string,"dddd, MMMM d, yyyy",
+1620:ae14,12,string,sLongDate,
+1620:b830,9,string,msgTable,
+1620:b839,11,string,msgTable,
+1620:b8b0,16,string,"--   Xtra: %p
+",
+1620:bf00,19,string,ThunkFreeLibrary32,
+1620:bf13,11,string,XMethTable,
+1620:bf1e,24,string,ThunkGetXMethResource32,
+1620:bf36,20,string,ThunkGetXMethSize32,
+1620:bf4a,22,string,ThunkGetXMethHandle32,
+1620:bf60,20,string,ThunkGetXMethData32,
+1620:bf74,23,string,ThunkFreeXMethHandle32,
+1620:bf8b,19,string,ThunkCallGeneral32,
+1620:bf9e,17,string,ThunkCallFixed32,
+1620:bfaf,11,string,XMethTable,
+1620:bfba,24,string,ThunkGetXMethResource32,
+1620:bfd2,20,string,ThunkGetXMethSize32,
+1620:bfe6,22,string,ThunkGetXMethHandle32,
+1620:bffc,20,string,ThunkGetXMethData32,
+1620:c010,23,string,ThunkFreeXMethHandle32,
+1620:c027,29,string,ThunkGetXObjectProcAddress32,
+1620:c04d,17,string,register_QTActor,
+1620:c05e,18,string,register_StageEar,
+1620:c070,17,string,SetOverrideDrive,
+1620:c081,13,string,ResetPalette,
+1620:c110,19,string,PatchWindowsColors,
+1620:c123,13,string,Animation,
+1620:c140,40,string,"GetFrameFromScore: Bad frame length %d
+",
+1620:c168,40,string,"GetFrameFromScore: Bad frame length %d
+",
+1620:c190,49,string,"This file's score format is no longer supported
+",
+1620:c1c1,63,string,"Use release v60d31 to update this file to near current format
+",
+1620:c200,60,string,"Then update to the current format with the current release
+",
+1620:c23c,49,string,"This file's score format is no longer supported
+",
+1620:c26d,63,string,"Use release v60d31 to update this file to near current format
+",
+1620:c2ac,60,string,"Then update to the current format with the current release
+",
+1620:c2f0,11,string,MemManInfo,
+1620:c2fb,17,string,GETHEAPSPACES,
+1620:c350,36,string, Cannot create private MenuMgr data,
+1620:c421,19,string,MIOKey_StreamFlags,
+1620:c434,24,string,MIOKey_StreamAccessMode,
+1620:c44c,24,string,MIOKey_StreamBufferSize,
+1620:c464,22,string,MIOKey_StreamDataRate,
+1620:c47a,17,string,MIOKey_StreamEnd,
+1620:c48b,27,string,MIOKey_StreamCurrentLength,
+1620:c4a6,22,string,MIOKey_StreamPosition,
+1620:c4bc,26,string,MIOKey_StreamPositionType,
+1620:c4d6,17,string,MIOKey_FileFlags,
+1620:c4e7,22,string,MIOKey_FileAccessPerm,
+1620:c4fd,18,string,MIOKey_FileLength,
+1620:c50f,16,string,MIOKey_FileType,
+1620:c51f,20,string,MIOKey_FileEncoding,
+1620:c533,19,string,MIOKey_FileCreator,
+1620:c546,22,string,MIOKey_FileCreateDate,
+1620:c55c,22,string,MIOKey_FileModifyDate,
+1620:c572,22,string,MIOKey_FileAccessDate,
+1620:c588,25,string,MIOKey_FileCachePriority,
+1620:c5a1,19,string,MIOKey_VolumeFlags,
+1620:c5b4,23,string,MIOKey_VolumeBlockSize,
+1620:c5cb,24,string,MIOKey_VolumeSectorSize,
+1620:c5e3,23,string,MIOKey_VolumeFreeSpace,
+1620:c5fa,19,string,MIOKey_StreamFlags,
+1620:c60d,24,string,MIOKey_StreamAccessMode,
+1620:c625,24,string,MIOKey_StreamBufferSize,
+1620:c63d,22,string,MIOKey_StreamDataRate,
+1620:c653,17,string,MIOKey_StreamEnd,
+1620:c664,27,string,MIOKey_StreamCurrentLength,
+1620:c67f,22,string,MIOKey_StreamPosition,
+1620:c695,26,string,MIOKey_StreamPositionType,
+1620:c6af,17,string,MIOKey_FileFlags,
+1620:c6c0,22,string,MIOKey_FileAccessPerm,
+1620:c6d6,18,string,MIOKey_FileLength,
+1620:c6e8,16,string,MIOKey_FileType,
+1620:c6f8,20,string,MIOKey_FileEncoding,
+1620:c70c,19,string,MIOKey_FileCreator,
+1620:c71f,22,string,MIOKey_FileCreateDate,
+1620:c735,22,string,MIOKey_FileModifyDate,
+1620:c74b,22,string,MIOKey_FileAccessDate,
+1620:c761,25,string,MIOKey_FileCachePriority,
+1620:c77a,19,string,MIOKey_VolumeFlags,
+1620:c78d,23,string,MIOKey_VolumeBlockSize,
+1620:c7a4,24,string,MIOKey_VolumeSectorSize,
+1620:c7bc,23,string,MIOKey_VolumeFreeSpace,
+1620:c7d3,19,string,MIOKey_StreamFlags,
+1620:c7e6,24,string,MIOKey_StreamAccessMode,
+1620:c7fe,24,string,MIOKey_StreamBufferSize,
+1620:c816,22,string,MIOKey_StreamDataRate,
+1620:c82c,17,string,MIOKey_StreamEnd,
+1620:c83d,27,string,MIOKey_StreamCurrentLength,
+1620:c858,26,string,MIOKey_StreamPositionType,
+1620:c872,17,string,MIOKey_FileFlags,
+1620:c883,22,string,MIOKey_FileAccessPerm,
+1620:c899,18,string,MIOKey_FileLength,
+1620:c8ab,16,string,MIOKey_FileType,
+1620:c8bb,20,string,MIOKey_FileEncoding,
+1620:c8cf,19,string,MIOKey_FileCreator,
+1620:c8e2,22,string,MIOKey_FileCreateDate,
+1620:c8f8,22,string,MIOKey_FileModifyDate,
+1620:c90e,22,string,MIOKey_FileAccessDate,
+1620:c924,25,string,MIOKey_FileCachePriority,
+1620:c93d,19,string,MIOKey_VolumeFlags,
+1620:c950,23,string,MIOKey_VolumeBlockSize,
+1620:c967,24,string,MIOKey_VolumeSectorSize,
+1620:c97f,23,string,MIOKey_VolumeFreeSpace,
+1620:c996,16,string,MIOKey_FileType,
+1620:c9a6,19,string,MIOKey_FileCreator,
+1620:c9b9,20,string,MIOKey_FileEncoding,
+1620:c9cd,25,string,MIOKey_FileCachePriority,
+1620:c9e6,22,string,MIOKey_FileCreateDate,
+1620:c9fc,22,string,MIOKey_FileModifyDate,
+1620:ca12,22,string,MIOKey_FileAccessDate,
+1620:ca5d,19,string,ImportData_Object,
+1620:ca95,19,string,ImportImage_Handle,
+1620:cacd,23,string,ImportPalette_Handle,
+1620:cbb2,21,string,ImportSound_Playable,
+1620:cbc7,19,string,ImportSound_Header,
+1620:cbda,19,string,ImportSound_Handle,
+1620:cbed,19,string,ImportSound_Stream,
+1620:cc00,18,string,Anchor_FrameStart,
+1620:cc12,13,string,Anchor_Label,
+1620:cc1f,20,string,ImportSound_Anchors,
+1620:cc33,13,string,SoundSamples,
+1620:cc40,24,string,kMoaCfFormat_sndSamples,
+1620:cc58,12,string,FileCreator,
+1620:cc64,10,string,FileTypes,
+1620:cc6e,14,string,MacScrapTypes,
+1620:cc7c,9,string,FileExts,
+1620:cc85,20,string,UnderstoodReceptors,
+1620:cc99,24,string,kMoaCfFormat_sndSamples,
+1620:ccb1,18,string,Anchor_FrameStart,
+1620:ccc3,13,string,Anchor_Label,
+1620:ccd0,18,string,kMoaCfFormat_AIFF,
+1620:cce2,24,string,kMoaCfFormat_sndSamples,
+1620:ccfa,17,string,kMoaCfFormat_snd,
+1620:cd0b,19,string,ImportImage_Handle,
+1620:cd1e,21,string,ImportPalette_Handle,
+1620:cd33,21,string,ImportSound_Playable,
+1620:cd48,19,string,ImportSound_Header,
+1620:cd5b,19,string,ImportSound_Handle,
+1620:cd6e,20,string,ImportSound_Anchors,
+1620:cd82,19,string,ImportSound_Handle,
+1620:cd95,20,string,ImportSound_Anchors,
+1620:cda9,19,string,ImportSound_Header,
+1620:cdbc,19,string,ImportSound_Stream,
+1620:cdcf,20,string,ImportSound_Anchors,
+1620:cde3,19,string,ImportSound_Header,
+1620:cdf6,19,string,ImportSound_Stream,
+1620:ce09,20,string,ImportSound_Anchors,
+1620:ce1d,19,string,ImportSound_Handle,
+1620:ce30,20,string,ImportSound_Anchors,
+1620:ce44,21,string,ImportSound_Playable,
+1620:ce59,19,string,ImportSound_Header,
+1620:ce6c,19,string,ImportSound_Handle,
+1620:ce7f,20,string,ImportSound_Anchors,
+1620:ce93,21,string,kMoaCfFormat_AIFF,
+1620:ceb0,12,string,MCI Error: ,
+1620:cebc,20,string,MCI Error: %d %d,
+1620:d292,12,string,ExtraMemory,
+1620:d29e,18,string,HeadRoomNegative,
+1620:d480,12,string,"extcast %x
+",
+1620:d560,19,string,DeviceCapabilities,
+1620:d573,11,string,PostScript,
+1620:d57e,11,string,PostScript,
+1620:d5a0,40,string, Oops! Copybits got a NULL color table.,
+1620:d5d0,24,string,"
+gsave 30 dict begin
+",
+1620:d5e8,49,string,"/_curtrans systemdict /currenttransfer get def
+",
+1620:d619,45,string,"/_settrans systemdict /settransfer get def
+",
+1620:d646,55,string,"/catprocs{/proc2 exch cvlit def/proc1 exch cvlit def
+",
+1620:d67d,52,string," /newproc proc1 length proc2 length add array def
+",
+1620:d6b1,45,string," newproc 0 proc1 putinterval newproc proc1
+",
+1620:d6de,45,string," length proc2 putinterval newproc cvx} def
+",
+1620:d70b,53,string,"/Negative 0 _curtrans exec 1 _curtrans exec gt def
+",
+1620:d740,72,string,"Negative {/settransfer {{1 exch sub} catprocs _settrans} bind def} if
+",
+1620:d788,72,string,"currentfont [%s 0 0 %s 0 (M) stringwidth pop %s mul] makefont setfont
+",
+1620:d7d0,14,string,"%s %s scale
+",
+1620:d7de,17,string,"
+end grestore
+",
+1620:d7ef,55,string,"
+gsave
+%d %d translate %d %d scale %d %d translate
+",
+1620:d826,14,string,"
+grestore
+",
+1620:d940,9,string,wing.dll,
+1620:d949,13,string,WinGCreateDC,
+1620:d956,23,string,WinGRecommendDIBFormat,
+1620:d96d,17,string,WinGCreateBitmap,
+1620:d97e,18,string,WinGGetDIBPointer,
+1620:d990,21,string,WinGSetDIBColorTable,
+1620:d9a5,11,string,WinGBitBlt,
+1620:d9b0,16,string,WinGStretchBlt,
+1620:d9c0,48,string, EmulTrigValues() called before EmulTrigInit(),
+1620:da20,36,string, Invalid PrepareColorize case (Xor),
+1620:da44,39,string, Invalid PrepareColorize case (notXor),
+1620:da6b,32,string, Undefined PrepareColorize case,
+1620:da8b,36,string, Invalid PrepareColorize case (Xor),
+1620:daaf,39,string, Invalid PrepareColorize case (notXor),
+1620:dad6,32,string, Undefined PrepareColorize case,
+1620:daf6,35,string, Undefined PixelValueMaskProc case,
+1620:db19,29,string, Undefined ColorizeProc case,
+1620:db36,38,string, Undefined PixelValueCombineProc case,
+1620:db5c,31,string, Undefined RGBCombineProc case,
+1620:db7b,29,string, Undefined ResizePVProc case,
+1620:db98,27,string, Undefined DitherProc case,
+1620:dbb3,30,string, Undefined PreparePVToPV case,
+1620:dbd1,28,string, Undefined RGBToPVProc case,
+1620:dbed,31,string, Undefined PVToRGBProc case,
+1620:dc50,12,string,asifont.map,
+1620:dc5c,12,string,Courier New,
+1620:dc68,16,string,Times New Roman,
+1620:dc78,10,string,Wingdings,
+1620:dc82,9,string,DontCare,
+1620:dc8b,11,string,Decorative,
+1620:dcae,11,string,systemFont,
+1620:dcb9,10,string,helvetica,
+1620:dcc3,9,string,applFont,
+1620:dccc,11,string,losAngeles,
+1620:dcd7,9,string,taliesin,
+1620:ddab,10,string,PTTEnable,
+1620:ddb5,9,string,TrueType,
+1620:ddbe,9,string,TrueType,
+1620:ddc7,9,string,TrueType,
+1620:ddd0,12,string,TrueType,
+1620:dde0,40,string, Cannot allocate memory for trig tables,
+1620:de10,28,string, SDNotSimple unimplemented,
+1620:de70,28,string, FrameRgn - bitmap style,
+1620:df70,16,string,Dir_Qtw_Class,
+1620:df80,23,string,MIOKey_VolumeFreeSpace,
+1620:df97,17,string,mmkey-realurl,
+1620:e1fc,12,string,USER.EXE,
+1620:e3ec,10,string,000000000,
+1620:e3f6,19,string,000000000000000000,1370:0b3c
+1620:e409,18,string, fp68k4 (subcode),
+1620:e41b,17,string, fp68k (subcode),
+1620:e6f0,12,string,	scrapfile,
+1620:e864,11,string,sShortDate,
+1620:e86f,19,string,"dddd, MMMM d, yyyy",
+1620:e882,10,string,sLongDate,
+1620:e9e2,18,string, TEFeatureFlag,
+1620:ea2c,32,string,"rawFile_Read: fname=%p err=%d
+",
+1620:eaf0,49,string,%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x,
+1620:eb90,40,string,\StringFileInfo\040904E4\FileVersion,
+1620:ebc0,18,string,CloseButtonUpMono,
+1620:ebd2,18,string,CloseButtonDnMono,
+1620:ebe4,17,string,ZoomButtonUpMono,
+1620:ebf5,17,string,ZoomButtonDnMono,
+1620:ec06,20,string,RestoreButtonUpMono,
+1620:ec1a,20,string,RestoreButtonDnMono,
+1620:ec2e,14,string,CloseButtonUp,
+1620:ec3c,14,string,CloseButtonDn,
+1620:ec4a,13,string,ZoomButtonUp,
+1620:ec57,13,string,ZoomButtonDn,
+1620:ec64,16,string,RestoreButtonUp,
+1620:ec74,16,string,RestoreButtonDn,
+1620:ec98,10,string,DIR_COVER,
+1620:eca2,10,string,DIR_COVER,
+1620:ecac,12,string,DIR_COVER,
+1620:ecc0,18,string,kMoaCfFormat_PICT,1610:82e4
+1620:ecf0,9,string,XtraDown,
+1620:ecf9,9,string,XtraDown,
+1620:ed02,10,string,XtraDown,
+1620:ed10,28,string,callback isn't ready yet.,
+1620:ed60,11,string,stream end,
+1620:ed6b,11,string,file error,
+1620:ed76,13,string,stream error,
+1620:ed83,11,string,data error,
+1620:ed8e,20,string,insufficient memory,
+1620:eda2,14,string,buffer error,
+1620:eed0,40,string, Undefined CreateMaskCombineProc case,
+1628:00e2,7,string,System,1298:070a
+1628:0114,8,string,APPICON,
+1628:011d,7,string,Memory,
+1628:012b,7,string,Memory,
+1628:0132,7,string,DIRDIB,
+1628:014e,8,string,command,
+1628:0156,8,string,windows,
+1628:015e,8,string,AppIcon,
+1628:0166,8,string,AppIcon,
+1628:017a,8,string,ICClose,
+1628:0242,7,string,button,
+1628:0249,7,string,button,
+1628:0250,7,string,button,
+1628:0257,7,string,button,
+1628:025e,7,string,button,
+1628:0266,8,string,#Soundx,
+1628:026e,6,string,sound,
+1628:0286,7,string,Button,
+1628:0292,7,string,Static,
+1628:0299,8,string,ListBox,
+1628:02a1,7,string,Button,
+1628:02a8,8,string,ListBox,
+1628:02b1,7,string,static,
+1628:02b8,7,string,Static,
+1628:02c4,8,string,Button,
+1628:02cc,8,string,button,
+1628:0350,6,string,Sound,
+1628:0356,6,string,Sound,
+1628:035c,6,string,Sound,
+1628:0362,6,string,Sound,
+1628:0368,8,string,DLLName,
+1628:0370,6,string,Sound,
+1628:0376,6,string,Sound,
+1628:03fa,6,string,Value,
+1628:051d,6,string,Speed,
+1628:0523,9,string,Formats,
+1628:05bf,6,string,iTime,
+1628:05d6,8,string,iDigits,
+1628:05f5,6,string,sDate,
+1628:0601,6,string,sTime,
+1628:060d,6,string,sList,
+1628:0618,6,string,iDate,
+1628:094a,21,string, CombineTransparent2,
+1628:0960,16,string, ColorizeSrcOr2,
+1628:0971,17,string, ColorizeSrcBic2,
+1628:0983,19,string, ColorizeNotSrcOr2,
+1628:0997,20,string, ColorizeNotSrcBic2,
+1628:09ac,22,string, ColorizeTransparent2,
+1628:09c3,20,string, MaskSrcCopyPV32Bit,
+1628:09d8,28,string, MaskColorizeSrcCopyPV32Bit,
+1628:09f5,27,string, ReverseMaskSrcCopyPV32Bit,
+1628:0a11,35,string, ReverseMaskColorizeSrcCopyPV32Bit,
+1628:0a35,28,string, ColorizeRGBFrom1BitStretch,
+1628:0a52,28,string, ColorizeRGBFrom2BitStretch,
+1628:0a6f,28,string, ColorizeRGBFrom4BitStretch,
+1628:0a8c,28,string, ColorizeRGBFrom8BitStretch,
+1628:0aa9,29,string, ColorizeRGBFrom16BitStretch,
+1628:0ac7,29,string, ColorizeRGBFrom24BitStretch,
+1628:0ae5,29,string, ColorizeRGBFrom32BitStretch,
+1628:0b0b,8,string,Palette,
+1628:0b13,9,string,Palette,
+1628:0b6e,7,string,KERNEL,
+1628:0b75,7,string,THHOOK,
+1628:0b7c,8,string,KERNEL,
+1628:0bc9,7,string,Format,
+1628:0c00,8,string,Formats,
+1628:0c08,8,string,Formats,
+1628:0c10,6,string,Speed,
+1628:0c16,6,string,Speed,
+1628:0c60,8,string,TESTACC,
+1628:0d06,7,string,Memory,
+1628:0d0d,7,string,Memory,
+1628:0d61,8,string,windows,
+1628:0d6a,7,string,device,
+1628:0d71,8,string,windows,
+1628:0d79,8,string,devices,
+1628:0d87,7,string,device,
+1628:0d8e,10,string,windows,
+1628:0e44,8,string,System,
+1628:0e4c,6,string,Arial,
+1628:0e52,7,string,Symbol,
+1628:0e64,6,string,Roman,
+1628:0e6a,6,string,Swiss,
+1628:0e70,7,string,Modern,
+1628:0e77,7,string,Script,
+1628:0e7e,6,string,times,
+1628:0e84,8,string,courier,
+1628:0e8c,7,string,symbol,
+1628:0e9b,7,string,geneva,
+1628:0ea2,7,string,monaco,
+1628:0ea9,7,string,venice,
+1628:0eb0,7,string,london,
+1628:0eb7,7,string,athens,
+1628:0ebe,8,string,sanFran,
+1628:0ec6,8,string,toronto,
+1628:0ece,6,string,cairo,
+1628:0ed4,7,string,TTOnly,
+1628:0edd,7,string,TTOnly,
+1628:0ee6,7,string,TTOnly,
+1628:1002,6,string,sTime,
+1628:100d,6,string,iTime,
+1628:119f,6,string,Speed,
+1628:11a5,8,string,Formats,
+1628:11fe,14,string,_C_FILE_INFO=,1008:24fc
+1628:1925,12,string,_EntryPoint,
+1628:193e,12,string,_EntryPoint,
+1628:194a,16,string,_CMgrInitialize,
+1628:195a,8,string,ver.dll,
+1628:196e,15,string,_CMgrTerminate,
+1628:197d,9,string,QTNOTIFY,
+1628:1986,13,string,toolhelp.dll,
+1628:2074,45,string,"R6002
+- floating-point support not loaded
+",1008:3e78
+1628:20a3,26,string,"R6000
+- stack overflow
+",
+1628:20bf,31,string,"R6003
+- integer divide by 0
+",
+1628:20e0,44,string,"R6009
+- not enough space for environment
+",
+1628:210e,33,string,"R6018
+- unexpected heap error
+",
+1628:2131,37,string,"R6020
+- unexpected QuickWin error
+",
+1628:2158,42,string,"R6008
+- not enough space for arguments
+",
+1628:2184,29,string,"R6021
+- no main procedure
+",
+1628:21a8,16,string,run-time error ,
+1628:21ba,47,string,"M6101: MATH
+- floating-point error: invalid
+",
+1628:21eb,48,string,"M6102: MATH
+- floating-point error: denormal
+",
+1628:221d,51,string,"M6103: MATH
+- floating-point error: divide by 0
+",
+1628:2252,48,string,"M6104: MATH
+- floating-point error: overflow
+",
+1628:2284,49,string,"M6105: MATH
+- floating-point error: underflow
+",
+1628:22b7,47,string,"M6106: MATH
+- floating-point error: inexact
+",
+1628:22e8,50,string,"M6107: MATH
+- floating-point error: unemulated
+",
+1628:231c,51,string,"M6108: MATH
+- floating-point error: square root
+",
+1628:2351,56,string,"M6109: MATH
+- floating-point error: integer overflow
+",
+1628:238b,54,string,"M6110: MATH
+- floating-point error: stack overflow
+",
+1628:23c3,55,string,"M6111: MATH
+- floating-point error: stack underflow
+",
+1628:23fc,60,string,"M6100: MATH
+- floating-point error: explicitly generated
+",
+1628:243a,16,string,"_DOMAIN error
+",
+1628:244c,14,string,"_SING error
+",
+1628:245c,15,string,"_TLOSS error
+",
+1628:246d,16,string,"_DOMAIN error
+",
+1628:247f,14,string,"_SING error
+",
+1628:248f,15,string,"_TLOSS error
+",
+1630:0001,65,string,"0  m���             3 
+              ��  �� ��3��� �)��,�",
+1630:0043,141,string,"t�+�,��t�,����5����6�,��ts��Jt�r��Jt�r[2�A�Jt����t2�Q�Jt�rt�Jt�rY�F�����1�&�����������������Jt�s��2��Jt����u����A",
+1630:00d1,3,string,�Jt,
+1640:0001,202,string," OPTLOADER - Copyright (C) 1993-95 Symantec Corporation
+All Rights Reserved ����t���������.�0 ������u��U�@�]��8�FP��3���
+��
+Ph��
+�d
+�t
+� t��	Z�F&�E&�M��
+&�u""&�D��
+9�
+w��
+Iu��",
+1640:00cc,6,string,"�
+�s",
+1650:0001,51,string,"�.��
+�uAjQPQP.�|
+���u.�T
+�t*PP.�`
+X�3���",
+1658:0001,195,string,"�M�u""9|u59ut0�\Q�����u,��@��SWW.� ���t-�L�DP.�$ Y��
+Iu����9|u�tjj �t.�T
+��Y3��VQ3�B��
+It9ut9|t����
+RjR�t.�T
+ZY^�t�VP��
+.. It9ut�L��DJu�X^�|�U�����F�N=��u.",
+1658:00c5,57,string,"�
+t�� =��u�� �F.�>S
+ t�v
+�v�v�� ��]� VW3��~��~�",
+1668:0001,117,string,"""�D�\�T���9ut9��t9|tg�~t9|�u�D� uU3��uARRQPW.�X
+Z;�t?3�3�����u33�E�E�t�t��jBQP.�T
+�u���",
+1678:0001,6,string,"R
+���",
+1680:0001,114,string,"��F��^��� �D�F�+�����u	�< u3��I3��� t�I��������t�� s�f��L�Du�v�.�p
+�D$�u$P�v�j j .��
+[$���u",
+1680:0074,12,string,"�v�jP.��
+",
+1688:0001,120,string,"
+�VW�^����f��2���+�r!R<�t�����.���	�^�������.���	�� ��|���j�F����� Iu�Z�u�_^�Z_^��<�u�F
+�.�D�F����<�T��",
+1690:0001,240,string,"����F��F
+H&�( ��&��<�T��PQPR.� �F������t	�V�YX������ �f������F��F
+H&�( ��&�PQ�F
+�\&* 2�&�C���&�-QPS.�h
+Y��&�-���t��<���F��V�YX���4��2������F�.���	.���	���&&]����&��& ���3�G��&�E�K��tGu���`���&�3�G��&�E�&�",
+1698:008a,32,string,OPTLOAD -- Error loading module,
+1698:00aa,23,string,OPTLOAD -- Cannot Open,

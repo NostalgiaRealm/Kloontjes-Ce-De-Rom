@@ -34,12 +34,19 @@ There is no earlier release, so `tools/check-upgrade.mjs` presents the same buil
 
 | Package | How | Result |
 |---|---|---|
-| Linux | `xvfb-run -a node tools/check-desktop.mjs --exe FILE`, fresh profile: opening, room, maze 1, jigsaw, volume changed, closed, started again | 9 of 9 |
+| Linux tar.gz, AppImage | `xvfb-run -a node tools/check-desktop.mjs --exe FILE`, fresh profile: opening, room, maze 1, jigsaw, volume changed, closed, started again | 9 of 9 each |
+| Linux tar.gz without a network | the same inside `unshare -rn` | 9 of 9 |
 | Windows installer, Windows zip | `tools/check-wine.sh`, Wine 11.23, each in its own new prefix: three starts photographed on a virtual display before any input, the same play-through, a restart | the start screen is there in the first picture after 3 seconds, every time; play and restart pass |
-| macOS x64, arm64 | built, content compared with `dist/` | **never started** |
+| macOS x64, arm64 | built; all 246 game files and 14 symbolic links compared with `dist/` | **never started** |
+
+All on the published files of 1.0.0. The AppImage needs FUSE 2 on the system, as every AppImage of this kind; without it, start it with `APPIMAGE_EXTRACT_AND_RUN=1` (used for this test).
 
 electron-builder's `afterPack` step compares every packaged game file with `dist/` and requires the font license. No first-picture failure under Wine was seen, so the known workaround for it is not in this port. Wine results say nothing certain about native Windows.
 
 ## Speed and memory
 
 `node tools/measure.mjs`: 800×360, pixel ratio 2, the page slowed 8 times. The film drew 16 pictures a second for the page until only the changed part of the picture was drawn; it is 58 now.
+
+## Building from the source alone
+
+A clone of tag `v1.0.0` in a new folder, with `npm ci` and `capstone` in a new Python environment: the site is byte for byte the published one. It was then served from another address, in a subfolder, without the isolation headers (`coi-sw.js` adds them), and `tools/check-visit.mjs --url` passed 8 of 8 in Chromium.

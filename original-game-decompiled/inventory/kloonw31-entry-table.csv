@@ -1,0 +1,11 @@
+ordinal,segment,offset,flags,kind,in_analysis_copy
+1,46,0x0104,1,fixed,kept
+2,70,0x0174,1,fixed,kept
+3,156,0x0000,1,fixed,left out
+4,83,0x04bc,1,fixed,kept
+5,93,0x0000,1,fixed,kept
+6,77,0x001c,1,fixed,kept
+7,2,0x597a,1,fixed,kept
+9,132,0x04be,1,fixed,left out
+10,136,0x0000,1,fixed,left out
+11,63,0x06a2,1,fixed,kept
