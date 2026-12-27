@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (27 December 2026)
+
+- **Fixed:** when a download ended early or the connection broke, loading could stop or ask you to try again. In Firefox it could stay on the loading screen. The game now waits and asks again by itself.
+
 ## 1.0.0 (26 December 2026)
 
 First release. Kloontje's Cé Dé-Rom (1998) runs in desktop and mobile browsers and as an app for Windows, Linux and macOS.

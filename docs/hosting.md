@@ -5,7 +5,7 @@ The site is the folder `dist/`, made by `node tools/build.mjs`. It is served at 
 ```text
 dist/
 ├── index.html, coi-sw.js     the page (names the release it loads) and the isolation fallback
-├── v/1.0.0/                  one folder per release, never changed after it is published
+├── v/1.0.1/                  one folder per release, never changed after it is published
 │   ├── src/web/              main.js, worker.js, style.css, icon.png
 │   └── game/                 kloontje.wasm, its tables, files.json, the information text
 └── disc/                     the game files of the CD, unchanged (596 MB)

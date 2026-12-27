@@ -1,6 +1,6 @@
 {
   "name": "kloontjes-ce-de-rom-recomp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Kloontje's Cé Dé-Rom (1998): the original Director 6 projector recompiled to WebAssembly",
   "type": "module",
